@@ -1,5 +1,9 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
+
+
+import Importation;
+
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -9,15 +13,9 @@ import java.nio.file.Files;
 
 import org.junit.Test;
 
-import musee.Importation;
 
 public class testImportation {
 
-    @Test
-    public void testLireMusees() {
-        
-
-    }
     
     private static final String FICHIER_JSON = "musees.json";
 
@@ -31,7 +29,6 @@ public class testImportation {
         }
         // appel la fonction 
         Importation.telechargerJSON();
-
         // regarde si le fichier existe et n'est pas vide
         assertTrue(fichier.exists());
         assertTrue(fichier.length() > 0);

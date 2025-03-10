@@ -17,9 +17,17 @@ public class interfaceR {
         JFrame frame = new JFrame("Application Musée");
         frame.setLayout(null);
 
-        //Créer le JPanel
+        // Créer les panneaux
         JPanel panelG = new JPanel();
         JPanel panelD = new JPanel();
+
+        // Panel type graphique 
+
+         // Panel Rapport 
+        JPanel panelRapport = new JPanel();
+
+        // Camembert / faisseau horizontal / faisseau vertical 
+        JPanel panelTypeGraphique = new JPanel();
 
         //Spécifier la position et la taille du JPanel
         panelG.setBounds(0,0,360,720);  
@@ -30,7 +38,8 @@ public class interfaceR {
         panelD.setBackground(Color.PINK);
 
         // Créer les composants
-        JComboBox<String> cb = new JComboBox<>(new String[] {"Musée1", "Musée2", "Musée3", "Musée4", "Musée5"});
+
+        JComboBox<String> musees = new JComboBox<>(new String[]{"Musée1", "Musée2", "Musée3", "Musée4", "Musée5"});
         JComboBox<String> departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
         JComboBox<String> regionsComboBox = new JComboBox<>(new String[]{"Région1", "Région2"});
         JComboBox<String> typeGraphiqueComboBox = new JComboBox<>(new String[]{"Type1", "Type2"});
@@ -40,10 +49,8 @@ public class interfaceR {
 
         // Panel Top gauche 
         JPanel panelTopGauche = new JPanel();
-
-
         panelTopGauche.add(new JLabel("Recherche musée (Saisi de mot ou JComboBox)"));
-        panelTopGauche.add(cb);
+        panelTopGauche.add(musees);
         panelTopGauche.add(new JLabel("Départements"));
         panelTopGauche.add(departementsComboBox);
         panelTopGauche.add(new JLabel("Région"));
@@ -55,27 +62,20 @@ public class interfaceR {
         panelTopGauche.add(retraiterButton);
         panelG.add(panelTopGauche);
 
-        // Panel type graphique 
-        // Camembert / faisseau horizontal / faisseau vertical 
-        JPanel panelTypeGraphique = new JPanel();
-
         // Ajouter les composants au frame
         frame.add(panelD);
         frame.add(panelG);
 
-        // Panel Rapport 
-        JPanel panelRapport = new JPanel();
-
-
-
-        
-
-
         // Ajouter un panneau central pour le résultat
-        JPanel panneauCentral = new JPanel();
-        panneauCentral.setLayout(new BorderLayout());
-        panneauCentral.add(new JLabel("Résultat"), BorderLayout.CENTER);
-        frame.add(panneauCentral);
+
+        panelD.add(new JLabel("Résultat"), BorderLayout.CENTER);
+
+        // Ajouter les panneaux au frame
+
+        frame.add(panelG, BorderLayout.WEST);
+        frame.add(panelD, BorderLayout.CENTER);
+
+        // Configurer et afficher le frame
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1080, 720);
