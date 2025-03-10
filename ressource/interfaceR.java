@@ -22,8 +22,8 @@ public class interfaceR {
         JPanel panelD = new JPanel();
 
         //Spécifier la position et la taille du JPanel
-        panelD.setBounds(0,0,540,720);  
-        panelG.setBounds(540,0,540,720);
+        panelG.setBounds(0,0,360,720);  
+        panelD.setBounds(360,0,720,720);
 
         //Spécifier la couleur d'arrière-plan du JPanel
         panelG.setBackground(Color.lightGray);
@@ -38,25 +38,35 @@ public class interfaceR {
         JButton inspecterButton = new JButton("Inspecter");
         JButton retraiterButton = new JButton("Retraitement");
 
-        // Configurer le layout
+        // Panel Top gauche 
+        JPanel panelTopGauche = new JPanel();
 
-        // Boite type graphique 
+
+        panelTopGauche.add(new JLabel("Recherche musée (Saisi de mot ou JComboBox)"));
+        panelTopGauche.add(cb);
+        panelTopGauche.add(new JLabel("Départements"));
+        panelTopGauche.add(departementsComboBox);
+        panelTopGauche.add(new JLabel("Région"));
+        panelTopGauche.add(regionsComboBox);
+        panelTopGauche.add(new JLabel("Type de graphique"));
+        panelTopGauche.add(typeGraphiqueComboBox);
+        panelTopGauche.add(basculerGraphiqueButton);
+        panelTopGauche.add(inspecterButton);
+        panelTopGauche.add(retraiterButton);
+        panelG.add(panelTopGauche);
+
+        // Panel type graphique 
+        // Camembert / faisseau horizontal / faisseau vertical 
         JPanel panelTypeGraphique = new JPanel();
 
         // Ajouter les composants au frame
         frame.add(panelD);
         frame.add(panelG);
-        frame.add(new JLabel("Recherche musée (Saisi de mot ou JComboBox)"));
-        frame.add(cb);
-        frame.add(new JLabel("Départements"));
-        frame.add(departementsComboBox);
-        frame.add(new JLabel("Région"));
-        frame.add(regionsComboBox);
-        frame.add(new JLabel("Type de graphique"));
-        frame.add(typeGraphiqueComboBox);
-        frame.add(basculerGraphiqueButton);
-        frame.add(inspecterButton);
-        frame.add(retraiterButton);
+
+        // Panel Rapport 
+        JPanel panelRapport = new JPanel();
+
+
 
         
 
