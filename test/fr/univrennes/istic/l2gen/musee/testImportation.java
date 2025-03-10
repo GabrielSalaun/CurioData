@@ -1,8 +1,6 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
-
-
-import Importation;
+import musee.Importation;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;

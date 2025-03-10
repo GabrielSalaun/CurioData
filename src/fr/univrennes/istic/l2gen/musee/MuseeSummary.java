@@ -55,6 +55,38 @@ public class MuseeSummary {
         List<Musee> musees = new ArrayList<>();
 
         Iterator<JsonNode> elements = rootNode.elements();
-        while (elements.hasNext())
+        while (elements.hasNext()){
+            JsonNode museeNode = elements.next();
+            Musee musee = new Musee();
+
+            musee.identifiant = museeNode.get("identifiant").asText();
+            musee.nomOfficiel = museeNode.get("nom_officiel").asText();
+            musee.adresse = museeNode.get("adresse").asText();
+            musee.ville = museeNode.get("ville").asText();
+            musee.departement = museeNode.get("departement").asText();
+            musee.region = museeNode.get("region").asText();
+            musee.codePostal = museeNode.get("code_postal").asText();
+            musee.url = museeNode.get("url").asText();
+            musee.telephone = museeNode.get("telephone").asText();
+
+            // Domaine thématique : concaténer les valeurs de la liste en une seule chaîne
+            musee.domaineThematique = String.join(",",
+            (Iterable<String>) () -> museeNode.get("domaine_thematique").elements()
+            .forEachRemaining(node -> node.asText())
+            );  
+
+            musee.histoire = museeNode.get("histoire").asText();
+            musee.atout = museeNode.get("atout").asText();
+            musee.themes = museeNode.get("themes").asText();
+            musee.interet = museeNode.get("interet").asText();
+
+            JsonNode coordonneesNode = museeNode.get("coordonnees");
+            musee.longitude = coordonneesNode.get("lon").asDouble();
+            musee.latitude = coordonneesNode.get("lat").asDouble();
+
+            musees.add(musee);
+        }
+
+        return musees;
     }
 }
