@@ -21,10 +21,10 @@ import fr.univrennes.istic.l2gen.visustats.*;
     — Liste des musées (avec leur URL) répondant aux critères sélectionnés.
  */
 
-public class JPanelResultat extends JPanel {
+public class PanelResultat extends JPanel {
     private final Color backgroundColor = Color.pink;
 
-    public JPanelResultat(/* List<Musee> musees */) {
+    public PanelResultat(/* List<Musee> musees */) {
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.setVisible(true);
