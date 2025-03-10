@@ -1,0 +1,72 @@
+package ressource;
+
+import java.awt.*;
+
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+import fr.univrennes.istic.l2gen.visustats.*;
+
+public class InterfaceR extends JPanel{
+
+    private PanelRecherche panelRecherche;
+    private PanelTypeGraphique panelTypeGraphique;
+
+    /**
+     * Regrouper les Panels pour créer un application
+     */
+    public InterfaceR() {
+        JFrame frame = new JFrame("Application Musée");
+        frame.setLayout(null);
+
+        // Créer les panneaux
+
+        JPanel panelG = new JPanel();
+        JPanel panelD = new JPanel();
+        JPanel panelRapport = new JPanel();
+
+        //Spécifier la position et la taille du JPanel
+
+        panelG.setBounds(0,0,360,720);  
+        panelD.setBounds(360,0,720,720);
+        //panelTopGauche.setBounds(0,0,360,360);
+
+        //Spécifier la couleur d'arrière-plan du JPanel
+
+        panelG.setBackground(Color.lightGray);
+        panelD.setBackground(Color.PINK);
+
+        panelRecherche = new PanelRecherche();
+        panelG.add(panelRecherche);
+
+        // Composants panel type graphique 
+
+        panelTypeGraphique = new PanelTypeGraphique();
+
+        panelG.add(panelTypeGraphique);
+
+        // Ajouter un panneau central pour le résultat
+
+        panelD.add(new JLabel("Résultat"), BorderLayout.CENTER);
+
+        // Ajouter les panneaux au frame
+
+        frame.add(panelG, BorderLayout.WEST);
+        frame.add(panelD, BorderLayout.CENTER);
+
+        // Configurer et afficher le frame
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(1080, 720);
+        frame.setVisible(true);
+    }
+
+    /**
+     * Lancement de l'application  
+     * */ 
+    public static void main(String[] args) {
+        new InterfaceR();
+    }
+    
+}

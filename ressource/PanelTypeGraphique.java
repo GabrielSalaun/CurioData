@@ -7,6 +7,9 @@ public class PanelTypeGraphique extends JPanel{
     private JButton fHorizontal;
     private JButton fVertical;
 
+    /**
+     * Création d'objet représentant le panel de choix de type graphique graphique 
+     */
     public PanelTypeGraphique(){
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
@@ -15,7 +18,8 @@ public class PanelTypeGraphique extends JPanel{
         fVertical = new JButton("Faisceau Vertical");
 
         add(new JLabel("Choisissez un type de graphique :"));
-        add(Box.createVerticalStrut(10)); // Espacement
+        // Espacement entre les éléments
+        add(Box.createVerticalStrut(10)); 
         add(camembert);
         add(fHorizontal);
         add(fVertical);
