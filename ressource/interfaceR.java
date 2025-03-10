@@ -16,12 +16,18 @@ public class interfaceR {
     public static void main(String[] args) {
         JFrame frame = new JFrame("Application Musée");
 
-        // Set data in the drop-down list
-        String[] langs = {"Musée1", "Musée2", "Musée3", "Musée4", "Musée5"};
-        // Créer une liste déroulante
-        JComboBox<String> cb = new JComboBox<>(langs);
+        //Créer le JPanel
+        JPanel panelG = new JPanel();
+        JPanel panelD = new JPanel();
 
-        // Créer les autres composants
+        //Spécifier la position et la taille du JPanel
+        panelG.setBounds(40,50,150,150);  
+        panelD.setBounds(40,50,150,150);
+        //Spécifier la couleur d'arrière-plan du JPanel
+        panelG.setBackground(Color.lightGray);
+        panelD.setBackground(Color.PINK);
+        // Créer les composants
+        JComboBox<String> cb = new JComboBox<>(new String[] {"Musée1", "Musée2", "Musée3", "Musée4", "Musée5"});
         JComboBox<String> departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
         JComboBox<String> regionsComboBox = new JComboBox<>(new String[]{"Région1", "Région2"});
         JComboBox<String> typeGraphiqueComboBox = new JComboBox<>(new String[]{"Type1", "Type2"});
@@ -30,9 +36,11 @@ public class interfaceR {
         JButton retraiterButton = new JButton("Retraitement");
 
         // Configurer le layout
-        frame.setLayout(new GridLayout(12, 1)); // Ajusté pour accueillir tous les composants
+        frame.setLayout(new GridLayout(12, 1)); 
 
         // Ajouter les composants au frame
+        frame.add(panelD);
+        frame.add(panelG);
         frame.add(new JLabel("Recherche musée (Saisi de mot ou JComboBox)"));
         frame.add(cb);
         frame.add(new JLabel("Départements"));
