@@ -22,8 +22,8 @@ public class interfaceR {
         JPanel panelD = new JPanel();
 
         //Spécifier la position et la taille du JPanel
-        panelD.setBounds(0,0,540,720);  
-        panelG.setBounds(540,0,540,720);
+        panelD.setBounds(0,0,360,720);  
+        panelG.setBounds(360,0,720,720);
 
         //Spécifier la couleur d'arrière-plan du JPanel
         panelG.setBackground(Color.lightGray);
