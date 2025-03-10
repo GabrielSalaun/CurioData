@@ -38,10 +38,14 @@ public class interfaceR {
         JButton inspecterButton = new JButton("Inspecter");
         JButton retraiterButton = new JButton("Retraitement");
 
-        // Configurer le layout
+        // Panel Top gauche 
+        JPanel panelTopGauche = new JPanel();
 
-        // Boite type graphique 
+        // Panel type graphique 
         JPanel panelTypeGraphique = new JPanel();
+
+        // Panel Rapport 
+        Jpanel panelRapport = new JPanel();
 
         // Ajouter les composants au frame
         frame.add(panelD);
