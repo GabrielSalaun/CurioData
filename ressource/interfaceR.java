@@ -45,6 +45,10 @@ public class interfaceR {
         frame.add(inspecterButton);
         frame.add(retraiterButton);
 
+        // Boite type graphique 
+
+        
+
         // Ajouter un panneau central pour le résultat
         JPanel panneauCentral = new JPanel();
         panneauCentral.setLayout(new BorderLayout());
