@@ -21,6 +21,14 @@ public class interfaceR {
         JPanel panelG = new JPanel();
         JPanel panelD = new JPanel();
 
+        // Panel type graphique 
+
+         // Panel Rapport 
+        JPanel panelRapport = new JPanel();
+
+        // Camembert / faisseau horizontal / faisseau vertical 
+        JPanel panelTypeGraphique = new JPanel();
+
         //Spécifier la position et la taille du JPanel
         panelG.setBounds(0,0,360,720);  
         panelD.setBounds(360,0,720,720);
@@ -41,8 +49,6 @@ public class interfaceR {
 
         // Panel Top gauche 
         JPanel panelTopGauche = new JPanel();
-
-
         panelTopGauche.add(new JLabel("Recherche musée (Saisi de mot ou JComboBox)"));
         panelTopGauche.add(musees);
         panelTopGauche.add(new JLabel("Départements"));
@@ -56,21 +62,9 @@ public class interfaceR {
         panelTopGauche.add(retraiterButton);
         panelG.add(panelTopGauche);
 
-        // Panel type graphique 
-        // Camembert / faisseau horizontal / faisseau vertical 
-        JPanel panelTypeGraphique = new JPanel();
-
         // Ajouter les composants au frame
         frame.add(panelD);
         frame.add(panelG);
-
-        // Panel Rapport 
-        JPanel panelRapport = new JPanel();
-
-
-
-        
-
 
         // Ajouter un panneau central pour le résultat
 
