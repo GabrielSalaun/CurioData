@@ -26,7 +26,7 @@ public class interfaceR {
          // Panel Rapport 
         JPanel panelRapport = new JPanel();
 
-        // Camembert / faisseau horizontal / faisseau vertical 
+        
         JPanel panelTypeGraphique = new JPanel();
 
         //Spécifier la position et la taille du JPanel
@@ -42,25 +42,39 @@ public class interfaceR {
         JComboBox<String> musees = new JComboBox<>(new String[]{"Musée1", "Musée2", "Musée3", "Musée4", "Musée5"});
         JComboBox<String> departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
         JComboBox<String> regionsComboBox = new JComboBox<>(new String[]{"Région1", "Région2"});
-        JComboBox<String> typeGraphiqueComboBox = new JComboBox<>(new String[]{"Type1", "Type2"});
         JButton basculerGraphiqueButton = new JButton("Basculer en type de graphique");
         JButton inspecterButton = new JButton("Inspecter");
         JButton retraiterButton = new JButton("Retraitement");
 
         // Panel Top gauche 
         JPanel panelTopGauche = new JPanel();
-        panelTopGauche.add(new JLabel("Recherche musée (Saisi de mot ou JComboBox)"));
+        panelTopGauche.setBounds(0, 0, 50, 50);
+        panelTopGauche.setBackground(Color.PINK);
+
+        panelTopGauche.add(new JLabel("Recherche musée "));
         panelTopGauche.add(musees);
         panelTopGauche.add(new JLabel("Départements"));
         panelTopGauche.add(departementsComboBox);
         panelTopGauche.add(new JLabel("Région"));
         panelTopGauche.add(regionsComboBox);
-        panelTopGauche.add(new JLabel("Type de graphique"));
-        panelTopGauche.add(typeGraphiqueComboBox);
         panelTopGauche.add(basculerGraphiqueButton);
         panelTopGauche.add(inspecterButton);
         panelTopGauche.add(retraiterButton);
+
         panelG.add(panelTopGauche);
+
+        // Composants panel type graphique 
+        // Camembert / faisseau horizontal / faisseau vertical 
+        JButton camembert = new JButton();
+        JButton fHorizontal = new JButton();
+        JButton fVertical = new JButton();
+
+        panelTypeGraphique.add(new JLabel("Type graphique :"));
+        panelTypeGraphique.add(camembert);
+        panelTypeGraphique.add(fHorizontal);
+        panelTypeGraphique.add(fVertical);
+
+        panelG.add(panelTypeGraphique);
 
         // Ajouter les composants au frame
         frame.add(panelD);
