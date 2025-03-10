@@ -17,6 +17,10 @@ public class InterfaceR extends JPanel{
      * Regrouper les Panels pour créer un application
      */
     public InterfaceR() {
+        Color resultBackground = new Color(107, 114, 142);
+        Color background = new Color(80, 87, 122);
+        Color components = new Color(71, 78, 104);
+
         JFrame frame = new JFrame("Application Musée");
         frame.setLayout(null);
 
@@ -34,8 +38,8 @@ public class InterfaceR extends JPanel{
 
         //Spécifier la couleur d'arrière-plan du JPanel
 
-        panelG.setBackground(Color.lightGray);
-        panelD.setBackground(Color.PINK);
+        panelG.setBackground(background);
+        panelD.setBackground(resultBackground);
 
         panelRecherche = new PanelRecherche();
         panelG.add(panelRecherche);
