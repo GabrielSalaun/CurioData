@@ -9,6 +9,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import fr.univrennes.istic.l2gen.visustats.*;
+
 public class interfaceR {
 
     public static void main(String[] args) {
