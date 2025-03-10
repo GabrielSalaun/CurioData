@@ -18,51 +18,57 @@ public class interfaceR {
         frame.setLayout(null);
 
         // Créer les panneaux
+
         JPanel panelG = new JPanel();
         JPanel panelD = new JPanel();
+        JPanel panelTopGauche = new JPanel(new GridLayout(5, 3, 0, 0)); 
 
         // Panel type graphique 
 
          // Panel Rapport 
+
         JPanel panelRapport = new JPanel();
 
         // Camembert / faisseau horizontal / faisseau vertical 
+
         JPanel panelTypeGraphique = new JPanel();
 
         //Spécifier la position et la taille du JPanel
+
         panelG.setBounds(0,0,360,720);  
         panelD.setBounds(360,0,720,720);
+        panelTopGauche.setBounds(0,0,360,360);
 
         //Spécifier la couleur d'arrière-plan du JPanel
+
         panelG.setBackground(Color.lightGray);
         panelD.setBackground(Color.PINK);
 
         // Créer les composants
 
-        JComboBox<String> musees = new JComboBox<>(new String[]{"Musée1", "Musée2", "Musée3", "Musée4", "Musée5"});
+        JComboBox<String> musees = new JComboBox<>(new String[]{"Musée1", "Musée2"});
         JComboBox<String> departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
         JComboBox<String> regionsComboBox = new JComboBox<>(new String[]{"Région1", "Région2"});
         JComboBox<String> typeGraphiqueComboBox = new JComboBox<>(new String[]{"Type1", "Type2"});
-        JButton basculerGraphiqueButton = new JButton("Basculer en type de graphique");
+        JButton basculerGraphiqueButton = new JButton("Basculer");
         JButton inspecterButton = new JButton("Inspecter");
         JButton retraiterButton = new JButton("Retraitement");
 
         // Panel Top gauche 
-        JPanel panelTopGauche = new JPanel();
-        panelTopGauche.add(new JLabel("Recherche musée (Saisi de mot ou JComboBox)"));
+
+        panelTopGauche.add(new JLabel("Recherche musée"));
         panelTopGauche.add(musees);
         panelTopGauche.add(new JLabel("Départements"));
         panelTopGauche.add(departementsComboBox);
         panelTopGauche.add(new JLabel("Région"));
         panelTopGauche.add(regionsComboBox);
-        panelTopGauche.add(new JLabel("Type de graphique"));
-        panelTopGauche.add(typeGraphiqueComboBox);
         panelTopGauche.add(basculerGraphiqueButton);
         panelTopGauche.add(inspecterButton);
         panelTopGauche.add(retraiterButton);
         panelG.add(panelTopGauche);
 
         // Ajouter les composants au frame
+
         frame.add(panelD);
         frame.add(panelG);
 
