@@ -2,13 +2,12 @@ package musee;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ArrayList;
 
-public class MuseeSummary {
+public class Traitements {
 
     public static class Musee {
         public String identifiant;
