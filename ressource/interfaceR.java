@@ -29,8 +29,7 @@ public class interfaceR {
 
         JPanel panelRapport = new JPanel();
 
-        // Camembert / faisseau horizontal / faisseau vertical 
-
+        
         JPanel panelTypeGraphique = new JPanel();
 
         //Spécifier la position et la taille du JPanel
@@ -65,7 +64,21 @@ public class interfaceR {
         panelTopGauche.add(basculerGraphiqueButton);
         panelTopGauche.add(inspecterButton);
         panelTopGauche.add(retraiterButton);
+
         panelG.add(panelTopGauche);
+
+        // Composants panel type graphique 
+        // Camembert / faisseau horizontal / faisseau vertical 
+        JButton camembert = new JButton();
+        JButton fHorizontal = new JButton();
+        JButton fVertical = new JButton();
+
+        panelTypeGraphique.add(new JLabel("Type graphique :"));
+        panelTypeGraphique.add(camembert);
+        panelTypeGraphique.add(fHorizontal);
+        panelTypeGraphique.add(fVertical);
+
+        panelG.add(panelTypeGraphique);
 
         // Ajouter les composants au frame
 
