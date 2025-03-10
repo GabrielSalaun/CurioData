@@ -15,17 +15,20 @@ public class interfaceR {
 
     public static void main(String[] args) {
         JFrame frame = new JFrame("Application Musée");
+        frame.setLayout(null);
 
         //Créer le JPanel
         JPanel panelG = new JPanel();
         JPanel panelD = new JPanel();
 
         //Spécifier la position et la taille du JPanel
-        panelG.setBounds(40,50,150,150);  
-        panelD.setBounds(40,50,150,150);
+        panelD.setBounds(0,0,540,720);  
+        panelG.setBounds(540,0,540,720);
+
         //Spécifier la couleur d'arrière-plan du JPanel
         panelG.setBackground(Color.lightGray);
         panelD.setBackground(Color.PINK);
+
         // Créer les composants
         JComboBox<String> cb = new JComboBox<>(new String[] {"Musée1", "Musée2", "Musée3", "Musée4", "Musée5"});
         JComboBox<String> departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
@@ -36,7 +39,9 @@ public class interfaceR {
         JButton retraiterButton = new JButton("Retraitement");
 
         // Configurer le layout
-        frame.setLayout(new GridLayout(12, 1)); 
+
+        // Boite type graphique 
+        JPanel panelTypeGraphique = new JPanel();
 
         // Ajouter les composants au frame
         frame.add(panelD);
@@ -53,9 +58,8 @@ public class interfaceR {
         frame.add(inspecterButton);
         frame.add(retraiterButton);
 
-        // Boite type graphique 
-
         
+
 
         // Ajouter un panneau central pour le résultat
         JPanel panneauCentral = new JPanel();
