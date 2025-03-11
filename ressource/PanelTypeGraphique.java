@@ -1,5 +1,6 @@
 package ressource;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 
@@ -16,14 +17,17 @@ public class PanelTypeGraphique extends JPanel{
     public PanelTypeGraphique(){
         setLayout(new GridLayout(2 , 1));
         setPreferredSize(new Dimension(360,100));
+        setBackground(new Color(71, 78, 104));
+
 
         camembert = new JButton("Camembert");
         fHorizontal = new JButton("Faisceau Horizontal");
         fVertical = new JButton("Faisceau Vertical");
 
-        //Ajout d'un panel contenant le titre
-        JPanel titre = new JPanel();
-        titre.add(new JLabel("Type de graphique :"));
+        //Ajout du titre
+        JLabel titre = new JLabel("Type de graphique :", JLabel.CENTER);
+        titre.setForeground(Color.white);
+        add(titre);
 
         //Ajout d'un panel contenant les boutons
         JPanel boutons = new JPanel();
@@ -32,7 +36,6 @@ public class PanelTypeGraphique extends JPanel{
         boutons.add(fHorizontal);
         boutons.add(fVertical);
 
-        add(titre);
         add(boutons);
     }
 }

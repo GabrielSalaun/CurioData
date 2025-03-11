@@ -1,5 +1,6 @@
 package ressource;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 
@@ -26,12 +27,21 @@ public class PanelRecherche extends JPanel{
 
         setLayout(new GridLayout(5, 3, 0, 0));
         setPreferredSize(new Dimension(360,150));
+        setBackground(new Color(71, 78, 104));
 
-        add(new JLabel("Recherche musée"));
+        JLabel rechercheMusee = new JLabel("Recherche musée", JLabel.CENTER);
+        rechercheMusee.setForeground(Color.WHITE);
+        add(rechercheMusee);
         add(musees);
-        add(new JLabel("Départements"));
+
+        JLabel departement = new JLabel("Departements", JLabel.CENTER);
+        departement.setForeground(Color.WHITE);
+        add(departement);
         add(departementsComboBox);
-        add(new JLabel("Région"));
+
+        JLabel region = new JLabel("Région", JLabel.CENTER);
+        region.setForeground(Color.WHITE);
+        add(region);
         add(regionsComboBox);
         add(basculerGraphiqueButton);
         add(inspecterButton);
