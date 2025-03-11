@@ -34,7 +34,6 @@ public class InterfaceR extends JPanel{
 
         panelG.setBounds(0,0,360,720);  
         panelD.setBounds(360,0,720,720);
-        //panelTopGauche.setBounds(0,0,360,360);
 
         //Spécifier la couleur d'arrière-plan du JPanel
 
