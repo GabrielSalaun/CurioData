@@ -23,7 +23,6 @@ public class PanelResultat extends JPanel {
             FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
             img = img.derive((float) 1);
             setIcon(img);
-            setText(filename);
         }
     }
 
@@ -36,7 +35,7 @@ public class PanelResultat extends JPanel {
 
         // Ajouter un panneau central pour le résultat
 
-        JLabel image = new ImagePanel("temp/Diagramme_Barres.svg", 1280, 720);
+        JLabel image = new ImagePanel("temp/Diagramme_Barres.svg", 720, 360);
         add(image, BorderLayout.CENTER);
 
     }
