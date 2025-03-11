@@ -1,18 +1,12 @@
 package ressource;
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Graphics;
-import java.awt.color.ColorSpace;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.util.List;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 
-import javax.imageio.ImageIO;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import fr.univrennes.istic.l2gen.visustats.*;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 
 /*
     — Nombre de musées de chaque domaine thematique selon la granularité choisie.
@@ -22,29 +16,28 @@ import fr.univrennes.istic.l2gen.visustats.*;
  */
 
 public class PanelResultat extends JPanel {
-    private final Color backgroundColor = Color.pink;
 
-    public PanelResultat(/* List<Musee> musees */) {
+    public class ImagePanel extends JLabel {
+
+        public ImagePanel(String filename, int width, int height) {
+            FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
+            img = img.derive((float) 1);
+            setIcon(img);
+            setText(filename);
+        }
+    }
+
+    public PanelResultat() {
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.setVisible(true);
-    }
 
-    @Override
-    public void paint(Graphics g) {
-        BufferedImage img = null;
+        setLayout(new GridLayout(1, 1, 0, 0));
 
-        // Test d'affichage
-        g.setColor(backgroundColor);
-        g.fillRect(0, 0, 720, 720);
+        // Ajouter un panneau central pour le résultat
 
-        try {
-            img = ImageIO.read(new File("diagramme.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        g.drawImage(img, 200, 200, this);
+        JLabel image = new ImagePanel("temp/Diagramme_Barres.svg", 1280, 720);
+        add(image, BorderLayout.CENTER);
 
-        g.dispose();
     }
 }
