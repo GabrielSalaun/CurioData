@@ -2,6 +2,8 @@ package ressource;
 
 import java.awt.*;
 
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -30,6 +32,9 @@ public class InterfaceR extends JPanel{
         JPanel panelD = new JPanel();
         JPanel panelRapport = new JPanel();
 
+        // Faire en sorte que les elements du panel gauche se supperposent
+        //panelG.setLayout();
+
         //Spécifier la position et la taille du JPanel
 
         panelG.setBounds(0,0,360,720);  
@@ -48,6 +53,13 @@ public class InterfaceR extends JPanel{
         panelTypeGraphique = new PanelTypeGraphique();
 
         panelG.add(panelTypeGraphique);
+
+        //panelG.add(Box.createVerticalStrut(10));
+
+        // Composants panel rapport 
+
+        panelRapport = new Rapport();
+        panelG.add(panelRapport);
 
         // Ajouter un panneau central pour le résultat
 

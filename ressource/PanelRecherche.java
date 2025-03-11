@@ -1,5 +1,6 @@
 package ressource;
 
+import java.awt.Dimension;
 import java.awt.GridLayout;
 
 import javax.swing.*;
@@ -24,7 +25,7 @@ public class PanelRecherche extends JPanel{
         retraiterButton = new JButton("Retraitement");
 
         setLayout(new GridLayout(5, 3, 0, 0));
-
+        setPreferredSize(new Dimension(360,150));
 
         add(new JLabel("Recherche musée"));
         add(musees);
