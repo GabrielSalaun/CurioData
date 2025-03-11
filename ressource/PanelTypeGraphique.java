@@ -1,5 +1,6 @@
 package ressource;
 
+import java.awt.Dimension;
 import java.awt.GridLayout;
 
 import javax.swing.*;
@@ -13,19 +14,25 @@ public class PanelTypeGraphique extends JPanel{
      * Création d'objet représentant le panel de choix de type graphique graphique 
      */
     public PanelTypeGraphique(){
-        //setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        setLayout(new GridLayout(2,2));
-
+        setLayout(new GridLayout(2 , 1));
+        setPreferredSize(new Dimension(360,100));
 
         camembert = new JButton("Camembert");
         fHorizontal = new JButton("Faisceau Horizontal");
         fVertical = new JButton("Faisceau Vertical");
 
-        add(new JLabel("Choisissez un type de graphique :"));
-        // Espacement entre les éléments
-        //add(Box.createVerticalStrut(10)); 
-        add(camembert);
-        add(fHorizontal);
-        add(fVertical);
+        //Ajout d'un panel contenant le titre
+        JPanel titre = new JPanel();
+        titre.add(new JLabel("Type de graphique :"));
+
+        //Ajout d'un panel contenant les boutons
+        JPanel boutons = new JPanel();
+        boutons.setLayout(new GridLayout(1,3));
+        boutons.add(camembert);
+        boutons.add(fHorizontal);
+        boutons.add(fVertical);
+
+        add(titre);
+        add(boutons);
     }
 }
