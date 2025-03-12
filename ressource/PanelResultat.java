@@ -1,6 +1,5 @@
 package ressource;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
 
@@ -8,10 +7,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import javax.swing.JTextPane;
-import javax.swing.JViewport;
-import javax.swing.GroupLayout.Alignment;
-import javax.swing.text.JTextComponent;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 
@@ -28,7 +23,7 @@ public class PanelResultat extends JScrollPane {
 
         public ImagePanel(String filename, int width, int height) {
             FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
-            img = img.derive((float) 1.05);
+            img = img.derive((float) 1.2);
             setIcon(img);
         }
     }
@@ -37,6 +32,7 @@ public class PanelResultat extends JScrollPane {
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.setVisible(true);
+        setBackground(backgroundColor);
 
         // Ajouter un panneau central pour le résultat
 

@@ -32,8 +32,9 @@ public class InterfaceR extends JPanel {
 
         // Spécifier la position et la taille du JPanel
 
-        panelG.setBounds(0, 0, 360, 720);
-        panelD.setBounds(360, 0, 720, 720);
+        panelG.setBounds(0, 0, 360, 680); // 40 pixels de moins en hauteur pour bien afficher le menu de selection.
+        panelD.setBounds(360, 0, 713, 681); // 39 pixels de moins en hauteur et 7 pixels de moins en largeur pour bien
+                                            // afficher la bar de scroll du bas et de droite.
 
         // Spécifier la couleur d'arrière-plan du JPanel
 
@@ -65,7 +66,7 @@ public class InterfaceR extends JPanel {
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1080, 720);
-        frame.setResizable(false);
+        frame.setResizable(false); // Empeche le redimensionnement de la fenetre.
         frame.setVisible(true);
     }
 
