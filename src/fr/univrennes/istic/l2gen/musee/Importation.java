@@ -1,4 +1,4 @@
-package musee;
+package src.fr.univrennes.istic.l2gen.musee;
 
 import java.io.IOException;
 import java.net.URI;

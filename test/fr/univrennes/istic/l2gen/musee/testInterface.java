@@ -1,5 +1,9 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
-public class testInterface {
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class TestInterface {
+    
     
 }

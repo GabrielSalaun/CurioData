@@ -1,4 +1,4 @@
-package musee;
+package src.fr.univrennes.istic.l2gen.musee;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

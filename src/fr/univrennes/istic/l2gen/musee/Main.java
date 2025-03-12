@@ -1,4 +1,4 @@
-package musee;
+package src.fr.univrennes.istic.l2gen.musee;
 
 public class Main {
 

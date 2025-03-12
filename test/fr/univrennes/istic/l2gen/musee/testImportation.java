@@ -1,12 +1,13 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
-import musee.Importation;
-import static org.junit.Assert.*;
 import java.io.File;
 import java.nio.file.Files;
 import org.junit.Test;
+import static org.junit.Assert.*;
 
-public class testImportation {
+import src.fr.univrennes.istic.l2gen.musee.Importation;
+
+public class TestImportation {
 
     
     private static final String FICHIER_JSON = "musees.json";
