@@ -24,7 +24,7 @@ public class InterfaceR extends JPanel {
         // Créer les panneaux
 
         JPanel panelG = new JPanel();
-        PanelResultat panelD = new PanelResultat();
+        PanelResultat panelD = new PanelResultat(resultBackground);
         JPanel panelRapport = new JPanel();
 
         // Faire en sorte que les elements du panel gauche se supperposent
