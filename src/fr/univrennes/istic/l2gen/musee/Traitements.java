@@ -12,8 +12,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class Traitements {
-    private static String cheminFichierCSV = "temporaire\\musees.csv";
-    private static String cheminFichierJSON = "temporaire\\musees-de-france-base-museofile.json";
+    private static String cheminFichierCSV = "data\\musees.csv";
+    private static String cheminFichierJSON = "data\\musees-de-france-base-museofile.json";
 
     // CONVERSION JSON -> CSV
 

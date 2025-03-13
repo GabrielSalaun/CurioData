@@ -1,12 +1,10 @@
 package ressource;
 
 import java.awt.*;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 public class InterfaceR extends JPanel {
-
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
 

@@ -2,12 +2,10 @@ package ressource;
 
 import java.awt.Color;
 import java.awt.GridLayout;
-
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 
 /*
