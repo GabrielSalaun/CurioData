@@ -7,7 +7,8 @@ import java.awt.GridLayout;
 import javax.swing.*;
 
 public class PanelRecherche extends JPanel{
-    private JComboBox<String> musees;
+    private JTextField musees;
+    private JButton search;
     private JComboBox<String> departementsComboBox;
     private JComboBox<String> regionsComboBox;
     private JButton basculerGraphiqueButton;
@@ -18,7 +19,8 @@ public class PanelRecherche extends JPanel{
      * Création du panel de recherche 
      */
     public PanelRecherche(){
-        musees = new JComboBox<>(new String[]{"Musée1", "Musée2"});
+        musees = new JTextField(10);
+        search = new JButton("");
         departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
         regionsComboBox = new JComboBox<>(new String[]{"Région1", "Région2"});
         basculerGraphiqueButton = new JButton("Basculer");
@@ -32,7 +34,10 @@ public class PanelRecherche extends JPanel{
         JLabel rechercheMusee = new JLabel("Recherche musée", JLabel.CENTER);
         rechercheMusee.setForeground(Color.WHITE);
         add(rechercheMusee);
-        add(musees);
+        JPanel inputEtRecherche = new JPanel();
+        inputEtRecherche.add(musees);
+        inputEtRecherche.add(search);
+        add(inputEtRecherche);
 
         JLabel departement = new JLabel("Departements", JLabel.CENTER);
         departement.setForeground(Color.WHITE);
