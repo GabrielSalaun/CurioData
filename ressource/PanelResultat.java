@@ -67,13 +67,8 @@ public class PanelResultat extends JScrollPane {
         IDataVisualiseur diag = creationDiagrammeDomainesThematiques("data/musees.csv");
         sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
 
-        JLabel image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
-                (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
-
         JPanel diags = new JPanel(new GridLayout(2, 0, 0, 0));
         diags.setBackground(backgroundColor);
-
-        diags.add(image);
 
         JTextArea texte = new JTextArea("Liens des musées correspondants à la selection :\n");
 
@@ -81,7 +76,14 @@ public class PanelResultat extends JScrollPane {
         texte.setBackground(backgroundColor);
         texte.setForeground(Color.black);
 
+        JLabel image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
+                (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+
+        diags.add(image);
+
         diags.add(texte);
+
+        diags.setSize(1000, 720);
 
         setViewportView(diags);
         setAlignmentY(LEFT_ALIGNMENT);
