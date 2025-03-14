@@ -4,6 +4,8 @@ import java.awt.*;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import fr.univrennes.istic.l2gen.visustats.DiagType;
+
 public class InterfaceR extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
@@ -22,7 +24,8 @@ public class InterfaceR extends JPanel {
         // Créer les panneaux
 
         JPanel panelG = new JPanel();
-        PanelResultat panelD = new PanelResultat(resultBackground);
+        PanelResultat panelD = new PanelResultat(resultBackground, DiagType.DIAGCOLONNES,
+                new String[] { "Bretagne", "Ile-de-France" }, new String[] { "Cantal", "Cher", "Jura" });
         JPanel panelRapport = new JPanel();
 
         // Faire en sorte que les elements du panel gauche se supperposent
