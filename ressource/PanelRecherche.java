@@ -15,11 +15,11 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 public class PanelRecherche extends JPanel{
     private List<String> listThem;
-    private List<String> departements;
-    private List<String> regions;
+    private List<String> listDepartements;
+    private List<String> listRegions;
     private JComboBox<String> domaineThematique;
-    private JComboBox<String> departementsComboBox;
-    private JComboBox<String> regionsComboBox;
+    private JComboBox<String> departements;
+    private JComboBox<String> regions;
     private JButton basculerGraphiqueButton;
     private JButton inspecterButton;
     private JButton retraiterButton;
@@ -31,16 +31,17 @@ public class PanelRecherche extends JPanel{
 
         //Initialisation du tableau de thématiques
         listThem = new ArrayList<>();
-        departements = new ArrayList<>();
-        regions = new ArrayList<>();
+        listDepartements = new ArrayList<>();
+        listRegions = new ArrayList<>();
 
         recuperationDonnees();
 
         //Initialisations des composants de recheche
-        domaineThematique = initialiseTableauThematiques();
+        domaineThematique = initialiseJcomboxThematiques();
         domaineThematique.setEditable(true);
-        departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
-        regionsComboBox = new JComboBox<>(new String[]{"Région1", "Région2"});
+
+        departements = initialiseJcomboxDepartements();
+        regions = initialiseJcomboxRegions();
         basculerGraphiqueButton = new JButton("Basculer");
         inspecterButton = new JButton("Inspecter");
         retraiterButton = new JButton("Retraitement");
@@ -57,18 +58,22 @@ public class PanelRecherche extends JPanel{
         JLabel departement = new JLabel("Departements", JLabel.CENTER);
         departement.setForeground(Color.WHITE);
         add(departement);
-        add(departementsComboBox);
+        add(departements);
 
         JLabel region = new JLabel("Région", JLabel.CENTER);
         region.setForeground(Color.WHITE);
         add(region);
-        add(regionsComboBox);
+        add(regions);
         add(basculerGraphiqueButton);
         add(inspecterButton);
         add(retraiterButton);
     }
 
-    public JComboBox<String> initialiseTableauThematiques(){
+    /**
+     * Création de la Jcombox de domaine thématique et ajout des élements de la base de donnée
+     * @return {@code Jcombox} avec les données 
+     */
+    public JComboBox<String> initialiseJcomboxThematiques(){
         domaineThematique = new JComboBox<>();
         
         for(int i = 0; i < listThem.size(); i++){
@@ -76,6 +81,26 @@ public class PanelRecherche extends JPanel{
         }
 
         return domaineThematique;
+    }
+
+    public JComboBox<String> initialiseJcomboxDepartements(){
+        departements = new JComboBox<>();
+
+        for(int i = 0 ; i< listDepartements.size(); i++){
+            departements.addItem(listDepartements.get(i));
+        }
+
+        return departements;
+    }
+
+    public JComboBox<String> initialiseJcomboxRegions(){
+        regions = new JComboBox<>();
+
+        for(int i = 0; i < listRegions.size(); i++){
+            regions.addItem(listRegions.get(i));
+        }
+
+        return regions;
     }
 
     /**
@@ -96,8 +121,8 @@ public class PanelRecherche extends JPanel{
                 String[] elements = line.split(";");
 
                 listThem.add(elements[0]);
-                departements.add(elements[1]);
-                regions.add(elements[2]);
+                listDepartements.add(elements[1]);
+                listRegions.add(elements[2]);
             }
 
         }catch(IOException e){
