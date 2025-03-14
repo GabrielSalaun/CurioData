@@ -7,7 +7,7 @@ import static org.junit.Assert.*;
 
 import src.fr.univrennes.istic.l2gen.musee.Importation;
 
-public class TestImportation {
+public class testImportation {
 
     
     private static final String FICHIER_JSON = "musees.json";
