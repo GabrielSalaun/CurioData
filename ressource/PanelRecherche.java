@@ -3,12 +3,14 @@ package ressource;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.*;
 
 public class PanelRecherche extends JPanel{
-    private JTextField musees;
-    private JButton search;
+    private String[] tabThem;
+    private JComboBox<String> domaineThematique;
     private JComboBox<String> departementsComboBox;
     private JComboBox<String> regionsComboBox;
     private JButton basculerGraphiqueButton;
@@ -19,8 +21,12 @@ public class PanelRecherche extends JPanel{
      * Création du panel de recherche 
      */
     public PanelRecherche(){
-        musees = new JTextField(10);
-        search = new JButton("");
+        //Initialisation du tableau de thématiques
+        initialiseTableauThématiques();
+
+        //Initialisations des composants de recheche
+        domaineThematique = new JComboBox<>(tabThem);
+        domaineThematique.setEditable(true);
         departementsComboBox = new JComboBox<>(new String[]{"Département1", "Département2"});
         regionsComboBox = new JComboBox<>(new String[]{"Région1", "Région2"});
         basculerGraphiqueButton = new JButton("Basculer");
@@ -31,13 +37,10 @@ public class PanelRecherche extends JPanel{
         setPreferredSize(new Dimension(360,150));
         setBackground(new Color(71, 78, 104));
 
-        JLabel rechercheMusee = new JLabel("Recherche musée", JLabel.CENTER);
+        JLabel rechercheMusee = new JLabel("Domaine Thématique", JLabel.CENTER);
         rechercheMusee.setForeground(Color.WHITE);
         add(rechercheMusee);
-        JPanel inputEtRecherche = new JPanel();
-        inputEtRecherche.add(musees);
-        inputEtRecherche.add(search);
-        add(inputEtRecherche);
+        add(domaineThematique);
 
         JLabel departement = new JLabel("Departements", JLabel.CENTER);
         departement.setForeground(Color.WHITE);
@@ -51,6 +54,12 @@ public class PanelRecherche extends JPanel{
         add(basculerGraphiqueButton);
         add(inspecterButton);
         add(retraiterButton);
+    }
+
+    public void initialiseTableauThématiques(){
+        tabThem = new String[10];
+        tabThem[0] = "Test";
+        tabThem[1] = "test2";
     }
 
 }
