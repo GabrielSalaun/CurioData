@@ -35,6 +35,7 @@ public class PanelRecherche extends JPanel{
         listRegions = new ArrayList<>();
 
         recuperationDonnees();
+        supprimerMultiplesThematiques();
         listThem = suppressionDoublons(listThem);
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
@@ -143,6 +144,12 @@ public class PanelRecherche extends JPanel{
         }
     }
 
+    /**
+     * Suppression de doublons dans une liste de {@code String}
+     * 
+     * @param list Liste de string avec doublons
+     * @return Liste de String sans doublons
+     */
     public List<String> suppressionDoublons(List<String> list){
         List<String> listSansDoublons = new ArrayList<>();
         listSansDoublons.add(list.get(0));
@@ -162,6 +169,27 @@ public class PanelRecherche extends JPanel{
         }
 
         return listSansDoublons;
+    }
+
+    /**
+     * Supprimer les multiples thématiques
+     * (Cette méthode fonctionne seule, si elle ne correspond pas aux attentes ils suffit de la supprimer ainsi que son appel)
+     */
+    public void supprimerMultiplesThematiques(){
+        List<String> listSansMltTh = new ArrayList<>();
+        String t;
+        String[] tabThem;
+        int size = listThem.size();
+        for(int i = 0; i < size; i++){
+            t = listThem.get(i);
+            tabThem = t.split(",");
+            if(tabThem.length != 0){
+                for(int j = 0 ; j < tabThem.length; j++){
+                    listSansMltTh.add(tabThem[j]);
+                }
+            }
+        }
+        listThem = listSansMltTh;
     }
 
 
