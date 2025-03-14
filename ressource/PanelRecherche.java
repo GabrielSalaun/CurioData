@@ -35,11 +35,13 @@ public class PanelRecherche extends JPanel{
         listRegions = new ArrayList<>();
 
         recuperationDonnees();
+        listThem = suppressionDoublons(listThem);
+        listDepartements = suppressionDoublons(listDepartements);
+        listRegions = suppressionDoublons(listRegions);
 
         //Initialisations des composants de recheche
         domaineThematique = initialiseJcomboxThematiques();
         domaineThematique.setEditable(true);
-
         departements = initialiseJcomboxDepartements();
         regions = initialiseJcomboxRegions();
         basculerGraphiqueButton = new JButton("Basculer");
@@ -71,7 +73,8 @@ public class PanelRecherche extends JPanel{
 
     /**
      * Création de la Jcombox de domaine thématique et ajout des élements de la base de donnée
-     * @return {@code Jcombox} avec les données 
+     * 
+     * @return {@code Jcombobox} avec les données 
      */
     public JComboBox<String> initialiseJcomboxThematiques(){
         domaineThematique = new JComboBox<>();
@@ -83,6 +86,11 @@ public class PanelRecherche extends JPanel{
         return domaineThematique;
     }
 
+    /**
+     * Initialisation de la Jcombox departements avec les données 
+     * 
+     * @return {@code JCombobox} avec les données
+     */
     public JComboBox<String> initialiseJcomboxDepartements(){
         departements = new JComboBox<>();
 
@@ -93,6 +101,11 @@ public class PanelRecherche extends JPanel{
         return departements;
     }
 
+    /**
+     * Initialisation de la JCombox regions avec les données 
+     * 
+     * @return {@code JCombobox} avec les données
+     */
     public JComboBox<String> initialiseJcomboxRegions(){
         regions = new JComboBox<>();
 
@@ -129,5 +142,27 @@ public class PanelRecherche extends JPanel{
             e.printStackTrace();
         }
     }
+
+    public List<String> suppressionDoublons(List<String> list){
+        List<String> listSansDoublons = new ArrayList<>();
+        listSansDoublons.add(list.get(0));
+        boolean dejaDansLaListe;
+
+        for(int i = 0; i < list.size(); i++){
+            dejaDansLaListe = false;
+            for(int j = 0 ; j < listSansDoublons.size(); j++){
+                if (list.get(i).equals(listSansDoublons.get(j))) {
+                    dejaDansLaListe = true;
+                }
+            }
+
+            if (!dejaDansLaListe) {
+                listSansDoublons.add(list.get(i));
+            }
+        }
+
+        return listSansDoublons;
+    }
+
 
 }
