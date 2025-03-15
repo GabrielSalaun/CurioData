@@ -6,13 +6,25 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 import src.fr.univrennes.istic.l2gen.musee.Importation;
-
+/**
+ * Test de la classe Importation
+ * test de la fonction telechargerJSON
+ * verification du texte du fichier
+ * 
+ */
 public class testImportation {
 
-    
+    /**
+     * Nom du fichier JSON
+     */
     private static final String FICHIER_JSON = "musees.json";
     File fichier = new File(FICHIER_JSON);
 
+    /**
+     * Test de la fonction telechargerJSON
+     * vérifie que le fichier est bien téléchargé
+     * et qu'il n'est pas vide
+     */
     @Test
     public void testTelechargerJSON() {
         // supprime le fichier s'il existe
@@ -29,6 +41,11 @@ public class testImportation {
         
     }
     
+    /**
+     * Test de la fonction lireJSON
+     * vérifie que le fichier est bien du JSON en regardant 
+     * les premiers caractères
+     */
     @Test
     public void testLireJSON() {
        // voir si c'est bien du jason
