@@ -3,15 +3,10 @@ package ressource;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.*;
-
-import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 public class PanelRecherche extends JPanel{
     private List<String> listThem;
@@ -34,17 +29,10 @@ public class PanelRecherche extends JPanel{
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
 
-        recuperationDonnees();
-        supprimerMultiplesThematiques();
-        listThem = suppressionDoublons(listThem);
-        listDepartements = suppressionDoublons(listDepartements);
-        listRegions = suppressionDoublons(listRegions);
+        domaineThematique = new JComboBox<>();
+        departements = new JComboBox<>();
+        regions = new JComboBox<>();
 
-        //Initialisations des composants de recheche
-        domaineThematique = initialiseJcomboxThematiques();
-        domaineThematique.setEditable(true);
-        departements = initialiseJcomboxDepartements();
-        regions = initialiseJcomboxRegions();
         basculerGraphiqueButton = new JButton("Basculer");
         inspecterButton = new JButton("Inspecter");
         retraiterButton = new JButton("Retraitement");
@@ -73,124 +61,54 @@ public class PanelRecherche extends JPanel{
     }
 
     /**
-     * Création de la Jcombox de domaine thématique et ajout des élements de la base de donnée
+     * Actualisation des éléments de la Jcombox de domaine thématique
      * 
-     * @return {@code Jcombobox} avec les données 
      */
-    public JComboBox<String> initialiseJcomboxThematiques(){
-        domaineThematique = new JComboBox<>();
+    public void initialiseJcomboxThematiques(){
         
         for(int i = 0; i < listThem.size(); i++){
             domaineThematique.addItem(listThem.get(i));
         }
-
-        return domaineThematique;
     }
 
     /**
-     * Initialisation de la Jcombox departements avec les données 
+     * Actualisation des éléments de la Jcombox departements avec les données 
      * 
-     * @return {@code JCombobox} avec les données
      */
-    public JComboBox<String> initialiseJcomboxDepartements(){
-        departements = new JComboBox<>();
+    public void initialiseJcomboxDepartements(){
 
         for(int i = 0 ; i< listDepartements.size(); i++){
             departements.addItem(listDepartements.get(i));
         }
 
-        return departements;
     }
 
     /**
-     * Initialisation de la JCombox regions avec les données 
+     * Actualisation des éléments de la JCombox regions avec les données 
      * 
-     * @return {@code JCombobox} avec les données
      */
-    public JComboBox<String> initialiseJcomboxRegions(){
-        regions = new JComboBox<>();
+    public void initialiseJcomboxRegions(){
 
         for(int i = 0; i < listRegions.size(); i++){
             regions.addItem(listRegions.get(i));
         }
-
-        return regions;
     }
 
-    /**
-     * Recuperation des données du fichier csv pour les afficher sur l'application
-     * 
-     */
-    public void recuperationDonnees(){
-        //Utilisation de la classe traitement ppour recuperer le chamin absolue du fichier csv
-        String cheminAbs = Traitements.getCheminAbsolue("data/musees.csv");
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(cheminAbs))){
-            String line;
-
-            //Passer la premiere ligne
-            reader.readLine();
-
-            while (((line = reader.readLine())) != null) {
-                String[] elements = line.split(";");
-
-                listThem.add(elements[0]);
-                listDepartements.add(elements[1]);
-                listRegions.add(elements[2]);
-            }
-
-        }catch(IOException e){
-            e.printStackTrace();
-        }
+    public void actualiseJcombobox(){
+        initialiseJcomboxThematiques();
+        initialiseJcomboxDepartements();
+        initialiseJcomboxRegions();
     }
 
-    /**
-     * Suppression de doublons dans une liste de {@code String}
-     * 
-     * @param list Liste de string avec doublons
-     * @return Liste de String sans doublons
-     */
-    public List<String> suppressionDoublons(List<String> list){
-        List<String> listSansDoublons = new ArrayList<>();
-        listSansDoublons.add(list.get(0));
-        boolean dejaDansLaListe;
-
-        for(int i = 0; i < list.size(); i++){
-            dejaDansLaListe = false;
-            for(int j = 0 ; j < listSansDoublons.size(); j++){
-                if (list.get(i).equals(listSansDoublons.get(j))) {
-                    dejaDansLaListe = true;
-                }
-            }
-
-            if (!dejaDansLaListe) {
-                listSansDoublons.add(list.get(i));
-            }
-        }
-
-        return listSansDoublons;
+    public void setThem(List<String> d){
+        listThem = d;
     }
 
-    /**
-     * Supprimer les multiples thématiques
-     * (Cette méthode fonctionne seule, si elle ne correspond pas aux attentes ils suffit de la supprimer ainsi que son appel)
-     */
-    public void supprimerMultiplesThematiques(){
-        List<String> listSansMltTh = new ArrayList<>();
-        String t;
-        String[] tabThem;
-        int size = listThem.size();
-        for(int i = 0; i < size; i++){
-            t = listThem.get(i);
-            tabThem = t.split(",");
-            if(tabThem.length != 0){
-                for(int j = 0 ; j < tabThem.length; j++){
-                    listSansMltTh.add(tabThem[j]);
-                }
-            }
-        }
-        listThem = listSansMltTh;
+    public void setDepartements(List<String> d){
+        listDepartements = d;
     }
 
-
+    public void setRegions(List<String> d){
+        listRegions = d;
+    }
 }

@@ -5,6 +5,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import fr.univrennes.istic.l2gen.visustats.DiagType;
+import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 public class InterfaceR extends JPanel {
     private PanelRecherche panelRecherche;
@@ -16,7 +17,9 @@ public class InterfaceR extends JPanel {
     public InterfaceR() {
         Color resultBackground = new Color(107, 114, 142);
         Color background = new Color(80, 87, 122);
-        Color components = new Color(71, 78, 104);
+        //Color components = new Color(71, 78, 104);
+
+        Traitements donnees = new Traitements();
 
         JFrame frame = new JFrame("Application Musée");
         frame.setLayout(null);
@@ -43,6 +46,13 @@ public class InterfaceR extends JPanel {
         panelD.setBackground(resultBackground);
 
         panelRecherche = new PanelRecherche();
+
+        // recuperation des donnees du fichier csv dans le panel recherche
+        panelRecherche.setThem(donnees.getThem());
+        panelRecherche.setDepartements(donnees.getDepartements());
+        panelRecherche.setRegions(donnees.getRegions());
+        panelRecherche.actualiseJcombobox();
+
         panelG.add(panelRecherche);
 
         // Composants panel type graphique

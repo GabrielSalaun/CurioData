@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.io.BufferedReader;
@@ -15,7 +16,29 @@ public class Traitements {
     private static String cheminFichierCSV = "data\\musees.csv";
     private static String cheminFichierJSON = "data\\musees-de-france-base-museofile.json";
 
-    // CONVERSION JSON -> CSV
+    // List de données 
+    private List<String> listThem;
+    private List<String> listDepartements;
+    private List<String> listRegions;
+
+
+    /**
+     * Création de l'objet traitement
+     *  
+     */
+    public Traitements(){
+        listThem = new ArrayList<>();
+        listDepartements = new ArrayList<>();
+        listRegions = new ArrayList<>();
+
+        recuperationDonnees();
+        supprimerMultiplesThematiques();
+        listThem = suppressionDoublons(listThem);
+        listDepartements = suppressionDoublons(listDepartements);
+        listRegions = suppressionDoublons(listRegions);
+
+    }
+
 
     public static void main(String[] args) {
         Traitements traitements = new Traitements();
@@ -108,4 +131,92 @@ public class Traitements {
     }
 
     // LECTURE CSV POUR LES LISTES DE DEPARTEMENTS ET DE REGIONS
+
+
+    /**
+     * Recuperation des données du fichier csv pour les afficher sur l'application
+     * 
+     */
+    public void recuperationDonnees(){
+        //Utilisation de la classe traitement ppour recuperer le chamin absolue du fichier csv
+        String cheminAbs = Traitements.getCheminAbsolue("data/musees.csv");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(cheminAbs))){
+            String line;
+
+            //Passer la premiere ligne
+            reader.readLine();
+
+            while (((line = reader.readLine())) != null) {
+                String[] elements = line.split(";");
+
+                listThem.add(elements[0]);
+                listDepartements.add(elements[1]);
+                listRegions.add(elements[2]);
+            }
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Suppression de doublons dans une liste de {@code String}
+     * 
+     * @param list Liste de string avec doublons
+     * @return Liste de String sans doublons
+     */
+    public List<String> suppressionDoublons(List<String> list){
+        List<String> listSansDoublons = new ArrayList<>();
+        listSansDoublons.add(list.get(0));
+        boolean dejaDansLaListe;
+
+        for(int i = 0; i < list.size(); i++){
+            dejaDansLaListe = false;
+            for(int j = 0 ; j < listSansDoublons.size(); j++){
+                if (list.get(i).equals(listSansDoublons.get(j))) {
+                    dejaDansLaListe = true;
+                }
+            }
+
+            if (!dejaDansLaListe) {
+                listSansDoublons.add(list.get(i));
+            }
+        }
+
+        return listSansDoublons;
+    }
+
+    /**
+     * Supprimer les multiples thématiques
+     * 
+     */
+    public void supprimerMultiplesThematiques(){
+        List<String> listSansMltTh = new ArrayList<>();
+        String t;
+        String[] tabThem;
+        int size = listThem.size();
+        for(int i = 0; i < size; i++){
+            t = listThem.get(i);
+            tabThem = t.split(",");
+            if(tabThem.length != 0){
+                for(int j = 0 ; j < tabThem.length; j++){
+                    listSansMltTh.add(tabThem[j]);
+                }
+            }
+        }
+        listThem = listSansMltTh;
+    }
+
+    public List<String> getThem(){
+        return listThem;
+    }
+
+    public List<String> getDepartements(){
+        return listDepartements;
+    }
+
+    public List<String> getRegions(){
+        return listRegions;
+    }
 }
