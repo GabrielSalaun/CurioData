@@ -2,16 +2,15 @@ package test.fr.univrennes.istic.l2gen.musee;
 
 import org.junit.Test;
 
-import ressource.PanelRecherche;
-import ressource.PanelTypeGraphique;
+//import ressource.PanelRecherche;
+//import ressource.PanelTypeGraphique;
 import ressource.InterfaceR;
 import static org.junit.Assert.*;
 import org.junit.Before;
-import javax.swing.*;
 
 public class testInterface {
-    private PanelRecherche panelRecherche;
-    private PanelTypeGraphique panelTypeGraphique;
+    //private PanelRecherche panelRecherche;
+    //private PanelTypeGraphique panelTypeGraphique;
     private InterfaceR window;
 
     @Before

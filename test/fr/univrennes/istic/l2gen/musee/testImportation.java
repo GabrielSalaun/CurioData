@@ -11,10 +11,10 @@ public class testImportation {
 
     
     private static final String FICHIER_JSON = "musees.json";
+    File fichier = new File(FICHIER_JSON);
 
     @Test
     public void testTelechargerJSON() {
-
         // supprime le fichier s'il existe
         File fichier = new File(FICHIER_JSON);
         if (fichier.exists()) {
@@ -26,11 +26,17 @@ public class testImportation {
         assertTrue(fichier.exists());
         assertTrue(fichier.length() > 0);
         
-        // voir si c'est bien du jason
-        try {
-            String contenu = Files.readString(fichier.toPath());
+        
+    }
+    
+    @Test
+    public void testLireJSON() {
+       // voir si c'est bien du jason
+       try {
+        String contenu = Files.readString(fichier.toPath());
             assertTrue(contenu.startsWith("{") || contenu.startsWith("["));
-        } catch (Exception e) {
+        } 
+        catch (Exception e) {
             fail("erreur lors de la lecture du fichier JSON !");
         }
     }
