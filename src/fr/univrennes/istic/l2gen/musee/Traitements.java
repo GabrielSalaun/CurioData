@@ -228,7 +228,8 @@ public class Traitements {
             haveMaj = false;
 
             for(int j = 0; j < car.length; j++){
-                if(!(car[j] == ' ')){
+                boolean espaceEntreCaracteres = (j>0 && j < car.length-1 && !(car[j-1] == ' ' && car[j+1] == ' '));
+                if(!(car[j] == ' ') || espaceEntreCaracteres){
                     if(!haveMaj){
                         car[j] = Character.toUpperCase(car[j]);
                         haveMaj = true;
