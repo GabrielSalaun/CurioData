@@ -20,11 +20,13 @@ public class testTraitement {
         // Créer un fichier JSON de test
         String jsonData = "[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]";
         Files.write(Paths.get(TEMP_JSON_FILE), jsonData.getBytes());
+        Traitements traitements = new Traitements();
+        traitements.traitement();
     }
 
     @Test
     public void testLireFichier() {
-        String contenu = Traitements.lireFichier(Paths.get(TEMP_JSON_FILE));
+        String contenu = Traitements.lireFichier();
         assertNotNull(contenu);
         assertTrue(contenu.length() > 0);
         assertTrue( contenu.startsWith("["));
@@ -54,8 +56,8 @@ public class testTraitement {
     @Test
     public void testGetCheminAbsolue() {
         String cheminAbsolu = Traitements.getCheminAbsolue(TEMP_JSON_FILE);
-        assertNotNull("Le chemin absolu ne doit pas être null", cheminAbsolu);
-        assertTrue("Le chemin absolu doit contenir le nom du fichier", cheminAbsolu.endsWith("test_musees.json"));
+        assertNotNull(cheminAbsolu);
+        assertTrue(cheminAbsolu.endsWith("test_musees.json"));
     }
 
     @After
