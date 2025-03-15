@@ -8,17 +8,27 @@ import ressource.InterfaceR;
 import static org.junit.Assert.*;
 import org.junit.Before;
 
+/**
+ * Test de l'interface
+ * test de la fenetre
+ * 
+ */
 public class testInterface {
     //private PanelRecherche panelRecherche;
     //private PanelTypeGraphique panelTypeGraphique;
     private InterfaceR window;
+
 
     @Before
     public void setUp() {
         window = new InterfaceR();
         
     }
-
+    
+    /**
+     * Test de la fonction testFrameIsDisplayed
+     * vérifie que la fenetre est bien affichée
+     */
     @Test
     public void testFrameIsDisplayed() {
         assertTrue(window.isVisible()); // verifie que la fenetre s'affiche

@@ -23,7 +23,7 @@ public class testTraitement {
         Traitements traitements = new Traitements();
         traitements.traitement();
     }
-
+    
     @Test
     public void testLireFichier() {
         String contenu = Traitements.lireFichier();
