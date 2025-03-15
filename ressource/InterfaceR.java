@@ -47,7 +47,7 @@ public class InterfaceR extends JPanel {
 
         panelRecherche = new PanelRecherche();
 
-        // recuperation des donnees du fichier csv dans le panel recherche
+        // recuperation des donnees du fichier csv dans le panel recherche, puis son actualisation
         panelRecherche.setThem(donnees.getThem());
         panelRecherche.setDepartements(donnees.getDepartements());
         panelRecherche.setRegions(donnees.getRegions());

@@ -37,6 +37,8 @@ public class Traitements {
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
+        listThem = harmonisationDesCaracteres(listThem);
+
     }
 
 
@@ -207,6 +209,42 @@ public class Traitements {
         }
         listThem = listSansMltTh;
     }
+
+    /**
+     * Suppression des espaces entres les éléments ainsi qu'ajout d'une majuscule a la première Lettre du mot
+     * 
+     * @param list {@code List<String>} a modifier
+     * @return {@code List<String>} Liste sans espaces avec une majuscule a la première lettre
+     */
+    public List<String> harmonisationDesCaracteres(List<String> list){
+        List<String> cleanList = new ArrayList<>();
+        char[] car;
+        String line;
+        boolean haveMaj;
+
+        for(int i = 0; i < list.size(); i++){
+            car = list.get(i).toCharArray();
+            line = "";
+            haveMaj = false;
+
+            for(int j = 0; j < car.length; j++){
+                if(!(car[j] == ' ')){
+                    if(!haveMaj){
+                        car[j] = Character.toUpperCase(car[j]);
+                        haveMaj = true;
+                    }
+
+                    line += car[j];
+                }
+            }
+
+            cleanList.add(line);
+
+        }
+
+        return cleanList;
+    }
+
 
     public List<String> getThem(){
         return listThem;
