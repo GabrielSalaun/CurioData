@@ -1,7 +1,7 @@
 package test.fr.univrennes.istic.l2gen.musee;
+
 import ressource.Rapport;
 import static org.junit.Assert.*;
-
 import java.awt.Color;
 import java.awt.Component;
 import javax.swing.JButton;

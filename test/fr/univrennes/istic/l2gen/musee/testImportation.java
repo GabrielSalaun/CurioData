@@ -12,7 +12,7 @@ import src.fr.univrennes.istic.l2gen.musee.Importation;
  * verification du texte du fichier
  * 
  */
-public class testImportation {
+public class TestImportation {
 
     /**
      * Nom du fichier JSON

@@ -13,7 +13,7 @@ import org.junit.Before;
  * test de la fenetre
  * 
  */
-public class testInterface {
+public class TestInterface {
     //private PanelRecherche panelRecherche;
     //private PanelTypeGraphique panelTypeGraphique;
     private InterfaceR window;

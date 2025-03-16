@@ -1,16 +1,18 @@
 package test.fr.univrennes.istic.l2gen.musee;
+
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 import static org.junit.Assert.*;
 import org.json.JSONArray;
-import org.junit.*;
-
+import org.junit.Test;
+import org.junit.Before;
+import org.junit.After;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-public class testTraitement {
+public class TestTraitements {
 
     private static final String TEMP_JSON_FILE = "test_musees.json";
     private static final String TEMP_CSV_FILE = "test_musees.csv";
