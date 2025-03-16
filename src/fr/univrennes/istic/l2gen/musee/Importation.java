@@ -8,11 +8,26 @@ import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+/**
+ * Classe permettant de télécharger un fichier JSON depuis une URL predéfinie.
+ * Le fichier est ensuite enregistré localement.
+ */
 public class Importation {
 
+    /**
+     * URL du fichier JSON à télécharger
+     * Nom du fichier JSON enregistré localement
+     */
     private static final String URL_JSON = "https://www.data.gouv.fr/fr/datasets/r/a5c5d76e-979a-4073-ba0d-0844bb3c1398";
     private static final String FICHIER_JSON = "musees.json";
 
+    /**
+     * prepare un client HTTP pour télécharger le fichier JSON
+     * crée une requête HTTP 
+     * envoie la requête et récupère la réponse
+     * ecrit le contenu de la réponse dans un fichier local
+     * 
+     */
     public static void telechargerJSON() {
         try {
             HttpClient client = HttpClient.newHttpClient();
