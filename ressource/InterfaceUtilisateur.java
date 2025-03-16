@@ -10,7 +10,7 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
 /**
 * Regrouper les Panels pour créer un application 
 */
-public class InterfaceR extends JPanel {
+public class InterfaceUtilisateur extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
 
@@ -22,7 +22,7 @@ public class InterfaceR extends JPanel {
      * - Ajout des panneaux au frame
      * - Configuration et affichage du frame
      */
-    public InterfaceR() {
+    public InterfaceUtilisateur() {
         Color resultBackground = new Color(107, 114, 142);
         Color background = new Color(80, 87, 122);
         //Color components = new Color(71, 78, 104);
@@ -93,7 +93,7 @@ public class InterfaceR extends JPanel {
      * Lancement de l'application
      */
     public static void main(String[] args) {
-        new InterfaceR();
+        new InterfaceUtilisateur();
     }
 
 }
