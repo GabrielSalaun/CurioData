@@ -6,15 +6,14 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class Traitements {
-    private static String cheminFichierCSV = "data\\musees.csv";
-    private static String cheminFichierJSON = "data\\musees-de-france-base-museofile.json";
+    private static final String CHEMINFICHIERCSV = "data\\musees.csv";
+    private static final String CHEMINFICHIERJSON = "data\\musees-de-france-base-museofile.json";
 
     // List de données 
     private List<String> listThem;
@@ -58,7 +57,7 @@ public class Traitements {
     private static String lireFichier() {
         StringBuilder contenu = new StringBuilder();
         // ouvrir le fichier en lecture et le ferme automatiquement
-        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(cheminFichierJSON)))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(CHEMINFICHIERJSON)))) {
                 String ligne;
                 while ((ligne = reader.readLine()) != null) { // vérifier si la ligne n'est pas vide
                     contenu.append(ligne); // ajouter la ligne au contenu
@@ -90,7 +89,7 @@ public class Traitements {
     // enregistrer les données dans un fichier CSV
     public static void sauvegardeCsv(JSONArray tableauJson) {
         // ouvrir le fichier en écriture et le fermer automatiquement
-        try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichierCSV)))) {
+        try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(CHEMINFICHIERCSV)))) {
             // écriture de l'en-tête du fichier CSV
             fichierCSV.write("domaine_thematique;departement;region;annee_creation;url\n");
 
@@ -102,7 +101,7 @@ public class Traitements {
                 if (tableauDomaines != null) {
                     List<String> listeDomaines = tableauDomaines.toList().stream() // convertir le tableau en liste
                             .map(Object::toString) // convertir chaque élément en chaîne de caractères
-                            .collect(Collectors.toList()); // collecter les éléments dans une liste
+                            .toList(); // collecter les éléments dans une liste
                     domaineThematique = String.join(",", listeDomaines);
                 } else {
                     domaineThematique = "N/A";
@@ -124,7 +123,7 @@ public class Traitements {
 
                 // ecriture des données dans le fichier CSV
                 fichierCSV.write(
-                        String.format("%s;%s;%s;%s;%s\n", domaineThematique, departement, region, anneeCreation, url));
+                        String.format("%s;%s;%s;%s;%s%n", domaineThematique, departement, region, anneeCreation, url));
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de l'écriture du fichier CSV");
@@ -158,6 +157,7 @@ public class Traitements {
             }
 
         }catch(IOException e){
+            System.out.println("Erreur lors de la lecture du fichier CSV");
             e.printStackTrace();
         }
     }
@@ -185,7 +185,6 @@ public class Traitements {
                 listSansDoublons.add(list.get(i));
             }
         }
-
         return listSansDoublons;
     }
 
