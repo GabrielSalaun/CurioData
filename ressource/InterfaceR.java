@@ -7,12 +7,20 @@ import javax.swing.JPanel;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
+/**
+* Regrouper les Panels pour créer un application 
+*/
 public class InterfaceR extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
 
     /**
-     * Regrouper les Panels pour créer un application
+     * Création de l'interface de l'application
+     *  - Création des panneaux
+     * - Spécification de la position et de la taille des panneaux
+     * - Spécification de la couleur d'arrière-plan des panneaux
+     * - Ajout des panneaux au frame
+     * - Configuration et affichage du frame
      */
     public InterfaceR() {
         Color resultBackground = new Color(107, 114, 142);

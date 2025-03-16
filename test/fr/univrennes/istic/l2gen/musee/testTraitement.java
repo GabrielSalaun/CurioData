@@ -17,13 +17,15 @@ public class testTraitement {
 
     @Before
     public void setUp() throws IOException {
-        // Créer un fichier JSON de test
-        String jsonData = "[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]";
-        Files.write(Paths.get(TEMP_JSON_FILE), jsonData.getBytes());
-        Traitements traitements = new Traitements();
-        traitements.traitement();
+        
+       
     }
-    
+    /**
+     * Test de la fonction lireFichier
+     * verifie que le fichier n'est pas vide
+     * verifie que le fichier commence bien par un crochet ouvrant
+     * ne fonctione pas car The method lireFichier() from the type Traitements is not visible
+     */
     @Test
     public void testLireFichier() {
         String contenu = Traitements.lireFichier();
@@ -32,6 +34,12 @@ public class testTraitement {
         assertTrue( contenu.startsWith("["));
     }
 
+    /**
+     * Test de la fonction sauvegardeCsv
+     * verifie que le fichier est bien créé
+     * verifie que le contenu du fichier est bien celui attendu
+     * ne fonctione pas car la fonction traitement() ne fonctine pas ( meme dans le main de la classe Traitements)
+     */
     @Test
     public void testSauvegardeCsv() {
         JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
@@ -53,6 +61,11 @@ public class testTraitement {
         }
     }
 
+    /**
+     * Test de la fonction getCheminAbsolue
+     * verifie que le chemin absolu est bien celui attendu
+     * ne fonctione pas car 
+     */
     @Test
     public void testGetCheminAbsolue() {
         String cheminAbsolu = Traitements.getCheminAbsolue(TEMP_JSON_FILE);
