@@ -116,11 +116,16 @@ public class PanelDescription extends JPanel{
     /**
      * Verifier qu'un élément a ajout dans la description n'est pas déja présent
      * 
-     * @param l
-     * @param s
-     * @return
+     * @param l une {@code List<String>} qui correspond aux données
+     * @param s une {@code String} qui doit être comparé a la liste l
+     * @return revoit {@code boolean}, true si l'élément n'est pas dans la liste, sinon false
      */
     public boolean verificationDupli(List<String> l, String s){
+        for(int i = 0; i < l.size(); i++){
+            if(l.get(i).equals(s)){
+                return false;
+            }
+        }
         return true;
     }
 
