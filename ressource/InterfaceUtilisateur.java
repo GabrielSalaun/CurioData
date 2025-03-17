@@ -110,6 +110,7 @@ public class InterfaceUtilisateur extends JPanel {
         frame.setVisible(true);
     }
 
+
     /**
      * Lancement de l'application
      */
