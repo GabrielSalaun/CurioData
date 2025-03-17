@@ -20,6 +20,8 @@ public class PanelTypeGraphique extends JPanel {
      * Création d'objet représentant le panel de choix de type graphique graphique
      */
     public PanelTypeGraphique() {
+        typeDiagramme = DiagType.DIAGCOLONNES;
+
         setLayout(new GridLayout(2, 1));
         setPreferredSize(new Dimension(360, 100));
         setBackground(new Color(71, 78, 104));
