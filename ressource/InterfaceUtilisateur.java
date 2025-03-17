@@ -55,6 +55,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelD.setBackground(resultBackground);
 
         panelRecherche = new PanelRecherche();
+        panelRecherche.initialisationPanel();
 
         // recuperation des donnees du fichier csv dans le panel recherche, puis son
         // actualisation
