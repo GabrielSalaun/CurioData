@@ -14,7 +14,7 @@ public class InterfaceUtilisateur extends JPanel {
     private PanelTypeGraphique panelTypeGraphique;
     private PanelDescription panelDescription;
     private JPanel panelG;
-    private JPanel panelD;
+    private PanelResultat panelD;
     private Color resultBackground;
     private Color background;
     private Traitements donnees;
@@ -36,15 +36,15 @@ public class InterfaceUtilisateur extends JPanel {
 
         lancerPanels();
         lancerFrame();
-        
+
     }
 
-    public void lancerPanels(){
+    public void lancerPanels() {
 
         // Créer les panneaux
 
-        JPanel panelG = new JPanel();
-        PanelResultat panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
+        panelG = new JPanel();
+        panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
                 new String[] { "Cantal", "Cher", "Jura" });
         JPanel panelRapport = new JPanel();
 
@@ -87,10 +87,11 @@ public class InterfaceUtilisateur extends JPanel {
         panelRapport = new Rapport(panelD);
         panelG.add(panelRapport);
 
+        panelD.afficherPanelResultat();
+
     }
 
-
-    public void lancerFrame(){
+    public void lancerFrame() {
 
         JFrame frame = new JFrame("Application Musée");
         frame.setLayout(null);
