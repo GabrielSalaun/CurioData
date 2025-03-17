@@ -34,6 +34,7 @@ public class TestTraitements {
         String contenu = Traitements.lireFichier();
         assertNotNull(contenu);
     }
+    
 
     /**
      * Test de la fonction lireFichier
@@ -42,7 +43,7 @@ public class TestTraitements {
     @Test
     public void testLireFichier2() {
         String contenu = Traitements.lireFichier();
-        assertTrue(contenu.length() > 0);
+        assertEquals(contenu.length() , 1);
     }
 
     /**
@@ -66,25 +67,20 @@ public class TestTraitements {
         JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
 
         // Appel de la méthode
-        Traitements.sauvegardeCsv(jsonArray);
+        Traitements.sauvegardeCsv(jsonArray, TEMP_CSV_FILE);
 
         // Vérifier si le fichier CSV a bien été créé
         File csvFile = new File(TEMP_CSV_FILE);
         assertTrue(csvFile.exists());
 
-        // Vérifier le contenu du fichier CSV
-        try {
-            String csvContent = new String(Files.readAllBytes(Paths.get(TEMP_CSV_FILE)));
-            assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url"));
-            assertTrue( csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com"));
-        } catch (IOException e) {
-            fail("Erreur lors de la lecture du fichier CSV");
-        }
+        String csvContent = new String(Files.readAllBytes(Paths.get(TEMP_CSV_FILE)));
+        assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url"));
+        assertTrue( csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com"));
     }
 
     /**
      * Test de la fonction getCheminAbsolue
-     * verifie que le chemin absolu est bien celui attendu
+     * verifie que le chemin absolu existe
      */
     @Test
     public void testGetCheminAbsolue() {
@@ -92,6 +88,10 @@ public class TestTraitements {
         assertNotNull(cheminAbsolu);
     }
 
+    /**
+     * Test de la fonction getCheminAbsolue
+     * verifie que le chemin absolu se termine bien par le nom du fichier
+     */
     @Test
     public void testGetCheminAbsolue2() {
         String cheminAbsolu = Traitements.getCheminAbsolue(TEMP_JSON_FILE);
@@ -99,10 +99,12 @@ public class TestTraitements {
     }
 
 
-    @After
-    public void tearDown() {
-        // Supprimer les fichiers de test après exécution
-        new File(TEMP_JSON_FILE).delete();
-        new File(TEMP_CSV_FILE).delete();
-    }
+    // /**
+    //  *supprime les fichiers de test
+    //  */
+    // @After
+    // public void tearDown() {
+    //     new File(TEMP_JSON_FILE).delete();
+    //     new File(TEMP_CSV_FILE).delete();
+    // }
 }
