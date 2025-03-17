@@ -34,13 +34,13 @@ public class Importation {
      * @throws IOException Si une erreur d'entrée/sortie se produit lors de l'écriture du fichier.
      * @throws InterruptedException Si le thread est interrompu pendant le téléchargement.
      */
-    public static void telechargerJSON() {
+    public static void telechargerJSON(String url, String fichier) {
         try {
             HttpClient client = HttpClient.newHttpClient();
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(URL_JSON)).build();
+            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).build();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-            Files.write(Paths.get(FICHIER_JSON), response.body().getBytes());
+            Files.write(Paths.get(fichier), response.body().getBytes());
             System.out.println("Fichier JSON téléchargé !");
         } catch (IOException e) {
             System.out.println("Erreur lors du téléchargement du JSON.");
@@ -51,4 +51,10 @@ public class Importation {
             e.printStackTrace();
         }
     }
+
+    public static void main(String[] args) {
+        telechargerJSON(URL_JSON, FICHIER_JSON);
+    }
+
+
 }
