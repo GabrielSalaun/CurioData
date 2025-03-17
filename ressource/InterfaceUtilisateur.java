@@ -28,8 +28,8 @@ public class InterfaceUtilisateur extends JPanel {
      * - Configuration et affichage du frame
      */
     public InterfaceUtilisateur() {
-        Color resultBackground = new Color(107, 114, 142);
-        Color background = new Color(80, 87, 122);
+        resultBackground = new Color(107, 114, 142);
+        background = new Color(80, 87, 122);
         // Color components = new Color(71, 78, 104);
 
         donnees = new Traitements();
