@@ -87,6 +87,9 @@ public class InterfaceUtilisateur extends JPanel {
         panelRapport = new Rapport(panelD);
         panelG.add(panelRapport);
 
+        panelDescription = new PanelDescription();
+        panelG.add(panelDescription);
+
     }
 
 
