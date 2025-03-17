@@ -84,24 +84,42 @@ public class PanelDescription extends JPanel{
 
     public void actualiseDT(){
         StringBuilder line = new StringBuilder("");
-        for(int i = 0; i < domaineThematiques.size(); i++){
-            line.append(domaineThematiques.get(i));
+        line.append(domaineThematiques.get(0));
+        for(int i = 1; i < domaineThematiques.size(); i++){
+            if(i == domaineThematiques.size()-1){
+                line.append(domaineThematiques.get(i));
+            }else{
+                line.append(domaineThematiques.get(i) + " , ");
+            }
+            
         }
         descriptionDT.setText(line.toString());
     }
 
     public void actualiseDepart(){
         StringBuilder line = new StringBuilder();
-        for(int i = 0; i < departements.size(); i++){
-            line.append(departements.get(i));
+        line.append(departements.get(0));
+        for(int i = 1; i < departements.size(); i++){
+            if(i == departements.size()-1){
+                line.append(departements.get(i));
+            }else{
+                line.append(departements.get(i) + " , ");
+            }
+            
         }
         descriptionDepart.setText(line.toString());
     }
 
     public void actualiseRegion(){
         StringBuilder line = new StringBuilder();
-        for(int i = 0; i < regions.size(); i++){
-            line.append(regions.get(i));
+        line.append(regions.get(0));
+        for(int i = 1; i < regions.size(); i++){
+            if(i == regions.size()-1){
+                line.append(regions.get(i));
+            }else{
+                line.append(regions.get(i) + " , ");    
+            }
+            
         }
         descriptionReg.setText(line.toString());
     }
