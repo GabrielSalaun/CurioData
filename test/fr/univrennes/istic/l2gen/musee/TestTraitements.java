@@ -73,11 +73,26 @@ public class TestTraitements {
         File csvFile = new File(TEMP_CSV_FILE);
         assertTrue(csvFile.exists());
 
-        String csvContent = new String(Files.readAllBytes(Paths.get(TEMP_CSV_FILE)));
-        assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url"));
-        assertTrue( csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com"));
+        
     }
 
+    @Test
+    public void testSauvegardeCsv2() {
+        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+
+        // Appel de la méthode
+        Traitements.sauvegardeCsv(jsonArray, TEMP_CSV_FILE);
+
+        try {
+            String csvContent = new String(Files.readAllBytes(Paths.get(TEMP_CSV_FILE)));
+            assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url"));
+            assertTrue(csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            fail("IOException was thrown while reading the CSV file.");
+        }
+        }
+        
     /**
      * Test de la fonction getCheminAbsolue
      * verifie que le chemin absolu existe
