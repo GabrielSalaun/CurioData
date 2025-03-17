@@ -9,24 +9,30 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 /**
- * Classe permettant de télécharger un fichier JSON depuis une URL predéfinie.
- * Le fichier est ensuite enregistré localement.
+ * Classe {@code Importation}.
+ * Cette classe permet de télécharger un fichier JSON depuis une URL prédéfinie
+ * et de l'enregistrer localement. Elle utilise les fonctionnalités de Java pour
+ * effectuer des requêtes HTTP et gérer les fichiers.
  */
 public class Importation {
 
-    /**
-     * URL du fichier JSON à télécharger
-     * Nom du fichier JSON enregistré localement
-     */
+    //URL du fichier JSON à télécharger.
+    
     private static final String URL_JSON = "https://www.data.gouv.fr/fr/datasets/r/a5c5d76e-979a-4073-ba0d-0844bb3c1398";
+
+    
+    //Nom du fichier JSON enregistré localement.
+    
     private static final String FICHIER_JSON = "musees.json";
 
     /**
-     * prepare un client HTTP pour télécharger le fichier JSON
-     * crée une requête HTTP 
-     * envoie la requête et récupère la réponse
-     * ecrit le contenu de la réponse dans un fichier local
-     * 
+     * Télécharge un fichier JSON depuis une URL prédéfinie et l'enregistre localement.
+     * Cette méthode prépare un client HTTP pour télécharger le fichier JSON, crée
+     * une requête HTTP, envoie la requête et récupère la réponse, puis écrit le
+     * contenu de la réponse dans un fichier local.
+     *
+     * @throws IOException Si une erreur d'entrée/sortie se produit lors de l'écriture du fichier.
+     * @throws InterruptedException Si le thread est interrompu pendant le téléchargement.
      */
     public static void telechargerJSON() {
         try {
@@ -40,14 +46,9 @@ public class Importation {
             System.out.println("Erreur lors du téléchargement du JSON.");
             e.printStackTrace();
         } catch (InterruptedException e) {
-            Thread.currentThread().interrupt(); // ordonne l'interruption du thread car l'exception est levée par un thread
+            Thread.currentThread().interrupt(); // Ordonne l'interruption du thread car l'exception est levée par un thread.
             System.out.println("Le téléchargement du JSON a été interrompu.");
             e.printStackTrace();
         }
     }
-
-
 }
-
-    
-
