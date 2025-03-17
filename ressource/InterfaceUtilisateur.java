@@ -44,6 +44,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Créer les panneaux
 
+        JPanel panelG = new JPanel();
         PanelResultat panelD = new PanelResultat(resultBackground, DiagType.DIAGCOLONNES,
                 new String[] { "Bretagne", "Ile-de-France" }, new String[] { "Cantal", "Cher", "Jura" });
         JPanel panelRapport = new JPanel();
