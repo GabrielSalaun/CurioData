@@ -4,7 +4,7 @@ import org.junit.Test;
 
 //import ressource.PanelRecherche;
 //import ressource.PanelTypeGraphique;
-import ressource.InterfaceR;
+import ressource.InterfaceUtilisateur;
 import static org.junit.Assert.*;
 import org.junit.Before;
 
@@ -16,12 +16,12 @@ import org.junit.Before;
 public class TestInterface {
     //private PanelRecherche panelRecherche;
     //private PanelTypeGraphique panelTypeGraphique;
-    private InterfaceR window;
+    private InterfaceUtilisateur window;
 
 
     @Before
     public void setUp() {
-        window = new InterfaceR();
+        window = new InterfaceUtilisateur();
         
     }
     
@@ -32,8 +32,19 @@ public class TestInterface {
     @Test
     public void testFrameIsDisplayed() {
         assertTrue(window.isVisible()); // verifie que la fenetre s'affiche
-        //assertEquals("Application Musée", window.getTitle()); // verifie le titre (pas de getter)
     }
+
+    /**
+     * Test de la fonction testTitre
+     * vérifie que le titre de la fenetre est bien celui attendu
+     */
+    @Test
+    public void testTitre() {
+        assertEquals("Application Musée", window); // verifie le titre (pas de getter)
+    }
+
+
+
 
   
 }

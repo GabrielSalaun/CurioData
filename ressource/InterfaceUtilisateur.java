@@ -5,11 +5,12 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import fr.univrennes.istic.l2gen.visustats.DiagType;
+import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 /**
-* Regrouper les Panels pour créer un application 
-*/
+ * Regrouper les Panels pour créer un application
+ */
 public class InterfaceUtilisateur extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
@@ -30,7 +31,7 @@ public class InterfaceUtilisateur extends JPanel {
     public InterfaceUtilisateur() {
         Color resultBackground = new Color(107, 114, 142);
         Color background = new Color(80, 87, 122);
-        //Color components = new Color(71, 78, 104);
+        // Color components = new Color(71, 78, 104);
 
         donnees = new Traitements();
 
@@ -63,7 +64,8 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelRecherche = new PanelRecherche();
 
-        // recuperation des donnees du fichier csv dans le panel recherche, puis son actualisation
+        // recuperation des donnees du fichier csv dans le panel recherche, puis son
+        // actualisation
         panelRecherche.setThem(donnees.getThem());
         panelRecherche.setDepartements(donnees.getDepartements());
         panelRecherche.setRegions(donnees.getRegions());
