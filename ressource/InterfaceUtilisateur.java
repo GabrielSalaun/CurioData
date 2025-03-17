@@ -12,6 +12,7 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
 public class InterfaceUtilisateur extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
+    private PanelDescription panelDescription;
     private JPanel panelG;
     private JPanel panelD;
     private Color resultBackground;
