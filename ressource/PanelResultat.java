@@ -17,6 +17,9 @@ import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
  */
 public class PanelResultat extends JScrollPane {
     public static IDataVisualiseur diag;
+    private String[] granulites;
+    private String[] criteres;
+    private Color backgroundColor;
 
     /**
      * Classe interne {@code ImagePanel} héritant de {@code JLabel}.
@@ -40,20 +43,12 @@ public class PanelResultat extends JScrollPane {
         }
     }
 
-    /**
-     * Constructeur du panneau de résultats.
-     * Initialise un nouveau panneau de résultats avec une couleur de fond, un type
-     * de diagramme, des régions, des départements et des critères de sélection.
-     *
-     * @param backgroundColor {@code Color} correspondant à la couleur de fond du panneau
-     * @param typeDiagramme   {@code DiagType} correspondant au type de diagramme à afficher
-     * @param regions         {@code String[]} correspondant aux régions sélectionnées
-     * @param departements    {@code String[]} correspondant aux départements sélectionnés
-     * @param criteres        {@code String...} correspondant aux critères de sélection
-     */
-    public PanelResultat(Color backgroundColor, DiagType typeDiagramme, String[] regions, String[] departements,
+    public PanelResultat(Color backgroundColor, String[] regions, String[] departements,
             String... criteres) {
-        String[] granulites = new String[regions.length + departements.length];
+        granulites = new String[regions.length + departements.length];
+        this.criteres = criteres;
+        this.backgroundColor = backgroundColor;
+
         for (int i = 0; i < regions.length + departements.length; i++) {
             if (i < regions.length) {
                 granulites[i] = regions[i];
@@ -61,8 +56,10 @@ public class PanelResultat extends JScrollPane {
                 granulites[i] = departements[i - regions.length];
             }
         }
+    }
 
-        DiagrammeGenerator.creationDiagrammeDomainesThematiques(granulites, criteres, typeDiagramme);
+    public void afficherPanelResultat() {
+        DiagrammeGenerator.genererDiagrammes(granulites, criteres);
 
         setDoubleBuffered(true);
         setFocusable(true);
@@ -85,6 +82,5 @@ public class PanelResultat extends JScrollPane {
 
         setViewportView(diags);
         setAlignmentY(LEFT_ALIGNMENT);
-        setVisible(true);
     }
 }
