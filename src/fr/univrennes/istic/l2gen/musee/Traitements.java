@@ -21,7 +21,7 @@ public class Traitements {
     private static final String CHEMINFICHIERJSON = "data\\musees-de-france-base-museofile.json";
 
     // Liste de données
-    private List<String> listThem;
+    private List<String> listTheme;
     private List<String> listDepartements;
     private List<String> listRegions;
 
@@ -31,17 +31,17 @@ public class Traitements {
      * supprime les multiples thématiques, élimine les doublons et harmonise les caractères.
      */
     public Traitements() {
-        listThem = new ArrayList<>();
+        listTheme = new ArrayList<>();
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
 
         recuperationDonnees();
         supprimerMultiplesThematiques();
-        listThem = suppressionDoublons(listThem);
+        listTheme = suppressionDoublons(listTheme);
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
-        listThem = harmonisationDesCaracteres(listThem);
+        listTheme = harmonisationDesCaracteres(listTheme);
     }
 
     /**
@@ -72,6 +72,7 @@ public class Traitements {
      *
      * @param cheminFichier Chemin du fichier à lire
      * @return Contenu du fichier sous forme de chaîne de caractères
+     * @throws IOException Erreur lors de la lecture du fichier JSON
      */
     public static String lireFichier(String cheminFichier) {
         StringBuilder contenu = new StringBuilder();
@@ -93,6 +94,7 @@ public class Traitements {
      *
      * @param cheminFichier Chemin du fichier
      * @return Chemin absolu du fichier
+     * @throws IOException Erreur dans le chemin absolu du fichier
      */
     public static String getCheminAbsolue(String cheminFichier) {
         String chemin = null;
@@ -113,6 +115,7 @@ public class Traitements {
      *
      * @param tableauJson Tableau JSON contenant les données à enregistrer
      * @param cheminFichier Chemin du fichier CSV
+     * @throws IOException Erreur lors de l'écriture du fichier CSV
      */
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
@@ -156,6 +159,7 @@ public class Traitements {
     /**
      * Récupère les données du fichier CSV pour les afficher sur l'application.
      * Lit le fichier CSV et remplit les listes de thèmes, départements et régions.
+     * @throws IOException Erreur lors de la lecture du fichier CSV
      */
     public void recuperationDonnees() {
         String cheminAbs = Traitements.getCheminAbsolue("data/musees.csv");
@@ -166,7 +170,7 @@ public class Traitements {
 
             while (((line = reader.readLine())) != null) {
                 String[] elements = line.split(";");
-                listThem.add(elements[0]);
+                listTheme.add(elements[0]);
                 listDepartements.add(elements[1]);
                 listRegions.add(elements[2]);
             }
@@ -211,9 +215,9 @@ public class Traitements {
         List<String> listSansMltTh = new ArrayList<>();
         String t;
         String[] tabThem;
-        int size = listThem.size();
+        int size = listTheme.size();
         for (int i = 0; i < size; i++) {
-            t = listThem.get(i);
+            t = listTheme.get(i);
             tabThem = t.split(",");
             if (tabThem.length != 0) {
                 for (int j = 0; j < tabThem.length; j++) {
@@ -221,7 +225,7 @@ public class Traitements {
                 }
             }
         }
-        listThem = listSansMltTh;
+        listTheme = listSansMltTh;
     }
 
     /**
@@ -266,7 +270,7 @@ public class Traitements {
      * @return Liste des thèmes
      */
     public List<String> getThem() {
-        return listThem;
+        return listTheme;
     }
 
     /**
