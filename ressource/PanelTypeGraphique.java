@@ -23,12 +23,18 @@ public class PanelTypeGraphique extends JPanel {
 
     /**
      * Constructeur du panneau de choix de type de graphique.
-     * Initialise un nouveau panneau avec des boutons pour sélectionner le type de
-     * graphique souhaité. Le type de graphique par défaut est le diagramme en colonnes.
+     * Appelle l'initialisateur du PanelTypeGraphque
      */
     public PanelTypeGraphique() {
         typeDiagramme = DiagType.DIAGCOLONNES;
+        initialisationPanelGraphique();     
+    }
 
+    /**
+     * Initialise un nouveau panneau avec des boutons pour sélectionner le type de
+     * graphique souhaité. Le type de graphique par défaut est le diagramme en colonnes.
+     */
+    public void initialisationPanelGraphique(){
         setLayout(new GridLayout(2, 1));
         setPreferredSize(new Dimension(360, 100));
         setBackground(new Color(71, 78, 104));
