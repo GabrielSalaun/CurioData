@@ -1,6 +1,8 @@
 package ressource;
 
 import java.awt.*;
+import java.awt.event.ActionListener;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -89,6 +91,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelDescription = new PanelDescription();
         panelG.add(panelDescription);
+
 
     }
 

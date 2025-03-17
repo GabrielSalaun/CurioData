@@ -7,6 +7,8 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.*;
 
+import fr.univrennes.istic.l2gen.visustats.DiagType;
+
 public class PanelDescription extends JPanel{
     private List<String> domaineThematiques;
     private List<String> regions;
@@ -56,6 +58,7 @@ public class PanelDescription extends JPanel{
         add(descriptionReg);
         add(descriptionTypeGraphique);
 
+        
     }
 
     public void reset(){
@@ -70,6 +73,12 @@ public class PanelDescription extends JPanel{
 
         typeGraphique.clear();
         typeGraphique.add("Type graphique : ");
+    }
+
+    public void changeTypeGraphique(String s){
+        typeGraphique.clear();
+        typeGraphique.add("Type graphique : ");
+        typeGraphique.add(s);
     }
 
     public void actualiseDT(){
@@ -102,6 +111,22 @@ public class PanelDescription extends JPanel{
             line.append(typeGraphique.get(i));
         }
         descriptionTypeGraphique.setText(line.toString());
+    }
+
+    //public boolean verificationDupli(List<String> l, String s){
+
+    //}
+
+    public void actualiseDonnees(){
+
+        DiagType tGraphique = PanelTypeGraphique.typeDiagramme;
+        if(tGraphique.equals(DiagType.DIAGCAMEMBERTS)){
+            changeTypeGraphique("Diagramme Cammembert");
+        }else if(tGraphique.equals(DiagType.DIAGBARRES)){
+            changeTypeGraphique("Diagramme Horizontal");
+        }else if(tGraphique.equals(DiagType.DIAGCOLONNES)) {
+            changeTypeGraphique("Diagramme Vertical");
+        }
     }
 
 }
