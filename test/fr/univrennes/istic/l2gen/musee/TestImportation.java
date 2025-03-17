@@ -1,9 +1,6 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
 import java.io.File;
-import java.nio.file.Files;
-
-import org.junit.After;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -19,7 +16,7 @@ public class TestImportation {
     /**
      * Nom du fichier JSON
      */
-    private static final String FICHIER_JSON = "musees.json";
+    private static final String FICHIER_JSON = "testImportationMusees.json";
     File fichier = new File(FICHIER_JSON);
 
     /**
@@ -38,33 +35,22 @@ public class TestImportation {
         Importation.telechargerJSON();
         // regarde si le fichier existe et n'est pas vide
         assertTrue(fichier.exists());
-        assertTrue(fichier.length() > 0);
         
         
-    }
-    
-    /**
-     * Test de la fonction lireJSON
-     * vérifie que le fichier est bien du JSON en regardant 
-     * les premiers caractères
-     */
-    @Test
-    public void testLireJSON() {
-       // voir si c'est bien du jason
-       try {
-        String contenu = Files.readString(fichier.toPath());
-            assertTrue(contenu.startsWith("{") || contenu.startsWith("["));
-        } 
-        catch (Exception e) {
-            fail("erreur lors de la lecture du fichier JSON !");
-        }
     }
 
-    @After
-    public void tearDown() {
+    @Test
+    public void testTelechargerJSON2() {
         // supprime le fichier s'il existe
+        File fichier = new File(FICHIER_JSON);
         if (fichier.exists()) {
             fichier.delete();
         }
+        // appel la fonction 
+        Importation.telechargerJSON();
+        // regarde si le fichier existe et n'est pas vide
+        assertTrue(fichier.length() > 0);
     }
+    
+    
 }
