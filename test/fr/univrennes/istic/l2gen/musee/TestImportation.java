@@ -17,6 +17,7 @@ public class TestImportation {
      * Nom du fichier JSON
      */
     private static final String FICHIER_JSON = "testImportationMusees.json";
+    private static final String URL_JSON = "https://www.data.gouv.fr/fr/datasets/r/a5c5d76e-979a-4073-ba0d-0844bb3c1398";
     File fichier = new File(FICHIER_JSON);
 
     /**
@@ -32,7 +33,7 @@ public class TestImportation {
             fichier.delete();
         }
         // appel la fonction 
-        Importation.telechargerJSON();
+        Importation.telechargerJSON( URL_JSON, FICHIER_JSON);
         // regarde si le fichier existe et n'est pas vide
         assertTrue(fichier.exists());
         
@@ -47,10 +48,11 @@ public class TestImportation {
             fichier.delete();
         }
         // appel la fonction 
-        Importation.telechargerJSON();
+        Importation.telechargerJSON( URL_JSON, FICHIER_JSON);
         // regarde si le fichier existe et n'est pas vide
         assertTrue(fichier.length() > 0);
     }
+    
     
     
 }
