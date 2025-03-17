@@ -54,7 +54,7 @@ public class Traitements {
     }
 
     // lire le contenu du fichier JSON
-    private static String lireFichier() {
+    public static String lireFichier() {
         StringBuilder contenu = new StringBuilder();
         // ouvrir le fichier en lecture et le ferme automatiquement
         try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(CHEMINFICHIERJSON)))) {

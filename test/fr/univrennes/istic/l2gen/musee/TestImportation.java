@@ -2,6 +2,8 @@ package test.fr.univrennes.istic.l2gen.musee;
 
 import java.io.File;
 import java.nio.file.Files;
+
+import org.junit.After;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -55,6 +57,14 @@ public class TestImportation {
         } 
         catch (Exception e) {
             fail("erreur lors de la lecture du fichier JSON !");
+        }
+    }
+
+    @After
+    public void tearDown() {
+        // supprime le fichier s'il existe
+        if (fichier.exists()) {
+            fichier.delete();
         }
     }
 }
