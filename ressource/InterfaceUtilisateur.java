@@ -67,7 +67,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         // recuperation des donnees du fichier csv dans le panel recherche, puis son
         // actualisation
-        panelRecherche.setThem(donnees.getThem());
+        panelRecherche.setThemes(donnees.getThem());
         panelRecherche.setDepartements(donnees.getDepartements());
         panelRecherche.setRegions(donnees.getRegions());
         panelRecherche.actualiseJcombobox();
@@ -89,8 +89,6 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelDescription = new PanelDescription();
         panelG.add(panelDescription);
-        
-        panelD.afficherPanelResultat();
 
     }
 

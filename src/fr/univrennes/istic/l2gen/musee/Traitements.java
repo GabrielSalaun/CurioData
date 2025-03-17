@@ -48,16 +48,16 @@ public class Traitements {
 
     // convertir le fichier JSON en fichier CSV
     public void traitement() {
-        String contenuJSON = lireFichier(); // lire le contenu du fichier JSON
+        String contenuJSON = lireFichier(CHEMINFICHIERJSON); // lire le contenu du fichier JSON
         JSONArray tableauJSON = new JSONArray(contenuJSON); // convertir le contenu en tableau JSON
         sauvegardeCsv(tableauJSON, CHEMINFICHIERCSV); // enregistrer les données dans un fichier CSV  
     }
 
     // lire le contenu du fichier JSON
-    public static String lireFichier() {
+    public static String lireFichier(String cheminFichier) {
         StringBuilder contenu = new StringBuilder();
         // ouvrir le fichier en lecture et le ferme automatiquement
-        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(CHEMINFICHIERJSON)))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(cheminFichier)))) {
                 String ligne;
                 while ((ligne = reader.readLine()) != null) { // vérifier si la ligne n'est pas vide
                     contenu.append(ligne); // ajouter la ligne au contenu

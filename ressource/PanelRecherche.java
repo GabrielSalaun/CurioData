@@ -13,7 +13,7 @@ import javax.swing.*;
  * {@code JPanel}.
  */
 public class PanelRecherche extends JPanel {
-    private List<String> listThem;
+    private List<String> listTheme;
     private List<String> listDepartements;
     private List<String> listRegions;
     private JComboBox<String> domaineThematique;
@@ -30,7 +30,7 @@ public class PanelRecherche extends JPanel {
      */
     public PanelRecherche() {
         // Initialisation des listes de thématiques, départements et régions
-        listThem = new ArrayList<>();
+        listTheme = new ArrayList<>();
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
 
@@ -83,8 +83,8 @@ public class PanelRecherche extends JPanel {
      * Ajoute les éléments de la liste des thématiques à la JComboBox correspondante.
      */
     public void initialiseJcomboxThematiques() {
-        for (int i = 0; i < listThem.size(); i++) {
-            domaineThematique.addItem(listThem.get(i));
+        for (int i = 0; i < listTheme.size(); i++) {
+            domaineThematique.addItem(listTheme.get(i));
         }
     }
 
@@ -123,29 +123,29 @@ public class PanelRecherche extends JPanel {
      * Définit la liste des thématiques.
      * Met à jour la liste des thématiques avec une nouvelle liste fournie.
      * 
-     * @param d {@code List<String>} correspondant à la nouvelle liste des thématiques
+     * @param theme {@code List<String>} correspondant à la nouvelle liste des thématiques
      */
-    public void setThem(List<String> d) {
-        listThem = d;
+    public void setThemes(List<String> theme) {
+        listTheme = theme;
     }
 
     /**
      * Définit la liste des départements.
      * Met à jour la liste des départements avec une nouvelle liste fournie.
      *
-     * @param d {@code List<String>} correspondant à la nouvelle liste des départements
+     * @param departement {@code List<String>} correspondant à la nouvelle liste des départements
      */
-    public void setDepartements(List<String> d) {
-        listDepartements = d;
+    public void setDepartements(List<String> departement) {
+        listDepartements = departement;
     }
 
     /**
      * Définit la liste des régions.
      * Met à jour la liste des régions avec une nouvelle liste fournie.
      *
-     * @param d {@code List<String>} correspondant à la nouvelle liste des régions
+     * @param region {@code List<String>} correspondant à la nouvelle liste des régions
      */
-    public void setRegions(List<String> d) {
-        listRegions = d;
+    public void setRegions(List<String> region) {
+        listRegions = region;
     }
 }
