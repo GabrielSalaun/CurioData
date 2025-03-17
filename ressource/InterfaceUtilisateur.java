@@ -70,14 +70,11 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelG.add(panelTypeGraphique);
 
-        // Affiche le panelResultat
-        panelD.afficherPanelResultat();
-
         // panelG.add(Box.createVerticalStrut(10));
 
         // Composants panel rapport
 
-        panelRapport = new Rapport();
+        panelRapport = new Rapport(panelD);
         panelG.add(panelRapport);
 
         // Ajouter les panneaux au frame
