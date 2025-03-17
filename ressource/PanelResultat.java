@@ -43,6 +43,17 @@ public class PanelResultat extends JScrollPane {
         }
     }
 
+    /**
+     * Constructeur du panneau de résultats.
+     * Initialise un nouveau panneau de résultats avec une couleur de fond, des régions,
+     * des départements et des critères de sélection.
+     *
+     * @param backgroundColor {@code Color} correspondant à la couleur de fond du panneau
+     * @param regions         {@code String[]} correspondant aux régions sélectionnées
+     * @param departements    {@code String[]} correspondant aux départements sélectionnés
+     * @param criteres        {@code String...} correspondant aux critères de sélection
+     */
+
     public PanelResultat(Color backgroundColor, String[] regions, String[] departements,
             String... criteres) {
         granulites = new String[regions.length + departements.length];
@@ -57,6 +68,12 @@ public class PanelResultat extends JScrollPane {
             }
         }
     }
+
+    /**
+     * Affiche le panneau de résultats.
+     * Génère les diagrammes et configure le panneau pour afficher les résultats
+     * en fonction des critères de sélection.
+     */
 
     public void afficherPanelResultat() {
         DiagrammeGenerator.genererDiagrammes(granulites, criteres);
