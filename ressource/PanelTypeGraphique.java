@@ -54,7 +54,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCAMEMBERTS;
-                panelDescription.actualiseDonnees();
+                panelDescription.ajoutTypeGraphique();
             }
         });
 
@@ -68,7 +68,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGBARRES;
-                panelDescription.actualiseDonnees();
+                panelDescription.ajoutTypeGraphique();
             }
         });
 
@@ -82,7 +82,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCOLONNES;
-                panelDescription.actualiseDonnees();
+                panelDescription.ajoutTypeGraphique();
             }
         });
 

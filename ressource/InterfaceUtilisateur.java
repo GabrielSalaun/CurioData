@@ -1,7 +1,6 @@
 package ressource;
 
 import java.awt.*;
-import java.awt.event.ActionListener;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -73,6 +72,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelRecherche.setDepartements(donnees.getDepartements());
         panelRecherche.setRegions(donnees.getRegions());
         panelRecherche.actualiseJcombobox();
+        panelRecherche.setActionListener(); // Mettre en palce les actions listeners apres initialisation complète du panel recherche
 
         panelG.add(panelRecherche);
 
@@ -82,7 +82,6 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelG.add(panelTypeGraphique);
 
-        // panelG.add(Box.createVerticalStrut(10));
 
         // Composants panel rapport
 
@@ -91,8 +90,10 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelDescription = new PanelDescription();
         panelG.add(panelDescription);
-        panelTypeGraphique.getPanelDesc(panelDescription);
 
+        // Ajouter l'objet description dans les autres objets pour récuperer les choix utilisateurs
+        panelTypeGraphique.getPanelDesc(panelDescription);
+        panelRecherche.getPanelDesc(panelDescription);
 
     }
 

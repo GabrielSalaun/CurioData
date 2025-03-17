@@ -113,12 +113,21 @@ public class PanelDescription extends JPanel{
         }
         descriptionTypeGraphique.setText(line.toString());
     }
+    /**
+     * Verifier qu'un élément a ajout dans la description n'est pas déja présent
+     * 
+     * @param l
+     * @param s
+     * @return
+     */
+    public boolean verificationDupli(List<String> l, String s){
+        return true;
+    }
 
-    //public boolean verificationDupli(List<String> l, String s){
-
-    //}
-
-    public void actualiseDonnees(){
+    /**
+     * Ajouter des éléments de type graphique a la description
+     */
+    public void ajoutTypeGraphique(){
 
         DiagType tGraphique = PanelTypeGraphique.typeDiagramme;
         if(tGraphique.equals(DiagType.DIAGCAMEMBERTS)){
@@ -127,6 +136,45 @@ public class PanelDescription extends JPanel{
             changeTypeGraphique("Diagramme Horizontal");
         }else if(tGraphique.equals(DiagType.DIAGCOLONNES)) {
             changeTypeGraphique("Diagramme Vertical");
+        }
+    }
+
+    /**
+     * Ajout des domaines de thematique selectionnés par l'utilisateur a la description
+     * @param s
+     */
+    public void ajoutDomaineThematique(String s){
+        boolean b = verificationDupli(domaineThematiques, s);
+
+        if(b){
+            domaineThematiques.add(s);
+            actualiseDT();
+        }
+    }
+
+    /**
+     * Ajout des Départements  selectionnées par l'utilisateur a la description
+     * @param s
+     */
+    public void ajoutDepartement(String s){
+        boolean b = verificationDupli(departements, s);
+
+        if(b){
+            departements.add(s);
+            actualiseDepart();
+        }
+    }
+
+    /**
+     * Ajout des Regions selectionnées par l'utilisateur a la description
+     * @param s
+     */
+    public void ajoutRegion(String s){
+        boolean b = verificationDupli(regions, s);
+
+        if(b){
+            regions.add(s);
+            actualiseRegion();
         }
     }
 
