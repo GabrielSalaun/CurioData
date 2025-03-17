@@ -91,6 +91,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelDescription = new PanelDescription();
         panelG.add(panelDescription);
+        panelTypeGraphique.getPanelDesc(panelDescription);
 
 
     }

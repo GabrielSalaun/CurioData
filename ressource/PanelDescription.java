@@ -79,6 +79,7 @@ public class PanelDescription extends JPanel{
         typeGraphique.clear();
         typeGraphique.add("Type graphique : ");
         typeGraphique.add(s);
+        actualiseTypeGraphique();
     }
 
     public void actualiseDT(){

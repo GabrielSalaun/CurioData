@@ -20,6 +20,7 @@ public class PanelTypeGraphique extends JPanel {
     private JButton fHorizontal;
     private JButton fVertical;
     public static DiagType typeDiagramme;
+    private PanelDescription panelDescription;
 
     /**
      * Constructeur du panneau de choix de type de graphique.
@@ -53,6 +54,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCAMEMBERTS;
+                panelDescription.actualiseDonnees();
             }
         });
 
@@ -66,6 +68,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGBARRES;
+                panelDescription.actualiseDonnees();
             }
         });
 
@@ -79,6 +82,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCOLONNES;
+                panelDescription.actualiseDonnees();
             }
         });
 
@@ -95,5 +99,9 @@ public class PanelTypeGraphique extends JPanel {
         boutons.add(fVertical);
 
         add(boutons);
+    }
+
+    public void getPanelDesc(PanelDescription p){
+        panelDescription = p;
     }
 }
