@@ -27,15 +27,31 @@ public class TestTraitements {
     }
     /**
      * Test de la fonction lireFichier
-     * verifie que le fichier n'est pas vide
-     * verifie que le fichier commence bien par un crochet ouvrant
-     * ne fonctione pas car la fonction lireFichier() de Traitements n'est pas visible
+     * verifie que le fichier existe
      */
     @Test
-    public void testLireFichier() {
+    public void testLireFichier1() {
         String contenu = Traitements.lireFichier();
         assertNotNull(contenu);
+    }
+
+    /**
+     * Test de la fonction lireFichier
+     * verifie que le fichier n'est pas vide
+     */
+    @Test
+    public void testLireFichier2() {
+        String contenu = Traitements.lireFichier();
         assertTrue(contenu.length() > 0);
+    }
+
+    /**
+     * Test de la fonction lireFichier
+     * verifie que le fichier commence bien par un crochet ouvrant
+     */
+    @Test
+    public void testLireFichier3() {
+        String contenu = Traitements.lireFichier();
         assertTrue( contenu.startsWith("["));
     }
 
@@ -74,8 +90,14 @@ public class TestTraitements {
     public void testGetCheminAbsolue() {
         String cheminAbsolu = Traitements.getCheminAbsolue(TEMP_JSON_FILE);
         assertNotNull(cheminAbsolu);
+    }
+
+    @Test
+    public void testGetCheminAbsolue2() {
+        String cheminAbsolu = Traitements.getCheminAbsolue(TEMP_JSON_FILE);
         assertTrue(cheminAbsolu.endsWith("test_musees.json"));
     }
+
 
     @After
     public void tearDown() {
