@@ -15,10 +15,11 @@ public class PanelDescription extends JPanel{
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
-        
+        typeGraphique = new ArrayList<>();
+
     }
 
-    public void actualise(){
+    public void reset(){
         domaineThematiques.clear();
         domaineThematiques.add("Domaines thématiques : ");
 
