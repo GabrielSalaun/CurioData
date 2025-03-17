@@ -2,28 +2,37 @@ package ressource;
 
 import java.awt.Color;
 import java.awt.GridLayout;
-
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 
-/*
-    — Nombre de musées de chaque domaine thematique selon la granularité choisie.
-    — Nombre de musées par d´epartements/régions choisis répondant aux critères sélectionnés.
-    — Statistique d’âge des musées sélectionnés (champs annee creation).
-    — Liste des musées (avec leur URL) répondant aux critères sélectionnés.
+/**
+ * Classe {@code PanelResultat}.
+ * Cette classe permet de créer un panneau de résultats personnalisé qui hérite de
+ * {@code JScrollPane}.
  */
-
 public class PanelResultat extends JScrollPane {
     public static IDataVisualiseur diag;
 
+    /**
+     * Classe interne {@code ImagePanel} héritant de {@code JLabel}.
+     * Cette classe permet de créer un panneau d'image à partir d'un fichier SVG.
+     */
     public class ImagePanel extends JLabel {
 
+        /**
+         * Constructeur de l'ImagePanel.
+         * Initialise un nouveau panneau d'image avec un fichier SVG donné,
+         * redimensionné aux dimensions spécifiées.
+         *
+         * @param filename {@code String} correspondant au chemin du fichier SVG
+         * @param width    {@code int} correspondant à la largeur de l'image
+         * @param height   {@code int} correspondant à la hauteur de l'image
+         */
         public ImagePanel(String filename, int width, int height) {
             FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
             img = img.derive((float) 0.15);
@@ -31,6 +40,17 @@ public class PanelResultat extends JScrollPane {
         }
     }
 
+    /**
+     * Constructeur du panneau de résultats.
+     * Initialise un nouveau panneau de résultats avec une couleur de fond, un type
+     * de diagramme, des régions, des départements et des critères de sélection.
+     *
+     * @param backgroundColor {@code Color} correspondant à la couleur de fond du panneau
+     * @param typeDiagramme   {@code DiagType} correspondant au type de diagramme à afficher
+     * @param regions         {@code String[]} correspondant aux régions sélectionnées
+     * @param departements    {@code String[]} correspondant aux départements sélectionnés
+     * @param criteres        {@code String...} correspondant aux critères de sélection
+     */
     public PanelResultat(Color backgroundColor, DiagType typeDiagramme, String[] regions, String[] departements,
             String... criteres) {
         String[] granulites = new String[regions.length + departements.length];
@@ -50,8 +70,7 @@ public class PanelResultat extends JScrollPane {
         JPanel diags = new JPanel(new GridLayout(2, 0, 0, 0));
         diags.setBackground(backgroundColor);
 
-        JTextArea texte = new JTextArea("Liens des musées correspondants à la selection :\n");
-
+        JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n");
         texte.setFocusable(false);
         texte.setBackground(backgroundColor);
         texte.setForeground(Color.black);
@@ -60,7 +79,6 @@ public class PanelResultat extends JScrollPane {
                 (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
 
         diags.add(image);
-
         diags.add(texte);
 
         diags.setSize(1000, 720);
@@ -69,5 +87,4 @@ public class PanelResultat extends JScrollPane {
         setAlignmentY(LEFT_ALIGNMENT);
         setVisible(true);
     }
-
 }
