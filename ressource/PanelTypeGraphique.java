@@ -5,11 +5,16 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.*;
-
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 
+/**
+ * Classe {@code PanelTypeGraphique}.
+ * Cette classe permet de créer un panneau de sélection de type de graphique
+ * personnalisé qui hérite de {@code JPanel}. Le panneau propose différents types
+ * de graphiques (camembert, faisceau horizontal, faisceau vertical) que l'utilisateur
+ * peut sélectionner via des boutons.
+ */
 public class PanelTypeGraphique extends JPanel {
     private JButton camembert;
     private JButton fHorizontal;
@@ -17,7 +22,9 @@ public class PanelTypeGraphique extends JPanel {
     public static DiagType typeDiagramme;
 
     /**
-     * Création d'objet représentant le panel de choix de type graphique graphique
+     * Constructeur du panneau de choix de type de graphique.
+     * Initialise un nouveau panneau avec des boutons pour sélectionner le type de
+     * graphique souhaité. Le type de graphique par défaut est le diagramme en colonnes.
      */
     public PanelTypeGraphique() {
         typeDiagramme = DiagType.DIAGCOLONNES;
@@ -31,7 +38,12 @@ public class PanelTypeGraphique extends JPanel {
         fVertical = new JButton("Faisceau Vertical");
 
         camembert.addActionListener(new ActionListener() {
-
+            /**
+             * Action à effectuer lorsque le bouton "Camembert" est cliqué.
+             * Change le type de diagramme à {@code DiagType.DIAGCAMEMBERTS}.
+             *
+             * @param e {@code ActionEvent} correspondant à l'événement déclenché
+             */
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCAMEMBERTS;
@@ -39,7 +51,12 @@ public class PanelTypeGraphique extends JPanel {
         });
 
         fHorizontal.addActionListener(new ActionListener() {
-
+            /**
+             * Action à effectuer lorsque le bouton "Faisceau Horizontal" est cliqué.
+             * Change le type de diagramme à {@code DiagType.DIAGBARRES}.
+             *
+             * @param e {@code ActionEvent} correspondant à l'événement déclenché
+             */
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGBARRES;
@@ -47,7 +64,12 @@ public class PanelTypeGraphique extends JPanel {
         });
 
         fVertical.addActionListener(new ActionListener() {
-
+            /**
+             * Action à effectuer lorsque le bouton "Faisceau Vertical" est cliqué.
+             * Change le type de diagramme à {@code DiagType.DIAGCOLONNES}.
+             *
+             * @param e {@code ActionEvent} correspondant à l'événement déclenché
+             */
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCOLONNES;
