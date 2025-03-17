@@ -14,7 +14,7 @@ public class InterfaceUtilisateur extends JPanel {
     private PanelTypeGraphique panelTypeGraphique;
     private PanelDescription panelDescription;
     private JPanel panelG;
-    private JPanel panelD;
+    private PanelResultat panelD;
     private Color resultBackground;
     private Color background;
     private Traitements donnees;
@@ -28,8 +28,8 @@ public class InterfaceUtilisateur extends JPanel {
      * - Configuration et affichage du frame
      */
     public InterfaceUtilisateur() {
-        Color resultBackground = new Color(107, 114, 142);
-        Color background = new Color(80, 87, 122);
+        resultBackground = new Color(107, 114, 142);
+        background = new Color(80, 87, 122);
         // Color components = new Color(71, 78, 104);
 
         donnees = new Traitements();
@@ -43,8 +43,8 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Créer les panneaux
 
-        JPanel panelG = new JPanel();
-        PanelResultat panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
+        panelG = new JPanel();
+        panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
                 new String[] { "Cantal", "Cher", "Jura" });
         JPanel panelRapport = new JPanel();
 
