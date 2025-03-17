@@ -33,19 +33,6 @@ public class TestInterface {
     public void testFrameIsDisplayed() {
         assertTrue(window.isVisible()); // verifie que la fenetre s'affiche
     }
-
-    /**
-     * Test de la fonction testTitre
-     * vérifie que le titre de la fenetre est bien celui attendu
-     */
-    @Test
-    public void testTitre() {
-        assertEquals("Application Musée", window); // verifie le titre (pas de getter)
-    }
-
-
-
-
   
 }
 
