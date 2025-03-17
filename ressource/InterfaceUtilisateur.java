@@ -12,6 +12,11 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
 public class InterfaceUtilisateur extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
+    private JPanel panelG;
+    private JPanel panelD;
+    private Color resultBackground;
+    private Color background;
+    private Traitements donnees;
 
     /**
      * Création de l'interface de l'application
@@ -26,10 +31,14 @@ public class InterfaceUtilisateur extends JPanel {
         Color background = new Color(80, 87, 122);
         // Color components = new Color(71, 78, 104);
 
-        Traitements donnees = new Traitements();
+        donnees = new Traitements();
 
-        JFrame frame = new JFrame("Application Musée");
-        frame.setLayout(null);
+        lancerPanels();
+        lancerFrame();
+        
+    }
+
+    public void lancerPanels(){
 
         // Créer les panneaux
 
@@ -76,6 +85,14 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelRapport = new Rapport(panelD);
         panelG.add(panelRapport);
+
+    }
+
+
+    public void lancerFrame(){
+
+        JFrame frame = new JFrame("Application Musée");
+        frame.setLayout(null);
 
         // Ajouter les panneaux au frame
 
