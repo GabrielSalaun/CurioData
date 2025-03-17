@@ -12,17 +12,16 @@ import java.util.Scanner;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
-import fr.univrennes.istic.l2gen.visustats.DiagType;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import ressource.PanelResultat;
+import ressource.PanelTypeGraphique;
 
 public class DiagrammeGenerator {
     private static Map<String, Map<String, Integer>> museesParThematiques;
     private static String[] granulites;
     private static String[] criteres;
 
-    public static void creationDiagrammeDomainesThematiques(String[] granulites, String[] criteres,
-            DiagType typeDiagramme) {
+    public static void creationDiagrammeDomainesThematiques(String[] granulites, String[] criteres) {
 
         DiagrammeGenerator.criteres = criteres;
         DiagrammeGenerator.museesParThematiques = new HashMap<>();
@@ -58,7 +57,7 @@ public class DiagrammeGenerator {
                 }
             }
 
-            switch (typeDiagramme) { // création du diagramme en fonction du type
+            switch (PanelTypeGraphique.typeDiagramme) { // création du diagramme en fonction du type
                 case DIAGCAMEMBERTS -> {
                     DiagCamemberts diag = new DiagCamemberts(title);
                     diag.legender(granulites);

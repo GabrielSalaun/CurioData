@@ -36,8 +36,8 @@ public class InterfaceUtilisateur extends JPanel {
         // Créer les panneaux
 
         JPanel panelG = new JPanel();
-        PanelResultat panelD = new PanelResultat(resultBackground, DiagType.DIAGCOLONNES,
-                new String[] { "Bretagne", "Ile-de-France" }, new String[] { "Cantal", "Cher", "Jura" });
+        PanelResultat panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
+                new String[] { "Cantal", "Cher", "Jura" });
         JPanel panelRapport = new JPanel();
 
         // Faire en sorte que les elements du panel gauche se supperposent
@@ -70,6 +70,9 @@ public class InterfaceUtilisateur extends JPanel {
         panelTypeGraphique = new PanelTypeGraphique();
 
         panelG.add(panelTypeGraphique);
+
+        // Affiche le panelResultat
+        panelD.afficherPanelResultat();
 
         // panelG.add(Box.createVerticalStrut(10));
 
