@@ -50,7 +50,7 @@ public class Traitements {
     public void traitement() {
         String contenuJSON = lireFichier(); // lire le contenu du fichier JSON
         JSONArray tableauJSON = new JSONArray(contenuJSON); // convertir le contenu en tableau JSON
-        sauvegardeCsv(tableauJSON); // enregistrer les données dans un fichier CSV  
+        sauvegardeCsv(tableauJSON, CHEMINFICHIERCSV); // enregistrer les données dans un fichier CSV  
     }
 
     // lire le contenu du fichier JSON
@@ -87,9 +87,9 @@ public class Traitements {
     }
 
     // enregistrer les données dans un fichier CSV
-    public static void sauvegardeCsv(JSONArray tableauJson) {
+    public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
         // ouvrir le fichier en écriture et le fermer automatiquement
-        try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(CHEMINFICHIERCSV)))) {
+        try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
             // écriture de l'en-tête du fichier CSV
             fichierCSV.write("domaine_thematique;departement;region;annee_creation;url\n");
 
