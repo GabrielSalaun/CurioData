@@ -1,6 +1,5 @@
 package test.fr.univrennes.istic.l2gen.musee;
-
-import ressource.Rapport;
+import ressource.*;
 import static org.junit.Assert.*;
 import java.awt.Color;
 import java.awt.Component;
@@ -18,10 +17,14 @@ import org.junit.Test;
  */
 public class TestRapport {
     private Rapport rapport;
+    private PanelResultat panelD;
 
     @Before
     public void setUp() {
-        rapport = new Rapport();
+        Color resultBackground = new Color(107, 114, 142);
+        panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
+                new String[] { "Cantal", "Cher", "Jura" });
+        rapport = new Rapport(panelD);
     }
 
     /**
