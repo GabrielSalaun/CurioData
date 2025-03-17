@@ -5,9 +5,7 @@ import static org.junit.Assert.*;
 import org.json.JSONArray;
 import org.junit.Test;
 import org.junit.Before;
-import org.junit.After;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -31,7 +29,7 @@ public class TestTraitements {
      */
     @Test
     public void testLireFichier1() {
-        String contenu = Traitements.lireFichier();
+        String contenu = Traitements.lireFichier(TEMP_JSON_FILE);
         assertNotNull(contenu);
     }
     
@@ -42,8 +40,8 @@ public class TestTraitements {
      */
     @Test
     public void testLireFichier2() {
-        String contenu = Traitements.lireFichier();
-        assertEquals(contenu.length() , 1);
+        String contenu = Traitements.lireFichier(TEMP_JSON_FILE);
+        assertTrue(contenu.length() > 0);
     }
 
     /**
@@ -52,7 +50,7 @@ public class TestTraitements {
      */
     @Test
     public void testLireFichier3() {
-        String contenu = Traitements.lireFichier();
+        String contenu = Traitements.lireFichier(TEMP_JSON_FILE);
         assertTrue( contenu.startsWith("["));
     }
 
@@ -60,7 +58,6 @@ public class TestTraitements {
      * Test de la fonction sauvegardeCsv
      * verifie que le fichier est bien créé
      * verifie que le contenu du fichier est bien celui attendu
-     * ne fonctione pas car la fonction traitement() ne fonctine pas ( meme dans le main de la classe Traitements)
      */
     @Test
     public void testSauvegardeCsv() {
@@ -73,10 +70,49 @@ public class TestTraitements {
         File csvFile = new File(TEMP_CSV_FILE);
         assertTrue(csvFile.exists());
 
-        String csvContent = new String(Files.readAllBytes(Paths.get(TEMP_CSV_FILE)));
-        assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url"));
-        assertTrue( csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com"));
+        
     }
+
+    /**
+     * Test de la fonction sauvegardeCsv
+     * verifie que le contenu du fichier est bien celui attendu
+     */
+
+    @Test
+    public void testSauvegardeCsv2() {
+        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+
+        // Appel de la méthode
+        Traitements.sauvegardeCsv(jsonArray, TEMP_CSV_FILE);
+
+        try {
+            String csvContent = new String(Files.readAllBytes(Paths.get(TEMP_CSV_FILE)));
+            assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            fail("IOException was thrown while reading the CSV file.");
+        }
+    }
+
+    /*
+     * Test de la fonction sauvegardeCsv
+     * verifie que le contenu du fichier est bien celui attendu
+     */
+    @Test
+    public void testSauvegardeCsv3() {
+        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+    
+        // Appel de la méthode
+        Traitements.sauvegardeCsv(jsonArray, TEMP_CSV_FILE);
+    
+        try {
+            String csvContent = new String(Files.readAllBytes(Paths.get(TEMP_CSV_FILE)));
+            assertTrue(csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            fail("IOException was thrown while reading the CSV file.");
+        }
+    }        
 
     /**
      * Test de la fonction getCheminAbsolue
@@ -100,7 +136,7 @@ public class TestTraitements {
 
 
     // /**
-    //  *supprime les fichiers de test
+    //  *supprime les fichiers de test si besoin
     //  */
     // @After
     // public void tearDown() {

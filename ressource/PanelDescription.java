@@ -2,6 +2,8 @@ package ressource;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.*;
 
@@ -11,6 +13,7 @@ public class PanelDescription extends JPanel{
     private List<String> departements;
     private List<String> typeGraphique;
 
+    private JLabel titre;
     private JLabel descriptionDT;
     private JLabel descriptionDepart;
     private JLabel descriptionReg;
@@ -24,7 +27,16 @@ public class PanelDescription extends JPanel{
 
         reset();
 
-        setLayout(new GridLayout(4,1,0,0));
+        setLayout(new GridLayout(5,1,0,0));
+        setPreferredSize(new Dimension(360, 150));
+
+        JPanel titrePanel = new JPanel();
+        titrePanel.setBackground(new Color(71, 78, 104));
+
+        titre = new JLabel("Description : ", JLabel.CENTER);
+        titre.setForeground(Color.WHITE);
+
+        titrePanel.add(titre);
 
         descriptionDT = new JLabel();
         actualiseDT();
@@ -38,6 +50,7 @@ public class PanelDescription extends JPanel{
         descriptionTypeGraphique = new JLabel();
         actualiseTypeGraphique();
 
+        add(titrePanel);
         add(descriptionDT);
         add(descriptionDepart);
         add(descriptionReg);
@@ -56,7 +69,7 @@ public class PanelDescription extends JPanel{
         regions.add("Régions : ");
 
         typeGraphique.clear();
-        typeGraphique.add("Type graphique");
+        typeGraphique.add("Type graphique : ");
     }
 
     public void actualiseDT(){
@@ -80,7 +93,7 @@ public class PanelDescription extends JPanel{
         for(int i = 0; i < regions.size(); i++){
             line.append(regions.get(i));
         }
-        descriptionDepart.setText(line.toString());
+        descriptionReg.setText(line.toString());
     }
 
     public void actualiseTypeGraphique(){
