@@ -36,10 +36,10 @@ public class InterfaceUtilisateur extends JPanel {
 
         lancerPanels();
         lancerFrame();
-        
+
     }
 
-    public void lancerPanels(){
+    public void lancerPanels() {
 
         // Créer les panneaux
 
@@ -87,10 +87,14 @@ public class InterfaceUtilisateur extends JPanel {
         panelRapport = new Rapport(panelD);
         panelG.add(panelRapport);
 
+        panelDescription = new PanelDescription();
+        panelG.add(panelDescription);
+        
+        panelD.afficherPanelResultat();
+
     }
 
-
-    public void lancerFrame(){
+    public void lancerFrame() {
 
         JFrame frame = new JFrame("Application Musée");
         frame.setLayout(null);
