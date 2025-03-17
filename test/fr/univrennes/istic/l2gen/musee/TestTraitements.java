@@ -20,13 +20,16 @@ public class TestTraitements {
     @Before
     public void setUp() throws IOException {
         
-       
+        // Créer un fichier JSON de test
+        String jsonData = "[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]";
+        Files.write(Paths.get(TEMP_JSON_FILE), jsonData.getBytes());
+        
     }
     /**
      * Test de la fonction lireFichier
      * verifie que le fichier n'est pas vide
      * verifie que le fichier commence bien par un crochet ouvrant
-     * ne fonctione pas car The method lireFichier() from the type Traitements is not visible
+     * ne fonctione pas car la fonction lireFichier() de Traitements n'est pas visible
      */
     @Test
     public void testLireFichier() {
@@ -66,7 +69,6 @@ public class TestTraitements {
     /**
      * Test de la fonction getCheminAbsolue
      * verifie que le chemin absolu est bien celui attendu
-     * ne fonctione pas car 
      */
     @Test
     public void testGetCheminAbsolue() {
