@@ -21,11 +21,15 @@ public class DiagrammeGenerator {
     private static String[] granulites;
     private static String[] criteres;
 
-    public static void creationDiagrammeDomainesThematiques(String[] granulites, String[] criteres) {
-
-        DiagrammeGenerator.criteres = criteres;
-        DiagrammeGenerator.museesParThematiques = new HashMap<>();
+    public static void genererDiagrammes(String[] granulites, String[] criteres) {
         DiagrammeGenerator.granulites = granulites;
+        DiagrammeGenerator.criteres = criteres;
+
+        creationDiagrammeDomainesThematiques();
+    }
+
+    private static void creationDiagrammeDomainesThematiques() {
+        DiagrammeGenerator.museesParThematiques = new HashMap<>();
 
         try (Scanner reader = new Scanner(new File("data/musees.csv"))) {
             reader.nextLine();

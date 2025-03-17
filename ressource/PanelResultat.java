@@ -50,7 +50,7 @@ public class PanelResultat extends JScrollPane {
     }
 
     public void afficherPanelResultat() {
-        DiagrammeGenerator.creationDiagrammeDomainesThematiques(granulites, criteres);
+        DiagrammeGenerator.genererDiagrammes(granulites, criteres);
 
         setDoubleBuffered(true);
         setFocusable(true);

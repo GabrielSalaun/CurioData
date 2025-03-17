@@ -4,8 +4,6 @@ import java.awt.*;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import fr.univrennes.istic.l2gen.visustats.DiagType;
-import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 /**
