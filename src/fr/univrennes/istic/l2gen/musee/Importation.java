@@ -18,7 +18,7 @@ public class Importation {
 
     //URL du fichier JSON à télécharger.
     
-    private static final String URL_JSON = "https://www.data.gouv.fr/fr/datasets/r/a5c5d76e-979a-4073-ba0d-0844bb3c1398";
+    private static final String URL_JSON = "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json";
 
     
     //Nom du fichier JSON enregistré localement.
