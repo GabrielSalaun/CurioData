@@ -8,10 +8,10 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
-public class Rapport extends JPanel {
+public class PanelRapport extends JPanel {
     private JButton refresh;
 
-    public Rapport(PanelResultat panelD) {
+    public PanelRapport(PanelResultat panelD) {
         setLayout(new GridLayout(2, 2));
         setPreferredSize(new Dimension(360, 100));
         setBackground(new Color(71, 78, 104));

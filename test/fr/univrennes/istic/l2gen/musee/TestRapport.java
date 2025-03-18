@@ -16,7 +16,7 @@ import org.junit.Test;
  *  
  */
 public class TestRapport {
-    private Rapport rapport;
+    private PanelRapport rapport;
     private PanelResultat panelD;
 
     @Before
@@ -24,7 +24,7 @@ public class TestRapport {
         Color resultBackground = new Color(107, 114, 142);
         panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
                 new String[] { "Cantal", "Cher", "Jura" });
-        rapport = new Rapport(panelD);
+        rapport = new PanelRapport(panelD);
     }
 
     /**
