@@ -30,14 +30,14 @@ public class PanelDescription extends JPanel{
         reset();
 
         setLayout(new GridLayout(5,1,0,0));
-        setPreferredSize(new Dimension(360, 150));
+        setPreferredSize(new Dimension(360, 250));
 
         JPanel titrePanel = new JPanel();
         titrePanel.setBackground(new Color(71, 78, 104));
 
-        titre = new JLabel("Description : ", JLabel.CENTER);
+        
+        titre = new JLabel( "Description : ", JLabel.CENTER);
         titre.setForeground(Color.WHITE);
-
         titrePanel.add(titre);
 
         descriptionDT = new JLabel();
