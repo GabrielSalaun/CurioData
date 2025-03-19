@@ -63,10 +63,10 @@ public class PanelDescription extends JPanel{
 
     public void reset(){
         domaineThematiques.clear();
-        domaineThematiques.add("Domaines thématiques : ");
+        domaineThematiques.add("Domaine thématique : ");
 
         departements.clear();
-        departements.add("Départements : ");
+        departements.add("Département : ");
 
         regions.clear();
         regions.add("Région : ");
