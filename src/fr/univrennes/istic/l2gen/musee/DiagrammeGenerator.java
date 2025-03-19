@@ -1,5 +1,6 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
+import java.util.List;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
@@ -18,17 +19,12 @@ import ressource.PanelTypeGraphique;
 
 public class DiagrammeGenerator {
     private static Map<String, Map<String, Integer>> museesParThematiques;
-    private static String[] granulites;
-    private static String[] criteres;
 
-    public static void genererDiagrammes(String[] granulites, String[] criteres) {
-        DiagrammeGenerator.granulites = granulites;
-        DiagrammeGenerator.criteres = criteres;
-
-        creationDiagrammeDomainesThematiques();
+    public static void genererDiagrammes(List<String> granulites, List<String> criteres) {
+        creationDiagrammeDomainesThematiques(granulites);
     }
 
-    private static void creationDiagrammeDomainesThematiques() {
+    private static void creationDiagrammeDomainesThematiques(List<String> granulites) {
         DiagrammeGenerator.museesParThematiques = new HashMap<>();
 
         try (Scanner reader = new Scanner(new File("data/musees.csv"))) {
@@ -61,28 +57,33 @@ public class DiagrammeGenerator {
                 }
             }
 
+            String[] granulitesArray = new String[granulites.size()];
+            for (int i = 0; i < granulites.size(); i++) {
+                granulitesArray[i] = granulites.get(i);
+            }
+
             switch (PanelTypeGraphique.typeDiagramme) { // création du diagramme en fonction du type
                 case DIAGCAMEMBERTS -> {
                     DiagCamemberts diag = new DiagCamemberts(title);
-                    diag.legender(granulites);
-                    addDonnees(diag);
-                    diag.colorier(genererCouleurs(granulites.length));
+                    diag.legender(granulitesArray);
+                    addDonnees(diag, granulites);
+                    diag.colorier(genererCouleurs(granulites.size()));
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
                     PanelResultat.diags.add(diag);
                 }
                 case DIAGBARRES -> {
                     DiagBarres diag = new DiagBarres(title);
-                    diag.legender(granulites);
-                    addDonnees(diag);
-                    diag.colorier(genererCouleurs(granulites.length));
+                    diag.legender(granulitesArray);
+                    addDonnees(diag, granulites);
+                    diag.colorier(genererCouleurs(granulites.size()));
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
                     PanelResultat.diags.add(diag);
                 }
                 case DIAGCOLONNES -> {
                     DiagColonnes diag = new DiagColonnes(title);
-                    diag.legender(granulites);
-                    addDonnees(diag);
-                    diag.colorier(genererCouleurs(granulites.length));
+                    diag.legender(granulitesArray);
+                    addDonnees(diag, granulites);
+                    diag.colorier(genererCouleurs(granulites.size()));
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
                     PanelResultat.diags.add(diag);
                 }
@@ -120,9 +121,9 @@ public class DiagrammeGenerator {
      * 
      * @param diag diagramme en {@code IDataVisualiseur}
      */
-    private static void addDonnees(IDataVisualiseur diag) {
+    private static void addDonnees(IDataVisualiseur diag, List<String> granulites) {
         for (Entry<String, Map<String, Integer>> theme : museesParThematiques.entrySet()) {
-            double[] donnees = new double[granulites.length];
+            double[] donnees = new double[granulites.size()];
             int i = 0;
             for (Integer val : theme.getValue().values()) {
                 donnees[i] = val.intValue();

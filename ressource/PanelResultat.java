@@ -23,8 +23,6 @@ import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 
 public class PanelResultat extends JScrollPane {
     public static List<IDataVisualiseur> diags;
-    private String[] granulites;
-    private String[] criteres;
     private Color backgroundColor;
     private JPanel panelDiags;
 
@@ -37,20 +35,9 @@ public class PanelResultat extends JScrollPane {
         }
     }
 
-    public PanelResultat(Color backgroundColor, String[] regions, String[] departements,
-            String... criteres) {
-        granulites = new String[regions.length + departements.length];
-        this.criteres = criteres;
+    public PanelResultat(Color backgroundColor) {
         this.backgroundColor = backgroundColor;
         PanelResultat.diags = new ArrayList<>();
-
-        for (int i = 0; i < regions.length + departements.length; i++) {
-            if (i < regions.length) {
-                granulites[i] = regions[i];
-            } else {
-                granulites[i] = departements[i - regions.length];
-            }
-        }
 
         setDoubleBuffered(true);
         setFocusable(true);
@@ -65,9 +52,8 @@ public class PanelResultat extends JScrollPane {
 
     }
 
-    public void afficherPanelResultat() {
+    public void afficherPanelResultat(List<String> granulites, List<String> criteres) {
         diags.clear();
-        DiagrammeGenerator.genererDiagrammes(granulites, criteres);
         DiagrammeGenerator.genererDiagrammes(granulites, criteres);
 
         panelDiags.setLayout(new GridLayout(diags.size() + 1, 0, 0, 0));

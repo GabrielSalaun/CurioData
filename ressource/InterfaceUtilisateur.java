@@ -45,8 +45,7 @@ public class InterfaceUtilisateur extends JPanel {
         // Créer les panneaux
 
         panelG = new JPanel();
-        panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
-                new String[] { "Cantal", "Cher", "Jura" });
+        panelD = new PanelResultat(resultBackground);
         JPanel panelRapport = new JPanel();
 
         // Faire en sorte que les elements du panel gauche se supperposent
@@ -72,7 +71,8 @@ public class InterfaceUtilisateur extends JPanel {
         panelRecherche.setDepartements(donnees.getDepartements());
         panelRecherche.setRegions(donnees.getRegions());
         panelRecherche.actualiseJcombobox();
-        panelRecherche.setActionListener(); // Mettre en palce les actions listeners apres initialisation complète du panel recherche
+        panelRecherche.setActionListener(); // Mettre en palce les actions listeners apres initialisation complète du
+                                            // panel recherche
 
         panelG.add(panelRecherche);
 
@@ -82,7 +82,6 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelG.add(panelTypeGraphique);
 
-
         // Composants panel rapport
 
         panelRapport = new PanelRapport(panelD);
@@ -91,7 +90,8 @@ public class InterfaceUtilisateur extends JPanel {
         panelDescription = new PanelDescription();
         panelG.add(panelDescription);
 
-        // Ajouter l'objet description dans les autres objets pour récuperer les choix utilisateurs
+        // Ajouter l'objet description dans les autres objets pour récuperer les choix
+        // utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
         panelRecherche.getPanelDesc(panelDescription);
 
@@ -114,7 +114,6 @@ public class InterfaceUtilisateur extends JPanel {
         frame.setResizable(false); // Empeche le redimensionnement de la fenetre.
         frame.setVisible(true);
     }
-
 
     /**
      * Lancement de l'application

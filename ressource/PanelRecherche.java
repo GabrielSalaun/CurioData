@@ -11,7 +11,8 @@ import javax.swing.*;
 
 /**
  * Classe {@code PanelRecherche}.
- * Cette classe permet de créer un panneau de recherche personnalisé qui hérite de
+ * Cette classe permet de créer un panneau de recherche personnalisé qui hérite
+ * de
  * {@code JPanel}.
  */
 public class PanelRecherche extends JPanel {
@@ -49,30 +50,29 @@ public class PanelRecherche extends JPanel {
      * Ajoute également les composants graphiques au panneau.
      */
     public void initialisationPanel() {
-        //Initialisation des Bouttons
+        // Initialisation des Bouttons
         basculerGraphiqueButton = new JButton("Basculer");
         inspecterButton = new JButton("Inspecter");
         retraiterButton = new JButton("Retraitement");
 
-        //Paramètres d'affichage du Panel
+        // Paramètres d'affichage du Panel
         setLayout(new GridLayout(5, 3, 0, 0));
         setPreferredSize(new Dimension(360, 150));
         setBackground(new Color(71, 78, 104));
 
-        //Initialisation Panel rechercheMusee
+        // Initialisation Panel rechercheMusee
         JLabel rechercheMusee = new JLabel("Domaine Thématique", JLabel.CENTER);
         rechercheMusee.setForeground(Color.WHITE);
         add(rechercheMusee);
         add(domaineThematique);
 
-        //Initialisation Panel departement
+        // Initialisation Panel departement
         JLabel departement = new JLabel("Départements", JLabel.CENTER);
         departement.setForeground(Color.WHITE);
         add(departement);
         add(departements);
 
-
-        //Initialisation Panel region
+        // Initialisation Panel region
         JLabel region = new JLabel("Région", JLabel.CENTER);
         region.setForeground(Color.WHITE);
         add(region);
@@ -84,7 +84,8 @@ public class PanelRecherche extends JPanel {
 
     /**
      * Actualisation des éléments de la JComboBox de domaine thématique.
-     * Ajoute les éléments de la liste des thématiques à la JComboBox correspondante.
+     * Ajoute les éléments de la liste des thématiques à la JComboBox
+     * correspondante.
      */
     public void initialiseJcomboxThematiques() {
         for (int i = 0; i < listTheme.size(); i++) {
@@ -94,7 +95,8 @@ public class PanelRecherche extends JPanel {
 
     /**
      * Actualisation des éléments de la JComboBox des départements.
-     * Ajoute les éléments de la liste des départements à la JComboBox correspondante.
+     * Ajoute les éléments de la liste des départements à la JComboBox
+     * correspondante.
      */
     public void initialiseJcomboxDepartements() {
         for (int i = 0; i < listDepartements.size(); i++) {
@@ -124,17 +126,19 @@ public class PanelRecherche extends JPanel {
     }
 
     /**
-     * Mise en place des actions listener pour recuperer les selections de l'utilisateur
+     * Mise en place des actions listener pour recuperer les selections de
+     * l'utilisateur
      */
-    public void setActionListener(){
+    public void setActionListener() {
         domaineThematique.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
                 String s = (String) domaineThematique.getSelectedItem();
                 panelDescription.ajoutDomaineThematique(s);
+                PanelRapport.ajouteCritere(s);
             }
-            
+
         });
 
         departements.addActionListener(new ActionListener() {
@@ -143,8 +147,9 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 String s = (String) departements.getSelectedItem();
                 panelDescription.ajoutDepartement(s);
+                PanelRapport.ajouteGranulite(s);
             }
-            
+
         });
 
         regions.addActionListener(new ActionListener() {
@@ -153,8 +158,9 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 String s = (String) regions.getSelectedItem();
                 panelDescription.ajoutRegion(s);
+                PanelRapport.ajouteGranulite(s);
             }
-            
+
         });
 
         basculerGraphiqueButton.addActionListener(new ActionListener() {
@@ -163,7 +169,7 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("bouton basculer graphique");
             }
-            
+
         });
 
         inspecterButton.addActionListener(new ActionListener() {
@@ -172,7 +178,7 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("bouton inspecter");
             }
-            
+
         });
 
         retraiterButton.addActionListener(new ActionListener() {
@@ -181,7 +187,7 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("bouton basculer graphique");
             }
-            
+
         });
     }
 
@@ -189,7 +195,8 @@ public class PanelRecherche extends JPanel {
      * Définit la liste des thématiques.
      * Met à jour la liste des thématiques avec une nouvelle liste fournie.
      * 
-     * @param theme {@code List<String>} correspondant à la nouvelle liste des thématiques
+     * @param theme {@code List<String>} correspondant à la nouvelle liste des
+     *              thématiques
      */
     public void setThemes(List<String> theme) {
         listTheme = theme;
@@ -199,7 +206,8 @@ public class PanelRecherche extends JPanel {
      * Définit la liste des départements.
      * Met à jour la liste des départements avec une nouvelle liste fournie.
      *
-     * @param departement {@code List<String>} correspondant à la nouvelle liste des départements
+     * @param departement {@code List<String>} correspondant à la nouvelle liste des
+     *                    départements
      */
     public void setDepartements(List<String> departement) {
         listDepartements = departement;
@@ -209,13 +217,14 @@ public class PanelRecherche extends JPanel {
      * Définit la liste des régions.
      * Met à jour la liste des régions avec une nouvelle liste fournie.
      *
-     * @param region {@code List<String>} correspondant à la nouvelle liste des régions
+     * @param region {@code List<String>} correspondant à la nouvelle liste des
+     *               régions
      */
     public void setRegions(List<String> region) {
         listRegions = region;
     }
 
-    public void getPanelDesc(PanelDescription p){
+    public void getPanelDesc(PanelDescription p) {
         panelDescription = p;
     }
 }
