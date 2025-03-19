@@ -68,7 +68,7 @@ public class DiagrammeGenerator {
                     addDonnees(diag);
                     diag.colorier(genererCouleurs(granulites.length));
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
-                    PanelResultat.diag = diag;
+                    PanelResultat.diags.add(diag);
                 }
                 case DIAGBARRES -> {
                     DiagBarres diag = new DiagBarres(title);
@@ -76,7 +76,7 @@ public class DiagrammeGenerator {
                     addDonnees(diag);
                     diag.colorier(genererCouleurs(granulites.length));
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
-                    PanelResultat.diag = diag;
+                    PanelResultat.diags.add(diag);
                 }
                 case DIAGCOLONNES -> {
                     DiagColonnes diag = new DiagColonnes(title);
@@ -84,7 +84,7 @@ public class DiagrammeGenerator {
                     addDonnees(diag);
                     diag.colorier(genererCouleurs(granulites.length));
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
-                    PanelResultat.diag = diag;
+                    PanelResultat.diags.add(diag);
                 }
             }
         } catch (FileNotFoundException e) {
