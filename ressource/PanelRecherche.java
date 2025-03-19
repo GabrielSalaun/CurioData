@@ -3,6 +3,8 @@ package ressource;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
@@ -22,6 +24,7 @@ public class PanelRecherche extends JPanel {
     private JButton basculerGraphiqueButton;
     private JButton inspecterButton;
     private JButton retraiterButton;
+    private PanelDescription panelDescription;
 
     /**
      * Constructeur du panneau de recherche.
@@ -67,6 +70,7 @@ public class PanelRecherche extends JPanel {
         departement.setForeground(Color.WHITE);
         add(departement);
         add(departements);
+
 
         //Initialisation Panel region
         JLabel region = new JLabel("Région", JLabel.CENTER);
@@ -120,6 +124,68 @@ public class PanelRecherche extends JPanel {
     }
 
     /**
+     * Mise en place des actions listener pour recuperer les selections de l'utilisateur
+     */
+    public void setActionListener(){
+        domaineThematique.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String s = (String) domaineThematique.getSelectedItem();
+                panelDescription.ajoutDomaineThematique(s);
+            }
+            
+        });
+
+        departements.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String s = (String) departements.getSelectedItem();
+                panelDescription.ajoutDepartement(s);
+            }
+            
+        });
+
+        regions.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String s = (String) regions.getSelectedItem();
+                panelDescription.ajoutRegion(s);
+            }
+            
+        });
+
+        basculerGraphiqueButton.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("bouton basculer graphique");
+            }
+            
+        });
+
+        inspecterButton.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("bouton inspecter");
+            }
+            
+        });
+
+        retraiterButton.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("bouton basculer graphique");
+            }
+            
+        });
+    }
+
+    /**
      * Définit la liste des thématiques.
      * Met à jour la liste des thématiques avec une nouvelle liste fournie.
      * 
@@ -147,5 +213,9 @@ public class PanelRecherche extends JPanel {
      */
     public void setRegions(List<String> region) {
         listRegions = region;
+    }
+
+    public void getPanelDesc(PanelDescription p){
+        panelDescription = p;
     }
 }

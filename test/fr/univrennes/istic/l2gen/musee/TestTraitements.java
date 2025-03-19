@@ -12,8 +12,8 @@ import java.nio.file.Paths;
 
 public class TestTraitements {
 
-    private static final String TEMP_JSON_FILE = "test_musees.json";
-    private static final String TEMP_CSV_FILE = "test_musees.csv";
+    private static final String TEMP_JSON_FILE = "test/fr/univrennes/istic/l2gen/musee/test_musees.json";
+    private static final String TEMP_CSV_FILE = "test/fr/univrennes/istic/l2gen/musee/test_musees.csv";
 
     @Before
     public void setUp() throws IOException {
