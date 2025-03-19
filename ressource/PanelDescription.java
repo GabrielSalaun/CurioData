@@ -69,15 +69,15 @@ public class PanelDescription extends JPanel{
         departements.add("Départements : ");
 
         regions.clear();
-        regions.add("Régions : ");
+        regions.add("Région : ");
 
         typeGraphique.clear();
-        typeGraphique.add("Type graphique : ");
+        typeGraphique.add("Type de graphique : ");
     }
 
     public void changeTypeGraphique(String s){
         typeGraphique.clear();
-        typeGraphique.add("Type graphique : ");
+        typeGraphique.add("Type de graphique : ");
         typeGraphique.add(s);
         actualiseTypeGraphique();
     }
