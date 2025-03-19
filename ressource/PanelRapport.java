@@ -24,7 +24,7 @@ public class PanelRapport extends JPanel {
         setLayout(new GridLayout(2, 2));
         setPreferredSize(new Dimension(360, 100));
         setBackground(new Color(71, 78, 104));
-
+        // setBackground(Color.WHITE);
         // Creation d'un button "Rafraichir" pour actualiser l'affichage de
         // PanelResultat.
         refresh = new JButton("Rafraichir");

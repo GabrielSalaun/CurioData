@@ -32,14 +32,12 @@ public class PanelDescription extends JPanel{
         setLayout(new GridLayout(5,1,0,0));
         setPreferredSize(new Dimension(360, 250));
 
-        JPanel titrePanel = new JPanel();
-        titrePanel.setBackground(new Color(71, 78, 104));
-
-        
-        titre = new JLabel( "Description : ", JLabel.CENTER);
+        setBackground(new Color(71, 78, 104));
+        JLabel titre = new JLabel( "Description : ", JLabel.CENTER);
         titre.setForeground(Color.WHITE);
-        titrePanel.add(titre);
+        add(titre);
 
+       
         descriptionDT = new JLabel();
         actualiseDT();
 
@@ -52,7 +50,7 @@ public class PanelDescription extends JPanel{
         descriptionTypeGraphique = new JLabel();
         actualiseTypeGraphique();
 
-        add(titrePanel);
+        add(titre);
         add(descriptionDT);
         add(descriptionDepart);
         add(descriptionReg);
@@ -72,12 +70,12 @@ public class PanelDescription extends JPanel{
         regions.add("Région : ");
 
         typeGraphique.clear();
-        typeGraphique.add("Type de graphique : ");
+        typeGraphique.add("Type graphique : ");
     }
 
     public void changeTypeGraphique(String s){
         typeGraphique.clear();
-        typeGraphique.add("Type de graphique : ");
+        typeGraphique.add("Type graphique : ");
         typeGraphique.add(s);
         actualiseTypeGraphique();
     }
