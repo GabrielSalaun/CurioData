@@ -36,16 +36,17 @@ public class Importation {
      */
     public static void telechargerJSON(String url, String fichier) {
         try {
-            HttpClient client = HttpClient.newHttpClient();
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).build();
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-            Files.write(Paths.get(fichier), response.body().getBytes());
+            HttpClient client = HttpClient.newHttpClient(); // Crée un client HTTP.
+            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).build(); // Crée une requête HTTP.
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString()); // Envoie la requête et récupère la réponse.
+
+            Files.write(Paths.get(fichier), response.body().getBytes()); // Écrit le contenu de la réponse dans un fichier local.
             System.out.println("Fichier JSON téléchargé !");
-        } catch (IOException e) {
+        } catch (IOException e) {           // Gère les exceptions d'entrée/sortie.
             System.out.println("Erreur lors du téléchargement du JSON.");
             e.printStackTrace();
-        } catch (InterruptedException e) {
+        } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             Thread.currentThread().interrupt(); // Ordonne l'interruption du thread car l'exception est levée par un thread.
             System.out.println("Le téléchargement du JSON a été interrompu.");
             e.printStackTrace();

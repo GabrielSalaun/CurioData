@@ -76,6 +76,9 @@
   <rect x="2266.0" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
   <text x=" 2330.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Dordogne</text>
 </g>
+  <g>
+  <rect x="4295.0" y="443.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
+  <text x=" 4395.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">Pyrénées-Atlantiques</text>
 </g>
   <g>
   <polyline points ="34.0 286.0 14.0 286.0 " fill="white" stroke="black" />

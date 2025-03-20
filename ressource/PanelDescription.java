@@ -15,31 +15,34 @@ public class PanelDescription extends JPanel{
     private List<String> departements;
     private List<String> typeGraphique;
 
-    private JLabel titre;
+
     private JLabel descriptionDT;
     private JLabel descriptionDepart;
     private JLabel descriptionReg;
     private JLabel descriptionTypeGraphique;
 
     public PanelDescription(){
+        setLayout(new GridLayout(5,1,0,0));
+        setPreferredSize(new Dimension(360, 250));
+
+        setBackground(new Color(71, 78, 104));
+        JLabel titre = new JLabel( "Description : ", JLabel.CENTER);
+        titre.setForeground(Color.WHITE);
+        add(titre);
+        setBackground(new Color(71, 78, 104));
+       
+        add(titre);
+        contenuPanelDescription();
+    }
+
+
+    public void contenuPanelDescription(){
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
         typeGraphique = new ArrayList<>();
-
         reset();
-
-        setLayout(new GridLayout(5,1,0,0));
-        setPreferredSize(new Dimension(360, 250));
-
-        JPanel titrePanel = new JPanel();
-        titrePanel.setBackground(new Color(71, 78, 104));
-
         
-        titre = new JLabel( "Description : ", JLabel.CENTER);
-        titre.setForeground(Color.WHITE);
-        titrePanel.add(titre);
-
         descriptionDT = new JLabel();
         actualiseDT();
 
@@ -52,24 +55,23 @@ public class PanelDescription extends JPanel{
         descriptionTypeGraphique = new JLabel();
         actualiseTypeGraphique();
 
-        add(titrePanel);
         add(descriptionDT);
         add(descriptionDepart);
         add(descriptionReg);
         add(descriptionTypeGraphique);
 
-        
+
     }
 
     public void reset(){
         domaineThematiques.clear();
-        domaineThematiques.add("Domaines thématiques : ");
+        domaineThematiques.add("Domaine thématique : ");
 
         departements.clear();
-        departements.add("Départements : ");
+        departements.add("Département : ");
 
         regions.clear();
-        regions.add("Régions : ");
+        regions.add("Région : ");
 
         typeGraphique.clear();
         typeGraphique.add("Type graphique : ");

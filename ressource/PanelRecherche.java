@@ -67,7 +67,7 @@ public class PanelRecherche extends JPanel {
         add(domaineThematique);
 
         // Initialisation Panel departement
-        JLabel departement = new JLabel("Départements", JLabel.CENTER);
+        JLabel departement = new JLabel("Département", JLabel.CENTER);
         departement.setForeground(Color.WHITE);
         add(departement);
         add(departements);
