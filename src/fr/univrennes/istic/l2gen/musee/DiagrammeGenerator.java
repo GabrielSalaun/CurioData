@@ -18,36 +18,53 @@ import ressource.PanelResultat;
 import ressource.PanelTypeGraphique;
 
 public class DiagrammeGenerator {
-    private static Map<String, Map<String, Integer>> museesParThematiques;
+    private static Map<String, Map<String, Integer>> museesParThematiques; // Le nombre de musees en foncton des
+                                                                           // granulites, pour chaque domaine
+                                                                           // thematique.
 
     public static void genererDiagrammes(List<String> granulites, List<String> criteres) {
+        // Generation du diagramme qui represente les domaines thematiques des
+        // granulites.
         creationDiagrammeDomainesThematiques(granulites);
     }
 
     private static void creationDiagrammeDomainesThematiques(List<String> granulites) {
+        // Initialisation de la Map des nombre de musees par thematiques.
         DiagrammeGenerator.museesParThematiques = new HashMap<>();
 
+        //
         try (Scanner reader = new Scanner(new File("data/musees.csv"))) {
-            reader.nextLine();
+            reader.nextLine(); // Saute la premiere ligne (titres des categories).
             String title = "Nombres de musée pour chaque domaine thématique par granulitées";
 
-            while (reader.hasNextLine()) { // tant qu'il y a une ligne à lire
+            // Tant qu'il y a une ligne à lire on traite les donnees de la prochaine ligne.
+            while (reader.hasNextLine()) {
+
+                // Initialise la ligne et les differentes valeurs quelle contient.
                 String line = reader.nextLine();
                 String[] values = line.split(";");
 
+                // Pour toute les granulites on actualise museesParThematiques.
                 for (String granulite : granulites) {
+                    // Si la region ou le departement d'une ligne est l'une des granulites choisis.
                     if (values[1].contains(granulite) || values[2].contains(granulite)) {
+                        // Separe le String des domaines thematiques en plusieurs pour chaque domaines.
                         String[] themes = values[0].split(",");
 
+                        // Pour tout les themes de la ligne.
                         for (String theme : themes) {
+                            // Si la Map ne contient pas le theme on l'ajoute.
                             if (museesParThematiques.get(theme) == null) {
+                                // Ajoute un nouveau theme dans la Map et ajoute la granulite dans celui-ci.
                                 Map<String, Integer> map = new HashMap<>();
                                 map.put(granulite, 1);
                                 museesParThematiques.put(theme, map);
                             } else {
+                                // Si un domaine ne contient pas la granulite on l'ajoute.
                                 if (museesParThematiques.get(theme).get(granulite) == null) {
                                     museesParThematiques.get(theme).put(granulite, 1);
                                 } else {
+                                    // Incremente le nombre de musees de la granulite.
                                     museesParThematiques.get(theme).put(granulite,
                                             museesParThematiques.get(theme).get(granulite) + 1);
                                 }
@@ -57,12 +74,14 @@ public class DiagrammeGenerator {
                 }
             }
 
+            // Convertit la liste des granulites en Array.
             String[] granulitesArray = new String[granulites.size()];
             for (int i = 0; i < granulites.size(); i++) {
                 granulitesArray[i] = granulites.get(i);
             }
 
-            switch (PanelTypeGraphique.typeDiagramme) { // création du diagramme en fonction du type
+            // Creation du diagramme en fonction du type de diagramme voulus.
+            switch (PanelTypeGraphique.typeDiagramme) {
                 case DIAGCAMEMBERTS -> {
                     DiagCamemberts diag = new DiagCamemberts(title);
                     diag.legender(granulitesArray);
