@@ -15,20 +15,13 @@ public class PanelDescription extends JPanel{
     private List<String> departements;
     private List<String> typeGraphique;
 
-    private JLabel titre;
+
     private JLabel descriptionDT;
     private JLabel descriptionDepart;
     private JLabel descriptionReg;
     private JLabel descriptionTypeGraphique;
 
     public PanelDescription(){
-        domaineThematiques = new ArrayList<>();
-        departements = new ArrayList<>();
-        regions = new ArrayList<>();
-        typeGraphique = new ArrayList<>();
-
-        reset();
-
         setLayout(new GridLayout(5,1,0,0));
         setPreferredSize(new Dimension(360, 250));
 
@@ -36,8 +29,28 @@ public class PanelDescription extends JPanel{
         JLabel titre = new JLabel( "Description : ", JLabel.CENTER);
         titre.setForeground(Color.WHITE);
         add(titre);
-
+        setBackground(new Color(71, 78, 104));
        
+        
+
+        add(titre);
+
+        contenuPanelDescription();
+        
+    }
+
+
+    public void contenuPanelDescription(){
+
+        setLayout(new GridLayout(5,1,0,0));
+        setPreferredSize(new Dimension(360, 100));
+        domaineThematiques = new ArrayList<>();
+        departements = new ArrayList<>();
+        regions = new ArrayList<>();
+        typeGraphique = new ArrayList<>();
+        reset();
+
+        setBackground(Color.WHITE);
         descriptionDT = new JLabel();
         actualiseDT();
 
@@ -50,13 +63,12 @@ public class PanelDescription extends JPanel{
         descriptionTypeGraphique = new JLabel();
         actualiseTypeGraphique();
 
-        add(titre);
         add(descriptionDT);
         add(descriptionDepart);
         add(descriptionReg);
         add(descriptionTypeGraphique);
 
-        
+
     }
 
     public void reset(){
