@@ -13,8 +13,10 @@ import org.json.JSONObject;
 
 /**
  * Classe {@code Traitements}.
- * Cette classe permet de traiter les données des musées en convertissant un fichier JSON
- * en fichier CSV, en récupérant les données et en effectuant divers traitements sur celles-ci.
+ * Cette classe permet de traiter les données des musées en convertissant un
+ * fichier JSON en fichier CSV, en récupérant les données et en effectuant
+ * divers traitements
+ * sur celles-ci.
  */
 public class Traitements {
     private static final String CHEMINFICHIERCSV = "data\\musees.csv";
@@ -27,8 +29,10 @@ public class Traitements {
 
     /**
      * Constructeur de l'objet Traitements.
-     * Initialise les listes de thèmes, départements et régions, récupère les données,
-     * supprime les multiples thématiques, élimine les doublons et harmonise les caractères.
+     * Initialise les listes de thèmes, départements et régions, récupère les
+     * données, supprime les multiples thématiques, élimine les doublons et
+     * harmonise les
+     * caractères.
      */
     public Traitements() {
         listTheme = new ArrayList<>();
@@ -44,12 +48,6 @@ public class Traitements {
         listTheme = harmonisationDesCaracteres(listTheme);
     }
 
-    /**
-     * Point d'entrée pour exécuter le traitement des données.
-     * Crée une instance de Traitements et exécute le traitement des données.
-     *
-     * @param args Arguments de la ligne de commande
-     */
     public static void main(String[] args) {
         Traitements traitements = new Traitements();
         traitements.traitement();
@@ -68,7 +66,8 @@ public class Traitements {
 
     /**
      * Lit le contenu d'un fichier.
-     * Ouvre le fichier en lecture et retourne son contenu sous forme de chaîne de caractères.
+     * Ouvre le fichier en lecture et retourne son contenu sous forme de chaîne de
+     * caractères.
      *
      * @param cheminFichier Chemin du fichier à lire
      * @return Contenu du fichier sous forme de chaîne de caractères
@@ -76,10 +75,11 @@ public class Traitements {
      */
     public static String lireFichier(String cheminFichier) {
         StringBuilder contenu = new StringBuilder();
+        // Lire le fichier en utilisant le chemin absolu
         try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(cheminFichier)))) {
             String ligne;
-            while ((ligne = reader.readLine()) != null) {
-                contenu.append(ligne);
+            while ((ligne = reader.readLine()) != null) { // Lire le fichier ligne par ligne
+                contenu.append(ligne); // Ajouter la ligne au contenu
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier JSON");
@@ -99,9 +99,10 @@ public class Traitements {
     public static String getCheminAbsolue(String cheminFichier) {
         String chemin = null;
         try {
+            // chemin canonique = chemin absolu sans les liens symboliques (ex: ., ..)
             String cheminCanonical = new File(cheminFichier).getCanonicalPath();
-            File cheminFile = new File(cheminCanonical);
-            chemin = cheminFile.getAbsolutePath();
+            File cheminFile = new File(cheminCanonical); // Créer un objet File avec le chemin canonique
+            chemin = cheminFile.getAbsolutePath(); // Récupérer le chemin absolu du fichier
         } catch (IOException e) {
             System.out.println("Erreur dans le chemin absolu du fichier");
             e.printStackTrace();
@@ -111,44 +112,53 @@ public class Traitements {
 
     /**
      * Enregistre les données dans un fichier CSV.
-     * Ouvre le fichier en écriture et écrit les données du tableau JSON dans le fichier CSV.
+     * Ouvre le fichier en écriture et écrit les données du tableau JSON dans le
+     * fichier CSV.
      *
-     * @param tableauJson Tableau JSON contenant les données à enregistrer
+     * @param tableauJson   Tableau JSON contenant les données à enregistrer
      * @param cheminFichier Chemin du fichier CSV
      * @throws IOException Erreur lors de l'écriture du fichier CSV
      */
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
+        // Ecrire les données en récupérant le chemin absolu du fichier
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
-            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url\n");
+            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url\n"); // Ajouter l'entête
 
-            for (int i = 0; i < tableauJson.length(); i++) {
-                JSONObject musee = tableauJson.getJSONObject(i);
+            for (int i = 0; i < tableauJson.length(); i++) { // Parcourir le tableau JSON
+                JSONObject musee = tableauJson.getJSONObject(i); // Récupérer l'objet JSON
 
+                // Récupérer les données de l'objet JSON
                 JSONArray tableauDomaines = musee.optJSONArray("domaine_thematique");
                 String domaineThematique;
-                if (tableauDomaines != null) {
+                if (tableauDomaines != null) { // Si le domaine thématique n'est pas vide
                     List<String> listeDomaines = tableauDomaines.toList().stream()
-                            .map(Object::toString)
-                            .toList();
-                    domaineThematique = String.join(",", listeDomaines);
+                            .map(Object::toString) // Convertir les objets en String
+                            .toList(); // Convertir les objets en liste
+                    domaineThematique = String.join(",", listeDomaines); // Convertir la liste en String
                 } else {
-                    domaineThematique = "N/A";
+                    domaineThematique = "N/A"; // Sinon, domaine thématique = N/A (Null)
                 }
 
                 String departement = musee.optString("departement", "N/A");
                 String region = musee.optString("region", "N/A");
 
                 String anneeCreation;
-                if (musee.has("annee_creation") && !musee.isNull("annee_creation")) {
-                    anneeCreation = musee.get("annee_creation").toString();
-                } else {
+                if (musee.has("annee_creation") && !musee.isNull("annee_creation")) { // Si l'année de création existe
+                    anneeCreation = musee.get("annee_creation").toString(); // Récupérer l'année de création en String
+                } else { // Sinon, année de création = N/A
                     anneeCreation = "N/A";
                 }
 
                 String url = musee.optString("url", "N/A");
 
-                fichierCSV.write(
-                        String.format("%s;%s;%s;%s;%s%n", domaineThematique, departement, region, anneeCreation, url));
+                // Ecrire les données dans le fichier CSV au format
+                // domaine_thematique;departement;region;annee_creation;url
+                fichierCSV.write(String.format("%s;%s;%s;%s;%s%n",
+                        domaineThematique,
+                        departement,
+                        region,
+                        anneeCreation,
+                        url));
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de l'écriture du fichier CSV");
@@ -159,20 +169,19 @@ public class Traitements {
     /**
      * Récupère les données du fichier CSV pour les afficher sur l'application.
      * Lit le fichier CSV et remplit les listes de thèmes, départements et régions.
+     * 
      * @throws IOException Erreur lors de la lecture du fichier CSV
      */
     public void recuperationDonnees() {
-        String cheminAbs = Traitements.getCheminAbsolue("data/musees.csv");
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(cheminAbs))) {
-            String line;
+        // lire le fichier csv
+        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(CHEMINFICHIERCSV)))) {
+            String ligne;
             reader.readLine(); // Passer la première ligne
-
-            while (((line = reader.readLine())) != null) {
-                String[] elements = line.split(";");
-                listTheme.add(elements[0]);
-                listDepartements.add(elements[1]);
-                listRegions.add(elements[2]);
+            while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
+                String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
+                listTheme.add(elements[0]); // Ajouter le domaine thématique à la liste
+                listDepartements.add(elements[1]); // Ajouter le département à la liste
+                listRegions.add(elements[2]); // Ajouter la région à la liste
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier CSV");
@@ -188,23 +197,22 @@ public class Traitements {
      * @return Liste de chaînes de caractères sans doublons
      */
     public List<String> suppressionDoublons(List<String> list) {
-        List<String> listSansDoublons = new ArrayList<>();
-        listSansDoublons.add(list.get(0));
+        List<String> listSansDoublons = new ArrayList<>(); // initialiser la liste sans doublons
+        listSansDoublons.add(list.get(0)); // Ajouter le premier élément à la liste sans doublons
         boolean dejaDansLaListe;
 
-        for (int i = 0; i < list.size(); i++) {
+        for (int i = 0; i < list.size(); i++) { // Parcourir la liste
             dejaDansLaListe = false;
-            for (int j = 0; j < listSansDoublons.size(); j++) {
-                if (list.get(i).equals(listSansDoublons.get(j))) {
+            for (int j = 0; j < listSansDoublons.size(); j++) { // Parcourir la liste sans doublons
+                if (list.get(i).equals(listSansDoublons.get(j))) { // Si l'élément est déjà dans la liste
                     dejaDansLaListe = true;
                 }
             }
-
-            if (!dejaDansLaListe) {
-                listSansDoublons.add(list.get(i));
+            if (!dejaDansLaListe) { // Si l'élément n'est pas dans la liste
+                listSansDoublons.add(list.get(i)); // Ajouter l'élément à la liste sans doublons
             }
         }
-        return listSansDoublons;
+        return listSansDoublons; // Retourner la liste sans doublons
     }
 
     /**
@@ -213,55 +221,57 @@ public class Traitements {
      */
     public void supprimerMultiplesThematiques() {
         List<String> listSansMltTh = new ArrayList<>();
-        String t;
-        String[] tabThem;
-        int size = listTheme.size();
-        for (int i = 0; i < size; i++) {
-            t = listTheme.get(i);
-            tabThem = t.split(",");
-            if (tabThem.length != 0) {
-                for (int j = 0; j < tabThem.length; j++) {
-                    listSansMltTh.add(tabThem[j]);
+        String thematique; // thématique
+        String[] tableauTheme; // tableau de thématiques
+        int size = listTheme.size(); // taille de la liste des thèmes
+        for (int i = 0; i < size; i++) { // Parcourir la liste des thèmes
+            thematique = listTheme.get(i); // Récupérer la thématique
+            tableauTheme = thematique.split(","); // Séparer les thématiques par la virgule
+            if (tableauTheme.length != 0) { // Si le tableau de thématiques n'est pas vide
+                for (int j = 0; j < tableauTheme.length; j++) {
+                    listSansMltTh.add(tableauTheme[j]); // Ajouter les thématiques à la liste sans multiples
                 }
             }
         }
-        listTheme = listSansMltTh;
+        listTheme = listSansMltTh; // Remplacer la liste des thèmes par la liste sans multiples
     }
 
     /**
      * Harmonise les caractères d'une liste de chaînes de caractères.
-     * Supprime les espaces entre les éléments et ajoute une majuscule à la première lettre de chaque mot.
+     * Supprime les espaces entre les éléments et ajoute une majuscule à la première
+     * lettre de chaque mot.
      *
      * @param list Liste de chaînes de caractères à modifier
      * @return Liste de chaînes de caractères harmonisées
      */
     public List<String> harmonisationDesCaracteres(List<String> list) {
-        List<String> cleanList = new ArrayList<>();
-        char[] car;
-        String line;
-        boolean haveMaj;
+        List<String> cleanList = new ArrayList<>(); // Liste harmonisée
+        char[] caractere; // tableau de caractères
+        String ligne; // ligne de caractères
+        boolean isUpperCase; // avoir une majuscule
 
         for (int i = 0; i < list.size(); i++) {
-            car = list.get(i).toCharArray();
-            line = "";
-            haveMaj = false;
+            caractere = list.get(i).toCharArray(); // Convertir la chaîne de caractères en tableau de caractères
+            ligne = "";
+            isUpperCase = false;
 
-            for (int j = 0; j < car.length; j++) {
-                boolean espaceEntreCaracteres = (j > 0 && j < car.length - 1 && !(car[j - 1] == ' ' && car[j + 1] == ' '));
-                if (!(car[j] == ' ') || espaceEntreCaracteres) {
-                    if (!haveMaj) {
-                        car[j] = Character.toUpperCase(car[j]);
-                        haveMaj = true;
+            for (int j = 0; j < caractere.length; j++) { // Parcourir le tableau de caractères
+                boolean espaceEntreCaracteres = (j > 0 && j < caractere.length - 1 // Si l'indice est entre 0 et la taille du tableau
+                        && !(caractere[j - 1] == ' ' && caractere[j + 1] == ' ')); // Espace entre les caractères
+                if (!(caractere[j] == ' ') || espaceEntreCaracteres) { // Si le caractère n'est pas un espace
+                    if (!isUpperCase) { // Si le caractère n'est pas en majuscule
+                        caractere[j] = Character.toUpperCase(caractere[j]);
+                        isUpperCase = true;
                     }
 
-                    line += car[j];
+                    ligne += caractere[j]; // Ajouter le caractère à la ligne
                 }
             }
 
-            cleanList.add(line);
+            cleanList.add(ligne); // Ajouter la ligne à la liste
         }
 
-        return cleanList;
+        return cleanList; // Retourner la liste harmonisée
     }
 
     /**
