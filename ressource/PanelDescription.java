@@ -31,26 +31,18 @@ public class PanelDescription extends JPanel{
         add(titre);
         setBackground(new Color(71, 78, 104));
        
-        
-
         add(titre);
-
         contenuPanelDescription();
-        
     }
 
 
     public void contenuPanelDescription(){
-
-        setLayout(new GridLayout(5,1,0,0));
-        setPreferredSize(new Dimension(360, 100));
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
         typeGraphique = new ArrayList<>();
         reset();
-
-        setBackground(Color.WHITE);
+        
         descriptionDT = new JLabel();
         actualiseDT();
 
