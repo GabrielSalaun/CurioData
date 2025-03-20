@@ -1,25 +1,268 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <g transform="matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)">
-  <text x=" 286.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée pour chaque domaine thématique par granulitées</text>
+  <text x=" 4312.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée pour chaque domaine thématique par granulitées</text>
   <g>
+  <g>
+  <g>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 171 ,90 Z" transform="rotate(0.0,138,214)" fill="red" stroke="black"/>
+  <path d="M138 214 l32 ,-123 A 128.0 128.0 0 0 1 194 ,329 Z" transform="rotate(0.0,138,214)" fill="orange" stroke="black"/>
+  <path d="M138 214 l56 ,115 A 128.0 128.0 0 0 1 139 ,342 Z" transform="rotate(0.0,138,214)" fill="yellow" stroke="black"/>
+  <path d="M138 214 l0 ,128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 138.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Arts décoratifs</text>
 </g>
   <g>
+  <g>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 555 ,277 Z" transform="rotate(0.0,444,214)" fill="red" stroke="black"/>
+  <path d="M444 214 l111 ,63 A 128.0 128.0 0 1 1 445 ,86 Z" transform="rotate(0.0,444,214)" fill="orange" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="yellow" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 444.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
 </g>
   <g>
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <polyline points ="34.0 NaN 34.0 NaN " fill="white" stroke="black" />
-  <polyline points ="9.0 -25.0 34.0 -25.0 " fill="white" stroke="black" />
+  <g>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 1 1 666 ,309 Z" transform="rotate(0.0,750,214)" fill="red" stroke="black"/>
+  <path d="M750 214 l-85 ,95 A 128.0 128.0 0 0 1 631 ,259 Z" transform="rotate(0.0,750,214)" fill="orange" stroke="black"/>
+  <path d="M750 214 l-120 ,45 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="yellow" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 750.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Océanie</text>
+</g>
+  <g>
+  <g>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1105 ,95 Z" transform="rotate(0.0,1056,214)" fill="red" stroke="black"/>
+  <path d="M1056 214 l49 ,-118 A 128.0 128.0 0 0 1 1128 ,320 Z" transform="rotate(0.0,1056,214)" fill="orange" stroke="black"/>
+  <path d="M1056 214 l71 ,106 A 128.0 128.0 0 0 1 1081 ,339 Z" transform="rotate(0.0,1056,214)" fill="yellow" stroke="black"/>
+  <path d="M1056 214 l25 ,125 A 128.0 128.0 0 1 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 1056.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-Arts</text>
+</g>
+  <g>
+  <g>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1406 ,93 Z" transform="rotate(0.0,1362,214)" fill="red" stroke="black"/>
+  <path d="M1362 214 l44 ,-120 A 128.0 128.0 0 0 1 1392 ,338 Z" transform="rotate(0.0,1362,214)" fill="orange" stroke="black"/>
+  <path d="M1362 214 l30 ,124 A 128.0 128.0 0 0 1 1333 ,338 Z" transform="rotate(0.0,1362,214)" fill="yellow" stroke="black"/>
+  <path d="M1362 214 l-30 ,124 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 1362.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Photographie</text>
+</g>
+  <g>
+  <g>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 1 1 1667 ,86 Z" transform="rotate(0.0,1668,214)" fill="red" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="orange" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="yellow" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 1668.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Musique - chant - danse</text>
+</g>
+  <g>
+  <g>
+  <path d="M2030 214 l0 ,-128 A 128.0 128.0 0 0 1 2045 ,86 Z" transform="rotate(0.0,2030,214)" fill="red" stroke="black"/>
+  <path d="M2030 214 l15 ,-127 A 128.0 128.0 0 0 1 2127 ,297 Z" transform="rotate(0.0,2030,214)" fill="orange" stroke="black"/>
+  <path d="M2030 214 l97 ,83 A 128.0 128.0 0 0 1 2093 ,325 Z" transform="rotate(0.0,2030,214)" fill="yellow" stroke="black"/>
+  <path d="M2030 214 l63 ,111 A 128.0 128.0 0 1 1 2030 ,86 Z" transform="rotate(0.0,2030,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 2030.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Art moderne et contemporain</text>
+</g>
+  <g>
+  <g>
+  <path d="M2424 214 l0 ,-128 A 128.0 128.0 0 1 1 2423 ,86 Z" transform="rotate(0.0,2424,214)" fill="red" stroke="black"/>
+  <path d="M2424 214 l0 ,-128 A 128.0 128.0 0 0 1 2425 ,86 Z" transform="rotate(0.0,2424,214)" fill="orange" stroke="black"/>
+  <path d="M2424 214 l0 ,-128 A 128.0 128.0 0 0 1 2424 ,86 Z" transform="rotate(0.0,2424,214)" fill="yellow" stroke="black"/>
+  <path d="M2424 214 l0 ,-128 A 128.0 128.0 0 0 1 2424 ,86 Z" transform="rotate(0.0,2424,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 2424.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Grec</text>
+</g>
+  <g>
+  <g>
+  <path d="M2730 214 l0 ,-128 A 128.0 128.0 0 1 1 2729 ,86 Z" transform="rotate(0.0,2730,214)" fill="red" stroke="black"/>
+  <path d="M2730 214 l0 ,-128 A 128.0 128.0 0 0 1 2731 ,86 Z" transform="rotate(0.0,2730,214)" fill="orange" stroke="black"/>
+  <path d="M2730 214 l0 ,-128 A 128.0 128.0 0 0 1 2730 ,86 Z" transform="rotate(0.0,2730,214)" fill="yellow" stroke="black"/>
+  <path d="M2730 214 l0 ,-128 A 128.0 128.0 0 0 1 2730 ,86 Z" transform="rotate(0.0,2730,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 2730.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Peinture</text>
+</g>
+  <g>
+  <g>
+  <path d="M3036 214 l0 ,-128 A 128.0 128.0 0 1 1 3035 ,86 Z" transform="rotate(0.0,3036,214)" fill="red" stroke="black"/>
+  <path d="M3036 214 l0 ,-128 A 128.0 128.0 0 0 1 3037 ,86 Z" transform="rotate(0.0,3036,214)" fill="orange" stroke="black"/>
+  <path d="M3036 214 l0 ,-128 A 128.0 128.0 0 0 1 3036 ,86 Z" transform="rotate(0.0,3036,214)" fill="yellow" stroke="black"/>
+  <path d="M3036 214 l0 ,-128 A 128.0 128.0 0 0 1 3036 ,86 Z" transform="rotate(0.0,3036,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 3036.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">musée de société</text>
+</g>
+  <g>
+  <g>
+  <path d="M3342 214 l0 ,-128 A 128.0 128.0 0 0 1 3380 ,91 Z" transform="rotate(0.0,3342,214)" fill="red" stroke="black"/>
+  <path d="M3342 214 l38 ,-122 A 128.0 128.0 0 1 1 3280 ,325 Z" transform="rotate(0.0,3342,214)" fill="orange" stroke="black"/>
+  <path d="M3342 214 l-62 ,111 A 128.0 128.0 0 0 1 3228 ,271 Z" transform="rotate(0.0,3342,214)" fill="yellow" stroke="black"/>
+  <path d="M3342 214 l-114 ,57 A 128.0 128.0 0 0 1 3342 ,86 Z" transform="rotate(0.0,3342,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 3342.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Archéologie</text>
+</g>
+  <g>
+  <g>
+  <path d="M3648 214 l0 ,-128 A 128.0 128.0 0 0 1 3679 ,89 Z" transform="rotate(0.0,3648,214)" fill="red" stroke="black"/>
+  <path d="M3648 214 l31 ,-124 A 128.0 128.0 0 0 1 3713 ,324 Z" transform="rotate(0.0,3648,214)" fill="orange" stroke="black"/>
+  <path d="M3648 214 l64 ,110 A 128.0 128.0 0 0 1 3638 ,341 Z" transform="rotate(0.0,3648,214)" fill="yellow" stroke="black"/>
+  <path d="M3648 214 l-10 ,127 A 128.0 128.0 0 0 1 3648 ,86 Z" transform="rotate(0.0,3648,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 3648.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Histoire</text>
+</g>
+  <g>
+  <g>
+  <path d="M3954 214 l0 ,-128 A 128.0 128.0 0 1 1 3953 ,86 Z" transform="rotate(0.0,3954,214)" fill="red" stroke="black"/>
+  <path d="M3954 214 l0 ,-128 A 128.0 128.0 0 0 1 3955 ,86 Z" transform="rotate(0.0,3954,214)" fill="orange" stroke="black"/>
+  <path d="M3954 214 l0 ,-128 A 128.0 128.0 0 0 1 3954 ,86 Z" transform="rotate(0.0,3954,214)" fill="yellow" stroke="black"/>
+  <path d="M3954 214 l0 ,-128 A 128.0 128.0 0 0 1 3954 ,86 Z" transform="rotate(0.0,3954,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 3954.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Egyptien</text>
+</g>
+  <g>
+  <g>
+  <path d="M4260 214 l0 ,-128 A 128.0 128.0 0 0 1 4292 ,89 Z" transform="rotate(0.0,4260,214)" fill="red" stroke="black"/>
+  <path d="M4260 214 l32 ,-124 A 128.0 128.0 0 0 1 4311 ,331 Z" transform="rotate(0.0,4260,214)" fill="orange" stroke="black"/>
+  <path d="M4260 214 l50 ,117 A 128.0 128.0 0 0 1 4288 ,338 Z" transform="rotate(0.0,4260,214)" fill="yellow" stroke="black"/>
+  <path d="M4260 214 l28 ,124 A 128.0 128.0 0 1 1 4261 ,86 Z" transform="rotate(0.0,4260,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 4260.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-arts</text>
+</g>
+  <g>
+  <g>
+  <path d="M4566 214 l0 ,-128 A 128.0 128.0 0 0 1 4644 ,316 Z" transform="rotate(0.0,4566,214)" fill="red" stroke="black"/>
+  <path d="M4566 214 l77 ,102 A 128.0 128.0 0 0 1 4547 ,340 Z" transform="rotate(0.0,4566,214)" fill="orange" stroke="black"/>
+  <path d="M4566 214 l-19 ,126 A 128.0 128.0 0 0 1 4567 ,86 Z" transform="rotate(0.0,4566,214)" fill="yellow" stroke="black"/>
+  <path d="M4566 214 l0 ,-128 A 128.0 128.0 0 0 1 4567 ,86 Z" transform="rotate(0.0,4566,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 4566.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Technique et industrie</text>
+</g>
+  <g>
+  <g>
+  <path d="M4920 214 l0 ,-128 A 128.0 128.0 0 1 1 4919 ,86 Z" transform="rotate(0.0,4920,214)" fill="red" stroke="black"/>
+  <path d="M4920 214 l0 ,-128 A 128.0 128.0 0 0 1 4921 ,86 Z" transform="rotate(0.0,4920,214)" fill="orange" stroke="black"/>
+  <path d="M4920 214 l0 ,-128 A 128.0 128.0 0 0 1 4921 ,86 Z" transform="rotate(0.0,4920,214)" fill="yellow" stroke="black"/>
+  <path d="M4920 214 l0 ,-128 A 128.0 128.0 0 0 1 4920 ,86 Z" transform="rotate(0.0,4920,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 4920.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">archéologie du bâti</text>
+</g>
+  <g>
+  <g>
+  <path d="M5250 214 l0 ,-128 A 128.0 128.0 0 0 1 5326 ,317 Z" transform="rotate(0.0,5250,214)" fill="red" stroke="black"/>
+  <path d="M5250 214 l75 ,103 A 128.0 128.0 0 1 1 5251 ,86 Z" transform="rotate(0.0,5250,214)" fill="orange" stroke="black"/>
+  <path d="M5250 214 l0 ,-128 A 128.0 128.0 0 0 1 5251 ,86 Z" transform="rotate(0.0,5250,214)" fill="yellow" stroke="black"/>
+  <path d="M5250 214 l0 ,-128 A 128.0 128.0 0 0 1 5250 ,86 Z" transform="rotate(0.0,5250,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 5250.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Arts de l'Islam</text>
+</g>
+  <g>
+  <g>
+  <path d="M5556 214 l0 ,-128 A 128.0 128.0 0 1 1 5513 ,334 Z" transform="rotate(0.0,5556,214)" fill="red" stroke="black"/>
+  <path d="M5556 214 l-44 ,120 A 128.0 128.0 0 0 1 5446 ,278 Z" transform="rotate(0.0,5556,214)" fill="orange" stroke="black"/>
+  <path d="M5556 214 l-111 ,64 A 128.0 128.0 0 0 1 5557 ,86 Z" transform="rotate(0.0,5556,214)" fill="yellow" stroke="black"/>
+  <path d="M5556 214 l0 ,-128 A 128.0 128.0 0 0 1 5557 ,86 Z" transform="rotate(0.0,5556,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 5556.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences fondamentales</text>
+</g>
+  <g>
+  <g>
+  <path d="M5910 214 l0 ,-128 A 128.0 128.0 0 0 1 5949 ,92 Z" transform="rotate(0.0,5910,214)" fill="red" stroke="black"/>
+  <path d="M5910 214 l39 ,-121 A 128.0 128.0 0 1 1 5864 ,333 Z" transform="rotate(0.0,5910,214)" fill="orange" stroke="black"/>
+  <path d="M5910 214 l-46 ,119 A 128.0 128.0 0 0 1 5813 ,297 Z" transform="rotate(0.0,5910,214)" fill="yellow" stroke="black"/>
+  <path d="M5910 214 l-97 ,83 A 128.0 128.0 0 0 1 5911 ,86 Z" transform="rotate(0.0,5910,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 5910.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Ethnologie</text>
+</g>
+  <g>
+  <g>
+  <path d="M6216 214 l0 ,-128 A 128.0 128.0 0 0 1 6217 ,342 Z" transform="rotate(0.0,6216,214)" fill="red" stroke="black"/>
+  <path d="M6216 214 l0 ,128 A 128.0 128.0 0 0 1 6153 ,324 Z" transform="rotate(0.0,6216,214)" fill="orange" stroke="black"/>
+  <path d="M6216 214 l-64 ,110 A 128.0 128.0 0 0 1 6217 ,86 Z" transform="rotate(0.0,6216,214)" fill="yellow" stroke="black"/>
+  <path d="M6216 214 l0 ,-128 A 128.0 128.0 0 0 1 6217 ,86 Z" transform="rotate(0.0,6216,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 6216.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Amérique</text>
+</g>
+  <g>
+  <g>
+  <path d="M6522 214 l0 ,-128 A 128.0 128.0 0 0 1 6644 ,174 Z" transform="rotate(0.0,6522,214)" fill="red" stroke="black"/>
+  <path d="M6522 214 l122 ,-39 A 128.0 128.0 0 1 1 6401 ,174 Z" transform="rotate(0.0,6522,214)" fill="orange" stroke="black"/>
+  <path d="M6522 214 l-122 ,-39 A 128.0 128.0 0 0 1 6523 ,86 Z" transform="rotate(0.0,6522,214)" fill="yellow" stroke="black"/>
+  <path d="M6522 214 l0 ,-128 A 128.0 128.0 0 0 1 6522 ,86 Z" transform="rotate(0.0,6522,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 6522.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Militaria</text>
+</g>
+  <g>
+  <g>
+  <path d="M6828 214 l0 ,-128 A 128.0 128.0 0 1 1 6718 ,278 Z" transform="rotate(0.0,6828,214)" fill="red" stroke="black"/>
+  <path d="M6828 214 l-111 ,63 A 128.0 128.0 0 0 1 6829 ,86 Z" transform="rotate(0.0,6828,214)" fill="orange" stroke="black"/>
+  <path d="M6828 214 l0 ,-128 A 128.0 128.0 0 0 1 6829 ,86 Z" transform="rotate(0.0,6828,214)" fill="yellow" stroke="black"/>
+  <path d="M6828 214 l0 ,-128 A 128.0 128.0 0 0 1 6829 ,86 Z" transform="rotate(0.0,6828,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 6828.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Mémoire de l'esclavage</text>
+</g>
+  <g>
+  <g>
+  <path d="M7182 214 l0 ,-128 A 128.0 128.0 0 0 1 7233 ,331 Z" transform="rotate(0.0,7182,214)" fill="red" stroke="black"/>
+  <path d="M7182 214 l51 ,117 A 128.0 128.0 0 0 1 7200 ,340 Z" transform="rotate(0.0,7182,214)" fill="orange" stroke="black"/>
+  <path d="M7182 214 l17 ,126 A 128.0 128.0 0 1 1 7183 ,86 Z" transform="rotate(0.0,7182,214)" fill="yellow" stroke="black"/>
+  <path d="M7182 214 l0 ,-128 A 128.0 128.0 0 0 1 7183 ,86 Z" transform="rotate(0.0,7182,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 7182.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Asie</text>
+</g>
+  <g>
+  <g>
+  <path d="M7488 214 l0 ,-128 A 128.0 128.0 0 1 1 7487 ,86 Z" transform="rotate(0.0,7488,214)" fill="red" stroke="black"/>
+  <path d="M7488 214 l0 ,-128 A 128.0 128.0 0 0 1 7489 ,86 Z" transform="rotate(0.0,7488,214)" fill="orange" stroke="black"/>
+  <path d="M7488 214 l0 ,-128 A 128.0 128.0 0 0 1 7489 ,86 Z" transform="rotate(0.0,7488,214)" fill="yellow" stroke="black"/>
+  <path d="M7488 214 l0 ,-128 A 128.0 128.0 0 0 1 7488 ,86 Z" transform="rotate(0.0,7488,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 7488.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences - techniques</text>
+</g>
+  <g>
+  <g>
+  <path d="M7834 214 l0 ,-128 A 128.0 128.0 0 0 1 7895 ,101 Z" transform="rotate(0.0,7834,214)" fill="red" stroke="black"/>
+  <path d="M7834 214 l61 ,-112 A 128.0 128.0 0 1 1 7717 ,265 Z" transform="rotate(0.0,7834,214)" fill="orange" stroke="black"/>
+  <path d="M7834 214 l-117 ,51 A 128.0 128.0 0 0 1 7710 ,182 Z" transform="rotate(0.0,7834,214)" fill="yellow" stroke="black"/>
+  <path d="M7834 214 l-124 ,-31 A 128.0 128.0 0 0 1 7835 ,86 Z" transform="rotate(0.0,7834,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 7834.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences de la nature</text>
+</g>
+  <g>
+  <g>
+  <path d="M8180 214 l0 ,-128 A 128.0 128.0 0 1 1 8105 ,317 Z" transform="rotate(0.0,8180,214)" fill="red" stroke="black"/>
+  <path d="M8180 214 l-75 ,103 A 128.0 128.0 0 0 1 8070 ,278 Z" transform="rotate(0.0,8180,214)" fill="orange" stroke="black"/>
+  <path d="M8180 214 l-111 ,64 A 128.0 128.0 0 0 1 8181 ,86 Z" transform="rotate(0.0,8180,214)" fill="yellow" stroke="black"/>
+  <path d="M8180 214 l0 ,-128 A 128.0 128.0 0 0 1 8181 ,86 Z" transform="rotate(0.0,8180,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 8180.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Afrique</text>
+</g>
+  <g>
+  <g>
+  <path d="M8486 214 l0 ,-128 A 128.0 128.0 0 0 1 8569 ,115 Z" transform="rotate(0.0,8486,214)" fill="red" stroke="black"/>
+  <path d="M8486 214 l82 ,-98 A 128.0 128.0 0 0 1 8530 ,334 Z" transform="rotate(0.0,8486,214)" fill="orange" stroke="black"/>
+  <path d="M8486 214 l44 ,120 A 128.0 128.0 0 1 1 8487 ,86 Z" transform="rotate(0.0,8486,214)" fill="yellow" stroke="black"/>
+  <path d="M8486 214 l0 ,-128 A 128.0 128.0 0 0 1 8487 ,86 Z" transform="rotate(0.0,8486,214)" fill="lime" stroke="black"/>
+</g>
+  <text x=" 8486.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Littérature</text>
+</g>
+</g>
+  <g>
+  <g>
+  <rect x="3932.0" y="443.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 3999.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Haut-Rhin</text>
+</g>
+  <g>
+  <rect x="4073.0" y="443.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 4167.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Nouvelle-Aquitaine</text>
+</g>
+  <g>
+  <rect x="4295.0" y="443.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
+  <text x=" 4395.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">Pyrénées-Atlantiques</text>
+</g>
+  <g>
+  <rect x="4535.0" y="443.0" width="30.0" height="10.0" fill="lime" stroke="black" />
+  <text x=" 4614.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="lime" stroke="black">Ile-de-France</text>
+</g>
 </g>
 </g>
 </svg>
