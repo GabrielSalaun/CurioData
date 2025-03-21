@@ -19,8 +19,8 @@ import org.json.JSONObject;
  * sur celles-ci.
  */
 public class Traitements {
-    private static final String CHEMINFICHIERCSV = "data\\musees.csv";
-    private static final String CHEMINFICHIERJSON = "data\\musees-de-france-base-museofile.json";
+    private static final String CHEMINFICHIERCSV = "data/musees.csv";
+    private static final String CHEMINFICHIERJSON = "data/musees-de-france-base-museofile.json";
 
     // Liste de données
     private List<String> listTheme;
@@ -256,7 +256,8 @@ public class Traitements {
             isUpperCase = false;
 
             for (int j = 0; j < caractere.length; j++) { // Parcourir le tableau de caractères
-                boolean espaceEntreCaracteres = (j > 0 && j < caractere.length - 1 // Si l'indice est entre 0 et la taille du tableau
+                boolean espaceEntreCaracteres = (j > 0 && j < caractere.length - 1 // Si l'indice est entre 0 et la
+                                                                                   // taille du tableau
                         && !(caractere[j - 1] == ' ' && caractere[j + 1] == ' ')); // Espace entre les caractères
                 if (!(caractere[j] == ' ') || espaceEntreCaracteres) { // Si le caractère n'est pas un espace
                     if (!isUpperCase) { // Si le caractère n'est pas en majuscule

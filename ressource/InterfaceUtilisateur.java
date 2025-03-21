@@ -56,7 +56,6 @@ public class InterfaceUtilisateur extends JPanel {
         panelG.setBounds(0, 0, 360, 680); // 40 pixels de moins en hauteur pour bien afficher le menu de selection.
         panelD.setBounds(360, 0, 713, 681); // 39 pixels de moins en hauteur et 7 pixels de moins en largeur pour bien
                                             // afficher la bar de scroll du bas et de droite.
-        
 
         // Spécifier la couleur d'arrière-plan du JPanel
 
@@ -95,7 +94,6 @@ public class InterfaceUtilisateur extends JPanel {
         // utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
         panelRecherche.getPanelDesc(panelDescription);
-        
 
     }
 
