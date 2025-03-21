@@ -5,6 +5,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 import src.fr.univrennes.istic.l2gen.musee.Importation;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
+import src.fr.univrennes.istic.l2gen.musee.Propriete;
 
 /**
  * Test de la classe Importation
@@ -19,9 +20,7 @@ public class TestImportation {
      * URL du fichier JSON
      * Fichier JSON
      */
-    private static final String FICHIER_JSON = "testImportationMusees.json";
-    private static final String URL_JSON ="https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json";
-    File fichier = new File(FICHIER_JSON);
+    File fichier = new File(Propriete.getCheminTestImportationJson());
 
     /**
      * Test de la fonction telechargerJSON
@@ -30,12 +29,12 @@ public class TestImportation {
     @Test
     public void testTelechargerJSON() {
         // supprime le fichier s'il existe
-        File fichier = new File(FICHIER_JSON);
+        File fichier = new File(Propriete.getCheminTestImportationJson());
         if (fichier.exists()) {
             fichier.delete();
         }
         // appel la fonction 
-        Importation.telechargerJSON( URL_JSON, FICHIER_JSON);
+        Importation.telechargerJSON(Propriete.getCheminTestImportationJson());
         // regarde si le fichier existe et n'est pas vide
         assertTrue(fichier.exists());    
     }
@@ -47,12 +46,12 @@ public class TestImportation {
     @Test
     public void testTelechargerJSON2() {
         // supprime le fichier s'il existe
-        File fichier = new File(FICHIER_JSON);
+        File fichier = new File(Propriete.getCheminTestImportationJson());
         if (fichier.exists()) {
             fichier.delete();
         }
         // appel la fonction 
-        Importation.telechargerJSON( URL_JSON, FICHIER_JSON);
+        Importation.telechargerJSON(Propriete.getCheminTestImportationJson());
         // regarde si le fichier existe et n'est pas vide
         assertTrue(fichier.length() > 0);
     }

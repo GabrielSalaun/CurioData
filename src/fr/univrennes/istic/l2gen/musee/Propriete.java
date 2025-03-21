@@ -1,21 +1,136 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
+/**
+ * Classe contenant les propriétés du package.
+ * <p>
+ * Ce fichier contient les propriétés du package. Il contient les propriétés
+ * suivantes :
+ * <ul>
+ * <li>URL_JSON : URL du fichier JSON à télécharger.</li>
+ * <li>CHEMINFICHIERCSV : Chemin du fichier CSV.</li>
+ * <li>CHEMINFICHIERJSON : Chemin du fichier JSON.</li>
+ * </ul>
+ * </p>
+ * 
+ * @autor Groupe A
+ */
 public class Propriete {
-    //URL du fichier JSON à télécharger.
+    /**
+     * URL du fichier JSON à télécharger.
+     */
     private static final String URL_JSON = "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json";
-    //Nom du fichier JSON enregistré localement.
-    private static final String CHEMINFICHIERCSV = "data/musees.csv";
-    private static final String CHEMINFICHIERJSON = "data/musees-de-france-base-musee.json";
 
+    /**
+     * Chemin du fichier de test d'importation JSON.
+     */
+    private static final String CHEMIN_TEST_IMPORTATION_JSON = "test/fr/univrennes/istic/l2gen/musee/test_importation.json";
+
+    /**
+     * Chemin du fichier de test d'importation CSV.
+     */
+    private static final String CHEMIN_TEST_IMPORTATION_CSV = "test/fr/univrennes/istic/l2gen/musee/test_importation.csv";
+
+    /**
+     * Chemin du fichier de test de traitement JSON.
+     */
+    private static final String CHEMIN_TEST_TRAITEMENT_JSON = "test/fr/univrennes/istic/l2gen/musee/test_traitement.json";
+
+    /**
+     * Chemin du fichier de test de traitement CSV.
+     */
+    private static final String CHEMIN_TEST_TRAITEMENT_CSV = "test/fr/univrennes/istic/l2gen/musee/test_traitement.csv";
+
+    /**
+     * Chemin du fichier CSV.
+     */
+    private static final String CHEMIN_FICHIER_CSV = "data/musees.csv";
+
+    /**
+     * Chemin du fichier JSON.
+     */
+    private static final String CHEMIN_FICHIER_JSON = "data/musees-de-france-base-musee.json";
+
+    /**
+     * Getter de l'URL du fichier JSON.
+     * <p>
+     * Retourne l'URL du fichier JSON.
+     * </p>
+     * 
+     * @return URL_JSON {@code String} : URL du fichier JSON.
+     */
     public static String getUrlJson() {
         return URL_JSON;
     }
 
-    public static String getCheminFichierCsv() {
-        return CHEMINFICHIERCSV;
+    /**
+     * Getter du chemin du fichier de test d'importation JSON.
+     * <p>
+     * Retourne le chemin du fichier de test d'importation JSON.
+     * </p>
+     * 
+     * @return CHEMIN_TEST_IMPORTATION_JSON {@code String} : Chemin du fichier de test JSON.
+     */
+    public static String getCheminTestImportationJson() {
+        return CHEMIN_TEST_IMPORTATION_JSON;
     }
 
+    /**
+     * Getter du chemin du fichier de test d'importation CSV.
+     * <p>
+     * Retourne le chemin du fichier de test d'importation CSV.
+     * </p>
+     * 
+     * @return CHEMIN_TEST_IMPORTATION_CSV {@code String} : Chemin du fichier de test CSV.
+     */
+    public static String getFichierTestImportaionCsv() {
+        return CHEMIN_TEST_IMPORTATION_CSV;
+    }
+
+    /**
+     * Getter du chemin du fichier de test de traitement JSON.
+     * <p>
+     * Retourne le chemin du fichier de test de traitement JSON.
+     * </p>
+     * 
+     * @return CHEMIN_TEST_TRAITEMENT_JSON {@code String} : Chemin du fichier de test JSON.
+     */
+    public static String getCheminTestTraitementJson() {
+        return CHEMIN_TEST_TRAITEMENT_JSON;
+    }
+
+    /**
+     * Getter du chemin du fichier de test de traitement CSV.
+     * <p>
+     * Retourne le chemin du fichier de test de traitement CSV.
+     * </p>
+     * 
+     * @return CHEMIN_TEST_TRAITEMENT_CSV {@code String} : Chemin du fichier de test CSV.
+     */
+    public static String getCheminTestTraitementCsv() {
+        return CHEMIN_TEST_TRAITEMENT_CSV;
+    }
+
+    /**
+     * Getter du chemin du fichier CSV.
+     * <p>
+     * Retourne le chemin du fichier CSV.
+     * </p>
+     * 
+     * @return CHEMINFICHIERCSV {@code String} : Chemin du fichier CSV.
+     */
+    public static String getCheminFichierCsv() {
+        return CHEMIN_FICHIER_CSV;
+    }
+
+    /**
+     * Getter du chemin du fichier JSON.
+     * <p>
+     * Retourne le chemin du fichier JSON.
+     * </p>
+     * 
+     * @return CHEMINFICHIERJSON {@code String} : Chemin du fichier JSON.
+     */
     public static String getCheminFichierJson() {
-        return CHEMINFICHIERJSON;
+        return CHEMIN_FICHIER_JSON;
     }
 }
