@@ -31,17 +31,17 @@ public class Traitements {
      * Constructeur de l'objet Traitements.
      * Initialise les listes de thèmes, départements et régions, récupère les
      * données, supprime les multiples thématiques, élimine les doublons et
-     * harmonise les
-     * caractères.
+     * harmonise les caractères.
      */
     public Traitements() {
-        listTheme = new ArrayList<>();
+        listTheme = new ArrayList<>(); 
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
 
-        recuperationDonnees();
-        supprimerMultiplesThematiques();
-        listTheme = suppressionDoublons(listTheme);
+        convertiseurCSVenJSON(); // Convertir le fichier JSON en fichier CSV
+        recuperationDonnees(); // Récupérer les données du fichier CSV
+        supprimerMultiplesThematiques(); // Supprimer les multiples thématiques en doublons
+        listTheme = suppressionDoublons(listTheme); 
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
@@ -50,7 +50,6 @@ public class Traitements {
 
     public static void main(String[] args) {
         Traitements traitements = new Traitements();
-        traitements.traitement();
     }
 
     /**
@@ -58,10 +57,13 @@ public class Traitements {
      * Lit le contenu du fichier JSON, le convertit en tableau JSON et enregistre
      * les données dans un fichier CSV.
      */
-    public void traitement() {
-        String contenuJSON = lireFichier(CHEMINFICHIERJSON); // Lire le contenu du fichier JSON
-        JSONArray tableauJSON = new JSONArray(contenuJSON); // Convertir le contenu en tableau JSON
-        sauvegardeCsv(tableauJSON, CHEMINFICHIERCSV); // Enregistrer les données dans un fichier CSV
+    public void convertiseurCSVenJSON() {
+        File fichierCSV = new File(CHEMINFICHIERCSV); // Créer un objet File avec le chemin du fichier CSV
+        if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
+            String contenuJSON = lireFichier(CHEMINFICHIERJSON); // Lire le contenu du fichier JSON
+            JSONArray tableauJSON = new JSONArray(contenuJSON); // Convertir le contenu en tableau JSON
+            sauvegardeCsv(tableauJSON, CHEMINFICHIERCSV); // Enregistrer les données dans un fichier CSV
+        }
     }
 
     /**
