@@ -4,13 +4,11 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 

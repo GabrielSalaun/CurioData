@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Scanner;
-
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
@@ -18,9 +17,8 @@ import src.fr.univrennes.istic.l2gen.ressource.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
 
 public class DiagrammeGenerator {
-    private static Map<String, Map<String, Integer>> museesParThematiques; // Le nombre de musees en foncton des
-                                                                           // granulites, pour chaque domaine
-                                                                           // thematique.
+    // Le nombre de musees en foncton des granulites, pour chaque domaine thematique.
+    private static Map<String, Map<String, Integer>> museesParThematiques;
 
     public static void genererDiagrammes(List<String> granulites, List<String> criteres) {
         // Generation du diagramme qui represente les domaines thematiques des

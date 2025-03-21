@@ -14,8 +14,6 @@ public class PanelDescription extends JPanel{
     private List<String> regions;
     private List<String> departements;
     private List<String> typeGraphique;
-
-
     private JLabel descriptionDT;
     private JLabel descriptionDepart;
     private JLabel descriptionReg;

@@ -10,6 +10,7 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import src.fr.univrennes.istic.l2gen.musee.Propriete;
 
 /**
  * Classe {@code Traitements}.
@@ -19,8 +20,6 @@ import org.json.JSONObject;
  * sur celles-ci.
  */
 public class Traitements {
-    private static final String CHEMINFICHIERCSV = "data/musees.csv";
-    private static final String CHEMINFICHIERJSON = "data/musees-de-france-base-museofile.json";
 
     // Liste de données
     private List<String> listTheme;
@@ -58,11 +57,11 @@ public class Traitements {
      * les données dans un fichier CSV.
      */
     public void convertiseurCSVenJSON() {
-        File fichierCSV = new File(CHEMINFICHIERCSV); // Créer un objet File avec le chemin du fichier CSV
+        File fichierCSV = new File(Propriete.getCheminFichierCsv()); // Créer un objet File avec le chemin du fichier CSV
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
-            String contenuJSON = lireFichier(CHEMINFICHIERJSON); // Lire le contenu du fichier JSON
+            String contenuJSON = lireFichier(Propriete.getCheminFichierJson()); // Lire le contenu du fichier JSON
             JSONArray tableauJSON = new JSONArray(contenuJSON); // Convertir le contenu en tableau JSON
-            sauvegardeCsv(tableauJSON, CHEMINFICHIERCSV); // Enregistrer les données dans un fichier CSV
+            sauvegardeCsv(tableauJSON, Propriete.getCheminFichierCsv()); // Enregistrer les données dans un fichier CSV
         }
     }
 
@@ -176,7 +175,7 @@ public class Traitements {
      */
     public void recuperationDonnees() {
         // lire le fichier csv
-        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(CHEMINFICHIERCSV)))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(Propriete.getCheminFichierCsv())))) {
             String ligne;
             reader.readLine(); // Passer la première ligne
             while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
