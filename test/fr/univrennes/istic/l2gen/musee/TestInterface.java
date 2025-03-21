@@ -2,9 +2,8 @@ package test.fr.univrennes.istic.l2gen.musee;
 
 import org.junit.Test;
 
-//import ressource.PanelRecherche;
-//import ressource.PanelTypeGraphique;
-import ressource.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.ressource.InterfaceUtilisateur;
+
 import static org.junit.Assert.*;
 import org.junit.Before;
 

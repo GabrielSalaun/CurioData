@@ -1,4 +1,4 @@
-package ressource;
+package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,5 +1,4 @@
 package test.fr.univrennes.istic.l2gen.musee;
-import ressource.*;
 import static org.junit.Assert.*;
 import java.awt.Color;
 import java.awt.Component;
@@ -9,6 +8,8 @@ import java.awt.GridLayout;
 import java.awt.Dimension;
 import org.junit.Before;
 import org.junit.Test;
+
+import src.fr.univrennes.istic.l2gen.ressource.*;
 
 /**
  * Test de la classe Rapport

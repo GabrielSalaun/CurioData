@@ -1,6 +1,6 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
-import ressource.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.ressource.InterfaceUtilisateur;
 
 public class Main {
 

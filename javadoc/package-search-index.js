@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"src.fr.univrennes.istic.l2gen.musee"},{"l":"src.fr.univrennes.istic.l2gen.ressource"}];updateSearchResults();

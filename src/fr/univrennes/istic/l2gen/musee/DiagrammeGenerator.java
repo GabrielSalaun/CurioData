@@ -14,8 +14,8 @@ import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
-import ressource.PanelResultat;
-import ressource.PanelTypeGraphique;
+import src.fr.univrennes.istic.l2gen.ressource.PanelResultat;
+import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
 
 public class DiagrammeGenerator {
     private static Map<String, Map<String, Integer>> museesParThematiques; // Le nombre de musees en foncton des
