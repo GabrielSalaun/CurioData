@@ -1,10 +1,8 @@
 package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.*;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 /**

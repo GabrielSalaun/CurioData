@@ -2,6 +2,7 @@ package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,12 +20,12 @@ public class PanelRecherche extends JPanel {
     private List<String> listTheme;
     private List<String> listDepartements;
     private List<String> listRegions;
-    private JComboBox<String> domaineThematique;
-    private JComboBox<String> departements;
-    private JComboBox<String> regions;
+    private JComboBox<String> comboDomaineThematique;
+    private JComboBox<String> comboDepartements;
+    private JComboBox<String> comboRegions;
     private JButton basculerGraphiqueButton;
     private JButton inspecterButton;
-    private JButton retraiterButton;
+    private JToggleButton protectionMusee;
     private PanelDescription panelDescription;
 
     /**
@@ -39,9 +40,9 @@ public class PanelRecherche extends JPanel {
         listRegions = new ArrayList<>();
 
         // Initialisation des listes déroulantes
-        domaineThematique = new JComboBox<>();
-        departements = new JComboBox<>();
-        regions = new JComboBox<>();
+        comboDomaineThematique = new JComboBox<>();
+        comboDepartements = new JComboBox<>();
+        comboRegions = new JComboBox<>();
     }
 
     /**
@@ -53,7 +54,17 @@ public class PanelRecherche extends JPanel {
         // Initialisation des Bouttons
         basculerGraphiqueButton = new JButton("Basculer");
         inspecterButton = new JButton("Inspecter");
-        retraiterButton = new JButton("Retraitement");
+
+        JLabel activerProtectionMusee = new JLabel("Selection Musée historique", JLabel.CENTER);
+        activerProtectionMusee.setForeground(Color.WHITE);
+
+        // Initialisation des boutons de protection du musée
+        protectionMusee = new JToggleButton("DÉSACTIVÉ");
+        protectionMusee.setFont(new Font("Arial", Font.BOLD, 16));
+        protectionMusee.setForeground(Color.WHITE);
+        protectionMusee.setBackground(Color.RED);
+        protectionMusee.setBorderPainted(false); // Supprime la bordure par défaut
+        protectionMusee.setFocusPainted(false); // Supprime l'effet de sélection
 
         // Paramètres d'affichage du Panel
         setLayout(new GridLayout(5, 3, 0, 0));
@@ -64,22 +75,26 @@ public class PanelRecherche extends JPanel {
         JLabel rechercheMusee = new JLabel("Domaine Thématique", JLabel.CENTER);
         rechercheMusee.setForeground(Color.WHITE);
         add(rechercheMusee);
-        add(domaineThematique);
+        add(comboDomaineThematique);
 
         // Initialisation Panel departement
-        JLabel departement = new JLabel("Département", JLabel.CENTER);
-        departement.setForeground(Color.WHITE);
-        add(departement);
-        add(departements);
+        JLabel rechercheDepartement = new JLabel("Département", JLabel.CENTER);
+        rechercheDepartement.setForeground(Color.WHITE);
+        add(rechercheDepartement);
+        add(comboDepartements);
 
         // Initialisation Panel region
-        JLabel region = new JLabel("Région", JLabel.CENTER);
-        region.setForeground(Color.WHITE);
-        add(region);
-        add(regions);
+        JLabel rechercheRegion = new JLabel("Région", JLabel.CENTER);
+        rechercheRegion.setForeground(Color.WHITE);
+
+        // Ajout des composants graphiques au panneau
+        add(rechercheRegion);
+        add(comboRegions);
         add(basculerGraphiqueButton);
         add(inspecterButton);
-        add(retraiterButton);
+        add(activerProtectionMusee);
+        add(protectionMusee);
+
     }
 
     /**
@@ -89,7 +104,7 @@ public class PanelRecherche extends JPanel {
      */
     public void initialiseJcomboxThematiques() {
         for (int i = 0; i < listTheme.size(); i++) {
-            domaineThematique.addItem(listTheme.get(i));
+            comboDomaineThematique.addItem(listTheme.get(i));
         }
     }
 
@@ -100,7 +115,7 @@ public class PanelRecherche extends JPanel {
      */
     public void initialiseJcomboxDepartements() {
         for (int i = 0; i < listDepartements.size(); i++) {
-            departements.addItem(listDepartements.get(i));
+            comboDepartements.addItem(listDepartements.get(i));
         }
     }
 
@@ -110,7 +125,7 @@ public class PanelRecherche extends JPanel {
      */
     public void initialiseJcomboxRegions() {
         for (int i = 0; i < listRegions.size(); i++) {
-            regions.addItem(listRegions.get(i));
+            comboRegions.addItem(listRegions.get(i));
         }
     }
 
@@ -130,33 +145,33 @@ public class PanelRecherche extends JPanel {
      * l'utilisateur
      */
     public void setActionListener() {
-        domaineThematique.addActionListener(new ActionListener() {
+        comboDomaineThematique.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                String s = (String) domaineThematique.getSelectedItem();
+                String s = (String) comboDomaineThematique.getSelectedItem();
                 panelDescription.ajoutDomaineThematique(s);
                 PanelRapport.ajouteCritere(s);
             }
 
         });
 
-        departements.addActionListener(new ActionListener() {
+        comboDepartements.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                String s = (String) departements.getSelectedItem();
+                String s = (String) comboDepartements.getSelectedItem();
                 panelDescription.ajoutDepartement(s);
                 PanelRapport.ajouteGranulite(s);
             }
 
         });
 
-        regions.addActionListener(new ActionListener() {
+        comboRegions.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                String s = (String) regions.getSelectedItem();
+                String s = (String) comboRegions.getSelectedItem();
                 panelDescription.ajoutRegion(s);
                 PanelRapport.ajouteGranulite(s);
             }
@@ -181,13 +196,16 @@ public class PanelRecherche extends JPanel {
 
         });
 
-        retraiterButton.addActionListener(new ActionListener() {
-
+        protectionMusee.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("bouton basculer graphique");
+                if (protectionMusee.isSelected()) {
+                    protectionMusee.setText("ACTIVÉ");
+                } else {
+                    protectionMusee.setText("DESACTIVÉ");
+                    protectionMusee.setBackground(Color.red); // Colorie en rouge moderne
+                }
             }
-
         });
     }
 

@@ -10,7 +10,6 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import src.fr.univrennes.istic.l2gen.musee.Propriete;
 
 /**
  * Classe {@code Traitements}.
@@ -25,6 +24,7 @@ public class Traitements {
     private List<String> listTheme;
     private List<String> listDepartements;
     private List<String> listRegions;
+    private List<String> listProtections;
 
     /**
      * Constructeur de l'objet Traitements.
@@ -33,14 +33,15 @@ public class Traitements {
      * harmonise les caractères.
      */
     public Traitements() {
-        listTheme = new ArrayList<>(); 
+        listTheme = new ArrayList<>();
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
+        listProtections = new ArrayList<>();
 
         convertiseurCSVenJSON(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
         supprimerMultiplesThematiques(); // Supprimer les multiples thématiques en doublons
-        listTheme = suppressionDoublons(listTheme); 
+        listTheme = suppressionDoublons(listTheme);
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
@@ -57,7 +58,8 @@ public class Traitements {
      * les données dans un fichier CSV.
      */
     public void convertiseurCSVenJSON() {
-        File fichierCSV = new File(Propriete.getCheminFichierCsv()); // Créer un objet File avec le chemin du fichier CSV
+        File fichierCSV = new File(Propriete.getCheminFichierCsv()); // Créer un objet File avec le chemin du fichier
+                                                                     // CSV
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
             String contenuJSON = lireFichier(Propriete.getCheminFichierJson()); // Lire le contenu du fichier JSON
             JSONArray tableauJSON = new JSONArray(contenuJSON); // Convertir le contenu en tableau JSON
@@ -123,7 +125,8 @@ public class Traitements {
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
         // Ecrire les données en récupérant le chemin absolu du fichier
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
-            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url\n"); // Ajouter l'entête
+            // Ecrire les en-têtes du fichier CSV
+            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment\n");
 
             for (int i = 0; i < tableauJson.length(); i++) { // Parcourir le tableau JSON
                 JSONObject musee = tableauJson.getJSONObject(i); // Récupérer l'objet JSON
@@ -152,14 +155,17 @@ public class Traitements {
 
                 String url = musee.optString("url", "N/A");
 
+                String protectionBatiment = musee.optString("protection_batiment", "N/A");
+
                 // Ecrire les données dans le fichier CSV au format
                 // domaine_thematique;departement;region;annee_creation;url
-                fichierCSV.write(String.format("%s;%s;%s;%s;%s%n",
+                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%n",
                         domaineThematique,
                         departement,
                         region,
                         anneeCreation,
-                        url));
+                        url,
+                        protectionBatiment));
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de l'écriture du fichier CSV");
@@ -175,7 +181,8 @@ public class Traitements {
      */
     public void recuperationDonnees() {
         // lire le fichier csv
-        try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(Propriete.getCheminFichierCsv())))) {
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader(getCheminAbsolue(Propriete.getCheminFichierCsv())))) {
             String ligne;
             reader.readLine(); // Passer la première ligne
             while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
@@ -183,6 +190,7 @@ public class Traitements {
                 listTheme.add(elements[0]); // Ajouter le domaine thématique à la liste
                 listDepartements.add(elements[1]); // Ajouter le département à la liste
                 listRegions.add(elements[2]); // Ajouter la région à la liste
+                listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier CSV");
@@ -301,5 +309,17 @@ public class Traitements {
      */
     public List<String> getRegions() {
         return listRegions;
+    }
+
+    /**
+     * Getter de la liste des musées sous protection.
+     * <p>
+     * Retourne la liste des musées historiques sous protection.
+     * </p>
+     *
+     * @return Liste des protections
+     */
+    public List<String> getProtections() {
+        return listProtections;
     }
 }
