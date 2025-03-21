@@ -13,24 +13,42 @@ import org.json.JSONObject;
 
 /**
  * Classe {@code Traitements}.
+ * <p>
  * Cette classe permet de traiter les données des musées en convertissant un
  * fichier JSON en fichier CSV, en récupérant les données et en effectuant
- * divers traitements
- * sur celles-ci.
+ * divers traitements sur celles-ci.
+ * </p>
+ * 
+ * @author Groupe A
  */
 public class Traitements {
-
-    // Liste de données
+    /**
+     * Liste des thèmes des musées.
+     */
     private List<String> listTheme;
+
+    /**
+     * Liste des départements des musées.
+     */
     private List<String> listDepartements;
+
+    /**
+     * Liste des régions des musées.
+     */
     private List<String> listRegions;
+
+    /**
+     * Liste des protections des musées.
+     */
     private List<String> listProtections;
 
     /**
-     * Constructeur de l'objet Traitements.
+     * Constructeur de l'objet {@code Traitements}.
+     * <p>
      * Initialise les listes de thèmes, départements et régions, récupère les
      * données, supprime les multiples thématiques, élimine les doublons et
      * harmonise les caractères.
+     * </p>
      */
     public Traitements() {
         listTheme = new ArrayList<>();
@@ -54,8 +72,10 @@ public class Traitements {
 
     /**
      * Convertit le fichier JSON en fichier CSV.
+     * <p>
      * Lit le contenu du fichier JSON, le convertit en tableau JSON et enregistre
      * les données dans un fichier CSV.
+     * </p>
      */
     public void convertiseurCSVenJSON() {
         File fichierCSV = new File(Propriete.getCheminFichierCsv()); // Créer un objet File avec le chemin du fichier
@@ -69,12 +89,14 @@ public class Traitements {
 
     /**
      * Lit le contenu d'un fichier.
+     * <p>
      * Ouvre le fichier en lecture et retourne son contenu sous forme de chaîne de
      * caractères.
+     * </p>
      *
-     * @param cheminFichier Chemin du fichier à lire
-     * @return Contenu du fichier sous forme de chaîne de caractères
-     * @throws IOException Erreur lors de la lecture du fichier JSON
+     * @param cheminFichier {@String} Chemin du fichier JSON
+     * @return {@String} Contenu du fichier sous forme de chaîne de caractères
+     * @throws IOException {@IOException} Erreur lors de la lecture du fichier JSON
      */
     public static String lireFichier(String cheminFichier) {
         StringBuilder contenu = new StringBuilder();
@@ -92,12 +114,14 @@ public class Traitements {
     }
 
     /**
-     * Retourne le chemin absolu d'un fichier.
-     * Obtient le chemin canonique du fichier et retourne son chemin absolu.
+     * Getters du chemin absolu du fichier.
+     * <p>
+     * Retourne le chemin absolu du fichier en utilisant le chemin canonique.
+     * </p>
      *
-     * @param cheminFichier Chemin du fichier
-     * @return Chemin absolu du fichier
-     * @throws IOException Erreur dans le chemin absolu du fichier
+     * @param cheminFichier {@String} Chemin du fichier
+     * @return {@String} Chemin absolu du fichier
+     * @throws IOException {@IOException} Erreur dans le chemin absolu du fichier
      */
     public static String getCheminAbsolue(String cheminFichier) {
         String chemin = null;
@@ -115,12 +139,14 @@ public class Traitements {
 
     /**
      * Enregistre les données dans un fichier CSV.
+     * <p>
      * Ouvre le fichier en écriture et écrit les données du tableau JSON dans le
      * fichier CSV.
+     * </p>
      *
-     * @param tableauJson   Tableau JSON contenant les données à enregistrer
-     * @param cheminFichier Chemin du fichier CSV
-     * @throws IOException Erreur lors de l'écriture du fichier CSV
+     * @param tableauJson   {@JSONArray} Tableau JSON contenant les données
+     * @param cheminFichier {@String} Chemin du fichier CSV
+     * @throws IOException {@IOException} Erreur lors de l'écriture du fichier CSV
      */
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
         // Ecrire les données en récupérant le chemin absolu du fichier
@@ -175,9 +201,11 @@ public class Traitements {
 
     /**
      * Récupère les données du fichier CSV pour les afficher sur l'application.
+     * <p>
      * Lit le fichier CSV et remplit les listes de thèmes, départements et régions.
+     * </p>
      * 
-     * @throws IOException Erreur lors de la lecture du fichier CSV
+     * @throws IOException {@IOException} Erreur lors de la lecture du fichier CSV
      */
     public void recuperationDonnees() {
         // lire le fichier csv
@@ -200,9 +228,11 @@ public class Traitements {
 
     /**
      * Supprime les doublons dans une liste de {@code String}.
+     * <p>
      * Parcourt la liste et ajoute les éléments uniques à une nouvelle liste.
+     * </p>
      *
-     * @param list Liste de chaînes de caractères avec doublons
+     * @param list {@List<String>} Liste de chaînes de caractères
      * @return Liste de chaînes de caractères sans doublons
      */
     public List<String> suppressionDoublons(List<String> list) {
@@ -226,7 +256,9 @@ public class Traitements {
 
     /**
      * Supprime les multiples thématiques.
+     * <p>
      * Sépare les thématiques multiples et les ajoute individuellement à la liste.
+     * </p>
      */
     public void supprimerMultiplesThematiques() {
         List<String> listSansMltTh = new ArrayList<>();
@@ -247,10 +279,12 @@ public class Traitements {
 
     /**
      * Harmonise les caractères d'une liste de chaînes de caractères.
+     * <p>
      * Supprime les espaces entre les éléments et ajoute une majuscule à la première
      * lettre de chaque mot.
+     * </p>
      *
-     * @param list Liste de chaînes de caractères à modifier
+     * @param list {@List<String>} Liste de chaînes de caractères
      * @return Liste de chaînes de caractères harmonisées
      */
     public List<String> harmonisationDesCaracteres(List<String> list) {
@@ -287,7 +321,7 @@ public class Traitements {
     /**
      * Retourne la liste des thèmes.
      *
-     * @return Liste des thèmes
+     * @return {@List<String>} Liste des thèmes
      */
     public List<String> getThem() {
         return listTheme;
@@ -296,7 +330,7 @@ public class Traitements {
     /**
      * Retourne la liste des départements.
      *
-     * @return Liste des départements
+     * @return {@List<String>} Liste des départements
      */
     public List<String> getDepartements() {
         return listDepartements;
@@ -305,7 +339,7 @@ public class Traitements {
     /**
      * Retourne la liste des régions.
      *
-     * @return Liste des régions
+     * @return {@List<String>} Liste des régions
      */
     public List<String> getRegions() {
         return listRegions;
@@ -317,7 +351,7 @@ public class Traitements {
      * Retourne la liste des musées historiques sous protection.
      * </p>
      *
-     * @return Liste des protections
+     * @return {@List<String>} Liste des musées sous protection
      */
     public List<String> getProtections() {
         return listProtections;

@@ -42,15 +42,19 @@ public class PanelDescription extends JPanel{
         reset();
         
         descriptionDT = new JLabel();
+        descriptionDT.setForeground(Color.WHITE); // Couleur du texte
         actualiseDT();
 
         descriptionDepart = new JLabel();
+        descriptionDepart.setForeground(Color.WHITE); // Couleur du texte
         actualiseDepart();
 
         descriptionReg = new JLabel();
+        descriptionReg.setForeground(Color.WHITE); // Couleur du texte
         actualiseRegion();
 
         descriptionTypeGraphique = new JLabel();
+        descriptionTypeGraphique.setForeground(Color.WHITE); // Couleur du texte
         actualiseTypeGraphique();
 
         add(descriptionDT);
