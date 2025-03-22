@@ -70,6 +70,10 @@ public class Traitements {
         Traitements traitements = new Traitements();
     }
 
+    //###########################################################################################################//
+    // Conversion du fichier JSON en CSV                                                                         //
+    //###########################################################################################################//
+
     /**
      * Convertit le fichier JSON en fichier CSV.
      * <p>
@@ -198,6 +202,10 @@ public class Traitements {
             e.printStackTrace();
         }
     }
+
+    //###########################################################################################################//
+    // Méthodes de traitement des données pour l'interface graphique                                             //
+    //###########################################################################################################//
 
     /**
      * Récupère les données du fichier CSV pour les afficher sur l'application.
@@ -356,4 +364,10 @@ public class Traitements {
     public List<String> getProtections() {
         return listProtections;
     }
+
+    //###########################################################################################################//
+    // Méthode de filtrage par critère sélectionner                                                              //
+    //###########################################################################################################//
+
+    
 }
