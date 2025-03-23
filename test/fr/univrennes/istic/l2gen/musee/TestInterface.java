@@ -208,6 +208,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelDescription() {
+        // vérifie que le panneau de description est bien présent à la position 3
         JPanel panelDescription = (JPanel) panelGauche.getComponent(3);
         assertNotNull(panelDescription);
     }

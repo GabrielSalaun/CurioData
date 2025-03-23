@@ -30,7 +30,10 @@ public class InterfaceUtilisateur extends JPanel {
         resultBackground = new Color(107, 114, 142);
         background = new Color(80, 87, 122);
         // Color components = new Color(71, 78, 104);
+
         donnees = new Traitements();
+        donnees.initialisation();
+
         lancerPanels();
         lancerFrame();
     }

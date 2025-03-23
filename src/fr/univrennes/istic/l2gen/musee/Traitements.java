@@ -4,10 +4,10 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.util.ArrayList;
+import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -22,6 +22,7 @@ import org.json.JSONObject;
  * @author Groupe A
  */
 public class Traitements {
+    
     /**
      * Liste des thèmes des musées.
      */
@@ -38,16 +39,14 @@ public class Traitements {
     private List<String> listRegions;
 
     /**
-     * Liste des protections des musées.
+     * Liste des musées sous protection car historiques.
      */
     private List<String> listProtections;
 
     /**
      * Constructeur de l'objet {@code Traitements}.
      * <p>
-     * Initialise les listes de thèmes, départements et régions, récupère les
-     * données, supprime les multiples thématiques, élimine les doublons et
-     * harmonise les caractères.
+     * Initialise les listes des thèmes, départements, régions et protections.
      * </p>
      */
     public Traitements() {
@@ -55,15 +54,33 @@ public class Traitements {
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
         listProtections = new ArrayList<>();
+    }
 
+    /**
+     * Méthode d'initialisation des traitements.
+     * <p>
+     * Convertit le fichier JSON en fichier CSV, récupère les données, supprime les
+     * multiples thématiques, élimine les doublons et harmonise les caractères.
+     * </p>
+     * 
+     * @see #convertiseurCSVenJSON()
+     * @see #recuperationDonnees()
+     * @see #supprimerMultiplesThematiques()
+     * @see #suppressionDoublons(List)
+     * @see #harmonisationDesCaracteres(List)
+     */
+    public void initialisation() {
+        // Convertir le fichier JSON en fichier CSV
         convertiseurCSVenJSON(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
-        supprimerMultiplesThematiques(); // Supprimer les multiples thématiques en doublons
-        listTheme = suppressionDoublons(listTheme);
+
+        supprimerMultiplesThematiques(); // Supprimer les multiples thématiques et les ajoutent individuellements
+        // Supprimer les doublons dans les listes
+        listTheme = suppressionDoublons(listTheme); 
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
-        listTheme = harmonisationDesCaracteres(listTheme);
+        listTheme = harmonisationDesCaracteres(listTheme); // Enlever les espaces et mettre la première lettre en majuscule
     }
 
     public static void main(String[] args) {
@@ -80,6 +97,10 @@ public class Traitements {
      * Lit le contenu du fichier JSON, le convertit en tableau JSON et enregistre
      * les données dans un fichier CSV.
      * </p>
+     * 
+     * @see #lireFichier(String)
+     * @see #sauvegardeCsv(JSONArray, String)
+     * @see #getCheminAbsolue(String)
      */
     public void convertiseurCSVenJSON() {
         File fichierCSV = new File(Propriete.getCheminFichierCsv()); // Créer un objet File avec le chemin du fichier
@@ -101,6 +122,8 @@ public class Traitements {
      * @param cheminFichier {@String} Chemin du fichier JSON
      * @return {@String} Contenu du fichier sous forme de chaîne de caractères
      * @throws IOException {@IOException} Erreur lors de la lecture du fichier JSON
+     * 
+     * @see #getCheminAbsolue(String)
      */
     public static String lireFichier(String cheminFichier) {
         StringBuilder contenu = new StringBuilder();
@@ -151,6 +174,8 @@ public class Traitements {
      * @param tableauJson   {@JSONArray} Tableau JSON contenant les données
      * @param cheminFichier {@String} Chemin du fichier CSV
      * @throws IOException {@IOException} Erreur lors de l'écriture du fichier CSV
+     * 
+     * @see #getCheminAbsolue(String)
      */
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
         // Ecrire les données en récupérant le chemin absolu du fichier
@@ -214,6 +239,8 @@ public class Traitements {
      * </p>
      * 
      * @throws IOException {@IOException} Erreur lors de la lecture du fichier CSV
+     * 
+     * @see #getCheminAbsolue(String)
      */
     public void recuperationDonnees() {
         // lire le fichier csv
@@ -269,7 +296,7 @@ public class Traitements {
      * </p>
      */
     public void supprimerMultiplesThematiques() {
-        List<String> listSansMltTh = new ArrayList<>();
+        List<String> listSansMltTh = new ArrayList<>(); // Liste sans multiples thématiques
         String thematique; // thématique
         String[] tableauTheme; // tableau de thématiques
         int size = listTheme.size(); // taille de la liste des thèmes
@@ -327,7 +354,10 @@ public class Traitements {
     }
 
     /**
-     * Retourne la liste des thèmes.
+     * Getter la liste des thèmes.
+     * <p>
+     * Retourne la liste des thèmes des musées.
+     * </p>
      *
      * @return {@List<String>} Liste des thèmes
      */
@@ -336,7 +366,10 @@ public class Traitements {
     }
 
     /**
-     * Retourne la liste des départements.
+     * Getter de la liste des départements.
+     * <p>
+     * Retourne la liste des départements des musées.
+     * </p>
      *
      * @return {@List<String>} Liste des départements
      */
@@ -345,7 +378,10 @@ public class Traitements {
     }
 
     /**
-     * Retourne la liste des régions.
+     * Getter de la liste des régions.
+     * <p>
+     * Retourne la liste des régions des musées.
+     * </p>
      *
      * @return {@List<String>} Liste des régions
      */
