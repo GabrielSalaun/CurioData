@@ -16,18 +16,36 @@ import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.ressource.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
 
+/**
+ * Classe {@code DiagrammeGenerator}.
+ * <p>
+ * Cette classe génère des diagrammes des données choisies en fonctions des 
+ * granulites, des domaines thematiques et de la forme de diagramme voulu.
+ * Le contenu SVG est sauvegardé sur un fichier pour être affiché.
+ * </p>
+ * 
+ */
+
 public class DiagrammeGenerator {
-    // Le nombre de musees en foncton des granulites, pour chaque domaine thematique.
+    /**
+     * Liste des musées en fonction des granulites, pour chaque domaine thématique.
+     */
     private static Map<String, Map<String, Integer>> museesParThematiques;
 
+    /**
+     * Genere le diagramme qui représente les domaines thematiques des granulites
+     * @param granulites {@List<String>} région, département
+     * @param criteres {@List<String>} domaine thematique
+     */
     public static void genererDiagrammes(List<String> granulites, List<String> criteres) {
-        // Generation du diagramme qui represente les domaines thematiques des
-        // granulites.
         creationDiagrammeDomainesThematiques(granulites);
     }
 
+    /**
+     * Initialise une HashMap des nombre de musees par thématiques.
+     * @param granulites {@List<String>} région, département
+     */
     private static void creationDiagrammeDomainesThematiques(List<String> granulites) {
-        // Initialisation de la Map des nombre de musees par thematiques.
         DiagrammeGenerator.museesParThematiques = new HashMap<>();
 
         //
