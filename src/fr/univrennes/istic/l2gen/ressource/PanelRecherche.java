@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
+import fr.univrennes.istic.l2gen.visustats.DiagType;
+
 /**
  * La classe {@code PanelRecherche}.
  * <p>
@@ -60,6 +62,20 @@ public class PanelRecherche extends JPanel {
     public void initialisationPanel() {
         // Initialisation des boutons
         resetButton = new JButton("Reset");
+        resetButton.addActionListener(new ActionListener() {
+            /**
+             * Action à effectuer lorsque le bouton "Camembert" est cliqué.
+             * Change le type de diagramme à {@code DiagType.DIAGCAMEMBERTS}.
+             *
+             * @param e {@code ActionEvent} correspondant à l'événement déclenché
+             */
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                panelDescription.reset();
+            }
+        });
+
+        
         aleatoireButton = new JButton("Aléatoire");
 
         JLabel activerProtectionMusee = new JLabel("Selection Musée historique", JLabel.CENTER);
@@ -261,4 +277,6 @@ public class PanelRecherche extends JPanel {
     public void getPanelDesc(PanelDescription p) {
         panelDescription = p;
     }
+
+    
 }
