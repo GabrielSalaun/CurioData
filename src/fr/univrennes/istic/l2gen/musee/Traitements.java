@@ -167,7 +167,7 @@ public class Traitements {
             }
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.",Traitements.class, e);
+            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
             return null;
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
             GestionErreur.logException("Fichier introuvable : " + cheminFichier, Traitements.class, e);
@@ -176,7 +176,8 @@ public class Traitements {
             GestionErreur.logException("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
             return null;
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",Traitements.class, e);
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+                    Traitements.class, e);
             return null;
         }
         return contenu.toString();
@@ -224,7 +225,8 @@ public class Traitements {
             GestionErreur.logException("Erreur dans le chemin absolu du fichier.", Traitements.class, e);
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", Traitements.class, e);
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+                    Traitements.class, e);
         }
         return null;
     }
@@ -253,7 +255,7 @@ public class Traitements {
 
         // Ecrire les données en récupérant le chemin absolu du fichier
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
-            
+
             // Ecrire les en-têtes du fichier CSV
             fichierCSV.write(
                     "domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
@@ -308,12 +310,13 @@ public class Traitements {
 
         } catch (JSONException e) { // Si une erreur est survenue lors de la lecture du fichier JSON
             GestionErreur.logException("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
-            
+
         } catch (IOException e) { // Si une erreur est survenue lors de l'écriture du fichier
             GestionErreur.logException("Erreur lors de l'écriture du fichier CSV.", Traitements.class, e);
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",Traitements.class, e);
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+                    Traitements.class, e);
         }
     }
 
@@ -340,7 +343,8 @@ public class Traitements {
 
         File fichier = new File(Propriete.getCheminFichierCsv());
         if (!fichier.exists() || !fichier.isFile()) {
-            throw new IllegalArgumentException("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv());
+            throw new IllegalArgumentException(
+                    "Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv());
         }
 
         // lire le fichier csv
@@ -353,7 +357,8 @@ public class Traitements {
 
                 if (elements.length < 7) {
                     // Passer la ligne incomplète mais continuer le programme
-                    GestionErreur.logException("Ligne ignorée car incomplète : " + ligne, Traitements.class, new IllegalArgumentException());
+                    GestionErreur.logException("Ligne ignorée car incomplète : " + ligne, Traitements.class,
+                            new IllegalArgumentException());
                     continue;
                 }
 
@@ -369,13 +374,15 @@ public class Traitements {
                 nomsMusee.add(elements[6]);
             }
         } catch (IllegalArgumentException e) { // Si le fichier CSV est introuvable
-            GestionErreur.logException("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(), Traitements.class, e);
-        
+            GestionErreur.logException("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(),
+                    Traitements.class, e);
+
         } catch (IOException e) {
             GestionErreur.logException("Erreur lors de la lecture du fichier CSV.", Traitements.class, e);
-        
+
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", Traitements.class, e);
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+                    Traitements.class, e);
         }
     }
 
@@ -387,24 +394,41 @@ public class Traitements {
      *
      * @param list {@List<String>} Liste de chaînes de caractères
      * @return Liste de chaînes de caractères sans doublons
+     * @throws IllegalArgumentException {@IllegalArgumentException} La liste ne peut
+     *                                  pas être null
+     * @throws Exception                {@Exception} Une erreur inattendue est
+     *                                  survenue lors de la lecture du fichier
      */
     public List<String> suppressionDoublons(List<String> list) {
-        List<String> listSansDoublons = new ArrayList<>(); // initialiser la liste sans doublons
-        listSansDoublons.add(list.get(0)); // Ajouter le premier élément à la liste sans doublons
-        boolean dejaDansLaListe;
+        try {
+            if (list == null) {
+                throw new IllegalArgumentException("La liste ne peut pas être null.");
+            }
 
-        for (int i = 0; i < list.size(); i++) { // Parcourir la liste
-            dejaDansLaListe = false;
-            for (int j = 0; j < listSansDoublons.size(); j++) { // Parcourir la liste sans doublons
-                if (list.get(i).equals(listSansDoublons.get(j))) { // Si l'élément est déjà dans la liste
-                    dejaDansLaListe = true;
+            List<String> listSansDoublons = new ArrayList<>(); // initialiser la liste sans doublons
+            listSansDoublons.add(list.get(0)); // Ajouter le premier élément à la liste sans doublons
+            boolean dejaDansLaListe;
+
+            for (int i = 0; i < list.size(); i++) { // Parcourir la liste
+                dejaDansLaListe = false;
+                for (int j = 0; j < listSansDoublons.size(); j++) { // Parcourir la liste sans doublons
+                    if (list.get(i).equals(listSansDoublons.get(j))) { // Si l'élément est déjà dans la liste
+                        dejaDansLaListe = true;
+                    }
+                }
+                if (!dejaDansLaListe) { // Si l'élément n'est pas dans la liste
+                    listSansDoublons.add(list.get(i)); // Ajouter l'élément à la liste sans doublons
                 }
             }
-            if (!dejaDansLaListe) { // Si l'élément n'est pas dans la liste
-                listSansDoublons.add(list.get(i)); // Ajouter l'élément à la liste sans doublons
-            }
+            return listSansDoublons; // Retourner la liste sans doublons
+        } catch (IllegalArgumentException e) { // Si la liste est null
+            GestionErreur.logException("La liste ne peut pas être null.", Traitements.class, e);
+            return null;
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+                    Traitements.class, e);
+            return null;
         }
-        return listSansDoublons; // Retourner la liste sans doublons
     }
 
     /**
@@ -412,22 +436,44 @@ public class Traitements {
      * <p>
      * Sépare les thématiques multiples et les ajoute individuellement à la liste.
      * </p>
+     * 
+     * @throws IllegalStateException {@IllegalStateException} La liste des thèmes
+     *                               est
+     *                               null
+     * @throws Exception             {@Exception} Une erreur inattendue est survenue
+     *                               lors de la lecture du fichier
      */
     public void supprimerMultiplesThematiques() {
-        List<String> listSansMltTh = new ArrayList<>(); // Liste sans multiples thématiques
-        String thematique; // thématique
-        String[] tableauTheme; // tableau de thématiques
-        int size = listTheme.size(); // taille de la liste des thèmes
-        for (int i = 0; i < size; i++) { // Parcourir la liste des thèmes
-            thematique = listTheme.get(i); // Récupérer la thématique
-            tableauTheme = thematique.split(","); // Séparer les thématiques par la virgule
-            if (tableauTheme.length != 0) { // Si le tableau de thématiques n'est pas vide
-                for (int j = 0; j < tableauTheme.length; j++) {
-                    listSansMltTh.add(tableauTheme[j]); // Ajouter les thématiques à la liste sans multiples
+        try {
+            if (listTheme == null) {
+                throw new IllegalStateException("La liste des thématiques est null.");
+            }
+
+            if (listTheme.isEmpty()) {
+                return; // Rien à faire si la liste est vide
+            }
+
+            List<String> listSansMltTh = new ArrayList<>(); // Liste sans multiples thématiques
+            String thematique; // thématique
+            String[] tableauTheme; // tableau de thématiques
+            int size = listTheme.size(); // taille de la liste des thèmes
+            for (int i = 0; i < size; i++) { // Parcourir la liste des thèmes
+                thematique = listTheme.get(i); // Récupérer la thématique
+                tableauTheme = thematique.split(","); // Séparer les thématiques par la virgule
+                if (tableauTheme.length != 0) { // Si le tableau de thématiques n'est pas vide
+                    for (int j = 0; j < tableauTheme.length; j++) {
+                        listSansMltTh.add(tableauTheme[j]); // Ajouter les thématiques à la liste sans multiples
+                    }
                 }
             }
+            listTheme = listSansMltTh; // Remplacer la liste des thèmes par la liste sans multiples
+        } catch (IllegalStateException e) { // Si la liste des thèmes est null
+            GestionErreur.logException("La liste des thématiques est null.", Traitements.class, e);
+
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+                    Traitements.class, e);
         }
-        listTheme = listSansMltTh; // Remplacer la liste des thèmes par la liste sans multiples
     }
 
     /**
@@ -439,36 +485,53 @@ public class Traitements {
      *
      * @param list {@List<String>} Liste de chaînes de caractères
      * @return Liste de chaînes de caractères harmonisées
+     * @throws IllegalArgumentException {@IllegalArgumentException} La liste ne peut
+     *                                  pas être null
+     * @throws Exception                {@Exception} Une erreur inattendue est
+     *                                  survenue lors de la lecture du fichier
      */
     public List<String> harmonisationDesCaracteres(List<String> list) {
-        List<String> cleanList = new ArrayList<>(); // Liste harmonisée
-        char[] caractere; // tableau de caractères
-        String ligne; // ligne de caractères
-        boolean isUpperCase; // avoir une majuscule
-
-        for (int i = 0; i < list.size(); i++) {
-            caractere = list.get(i).toCharArray(); // Convertir la chaîne de caractères en tableau de caractères
-            ligne = "";
-            isUpperCase = false;
-
-            for (int j = 0; j < caractere.length; j++) { // Parcourir le tableau de caractères
-                boolean espaceEntreCaracteres = (j > 0 && j < caractere.length - 1 // Si l'indice est entre 0 et la
-                                                                                   // taille du tableau
-                        && !(caractere[j - 1] == ' ' && caractere[j + 1] == ' ')); // Espace entre les caractères
-                if (!(caractere[j] == ' ') || espaceEntreCaracteres) { // Si le caractère n'est pas un espace
-                    if (!isUpperCase) { // Si le caractère n'est pas en majuscule
-                        caractere[j] = Character.toUpperCase(caractere[j]);
-                        isUpperCase = true;
-                    }
-
-                    ligne += caractere[j]; // Ajouter le caractère à la ligne
-                }
+        try {
+            if (list == null) {
+                throw new IllegalArgumentException("La liste ne peut pas être null.");
             }
 
-            cleanList.add(ligne); // Ajouter la ligne à la liste
-        }
+            List<String> cleanList = new ArrayList<>(); // Liste harmonisée
+            char[] caractere; // tableau de caractères
+            String ligne; // ligne de caractères
+            boolean isUpperCase; // avoir une majuscule
 
-        return cleanList; // Retourner la liste harmonisée
+            for (int i = 0; i < list.size(); i++) {
+                caractere = list.get(i).toCharArray(); // Convertir la chaîne de caractères en tableau de caractères
+                ligne = "";
+                isUpperCase = false;
+
+                for (int j = 0; j < caractere.length; j++) { // Parcourir le tableau de caractères
+                    boolean espaceEntreCaracteres = (j > 0 && j < caractere.length - 1 // Si l'indice est entre 0 et la
+                                                                                       // taille du tableau
+                            && !(caractere[j - 1] == ' ' && caractere[j + 1] == ' ')); // Espace entre les caractères
+                    if (!(caractere[j] == ' ') || espaceEntreCaracteres) { // Si le caractère n'est pas un espace
+                        if (!isUpperCase) { // Si le caractère n'est pas en majuscule
+                            caractere[j] = Character.toUpperCase(caractere[j]);
+                            isUpperCase = true;
+                        }
+
+                        ligne += caractere[j]; // Ajouter le caractère à la ligne
+                    }
+                }
+
+                cleanList.add(ligne); // Ajouter la ligne à la liste
+            }
+            return cleanList; // Retourner la liste harmonisée
+        } catch (IllegalArgumentException e) { // Si la liste est null
+            GestionErreur.logException("La liste ne peut pas être null.", Traitements.class, e);
+            return null;
+
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+                    Traitements.class, e);
+            return null;
+        }
     }
 
     /**
@@ -527,11 +590,11 @@ public class Traitements {
      * Setter Objet Description qui recupere les données demandée par l'utilisateur
      * 
      */
-    public void setPanelDescription(PanelDescription p){
+    public void setPanelDescription(PanelDescription p) {
         donneesSelectionnees = p;
     }
 
-    public List<String> protectedMusee(){
+    public List<String> protectedMusee() {
         List<String> protectedMusee = new ArrayList<>();
         for (int i = 0; i < isProtected.size(); i++) {
             if (isProtected.get(i)) {
