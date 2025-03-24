@@ -6,30 +6,34 @@ import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 /**
- * Regrouper les Panels pour créer un application
+ * La classe {@code InterfaceUtilisateur}.
+ * <p>
+ * Cette classe regroupe les panneaux pour créer l'interface utilisateur de l'application.
+ * Elle gère la création, le positionnement et la configuration des panneaux et de la fenêtre principale.
+ * </p>
+ *
+ * @author Groupe A
  */
 public class InterfaceUtilisateur extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
     private PanelDescription panelDescription;
-    private JPanel panelG;
-    private PanelResultat panelD;
+    private JPanel panelGauche;
+    private PanelResultat panelDroit;
     private Color resultBackground;
     private Color background;
     private Traitements donnees;
 
     /**
-     * Création de l'interface de l'application
-     * - Création des panneaux
-     * - Spécification de la position et de la taille des panneaux
-     * - Spécification de la couleur d'arrière-plan des panneaux
-     * - Ajout des panneaux au frame
-     * - Configuration et affichage du frame
+     * Constructeur de l'interface utilisateur de l'application.
+     * <p>
+     * Crée les panneaux, spécifie leurs positions et tailles, définit leurs couleurs de fond,
+     * les ajoute à la fenêtre principale, et configure et affiche cette fenêtre.
+     * </p>
      */
     public InterfaceUtilisateur() {
         resultBackground = new Color(107, 114, 142);
         background = new Color(80, 87, 122);
-        // Color components = new Color(71, 78, 104);
 
         donnees = new Traitements();
         donnees.initialisation();
@@ -39,119 +43,126 @@ public class InterfaceUtilisateur extends JPanel {
     }
 
     //###########################################################################################################//
-    // Getter pour les tests                                                                                     //
+    // Getters pour les tests                                                                                    //
     //###########################################################################################################//
 
     /**
-     * Récupérer le panel de gauche.
-     * 
-     * @return {@code JPanel} le panel de gauche
+     * Récupère le panneau de gauche.
+     *
+     * @return {@code JPanel} le panneau de gauche
      */
-    public JPanel getPanelG() {
-        return panelG; // retourne le panel de gauche
+    public JPanel getPanelGauche() {
+        return panelGauche;
     }
 
     /**
-     * Récupérer le panel de droite.
-     * 
-     * @return {@code PanelResultat} le panel de droite
+     * Récupère le panneau de droite.
+     *
+     * @return {@code PanelResultat} le panneau de droite
      */
-    public PanelResultat getPanelD() {
-        return panelD; // retourne le panel de droite
+    public PanelResultat getPanelDroit() {
+        return panelDroit;
     }
 
     /**
-     * Récupérer le panel de recherche.
-     * 
-     * @return {@code PanelRecherche} le panel de recherche
+     * Récupère le panneau de recherche.
+     *
+     * @return {@code PanelRecherche} le panneau de recherche
      */
     public PanelRecherche getPanelRecherche() {
-        return panelRecherche; // retourne le panel de recherche
+        return panelRecherche;
     }
 
     /**
-     * Récupérer le panel de description.
-     * 
-     * @return {@code PanelDescription} le panel de description
+     * Récupère le panneau de type graphique.
+     *
+     * @return {@code PanelTypeGraphique} le panneau de type graphique
      */
     public PanelTypeGraphique getPanelTypeGraphique() {
-        return panelTypeGraphique; // retourne le panel de type graphique
+        return panelTypeGraphique;
     }
 
     //###########################################################################################################//
-    // Méthode pour la Frame principale de l'interface graphique                                                 //
+    // Méthode pour la fenêtre principale de l'interface graphique                                               //
     //###########################################################################################################//
 
+    /**
+     * Initialise et configure les panneaux.
+     * <p>
+     * Crée les panneaux, définit leurs positions et tailles, et les ajoute à la fenêtre principale.
+     * </p>
+     */
     public void lancerPanels() {
         // Créer les panneaux
-        panelG = new JPanel();
-        panelD = new PanelResultat(resultBackground);
+        panelGauche = new JPanel();
+        panelDroit = new PanelResultat(resultBackground);
         JPanel panelRapport = new JPanel();
 
-        // Faire en sorte que les elements du panel gauche se supperposent
-        // panelG.setLayout();
-
         // Spécifier la position et la taille du JPanel
-        panelG.setBounds(0, 0, 360, 680); // 40 pixels de moins en hauteur pour bien afficher le menu de selection.
-        panelD.setBounds(360, 0, 713, 681); // 39 pixels de moins en hauteur et 7 pixels de moins en largeur pour bien
-                                            // afficher la bar de scroll du bas et de droite.
+        panelGauche.setBounds(0, 0, 360, 680);
+        panelDroit.setBounds(360, 0, 713, 681);
 
-        // Spécifier la couleur d'arrière-plan du JPanel
-        panelG.setBackground(background);
-        panelD.setBackground(resultBackground);
+        // Définir la couleur de fond du JPanel
+        panelGauche.setBackground(background);
+        panelDroit.setBackground(resultBackground);
 
         panelRecherche = new PanelRecherche();
         panelRecherche.initialisationPanel();
 
-        // recuperation des donnees du fichier csv dans le panel recherche, puis son
-        // actualisation
+        // Récupération des données du fichier CSV dans le panneau de recherche et mise à jour
         panelRecherche.setThemes(donnees.getThem());
         panelRecherche.setDepartements(donnees.getDepartements());
         panelRecherche.setRegions(donnees.getRegions());
         panelRecherche.actualiseJcombobox();
-        // Mettre en place les actions listeners apres initialisation complète du panel
-        // recherche
+
+        // Mettre en place les écouteurs d'actions après l'initialisation complète du panneau de recherche
         panelRecherche.setActionListener();
 
-        panelG.add(panelRecherche);
-        // Composants panel type graphique
-        panelTypeGraphique = new PanelTypeGraphique();
-        panelG.add(panelTypeGraphique);
+        panelGauche.add(panelRecherche);
 
-        // Composants panel rapport
-        panelRapport = new PanelRapport(panelD);
-        panelG.add(panelRapport);
+        // Composants du panneau de type graphique
+        panelTypeGraphique = new PanelTypeGraphique();
+        panelGauche.add(panelTypeGraphique);
+
+        // Composants du panneau de rapport
+        panelRapport = new PanelRapport(panelDroit);
+        panelGauche.add(panelRapport);
 
         panelDescription = new PanelDescription();
-        panelG.add(panelDescription);
+        panelGauche.add(panelDescription);
 
-        // Ajouter l'objet description dans les autres objets pour récuperer les choix
-        // utilisateurs
+        // Ajouter l'objet description dans les autres objets pour récupérer les choix utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
         panelRecherche.getPanelDesc(panelDescription);
-
     }
 
+    /**
+     * Lance la fenêtre principale de l'application.
+     * <p>
+     * Configure et affiche la fenêtre principale avec les panneaux.
+     * </p>
+     */
     public void lancerFrame() {
         JFrame frame = new JFrame("Application Musée");
         frame.setLayout(null);
 
-        // Ajouter les panneaux au frame
-        frame.add(panelG, BorderLayout.WEST);
-        frame.add(panelD, BorderLayout.CENTER);
+        // Ajouter les panneaux à la fenêtre
+        frame.add(panelGauche, BorderLayout.WEST);
+        frame.add(panelDroit, BorderLayout.CENTER);
 
-        // Configurer et afficher le frame
+        // Configurer et afficher la fenêtre
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1080, 720);
-        frame.setResizable(false); // Empeche le redimensionnement de la fenetre.
+        frame.setResizable(false);
         frame.setVisible(true);
     }
 
     /**
-     * Lancement de l'application
+     * Lance l'application.
+     *
+     * @param args Arguments de la ligne de commande.
      */
     public static void main(String[] args) {
         new InterfaceUtilisateur();
     }
-
 }
