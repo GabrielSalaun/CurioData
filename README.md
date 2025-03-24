@@ -1,5 +1,3 @@
-# Projet Musée 
+# Projet Musée : Manuel
 
-## Objectifs du projet 
-
-## Affichage souhaité
+# I - Installation
