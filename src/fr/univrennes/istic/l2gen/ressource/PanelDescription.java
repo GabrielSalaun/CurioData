@@ -108,12 +108,12 @@ public class PanelDescription extends JPanel{
      */
     public void actualiseDT(){
         StringBuilder line = new StringBuilder(""); // Création d'un String Builder, dans le but de stocker tous les éléments de la liste domaineThematique
-        line.append(domaineThematiques.get(0)); // Ajout de la liste domaine thématique 
+        line.append(domaineThematiques.get(0)); // Ajout de la liste domaine thématique du titre
         for(int i = 1; i < domaineThematiques.size(); i++){
             if(i == domaineThematiques.size()-1){
-                line.append(domaineThematiques.get(i));
+                line.append(domaineThematiques.get(i)); // Si dernier element, l'ajouter sans virgule
             }else{
-                line.append(domaineThematiques.get(i) + " , ");
+                line.append(domaineThematiques.get(i) + " , "); // sinon, ajouter avec une virgule
             }
             
         }
