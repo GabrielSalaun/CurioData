@@ -74,26 +74,9 @@ public class NewToggleButton extends JPanel {
      */
     private void animationBascule() {
         new Thread(() -> { // Création d'un nouveau thread pour l'animation (évite de bloquer l'interface)
-            int depart; // Position de départ du cercle
-            if (isActive) {
-                depart = 5; // Si le bouton est activé, le cercle est à gauche
-            } else {
-                depart = getWidth() - 30; // Sinon, le cercle est à droite
-            }
-
-            int fin;
-            if (isActive) { // Si le bouton est activé
-                fin = getWidth() - 30; // Si le bouton est activé, le cercle doit aller à droite
-            } else {
-                fin = 5; // Sinon, le cercle doit aller à gauche
-            }
-
-            int etape;
-            if (fin > depart) { // Si le cercle doit aller à droite
-                etape = 2; // Pas de 2 pixels
-            } else { // Sinon, le cercle doit aller à gauche
-                etape = -2; // Pas de -2 pixels
-            }
+            int depart = getDepart(); // Position de départ du cercle
+            int fin = getFin(); // Position de fin du cercle
+            int etape = getEtape(depart, fin); // Étape du cercle (sens de déplacement)
 
             for (int AxeX = depart; (etape > 0 ? AxeX <= fin : AxeX >= fin); AxeX += etape) {
                 rondX = AxeX; // Coordonnée X du cercle à un instant t
@@ -105,6 +88,59 @@ public class NewToggleButton extends JPanel {
                 }
             }
         }).start(); // Démarre le thread
+    }
+
+    /**
+     * Calcul de la position de départ du cercle.
+     * <p>
+     * Cette méthode permet de calculer la position de départ du cercle en
+     * fonction de l'état du bouton.
+     * </p>
+     * 
+     * @return la position de départ du cercle.
+     */
+    private int getDepart() {
+        if (isActive) {
+            return 0;
+        } else {
+            return getWidth() - 30;
+        }
+    }
+
+    /**
+     * Calcul de la position de fin du cercle.
+     * <p>
+     * Cette méthode permet de calculer la position de fin du cercle en fonction de
+     * l'état du bouton.
+     * </p>
+     * 
+     * @return la position de fin du cercle.
+     */
+    private int getFin() {
+        if(isActive) {
+            return getWidth() - 25;
+        } else {
+            return 5;
+        }
+    }
+
+    /**
+     * Calcul de l'étape du cercle.
+     * <p>
+     * Cette méthode permet de calculer l'étape du cercle en fonction de la
+     * position de départ et de fin.
+     * </p>
+     * 
+     * @param depart la position de départ du cercle.
+     * @param fin    la position de fin du cercle.
+     * @return l'étape du cercle.
+     */
+    private int getEtape(int depart, int fin) {
+        if(fin > depart) {
+            return 2;
+        } else {
+            return -2;
+        }
     }
 
     /**
