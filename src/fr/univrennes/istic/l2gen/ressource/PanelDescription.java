@@ -8,6 +8,7 @@ import java.awt.GridLayout;
 import javax.swing.*;
 
 import fr.univrennes.istic.l2gen.visustats.DiagType;
+import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 /**
  * La classe {@code PanelDescription}.
@@ -28,6 +29,7 @@ public class PanelDescription extends JPanel {
     private JLabel descriptionDepart; // JLabel affichant la liste des départements
     private JLabel descriptionReg; // JLabel affichant la liste des régions
     private JLabel descriptionTypeGraphique; // JLabel affichant le type de graphique
+    private Traitements donnees;
 
     /**
      * Constructeur du panneau de description.
@@ -158,6 +160,7 @@ public class PanelDescription extends JPanel {
             }
         }
         descriptionDepart.setText(line.toString());
+
     }
 
     /**
@@ -177,6 +180,7 @@ public class PanelDescription extends JPanel {
             }
         }
         descriptionReg.setText(line.toString());
+        
     }
 
     /**
@@ -222,8 +226,9 @@ public class PanelDescription extends JPanel {
         } else if (tGraphique.equals(DiagType.DIAGBARRES)) {
             changeTypeGraphique("Diagramme Horizontal");
         } else if (tGraphique.equals(DiagType.DIAGCOLONNES)) {
-            changeTypeGraphique("Diagramme Vertical");
+            changeTypeGraphique("Diagramme Vertical"); 
         }
+        donnees.museesCorrespondants();
     }
 
     /**
@@ -236,6 +241,7 @@ public class PanelDescription extends JPanel {
         if (b) {
             domaineThematiques.add(s); // Ajout de l'élément à la liste
             actualiseDT(); // Synchronisation de la liste avec le JLabel
+            donnees.museesCorrespondants();
         }
     }
 
@@ -249,6 +255,7 @@ public class PanelDescription extends JPanel {
         if (b) {
             departements.add(s); // Ajout de l'élément à la liste
             actualiseDepart(); // Synchronisation de la liste avec le JLabel
+            donnees.museesCorrespondants();
         }
     }
 
@@ -262,10 +269,11 @@ public class PanelDescription extends JPanel {
         if (b) {
             regions.add(s); // Ajout de l'élément à la liste
             actualiseRegion(); // Synchronisation de la liste avec le JLabel
+            donnees.museesCorrespondants();
         }
     }
 
-    public List<String> getDomainesSecetionnees(){
+    public List<String> getDomainesSelectionnees(){
         return domaineThematiques;
     }
 
@@ -275,5 +283,9 @@ public class PanelDescription extends JPanel {
 
     public List<String> getRegionsSelectionnees(){
         return regions;
+    }
+
+    public void setTraitement(Traitements t){
+        donnees = t;
     }
 }

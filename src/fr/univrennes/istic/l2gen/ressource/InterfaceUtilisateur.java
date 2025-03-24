@@ -130,6 +130,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
+        panelDescription.setTraitement(donnees);
 
         // Ajouter l'objet description dans les autres objets pour récupérer les choix utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
