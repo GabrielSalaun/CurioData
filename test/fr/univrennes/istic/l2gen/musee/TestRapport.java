@@ -23,8 +23,7 @@ public class TestRapport {
     @Before
     public void setUp() {
         Color resultBackground = new Color(107, 114, 142);
-        panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" },
-                new String[] { "Cantal", "Cher", "Jura" });
+        panelD = new PanelResultat(resultBackground, new String[] { "Bretagne", "Ile-de-France" }, new String[] { "Cantal", "Cher", "Jura" });
         rapport = new PanelRapport(panelD);
     }
 
