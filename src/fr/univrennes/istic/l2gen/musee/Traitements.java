@@ -83,10 +83,6 @@ public class Traitements {
         listTheme = harmonisationDesCaracteres(listTheme); // Enlever les espaces et mettre la première lettre en majuscule
     }
 
-    public static void main(String[] args) {
-        Traitements traitements = new Traitements();
-    }
-
     //###########################################################################################################//
     // Conversion du fichier JSON en CSV                                                                         //
     //###########################################################################################################//
