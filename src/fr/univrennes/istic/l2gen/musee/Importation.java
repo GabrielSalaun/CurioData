@@ -46,13 +46,11 @@ public class Importation {
             Files.write(Paths.get(cheminFichierJson), response.body().getBytes());
             System.out.println("Fichier JSON téléchargé !");
         } catch (IOException e) { // Gère les exceptions d'entrée/sortie.
-            System.out.println("Erreur lors du téléchargement du JSON.");
-            e.printStackTrace();
+            GestionErreur.logException("Erreur lors du téléchargement du JSON.", e);
         } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             // Ordonne l'interruption du thread car l'exception est levée par un thread.
             Thread.currentThread().interrupt();
-            System.out.println("Le téléchargement du JSON a été interrompu.");
-            e.printStackTrace();
+            GestionErreur.logException("Le téléchargement du JSON a été interrompu.", e);
         }
     }
 

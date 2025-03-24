@@ -162,7 +162,7 @@ public class InterfaceUtilisateur extends JPanel {
      *
      * @param args Arguments de la ligne de commande.
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) { // TODO : à supprimer
         new InterfaceUtilisateur();
     }
 }

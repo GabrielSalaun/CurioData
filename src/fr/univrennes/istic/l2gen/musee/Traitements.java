@@ -65,6 +65,7 @@ public class Traitements {
         listRegions = new ArrayList<>();
         listProtections = new ArrayList<>();
         isProtected = new ArrayList<>();
+        nomsMusee = new ArrayList<>();
     }
 
     /**
@@ -110,8 +111,8 @@ public class Traitements {
      * @see #getCheminAbsolue(String)
      */
     public void convertiseurCSVenJSON() {
-        File fichierCSV = new File(Propriete.getCheminFichierCsv()); // Créer un objet File avec le chemin du fichier
-                                                                     // CSV
+        // Créer un objet File avec le chemin du fichier CSV
+        File fichierCSV = new File(Propriete.getCheminFichierCsv());
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
             String contenuJSON = lireFichier(Propriete.getCheminFichierJson()); // Lire le contenu du fichier JSON
             JSONArray tableauJSON = new JSONArray(contenuJSON); // Convertir le contenu en tableau JSON
@@ -141,11 +142,11 @@ public class Traitements {
                 contenu.append(ligne); // Ajouter la ligne au contenu
             }
         } catch (IOException e) {
-            System.out.println("Erreur lors de la lecture du fichier JSON");
-            e.printStackTrace();
+            GestionErreur.logException("Erreur lors de la lecture du fichier JSON", e);
         }
         return contenu.toString();
     }
+
 
     /**
      * Getters du chemin absolu du fichier.
@@ -165,8 +166,7 @@ public class Traitements {
             File cheminFile = new File(cheminCanonical); // Créer un objet File avec le chemin canonique
             chemin = cheminFile.getAbsolutePath(); // Récupérer le chemin absolu du fichier
         } catch (IOException e) {
-            System.out.println("Erreur dans le chemin absolu du fichier");
-            e.printStackTrace();
+            GestionErreur.logException("Erreur dans le chemin absolu du fichier", e);
         }
         return chemin;
     }
@@ -234,12 +234,11 @@ public class Traitements {
                         ));
             }
         } catch (IOException e) {
-            System.out.println("Erreur lors de l'écriture du fichier CSV");
-            e.printStackTrace();
+            GestionErreur.logException("Erreur lors de l'écriture du fichier CSV", e);
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) { // TODO: Supprimer la méthode main
         Traitements traitements = new Traitements();
         traitements.initialisation();
     }
@@ -278,8 +277,7 @@ public class Traitements {
                 nomsMusee.add(elements[6]);
             }
         } catch (IOException e) {
-            System.out.println("Erreur lors de la lecture du fichier CSV");
-            e.printStackTrace();
+            GestionErreur.logException("Erreur lors de la lecture du fichier CSV", e);
         }
     }
 

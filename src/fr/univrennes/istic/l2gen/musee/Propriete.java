@@ -51,6 +51,11 @@ public class Propriete {
     private static final String CHEMIN_FICHIER_JSON = "data/musees-de-france-base-musee.json";
 
     /**
+     * Chemin du fichier du log d'erreur.
+     */
+    private static final String CHEMIN_FICHIER_ERREUR = "data/erreur.log";
+
+    /**
      * Getter de l'URL du fichier JSON.
      * <p>
      * Retourne l'URL du fichier JSON.
@@ -132,5 +137,17 @@ public class Propriete {
      */
     public static String getCheminFichierJson() {
         return CHEMIN_FICHIER_JSON;
+    }
+
+    /**
+     * Getter du chemin du fichier d'erreur.
+     * <p>
+     * Retourne le chemin du fichier d'erreur.
+     * </p>
+     * 
+     * @return CHEMIN_FICHIER_ERREUR {@code String} : Chemin du fichier d'erreur.
+     */
+    public static String getCheminFichierErreur() {
+        return CHEMIN_FICHIER_ERREUR;
     }
 }

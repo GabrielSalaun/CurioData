@@ -44,8 +44,8 @@ public class TestInterface {
         frame = new InterfaceUtilisateur(); // creation de la fenetre
         frame.lancerPanels(); // creation des panneaux
 
-        panelGauche = frame.getPanelG(); // recuperation du panneau de gauche
-        panelDroite = frame.getPanelD(); // recuperation du panneau de droite
+        panelGauche = frame.getPanelGauche(); // recuperation du panneau de gauche
+        panelDroite = frame.getPanelDroit(); // recuperation du panneau de droite
     }
     
     /**
