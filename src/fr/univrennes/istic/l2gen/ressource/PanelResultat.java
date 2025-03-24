@@ -64,10 +64,18 @@ public class PanelResultat extends JScrollPane {
 
         panelDiags.removeAll();
 
-        for (IDataVisualiseur diag : diags) {
+        for (int i = 0; i < diags.size(); i++) {
 
-            JLabel image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
-                    (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+            IDataVisualiseur diag = diags.get(i);
+            JLabel image = new JLabel();
+
+            if (i == 0) {
+                image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
+                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+            } else if (i == 1) {
+                image = new ImagePanel("temporaire/DiagrammeCriteres.svg", (int) diag.largeur(),
+                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+            }
 
             panelDiags.add(image);
         }
