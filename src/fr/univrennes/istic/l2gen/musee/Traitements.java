@@ -8,7 +8,12 @@ import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Set;
+
+import javax.swing.text.StyledEditorKit.BoldAction;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -62,6 +67,16 @@ public class Traitements {
     private PanelDescription donneesSelectionnees;
 
     /**
+     * Création d'une map pour lier les noms des musées avec leurs caractéristiques
+     */
+    private HashMap<String,List<List<String>>> mapMusee;
+
+    /**
+     * Liste des noms de musées qui correspondent aux critères de selection
+     */
+    private List<String> museesSelectionnes;
+
+    /**
      * Constructeur de l'objet {@code Traitements}.
      * <p>
      * Initialise les listes des thèmes, départements, régions et protections.
@@ -74,6 +89,8 @@ public class Traitements {
         listProtections = new ArrayList<>();
         isProtected = new ArrayList<>();
         nomsMusee = new ArrayList<>();
+        mapMusee = new HashMap<>();
+        museesSelectionnes = new ArrayList<>();
     }
 
     /**
@@ -94,7 +111,7 @@ public class Traitements {
         convertiseurCSVenJSON(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
-        supprimerMultiplesThematiques(); // Supprimer les multiples thématiques et les ajoutent individuellements
+        listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent individuellements
         // Supprimer les doublons dans les listes
         listTheme = suppressionDoublons(listTheme); 
         listDepartements = suppressionDoublons(listDepartements);
@@ -309,17 +326,44 @@ public class Traitements {
             String ligne;
             reader.readLine(); // Passer la première ligne
             while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
+                List<String> dom = new ArrayList<>();
+                List<String> d = new ArrayList<>();
+                List<String> r = new ArrayList<>();
+                List<String> p = new ArrayList<>();
+
                 String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
                 listTheme.add(elements[0]); // Ajouter le domaine thématique à la liste
+
+                dom.add(elements[0]);
+                dom = supprimerMultiplesThematiques(dom);
+                dom = harmonisationDesCaracteres(dom);
+
                 listDepartements.add(elements[1]); // Ajouter le département à la liste
+
+                d.add(elements[1]);
+
                 listRegions.add(elements[2]); // Ajouter la région à la liste
+
+                r.add(elements[2]);
+
                 if(!(elements[5].equals("N/A"))){
                     isProtected.add(true);
+                    p.add("true");
+
                 }else{
                     isProtected.add(false);
+                    p.add("false");
                 }
                 listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
                 nomsMusee.add(elements[6]);
+
+                List<List<String>> listeDeListes = new ArrayList<>();
+                listeDeListes.add(dom);
+                listeDeListes.add(d);
+                listeDeListes.add(r);
+                listeDeListes.add(p);
+
+                mapMusee.put(elements[6], listeDeListes);
             }
         } catch (IOException e) {
             GestionErreur.logException("Erreur lors de la lecture du fichier CSV", e);
@@ -360,13 +404,13 @@ public class Traitements {
      * Sépare les thématiques multiples et les ajoute individuellement à la liste.
      * </p>
      */
-    public void supprimerMultiplesThematiques() {
+    public List<String> supprimerMultiplesThematiques(List<String> l) {
         List<String> listSansMltTh = new ArrayList<>(); // Liste sans multiples thématiques
         String thematique; // thématique
         String[] tableauTheme; // tableau de thématiques
-        int size = listTheme.size(); // taille de la liste des thèmes
+        int size = l.size(); // taille de la liste des thèmes
         for (int i = 0; i < size; i++) { // Parcourir la liste des thèmes
-            thematique = listTheme.get(i); // Récupérer la thématique
+            thematique = l.get(i); // Récupérer la thématique
             tableauTheme = thematique.split(","); // Séparer les thématiques par la virgule
             if (tableauTheme.length != 0) { // Si le tableau de thématiques n'est pas vide
                 for (int j = 0; j < tableauTheme.length; j++) {
@@ -374,7 +418,7 @@ public class Traitements {
                 }
             }
         }
-        listTheme = listSansMltTh; // Remplacer la liste des thèmes par la liste sans multiples
+        return listSansMltTh; // Remplacer la liste des thèmes par la liste sans multiples
     }
 
     /**
@@ -486,6 +530,85 @@ public class Traitements {
             }
         }
         return protectedMusee;
+    }
+
+    public void museesCorrespondants(){
+
+        museesSelectionnes.clear();
+
+        if(!(donneesSelectionnees.getDomainesSelectionnees().isEmpty() || donneesSelectionnees.getDepartementsSelectionnees().isEmpty() ||donneesSelectionnees.getRegionsSelectionnees().isEmpty())){
+        
+            // Map contenant toutes les données de tous les musées 
+            Set<String> key =  mapMusee.keySet();
+            // Données entrée par l'utilisateur
+            List<String> dtU = new ArrayList<>(donneesSelectionnees.getDomainesSelectionnees());
+            List<String> dU = new ArrayList<>(donneesSelectionnees.getDepartementsSelectionnees());
+            List<String> rU = new ArrayList<>(donneesSelectionnees.getRegionsSelectionnees());
+            dtU.remove(0);
+            dU.remove(0);
+            rU.remove(0);
+
+            for(String m : key){ // On parcourt tous les musées 
+
+                // Décompose les listes pour les comparer au choix de l'utilisateur
+                List<List<String>> elements = mapMusee.get(m);
+                List<String> dt = elements.get(0);
+                List<String> d = elements.get(1);
+                List<String> r = elements.get(2);
+                //List<String> p = elements.get(3);
+
+                // Booléen qui permettront de savoir si toutes les conditions ont été rempli
+                Boolean isPresentDT = true;
+                Boolean isPresentD = true;
+                Boolean isPresentR = true;
+
+                //Comparaison des domaines thematique
+                for(int i = 0; i < dtU.size() && isPresentDT; i++){
+                    isPresentDT = false;
+
+                    for(int j = 0; j < dt.size(); j++){
+
+                        if(dtU.get(i).equals(dt.get(j))){
+                            System.out.println("dt");
+                            System.out.println(dt.get(j));
+                            isPresentDT = true;
+
+                        }
+                    }
+                }
+
+                // Comparaison des departements
+                for(int i = 0; i < dU.size() && isPresentD; i++){
+                    isPresentD = false;
+
+                    for(int j = 0; j < d.size(); j++){
+
+                        if(dU.get(i).equals(d.get(j))){
+                            System.out.println("d");
+                            isPresentD = true;
+
+                        }
+                    }
+                }
+
+                // Comparaison des regions 
+                for(int i = 0; i < rU.size() && isPresentR; i++){
+                    isPresentR = false;
+                    for(int j = 0; j < r.size(); j++){
+
+                        if(rU.get(i).equals(r.get(j))){
+                            isPresentR = true;
+
+                        }
+                    }
+                }
+                System.out.println(isPresentD+ " " + isPresentDT + " "+ isPresentR);
+                if (isPresentD && isPresentDT && isPresentR) { // Si un musé comporte les mêmes thématiques, départements et regions, alors l'ajouter a la liste
+                    museesSelectionnes.add(m);
+                }
+
+            }
+        }
     }
     
 }
