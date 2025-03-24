@@ -134,6 +134,8 @@ public class InterfaceUtilisateur extends JPanel {
         // Ajouter l'objet description dans les autres objets pour récupérer les choix utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
         panelRecherche.getPanelDesc(panelDescription);
+
+        donnees.setPanelDescription(panelDescription); // Lier l'objet panel description a l'objet traitement pour être en capacité de recuperer les données selectionnées par l'utilisateur
     }
 
     /**

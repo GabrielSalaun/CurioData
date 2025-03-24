@@ -12,6 +12,8 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
+
 /**
  * Classe {@code Traitements}.
  * <p>
@@ -53,6 +55,11 @@ public class Traitements {
      * Liste noms musée
      */
     private List<String> nomsMusee;
+
+    /**
+     * Objet description, pour recuperer les éléments selectionnés par l'utilisateur
+     */
+    private PanelDescription donneesSelectionnees;
 
     /**
      * Constructeur de l'objet {@code Traitements}.
@@ -462,6 +469,14 @@ public class Traitements {
     //###########################################################################################################//
     // Méthode de filtrage par critère sélectionner                                                              //
     //###########################################################################################################//
+
+    /**
+     * Setter Objet Description qui recupere les données demandée par l'utilisateur
+     * 
+     */
+    public void setPanelDescription(PanelDescription p){
+        donneesSelectionnees = p;
+    }
 
     public List<String> protectedMusee(){
         List<String> protectedMusee = new ArrayList<>();

@@ -264,4 +264,16 @@ public class PanelDescription extends JPanel {
             actualiseRegion(); // Synchronisation de la liste avec le JLabel
         }
     }
+
+    public List<String> getDomainesSecetionnees(){
+        return domaineThematiques;
+    }
+
+    public List<String> getDepartementsSelectionnees(){
+        return departements;
+    }
+
+    public List<String> getRegionsSelectionnees(){
+        return regions;
+    }
 }
