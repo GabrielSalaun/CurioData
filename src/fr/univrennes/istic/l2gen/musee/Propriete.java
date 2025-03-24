@@ -33,7 +33,7 @@ public class Propriete {
         try { // lève une exception si la classe est instanciée
             throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
         } catch (UnsupportedOperationException e) { // log l'exception
-            GestionErreur.logException("Classe utilitaire instanciée " + getClass(), e);
+            GestionErreur.logException("Classe utilitaire instanciée ", getClass(), e);
         }
     }
 
@@ -75,7 +75,7 @@ public class Propriete {
     /**
      * Chemin du fichier du log d'erreur.
      */
-    private static final String CHEMIN_FICHIER_ERREUR = "data/erreur.log";
+    private static final String CHEMIN_FICHIER_ERREUR = "data/Erreur/log_erreur_";
 
     /**
      * Getter de l'URL du fichier JSON.

@@ -31,10 +31,12 @@ public class Importation {
      * local.
      * </p>
      * 
-     * @throws IOException          Si une erreur d'entrée/sortie se produit lors de
-     *                              l'écriture du fichier.
-     * @throws InterruptedException Si le thread est interrompu pendant le
-     *                              téléchargement.
+     * @throws IOException              Si une erreur d'entrée/sortie se produit
+     *                                  lors de l'écriture du fichier.
+     * @throws InterruptedException     Si le thread est interrompu pendant le
+     *                                  téléchargement.
+     * @throws IllegalArgumentException Si l'URL du fichier JSON est invalide.
+     * @throws Exception                Si une erreur inattendue se produit.
      */
     public static void telechargerJSON(String cheminFichierJson) {
         try {
@@ -45,31 +47,33 @@ public class Importation {
 
             HttpClient client = HttpClient.newHttpClient(); // Crée un client HTTP.
             // Crée une requête HTTP.
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).build(); 
+            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).build();
             // Envoie la requête et récupère la réponse.
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             // Écrit le contenu de la réponse dans un fichier local.
 
-            if (response.statusCode() != 200) { // Vérifie si le code de statut de la réponse est différent de 200 (code 200 = OK).
-                throw new IOException("Erreur HTTP : " + response.statusCode() + " - Impossible de télécharger le fichier JSON.");
+            if (response.statusCode() != 200) { // Vérifie si le code de statut de la réponse est différent de 200 (code
+                                                // 200 = OK).
+                throw new IOException(
+                        "Erreur HTTP : " + response.statusCode() + " - Impossible de télécharger le fichier JSON.");
             }
 
             Files.write(Paths.get(cheminFichierJson), response.body().getBytes());
             System.out.println("Fichier JSON téléchargé !");
 
         } catch (IOException e) { // Gère les exceptions d'entrée/sortie.
-            GestionErreur.logException("Erreur lors du téléchargement du JSON.", e);
+            GestionErreur.logException("Erreur lors du téléchargement du JSON.", Importation.class, e);
 
         } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             // Ordonne l'interruption du thread car l'exception est levée par un thread.
             Thread.currentThread().interrupt();
-            GestionErreur.logException("Le téléchargement du JSON a été interrompu.", e);
+            GestionErreur.logException("Le téléchargement du JSON a été interrompu.", Importation.class, e);
 
         } catch (IllegalArgumentException e) { // Gère les exceptions d'argument illégal.
-            GestionErreur.logException("L'URL du JSON est incorrecte.", e);
+            GestionErreur.logException("L'URL du JSON est incorrecte.", Importation.class, e);
 
         } catch (Exception e) { // Gère les exceptions inattendues.
-            GestionErreur.logException("Une erreur inattendue est survenue.", e);
+            GestionErreur.logException("Une erreur inattendue est survenue.", Importation.class, e);
         }
     }
 

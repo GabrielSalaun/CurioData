@@ -1,0 +1,90 @@
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T17:34:38.251767200] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T17:34:38.251767200] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T17:47:15.097218300] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:29)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:14)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T17:47:26.778866200] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:29)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:14)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T17:50:36.147192100] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:29)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:14)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:40:14.340743] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:41:17.440039900] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:41:38.243899200] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:41:50.085180500] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:41:54.746467600] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:47:54.579537600] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:48:45.340021500] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée,  dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:53:30.462459600] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T18:53:51.696620600] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Classe utilitaire instanciée dans class src.fr.univrennes.istic.l2gen.musee.GestionErreur
+[2025-03-24T19:43:45.845913700] java.lang.UnsupportedOperationException: Cette classe utilitaire ne peut être instancier
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.<init>(GestionErreur.java:27)
+	at src.fr.univrennes.istic.l2gen.musee.GestionErreur.main(GestionErreur.java:12)
+--------------------------------------------------
