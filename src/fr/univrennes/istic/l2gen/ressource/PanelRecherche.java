@@ -61,6 +61,7 @@ public class PanelRecherche extends JPanel {
     public void initialisationPanel() {
         // Initialisation des boutons
         resetButton = new JButton("Reset");
+        // Ajout d'un écouteur d'action pour le bouton de réinitialisation
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -70,6 +71,7 @@ public class PanelRecherche extends JPanel {
 
         
     aleatoireButton = new JButton("Aléatoire");
+    // Ajout d'un écouteur d'action pour le bouton aléatoire
     aleatoireButton.addActionListener(new ActionListener() {
         @Override
         public void actionPerformed(ActionEvent e) {
