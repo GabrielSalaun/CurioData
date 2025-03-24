@@ -1,6 +1,7 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -115,6 +116,10 @@ public class Traitements {
         File fichierCSV = new File(Propriete.getCheminFichierCsv());
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
             String contenuJSON = lireFichier(Propriete.getCheminFichierJson()); // Lire le contenu du fichier JSON
+            if (contenuJSON == null) { // Si le contenu du fichier JSON est null
+                return; // Arrêter la méthode
+            }
+
             JSONArray tableauJSON = new JSONArray(contenuJSON); // Convertir le contenu en tableau JSON
             sauvegardeCsv(tableauJSON, Propriete.getCheminFichierCsv()); // Enregistrer les données dans un fichier CSV
         }
@@ -129,11 +134,18 @@ public class Traitements {
      *
      * @param cheminFichier {@String} Chemin du fichier JSON
      * @return {@String} Contenu du fichier sous forme de chaîne de caractères
-     * @throws IOException {@IOException} Erreur lors de la lecture du fichier JSON
+     * @throws IllegalArgumentException {@IllegalArgumentException} Le chemin du fichier ne peut pas être null ou vide
+     * @throws FileNotFoundException    {@FileNotFoundException} Fichier introuvable
+     * @throws IOException              {@IOException} Erreur lors de la lecture du fichier JSON
+     * @throws Exception                {@Exception} Une erreur inattendue est survenue lors de la lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
      */
     public static String lireFichier(String cheminFichier) {
+        if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
+            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
+        }
+
         StringBuilder contenu = new StringBuilder();
         // Lire le fichier en utilisant le chemin absolu
         try (BufferedReader reader = new BufferedReader(new FileReader(getCheminAbsolue(cheminFichier)))) {
@@ -141,8 +153,19 @@ public class Traitements {
             while ((ligne = reader.readLine()) != null) { // Lire le fichier ligne par ligne
                 contenu.append(ligne); // Ajouter la ligne au contenu
             }
-        } catch (IOException e) {
+
+        } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
+            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", e);
+            return null;
+        } catch (FileNotFoundException e) { // Si le fichier est introuvable
+            GestionErreur.logException("Fichier introuvable : " + cheminFichier, e);
+            return null;
+        } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
             GestionErreur.logException("Erreur lors de la lecture du fichier JSON", e);
+            return null;
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", e);
+            return null;
         }
         return contenu.toString();
     }
@@ -159,16 +182,31 @@ public class Traitements {
      * @throws IOException {@IOException} Erreur dans le chemin absolu du fichier
      */
     public static String getCheminAbsolue(String cheminFichier) {
-        String chemin = null;
+        if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
+            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
+        }
+
         try {
             // chemin canonique = chemin absolu sans les liens symboliques (ex: ., ..)
             String cheminCanonical = new File(cheminFichier).getCanonicalPath();
             File cheminFile = new File(cheminCanonical); // Créer un objet File avec le chemin canonique
-            chemin = cheminFile.getAbsolutePath(); // Récupérer le chemin absolu du fichier
+
+            if (!cheminFile.exists()) { // Si le fichier n'existe pas
+                throw new FileNotFoundException("Le fichier spécifié n'existe pas : " + cheminFichier);
+            }
+
+            return cheminFile.getAbsolutePath(); // Récupérer le chemin absolu du fichier
+            
+        } catch (FileNotFoundException e) { // Si le fichier est introuvable
+            GestionErreur.logException("Fichier introuvable : " + cheminFichier, e);
+        } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
+            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", e);
         } catch (IOException e) {
             GestionErreur.logException("Erreur dans le chemin absolu du fichier", e);
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", e);
         }
-        return chemin;
+        return null;
     }
 
     /**

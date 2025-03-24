@@ -7,14 +7,36 @@ package src.fr.univrennes.istic.l2gen.musee;
  * suivantes :
  * <ul>
  * <li>URL_JSON : URL du fichier JSON à télécharger.</li>
- * <li>CHEMINFICHIERCSV : Chemin du fichier CSV.</li>
- * <li>CHEMINFICHIERJSON : Chemin du fichier JSON.</li>
+ * <li>CHEMIN_FICHIER_CSV : Chemin du fichier CSV.</li>
+ * <li>CHEMIN_FICHIER_JSON : Chemin du fichier JSON.</li>
+ * <li>CHEMIN_TEST_IMPORTATION : Chemin du fichier de test d'importation.</li>
+ * <li>CHEMIN_TEST_TRAITEMENT : Chemin du fichier de test de traitement.</li>
+ * <li>CHEMIN_FICHIER_ERREUR : Chemin du fichier du log d'erreur.</li>
  * </ul>
  * </p>
  * 
  * @autor Groupe A
  */
 public class Propriete {
+
+    /**
+     * Constructeur privé pour empêcher l'instanciation de la classe.
+     * <p>
+     * Cette classe est une classe utilitaire et ne doit pas être instanciée. Dans
+     * le cas ou elle est instancier une Exception sera lever de la forme
+     * {@code UnsupportedOperationException}.
+     * </p>
+     * 
+     * @throws UnsupportedOperationException si la classe est instanciée
+     */
+    private Propriete() {
+        try { // lève une exception si la classe est instanciée
+            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
+        } catch (UnsupportedOperationException e) { // log l'exception
+            GestionErreur.logException("Classe utilitaire instanciée " + getClass(), e);
+        }
+    }
+
     /**
      * URL du fichier JSON à télécharger.
      */
