@@ -66,9 +66,9 @@ public class PanelRecherche extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 panelDescription.reset();
-                panelDescription.ajoutDomaineThematique(listTheme.get(0));
-                panelDescription.ajoutDepartement(listDepartements.get(0));
-                panelDescription.ajoutRegion(listRegions.get(0));
+                panelDescription.ajoutDomaineThematique("");
+                panelDescription.ajoutDepartement("");
+                panelDescription.ajoutRegion("");
             }
         });
 
