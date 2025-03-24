@@ -10,6 +10,7 @@ import java.io.BufferedWriter;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -23,7 +24,7 @@ import org.json.JSONObject;
  * @author Groupe A
  */
 public class Traitements {
-    
+
     /**
      * Liste des thèmes des musées.
      */
@@ -89,16 +90,17 @@ public class Traitements {
 
         supprimerMultiplesThematiques(); // Supprimer les multiples thématiques et les ajoutent individuellements
         // Supprimer les doublons dans les listes
-        listTheme = suppressionDoublons(listTheme); 
+        listTheme = suppressionDoublons(listTheme);
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
-        listTheme = harmonisationDesCaracteres(listTheme); // Enlever les espaces et mettre la première lettre en majuscule
+        // Enlever les espaces et mettre la première lettre en majuscule
+        listTheme = harmonisationDesCaracteres(listTheme);
     }
 
-    //###########################################################################################################//
-    // Conversion du fichier JSON en CSV                                                                         //
-    //###########################################################################################################//
+    // ###########################################################################################################//
+    // Conversion du fichier JSON en CSV //
+    // ###########################################################################################################//
 
     /**
      * Convertit le fichier JSON en fichier CSV.
@@ -134,10 +136,13 @@ public class Traitements {
      *
      * @param cheminFichier {@String} Chemin du fichier JSON
      * @return {@String} Contenu du fichier sous forme de chaîne de caractères
-     * @throws IllegalArgumentException {@IllegalArgumentException} Le chemin du fichier ne peut pas être null ou vide
+     * @throws IllegalArgumentException {@IllegalArgumentException} Le chemin du
+     *                                  fichier ne peut pas être null ou vide
      * @throws FileNotFoundException    {@FileNotFoundException} Fichier introuvable
-     * @throws IOException              {@IOException} Erreur lors de la lecture du fichier JSON
-     * @throws Exception                {@Exception} Une erreur inattendue est survenue lors de la lecture du fichier
+     * @throws IOException              {@IOException} Erreur lors de la lecture du
+     *                                  fichier JSON
+     * @throws Exception                {@Exception} Une erreur inattendue est
+     *                                  survenue lors de la lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
      */
@@ -155,21 +160,20 @@ public class Traitements {
             }
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", e);
+            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.",Traitements.class, e);
             return null;
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
-            GestionErreur.logException("Fichier introuvable : " + cheminFichier, e);
+            GestionErreur.logException("Fichier introuvable : " + cheminFichier, Traitements.class, e);
             return null;
         } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
-            GestionErreur.logException("Erreur lors de la lecture du fichier JSON", e);
+            GestionErreur.logException("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
             return null;
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", e);
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",Traitements.class, e);
             return null;
         }
         return contenu.toString();
     }
-
 
     /**
      * Getters du chemin absolu du fichier.
@@ -179,7 +183,13 @@ public class Traitements {
      *
      * @param cheminFichier {@String} Chemin du fichier
      * @return {@String} Chemin absolu du fichier
-     * @throws IOException {@IOException} Erreur dans le chemin absolu du fichier
+     * @throws IOException              {@IOException} Erreur dans le chemin absolu
+     *                                  du fichier
+     * @throws FileNotFoundException    {@FileNotFoundException} Fichier introuvable
+     * @throws IllegalArgumentException {@IllegalArgumentException} Le chemin du
+     *                                  fichier ne peut pas être null ou vide
+     * @throws Exception                {@Exception} Une erreur inattendue est
+     *                                  survenue lors de la lecture du fichier
      */
     public static String getCheminAbsolue(String cheminFichier) {
         if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
@@ -196,15 +206,18 @@ public class Traitements {
             }
 
             return cheminFile.getAbsolutePath(); // Récupérer le chemin absolu du fichier
-            
+
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
-            GestionErreur.logException("Fichier introuvable : " + cheminFichier, e);
+            GestionErreur.logException("Fichier introuvable : " + cheminFichier, Traitements.class, e);
+
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", e);
+            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
+
         } catch (IOException e) {
-            GestionErreur.logException("Erreur dans le chemin absolu du fichier", e);
+            GestionErreur.logException("Erreur dans le chemin absolu du fichier.", Traitements.class, e);
+
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", e);
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", Traitements.class, e);
         }
         return null;
     }
@@ -223,13 +236,27 @@ public class Traitements {
      * @see #getCheminAbsolue(String)
      */
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
+        if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
+            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
+        }
+
+        if (tableauJson == null || tableauJson.isEmpty()) { // Si le tableau JSON est null ou vide
+            throw new IllegalArgumentException("Le tableau JSON ne peut pas être null ou vide.");
+        }
+
         // Ecrire les données en récupérant le chemin absolu du fichier
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
+            
             // Ecrire les en-têtes du fichier CSV
-            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
+            fichierCSV.write(
+                    "domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
 
             for (int i = 0; i < tableauJson.length(); i++) { // Parcourir le tableau JSON
                 JSONObject musee = tableauJson.getJSONObject(i); // Récupérer l'objet JSON
+
+                if (musee == null) {
+                    throw new JSONException("Un des objets JSON est null.");
+                }
 
                 // Récupérer les données de l'objet JSON
                 JSONArray tableauDomaines = musee.optJSONArray("domaine_thematique");
@@ -259,8 +286,7 @@ public class Traitements {
 
                 String museeNom = musee.optString("nom_officiel", "N/A");
 
-                // Ecrire les données dans le fichier CSV au format
-                // domaine_thematique;departement;region;annee_creation;url
+                // Ecrire données dans fichier CSV au format (%s = String, %n = saut de ligne)
                 fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%n",
                         domaineThematique,
                         departement,
@@ -268,11 +294,19 @@ public class Traitements {
                         anneeCreation,
                         url,
                         protectionBatiment,
-                        museeNom
-                        ));
+                        museeNom));
             }
-        } catch (IOException e) {
-            GestionErreur.logException("Erreur lors de l'écriture du fichier CSV", e);
+        } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
+            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
+
+        } catch (JSONException e) { // Si une erreur est survenue lors de la lecture du fichier JSON
+            GestionErreur.logException("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
+            
+        } catch (IOException e) { // Si une erreur est survenue lors de l'écriture du fichier
+            GestionErreur.logException("Erreur lors de l'écriture du fichier CSV.", Traitements.class, e);
+
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",Traitements.class, e);
         }
     }
 
@@ -281,9 +315,9 @@ public class Traitements {
         traitements.initialisation();
     }
 
-    //###########################################################################################################//
-    // Méthodes de traitement des données pour l'interface graphique                                             //
-    //###########################################################################################################//
+    // ###########################################################################################################//
+    // Méthodes de traitement des données pour l'interface graphique //
+    // ###########################################################################################################//
 
     /**
      * Récupère les données du fichier CSV pour les afficher sur l'application.
@@ -296,26 +330,45 @@ public class Traitements {
      * @see #getCheminAbsolue(String)
      */
     public void recuperationDonnees() {
+
+        File fichier = new File(Propriete.getCheminFichierCsv());
+        if (!fichier.exists() || !fichier.isFile()) {
+            throw new IllegalArgumentException("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv());
+        }
+
         // lire le fichier csv
         try (BufferedReader reader = new BufferedReader(
-                new FileReader(getCheminAbsolue(Propriete.getCheminFichierCsv())))) {
+                new FileReader(fichier))) {
             String ligne;
             reader.readLine(); // Passer la première ligne
             while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
                 String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
+
+                if (elements.length < 7) {
+                    // Passer la ligne incomplète mais continuer le programme
+                    GestionErreur.logException("Ligne ignorée car incomplète : " + ligne, Traitements.class, new IllegalArgumentException());
+                    continue;
+                }
+
                 listTheme.add(elements[0]); // Ajouter le domaine thématique à la liste
                 listDepartements.add(elements[1]); // Ajouter le département à la liste
                 listRegions.add(elements[2]); // Ajouter la région à la liste
-                if(!(elements[5].equals("N/A"))){
+                if (!(elements[5].equals("N/A"))) {
                     isProtected.add(true);
-                }else{
+                } else {
                     isProtected.add(false);
                 }
                 listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
                 nomsMusee.add(elements[6]);
             }
+        } catch (IllegalArgumentException e) { // Si le fichier CSV est introuvable
+            GestionErreur.logException("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(), Traitements.class, e);
+        
         } catch (IOException e) {
-            GestionErreur.logException("Erreur lors de la lecture du fichier CSV", e);
+            GestionErreur.logException("Erreur lors de la lecture du fichier CSV.", Traitements.class, e);
+        
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.", Traitements.class, e);
         }
     }
 
@@ -459,18 +512,18 @@ public class Traitements {
         return listProtections;
     }
 
-    //###########################################################################################################//
-    // Méthode de filtrage par critère sélectionner                                                              //
-    //###########################################################################################################//
+    // ###########################################################################################################//
+    // Méthode de filtrage par critère sélectionner //
+    // ###########################################################################################################//
 
-    public List<String> protectedMusee(){
+    public List<String> protectedMusee() {
         List<String> protectedMusee = new ArrayList<>();
-        for(int i = 0; i < isProtected.size(); i++){
+        for (int i = 0; i < isProtected.size(); i++) {
             if (isProtected.get(i)) {
                 protectedMusee.add(nomsMusee.get(i));
             }
         }
         return protectedMusee;
     }
-    
+
 }
