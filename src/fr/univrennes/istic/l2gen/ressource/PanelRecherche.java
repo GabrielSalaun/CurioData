@@ -2,14 +2,12 @@ package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
-
 
 /**
  * La classe {@code PanelRecherche}.
@@ -29,7 +27,7 @@ public class PanelRecherche extends JPanel {
     private JComboBox<String> comboRegions;
     private JButton resetButton;
     private JButton aleatoireButton;
-    private JToggleButton protectionMusee;
+    private NewToggleButton protectionMusee;
     private PanelDescription panelDescription;
 
     /**
@@ -89,12 +87,7 @@ public class PanelRecherche extends JPanel {
         activerProtectionMusee.setForeground(Color.WHITE);
 
         // Initialisation du bouton de protection du musée
-        protectionMusee = new JToggleButton("DÉSACTIVÉ");
-        protectionMusee.setFont(new Font("Arial", Font.BOLD, 16));
-        protectionMusee.setForeground(Color.WHITE);
-        protectionMusee.setBackground(Color.RED);
-        protectionMusee.setBorderPainted(false); // Supprime la bordure par défaut
-        protectionMusee.setFocusPainted(false); // Supprime l'effet de sélection
+        protectionMusee = new NewToggleButton();
 
         // Paramètres d'affichage du panneau
         setLayout(new GridLayout(5, 3, 0, 0));
@@ -223,20 +216,9 @@ public class PanelRecherche extends JPanel {
                 System.out.println("bouton aléatoire");
             }
         });
-
-        protectionMusee.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (protectionMusee.isSelected()) {
-                    protectionMusee.setText("ACTIVÉ");
-                } else {
-                    protectionMusee.setText("DÉSACTIVÉ");
-                    protectionMusee.setBackground(Color.RED); // Colorie en rouge
-                }
-            }
-        });
     }
-        /**
+
+    /**
      * recupere une liste de string et retourne un element aleatoire de cette liste
      * <p>
      * retourne un element aleatoire de la liste
@@ -248,7 +230,7 @@ public class PanelRecherche extends JPanel {
     private String getRandomElement(List<String> list) {
         if (list == null || list.isEmpty()) {
             return null;
-            }
+        }
         return list.get((int) (Math.random() * list.size()));
     }
 
@@ -299,6 +281,4 @@ public class PanelRecherche extends JPanel {
     public void getPanelDesc(PanelDescription p) {
         panelDescription = p;
     }
-
-    
 }

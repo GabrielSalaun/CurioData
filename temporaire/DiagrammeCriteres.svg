@@ -1,25 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <g transform="matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)">
-  <text x=" 346.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée de chaque granulites correspondants aux critères de sélection</text>
+  <text x=" 322.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée de chaque granulites correspondants aux critères de sélection</text>
   <g>
+  <g>
+  <g>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 1 1 136 ,86 Z" transform="rotate(0.0,138,214)" fill="white" stroke="black"/>
+</g>
+  <text x=" 138.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Allier</text>
 </g>
   <g>
+  <g>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 1 1 443 ,86 Z" transform="rotate(0.0,444,214)" fill="white" stroke="black"/>
+</g>
+  <text x=" 444.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Auvergne-Rhône-Alpes</text>
+</g>
 </g>
   <g>
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <polyline points ="34.0 NaN 34.0 NaN " fill="white" stroke="black" />
-  <polyline points ="9.0 -25.0 34.0 -25.0 " fill="white" stroke="black" />
+  <g>
+  <rect x="155.0" y="443.0" width="30.0" height="10.0" fill="white" stroke="black" />
+  <text x=" 213.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">Allier</text>
+</g>
+  <g>
+  <rect x="269.0" y="443.0" width="30.0" height="10.0" fill="white" stroke="black" />
+  <text x=" 369.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">Auvergne-Rhône-Alpes</text>
+</g>
 </g>
 </g>
 </svg>

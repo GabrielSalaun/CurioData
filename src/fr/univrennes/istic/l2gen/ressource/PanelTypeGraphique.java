@@ -12,8 +12,10 @@ import fr.univrennes.istic.l2gen.visustats.DiagType;
  * La classe {@code PanelTypeGraphique}.
  * <p>
  * Cette classe permet de créer un panneau de sélection de type de graphique
- * personnalisé qui hérite de {@code JPanel}. Le panneau propose différents types
- * de graphiques (camembert, faisceau horizontal, faisceau vertical) que l'utilisateur
+ * personnalisé qui hérite de {@code JPanel}. Le panneau propose différents
+ * types
+ * de graphiques (camembert, faisceau horizontal, faisceau vertical) que
+ * l'utilisateur
  * peut sélectionner via des boutons.
  * </p>
  *
@@ -40,7 +42,8 @@ public class PanelTypeGraphique extends JPanel {
 
     /**
      * Initialise un nouveau panneau avec des boutons pour sélectionner le type de
-     * graphique souhaité. Le type de graphique par défaut est le diagramme en colonnes.
+     * graphique souhaité. Le type de graphique par défaut est le diagramme en
+     * colonnes.
      */
     public void initialisationPanelGraphique() {
         setLayout(new GridLayout(2, 1));
@@ -112,6 +115,29 @@ public class PanelTypeGraphique extends JPanel {
         boutons.add(fVertical);
 
         add(boutons);
+
+        // Ajout des boutons à un groupe de boutons
+        ButtonGroup groupeBouton = new ButtonGroup();
+        groupeBouton.add(camembert);
+        groupeBouton.add(fHorizontal);
+        groupeBouton.add(fVertical);
+
+        // Ajout d'un écouteur d'action pour les boutons
+        ActionListener boutonListener = new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JButton source = (JButton) e.getSource(); // Récupère le bouton cliqué
+                camembert.setBackground(null); // Réinitialise la couleur des boutons
+                fHorizontal.setBackground(null); // Réinitialise la couleur des boutons
+                fVertical.setBackground(null); // Réinitialise la couleur des boutons
+                source.setBackground(Color.lightGray); // Change la couleur du bouton cliqué
+            }
+        };
+
+        camembert.addActionListener(boutonListener); // Ajout de l'écouteur d'action pour le bouton "Camembert"
+        // Ajout de l'écouteur d'action pour le bouton "Faisceau Horizontal"
+        fHorizontal.addActionListener(boutonListener);
+        fVertical.addActionListener(boutonListener); // Ajout de l'écouteur d'action pour le bouton "Faisceau Vertical"
     }
 
     /**
@@ -120,7 +146,8 @@ public class PanelTypeGraphique extends JPanel {
      * Met à jour le panneau de description avec une nouvelle instance fournie.
      * </p>
      *
-     * @param p {@code PanelDescription} correspondant au nouveau panneau de description
+     * @param p {@code PanelDescription} correspondant au nouveau panneau de
+     *          description
      */
     public void getPanelDesc(PanelDescription p) {
         panelDescription = p;

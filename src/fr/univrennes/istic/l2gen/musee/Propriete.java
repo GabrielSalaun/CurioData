@@ -1,5 +1,7 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
+import java.awt.Color;
+
 /**
  * Classe contenant les propriétés du package.
  * <p>
@@ -12,6 +14,8 @@ package src.fr.univrennes.istic.l2gen.musee;
  * <li>CHEMIN_TEST_IMPORTATION : Chemin du fichier de test d'importation.</li>
  * <li>CHEMIN_TEST_TRAITEMENT : Chemin du fichier de test de traitement.</li>
  * <li>CHEMIN_FICHIER_ERREUR : Chemin du fichier du log d'erreur.</li>
+ * <li>COLOR_OFF : Couleur du bouton désactivé pour le ToggleButton.</li>
+ * <li>COLOR_ON : Couleur du bouton activé pour le ToggleButton.</li>
  * </ul>
  * </p>
  * 
@@ -76,6 +80,16 @@ public class Propriete {
      * Chemin du fichier du log d'erreur.
      */
     private static final String CHEMIN_FICHIER_ERREUR = "data/Erreur/log_erreur_";
+
+    /**
+     * Couleur du bouton désactivé pour le ToggleButton.
+     */
+    private static final Color COLOR_OFF = new Color(200, 50, 50); // Rouge
+    
+    /**
+     * Couleur du bouton activé pour le ToggleButton.
+     */
+    private static final Color COLOR_ON = new Color(76, 175, 80); // Vert
 
     /**
      * Getter de l'URL du fichier JSON.
@@ -171,5 +185,29 @@ public class Propriete {
      */
     public static String getCheminFichierErreur() {
         return CHEMIN_FICHIER_ERREUR;
+    }
+
+    /**
+     * Getter de la couleur du bouton désactivé.
+     * <p>
+     * Retourne la couleur du bouton désactivé.
+     * </p>
+     * 
+     * @return COLOR_OFF {@code Color} : Couleur du bouton désactivé.
+     */
+    public static Color getColorOff() {
+        return COLOR_OFF;
+    }
+
+    /**
+     * Getter de la couleur du bouton activé.
+     * <p>
+     * Retourne la couleur du bouton activé.
+     * </p>
+     * 
+     * @return COLOR_ON {@code Color} : Couleur du bouton activé.
+     */
+    public static Color getColorOn() {
+        return COLOR_ON;
     }
 }
