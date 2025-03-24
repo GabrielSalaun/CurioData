@@ -59,27 +59,31 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void initialisationPanel() {
-        // Initialisation des boutons
+            // Initialisation des boutons
         resetButton = new JButton("Reset");
-        // Ajout d'un écouteur d'action pour le bouton de réinitialisation
+            // Ajout d'un écouteur d'action pour le bouton de réinitialisation
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 panelDescription.reset();
+                panelDescription.ajoutDomaineThematique(listTheme.get(0));
+                panelDescription.ajoutDepartement(listDepartements.get(0));
+                panelDescription.ajoutRegion(listRegions.get(0));
             }
         });
 
-        
-    aleatoireButton = new JButton("Aléatoire");
-    // Ajout d'un écouteur d'action pour le bouton aléatoire
-    aleatoireButton.addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            panelDescription.ajoutDomaineThematique(getRandomElement(listTheme));
-            panelDescription.ajoutDepartement(getRandomElement(listDepartements));
-            panelDescription.ajoutRegion(getRandomElement(listRegions));
-        }
-    });
+            
+        aleatoireButton = new JButton("Aléatoire");
+        // Ajout d'un écouteur d'action pour le bouton aléatoire
+        aleatoireButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                panelDescription.reset();
+                panelDescription.ajoutDomaineThematique(getRandomElement(listTheme));
+                panelDescription.ajoutDepartement(getRandomElement(listDepartements));
+                panelDescription.ajoutRegion(getRandomElement(listRegions));
+            }
+        });
 
         JLabel activerProtectionMusee = new JLabel("Selection Musée historique", JLabel.CENTER);
         activerProtectionMusee.setForeground(Color.WHITE);
