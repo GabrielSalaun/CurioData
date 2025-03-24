@@ -33,9 +33,9 @@ public class PanelRapport extends JPanel {
      * pour identifier le panneau.
      * </p>
      *
-     * @param panelD Le panneau de résultats ({@code PanelResultat}) à actualiser.
+     * @param panelDroit Le panneau de résultats ({@code PanelResultat}) à actualiser.
      */
-    public PanelRapport(PanelResultat panelD) {
+    public PanelRapport(PanelResultat panelDroit) {
         // Initialisation des listes
         granulites = new ArrayList<>();
         criteres = new ArrayList<>();
@@ -53,7 +53,7 @@ public class PanelRapport extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans PanelResultat
-                panelD.afficherPanelResultat(granulites, criteres);
+                panelDroit.afficherPanelResultat(granulites, criteres);
             }
         });
 
