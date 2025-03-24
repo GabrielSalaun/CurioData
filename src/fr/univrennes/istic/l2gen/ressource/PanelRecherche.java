@@ -63,12 +63,6 @@ public class PanelRecherche extends JPanel {
         // Initialisation des boutons
         resetButton = new JButton("Reset");
         resetButton.addActionListener(new ActionListener() {
-            /**
-             * Action à effectuer lorsque le bouton "Camembert" est cliqué.
-             * Change le type de diagramme à {@code DiagType.DIAGCAMEMBERTS}.
-             *
-             * @param e {@code ActionEvent} correspondant à l'événement déclenché
-             */
             @Override
             public void actionPerformed(ActionEvent e) {
                 panelDescription.reset();
