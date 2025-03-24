@@ -9,49 +9,66 @@ import javax.swing.*;
 
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 
-public class PanelDescription extends JPanel{
-    private List<String> domaineThematiques; //Liste contenant les domaines thematiques selectionnés par l'utilisateur
-    private List<String> regions; // Liste contenant les regions selectionnées
-    private List<String> departements; //Liste contenant les départements selectionnées 
-    private List<String> typeGraphique; // Liste contenant le type Graphique selectionné
-    private JLabel descriptionDT; // JLabel affichant la liste domaine thematique
-    private JLabel descriptionDepart; // Jlabel affichant la liste departements
-    private JLabel descriptionReg; // JLabel affichant la liste regions 
-    private JLabel descriptionTypeGraphique; // Jlabel affichant les types graphique 
+/**
+ * La classe {@code PanelDescription}.
+ * <p>
+ * Cette classe représente un panneau de description qui affiche les domaines thématiques,
+ * régions, départements et types de graphiques sélectionnés par l'utilisateur. Elle permet
+ * également de mettre à jour ces informations dynamiquement.
+ * </p>
+ *
+ * @author Groupe A
+ */
+public class PanelDescription extends JPanel {
+    private List<String> domaineThematiques; // Liste contenant les domaines thématiques sélectionnés par l'utilisateur
+    private List<String> regions; // Liste contenant les régions sélectionnées
+    private List<String> departements; // Liste contenant les départements sélectionnés
+    private List<String> typeGraphique; // Liste contenant le type de graphique sélectionné
+    private JLabel descriptionDT; // JLabel affichant la liste des domaines thématiques
+    private JLabel descriptionDepart; // JLabel affichant la liste des départements
+    private JLabel descriptionReg; // JLabel affichant la liste des régions
+    private JLabel descriptionTypeGraphique; // JLabel affichant le type de graphique
 
     /**
-     * Création de l'object PanelDescription, avec es attributs primaire 
+     * Constructeur du panneau de description.
+     * <p>
+     * Initialise le panneau avec une grille de 5 lignes et 1 colonne, définit sa taille et sa couleur de fond,
+     * et ajoute un titre. Appelle ensuite la méthode d'initialisation des listes de données.
+     * </p>
      */
-    public PanelDescription(){
-        setLayout(new GridLayout(5,1,0,0)); //Création d'une grille de 5 lignes avec 1 colonne 
-        setPreferredSize(new Dimension(360, 250)); //Dimensions de l'objet PanelDescription
+    public PanelDescription() {
+        setLayout(new GridLayout(5, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
+        setPreferredSize(new Dimension(360, 250)); // Dimensions du panneau
+        setBackground(new Color(71, 78, 104)); // Couleur de fond
 
-        setBackground(new Color(71, 78, 104)); //Couleur de fond 
-        JLabel titre = new JLabel( "Description : ", JLabel.CENTER); //JLabel titre au centre 
+        JLabel titre = new JLabel("Description : ", JLabel.CENTER); // JLabel titre au centre
         titre.setForeground(Color.WHITE);
-        add(titre); // Ajout du titre a la ligne 1 
-       
-        contenuPanelDescription(); // Lancement de la méthode d'initialisation des listes de stockages des données selectionnées par l'utilisateur
+        add(titre); // Ajout du titre à la ligne 1
+
+        contenuPanelDescription(); // Initialisation des listes de données
     }
 
-
     /**
-     * Création des listes contenant les données 
+     * Initialise les listes de données et les JLabels correspondants.
+     * <p>
+     * Crée et initialise les listes de domaines thématiques, départements, régions et types de graphiques.
+     * Ajoute également les JLabels pour afficher ces listes et les ajoute au panneau.
+     * </p>
      */
-    public void contenuPanelDescription(){
-        //Initialisation des listes
+    public void contenuPanelDescription() {
+        // Initialisation des listes
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
         typeGraphique = new ArrayList<>();
-        //Reset des listes pour ajouter le titre de chaque liste en élément 0
+
+        // Réinitialisation des listes pour ajouter le titre de chaque liste en premier élément
         reset();
-        
-        //Initialisation des JLabel
-        //Actualisation des JLabel pour afficher l'éléments 0 des listes, qui sont les titres de celles-ci
+
+        // Initialisation des JLabels
         descriptionDT = new JLabel();
         descriptionDT.setForeground(Color.WHITE); // Couleur du texte
-        actualiseDT(); 
+        actualiseDT();
 
         descriptionDepart = new JLabel();
         descriptionDepart.setForeground(Color.WHITE); // Couleur du texte
@@ -65,167 +82,186 @@ public class PanelDescription extends JPanel{
         descriptionTypeGraphique.setForeground(Color.WHITE); // Couleur du texte
         actualiseTypeGraphique();
 
-        //Ajouter les JLabel au PanelDescription
+        // Ajout des JLabels au panneau
         add(descriptionDT); // Ligne 2
         add(descriptionDepart); // Ligne 3
         add(descriptionReg); // Ligne 4
         add(descriptionTypeGraphique); // Ligne 5
-
-
     }
 
     /**
-     * Remise a 0 des éléments selectionnés, en gardant les titres 
-     * 
+     * Réinitialise les listes de données en conservant les titres.
+     * <p>
+     * Vide les listes de domaines thématiques, départements, régions et types de graphiques,
+     * puis ajoute les titres en tant que premier élément de chaque liste.
+     * </p>
      */
-    public void reset(){
-        domaineThematiques.clear(); // Enlever tous les élements de la liste 
-        domaineThematiques.add("Domaine thématique : "); // Ajout du titre de celle-ci en tant que premier élément
+    public void reset() {
+        domaineThematiques.clear(); // Vider la liste
+        domaineThematiques.add("Domaine thématique : "); // Ajout du titre
 
-        departements.clear(); // Enlever tous les élements de la liste 
-        departements.add("Département : "); // Ajout du titre de celle-ci en tant que premier element
+        departements.clear(); // Vider la liste
+        departements.add("Département : "); // Ajout du titre
 
-        regions.clear();// Enlever tous les élements de la liste 
-        regions.add("Région : ");// Ajout du titre de celle-ci en tant que premier element
+        regions.clear(); // Vider la liste
+        regions.add("Région : "); // Ajout du titre
 
-        typeGraphique.clear();// Enlever tous les élements de la liste 
-        typeGraphique.add("Type graphique : ");// Ajout du titre de celle-ci en tant que premier element
+        typeGraphique.clear(); // Vider la liste
+        typeGraphique.add("Type graphique : "); // Ajout du titre
     }
 
     /**
-     * Changer le type graphique selectionné
-     * @param s Une {@code String} qui correspond au nouveau type graphique selectionné
+     * Change le type de graphique sélectionné.
+     *
+     * @param s Une {@code String} correspondant au nouveau type de graphique sélectionné.
      */
-    public void changeTypeGraphique(String s){
-        typeGraphique.clear(); // Enlever tous les éléments de la lite
-        typeGraphique.add("Type graphique : "); // Ajout du titre de celle-ci
-        typeGraphique.add(s); // Ajouter le nouveau choix utilisateur en scond élément
-        actualiseTypeGraphique(); // Actualiser le type graphique, pour afficher le changement 
+    public void changeTypeGraphique(String s) {
+        typeGraphique.clear(); // Vider la liste
+        typeGraphique.add("Type graphique : "); // Ajout du titre
+        typeGraphique.add(s); // Ajout du nouveau choix utilisateur
+        actualiseTypeGraphique(); // Actualiser le type de graphique
     }
 
     /**
-     * Actualiser le Domaine thématique
+     * Actualise l'affichage des domaines thématiques.
+     * <p>
+     * Met à jour le JLabel pour afficher tous les éléments de la liste des domaines thématiques.
+     * </p>
      */
-    public void actualiseDT(){
-        StringBuilder line = new StringBuilder(""); // Création d'un String Builder, dans le but de stocker tous les éléments de la liste domaineThematique
-        line.append(domaineThematiques.get(0)); // Ajout de la liste domaine thématique du titre
-        for(int i = 1; i < domaineThematiques.size(); i++){
-            if(i == domaineThematiques.size()-1){
-                line.append(domaineThematiques.get(i)); // Si dernier element, l'ajouter sans virgule
-            }else{
-                line.append(domaineThematiques.get(i) + " , "); // sinon, ajouter avec une virgule
+    public void actualiseDT() {
+        StringBuilder line = new StringBuilder(""); // Création d'un StringBuilder pour stocker les éléments
+        line.append(domaineThematiques.get(0)); // Ajout du titre
+        for (int i = 1; i < domaineThematiques.size(); i++) {
+            if (i == domaineThematiques.size() - 1) {
+                line.append(domaineThematiques.get(i)); // Ajout du dernier élément sans virgule
+            } else {
+                line.append(domaineThematiques.get(i) + " , "); // Ajout des autres éléments avec une virgule
             }
-            
         }
-        descriptionDT.setText(line.toString()); // Ajout de l'attribut line, dans le JLabel Domaine thématique 
+        descriptionDT.setText(line.toString()); // Mise à jour du JLabel
     }
 
     /**
-     * Actualiser la le departement
+     * Actualise l'affichage des départements.
+     * <p>
+     * Met à jour le JLabel pour afficher tous les éléments de la liste des départements.
+     * </p>
      */
-    public void actualiseDepart(){
+    public void actualiseDepart() {
         StringBuilder line = new StringBuilder();
         line.append(departements.get(0));
-        for(int i = 1; i < departements.size(); i++){
-            if(i == departements.size()-1){
+        for (int i = 1; i < departements.size(); i++) {
+            if (i == departements.size() - 1) {
                 line.append(departements.get(i));
-            }else{
+            } else {
                 line.append(departements.get(i) + " , ");
             }
-            
         }
         descriptionDepart.setText(line.toString());
     }
 
-    public void actualiseRegion(){
+    /**
+     * Actualise l'affichage des régions.
+     * <p>
+     * Met à jour le JLabel pour afficher tous les éléments de la liste des régions.
+     * </p>
+     */
+    public void actualiseRegion() {
         StringBuilder line = new StringBuilder();
         line.append(regions.get(0));
-        for(int i = 1; i < regions.size(); i++){
-            if(i == regions.size()-1){
+        for (int i = 1; i < regions.size(); i++) {
+            if (i == regions.size() - 1) {
                 line.append(regions.get(i));
-            }else{
-                line.append(regions.get(i) + " , ");    
+            } else {
+                line.append(regions.get(i) + " , ");
             }
-            
         }
         descriptionReg.setText(line.toString());
     }
 
-    public void actualiseTypeGraphique(){
+    /**
+     * Actualise l'affichage du type de graphique.
+     * <p>
+     * Met à jour le JLabel pour afficher le type de graphique sélectionné.
+     * </p>
+     */
+    public void actualiseTypeGraphique() {
         StringBuilder line = new StringBuilder();
-        for(int i = 0; i < typeGraphique.size(); i++){
+        for (int i = 0; i < typeGraphique.size(); i++) {
             line.append(typeGraphique.get(i));
         }
         descriptionTypeGraphique.setText(line.toString());
     }
+
     /**
-     * Verifier qu'un élément a ajout dans la description n'est pas déja présent
-     * 
-     * @param l une {@code List<String>} qui correspond aux données
-     * @param s une {@code String} qui doit être comparé a la liste l
-     * @return revoit {@code boolean}, true si l'élément n'est pas dans la liste, sinon false
+     * Vérifie qu'un élément à ajouter dans la description n'est pas déjà présent.
+     *
+     * @param l Une {@code List<String>} correspondant aux données.
+     * @param s Une {@code String} à comparer avec la liste.
+     * @return {@code boolean} true si l'élément n'est pas dans la liste, sinon false.
      */
-    public boolean verificationDupli(List<String> l, String s){
-        for(int i = 0; i < l.size(); i++){
-            if(l.get(i).equals(s)){
-                return false; // Si l'élément est présent dans la liste, alors renvoyer faux 
+    public boolean verificationDupli(List<String> l, String s) {
+        for (int i = 0; i < l.size(); i++) {
+            if (l.get(i).equals(s)) {
+                return false; // L'élément est déjà présent dans la liste
             }
         }
-        return true; // Sinon vrai
+        return true; // L'élément n'est pas présent dans la liste
     }
 
     /**
-     * Ajouter des éléments de type graphique a la description
+     * Ajoute le type de graphique sélectionné à la description.
+     * <p>
+     * Récupère le type de graphique sélectionné et met à jour le JLabel correspondant.
+     * </p>
      */
-    public void ajoutTypeGraphique(){
-
-        DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Recuperation attribut statique, enum TypeDiagrame
-        if(tGraphique.equals(DiagType.DIAGCAMEMBERTS)){
-            changeTypeGraphique("Diagramme Cammembert");
-        }else if(tGraphique.equals(DiagType.DIAGBARRES)){
+    public void ajoutTypeGraphique() {
+        DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Récupération de l'attribut statique
+        if (tGraphique.equals(DiagType.DIAGCAMEMBERTS)) {
+            changeTypeGraphique("Diagramme Camembert");
+        } else if (tGraphique.equals(DiagType.DIAGBARRES)) {
             changeTypeGraphique("Diagramme Horizontal");
-        }else if(tGraphique.equals(DiagType.DIAGCOLONNES)) {
+        } else if (tGraphique.equals(DiagType.DIAGCOLONNES)) {
             changeTypeGraphique("Diagramme Vertical");
         }
     }
 
     /**
-     * Ajout des domaines de thematique selectionnés par l'utilisateur a la description
-     * @param s Element a ajouter
+     * Ajoute un domaine thématique sélectionné par l'utilisateur à la description.
+     *
+     * @param s Élément à ajouter.
      */
-    public void ajoutDomaineThematique(String s){
-        boolean b = verificationDupli(domaineThematiques, s); // Verification Duplication
-
-        if(b){
-            domaineThematiques.add(s); // Ajouter element a la liste domaine thématique
-            actualiseDT(); // Synchroniser la liste avec le JLabel
+    public void ajoutDomaineThematique(String s) {
+        boolean b = verificationDupli(domaineThematiques, s); // Vérification de la duplication
+        if (b) {
+            domaineThematiques.add(s); // Ajout de l'élément à la liste
+            actualiseDT(); // Synchronisation de la liste avec le JLabel
         }
     }
 
     /**
-     * Ajout des Départements  selectionnées par l'utilisateur a la description
-     * @param s Element a ajouter
+     * Ajoute un département sélectionné par l'utilisateur à la description.
+     *
+     * @param s Élément à ajouter.
      */
-    public void ajoutDepartement(String s){
-        boolean b = verificationDupli(departements, s); //Verification duplication d'élément 
-
-        if(b){
-            departements.add(s); // Ajouter element a la liste departements
-            actualiseDepart(); // Synchroniser la liste avec le JLabel
+    public void ajoutDepartement(String s) {
+        boolean b = verificationDupli(departements, s); // Vérification de la duplication
+        if (b) {
+            departements.add(s); // Ajout de l'élément à la liste
+            actualiseDepart(); // Synchronisation de la liste avec le JLabel
         }
     }
 
     /**
-     * Ajout des Regions selectionnées par l'utilisateur a la description
-     * @param s
+     * Ajoute une région sélectionnée par l'utilisateur à la description.
+     *
+     * @param s Élément à ajouter.
      */
-    public void ajoutRegion(String s){
-        boolean b = verificationDupli(regions, s); //Verification duplication d'élément 
-
-        if(b){
-            regions.add(s); // Ajouter element a la liste departements
-            actualiseRegion(); // Synchroniser la liste avec le JLabel
+    public void ajoutRegion(String s) {
+        boolean b = verificationDupli(regions, s); // Vérification de la duplication
+        if (b) {
+            regions.add(s); // Ajout de l'élément à la liste
+            actualiseRegion(); // Synchronisation de la liste avec le JLabel
         }
     }
-
 }
