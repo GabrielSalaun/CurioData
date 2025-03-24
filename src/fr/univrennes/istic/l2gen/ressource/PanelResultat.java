@@ -15,8 +15,10 @@ import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 /**
  * La classe {@code PanelResultat}.
  * <p>
- * Cette classe représente un panneau de résultats qui affiche des diagrammes et des informations
- * sur les musées en fonction des critères et granularités sélectionnés. Elle hérite de {@code JScrollPane}.
+ * Cette classe représente un panneau de résultats qui affiche des diagrammes et
+ * des informations
+ * sur les musées en fonction des critères et granularités sélectionnés. Elle
+ * hérite de {@code JScrollPane}.
  * </p>
  *
  * @author Groupe A
@@ -37,8 +39,8 @@ public class PanelResultat extends JScrollPane {
          * Constructeur de la classe {@code ImagePanel}.
          *
          * @param filename Le nom du fichier SVG à afficher.
-         * @param width La largeur de l'image.
-         * @param height La hauteur de l'image.
+         * @param width    La largeur de l'image.
+         * @param height   La hauteur de l'image.
          */
         public ImagePanel(String filename, int width, int height) {
             FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
@@ -50,7 +52,8 @@ public class PanelResultat extends JScrollPane {
     /**
      * Constructeur du panneau de résultats.
      * <p>
-     * Initialise le panneau de résultats avec une couleur de fond spécifiée et configure
+     * Initialise le panneau de résultats avec une couleur de fond spécifiée et
+     * configure
      * les propriétés de base du panneau.
      * </p>
      *
@@ -72,14 +75,17 @@ public class PanelResultat extends JScrollPane {
     }
 
     /**
-     * Affiche le panneau de résultats avec les diagrammes et les informations correspondantes.
+     * Affiche le panneau de résultats avec les diagrammes et les informations
+     * correspondantes.
      * <p>
-     * Génère les diagrammes en fonction des granularités et critères sélectionnés, puis les affiche
-     * dans le panneau. Ajoute également une zone de texte pour afficher les liens des musées correspondants.
+     * Génère les diagrammes en fonction des granularités et critères sélectionnés,
+     * puis les affiche
+     * dans le panneau. Ajoute également une zone de texte pour afficher les liens
+     * des musées correspondants.
      * </p>
      *
      * @param granulites La liste des granularités sélectionnées.
-     * @param criteres La liste des critères sélectionnés.
+     * @param criteres   La liste des critères sélectionnés.
      */
     public void afficherPanelResultat(List<String> granulites, List<String> criteres) {
         diags.clear();
@@ -94,9 +100,19 @@ public class PanelResultat extends JScrollPane {
 
         panelDiags.removeAll();
 
-        for (IDataVisualiseur diag : diags) {
-            JLabel image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
-                    (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+        for (int i = 0; i < diags.size(); i++) {
+
+            IDataVisualiseur diag = diags.get(i);
+            JLabel image = new JLabel();
+
+            if (i == 0) {
+                image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
+                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+            } else if (i == 1) {
+                image = new ImagePanel("temporaire/DiagrammeCriteres.svg", (int) diag.largeur(),
+                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+            }
+
             panelDiags.add(image);
         }
 

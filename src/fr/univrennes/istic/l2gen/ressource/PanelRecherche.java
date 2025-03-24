@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
-import fr.univrennes.istic.l2gen.visustats.DiagType;
 
 /**
  * La classe {@code PanelRecherche}.
@@ -70,7 +69,15 @@ public class PanelRecherche extends JPanel {
         });
 
         
-        aleatoireButton = new JButton("Aléatoire");
+    aleatoireButton = new JButton("Aléatoire");
+    aleatoireButton.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            panelDescription.ajoutDomaineThematique(getRandomElement(listTheme));
+            panelDescription.ajoutDepartement(getRandomElement(listDepartements));
+            panelDescription.ajoutRegion(getRandomElement(listRegions));
+        }
+    });
 
         JLabel activerProtectionMusee = new JLabel("Selection Musée historique", JLabel.CENTER);
         activerProtectionMusee.setForeground(Color.WHITE);
@@ -222,6 +229,21 @@ public class PanelRecherche extends JPanel {
                 }
             }
         });
+    }
+        /**
+     * recupere une liste de string et retourne un element aleatoire de cette liste
+     * <p>
+     * retourne un element aleatoire de la liste
+     * </p>
+     *
+     * @param list la liste de string
+     * @return un element aleatoire de la liste
+     */
+    private String getRandomElement(List<String> list) {
+        if (list == null || list.isEmpty()) {
+            return null;
+            }
+        return list.get((int) (Math.random() * list.size()));
     }
 
     /**
