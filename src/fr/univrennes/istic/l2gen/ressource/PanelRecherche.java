@@ -23,8 +23,8 @@ public class PanelRecherche extends JPanel {
     private JComboBox<String> comboDomaineThematique;
     private JComboBox<String> comboDepartements;
     private JComboBox<String> comboRegions;
-    private JButton basculerGraphiqueButton;
-    private JButton inspecterButton;
+    private JButton resetButton;
+    private JButton aleatoireButton;
     private JToggleButton protectionMusee;
     private PanelDescription panelDescription;
 
@@ -52,8 +52,8 @@ public class PanelRecherche extends JPanel {
      */
     public void initialisationPanel() {
         // Initialisation des Bouttons
-        basculerGraphiqueButton = new JButton("Basculer");
-        inspecterButton = new JButton("Inspecter");
+        resetButton = new JButton("Reset");
+        aleatoireButton = new JButton("Aléatoire");
 
         JLabel activerProtectionMusee = new JLabel("Selection Musée historique", JLabel.CENTER);
         activerProtectionMusee.setForeground(Color.WHITE);
@@ -90,8 +90,8 @@ public class PanelRecherche extends JPanel {
         // Ajout des composants graphiques au panneau
         add(rechercheRegion);
         add(comboRegions);
-        add(basculerGraphiqueButton);
-        add(inspecterButton);
+        add(resetButton);
+        add(aleatoireButton);
         add(activerProtectionMusee);
         add(protectionMusee);
 
@@ -178,20 +178,20 @@ public class PanelRecherche extends JPanel {
 
         });
 
-        basculerGraphiqueButton.addActionListener(new ActionListener() {
+        resetButton.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("bouton basculer graphique");
+                System.out.println("bouton reset");
             }
 
         });
 
-        inspecterButton.addActionListener(new ActionListener() {
+        aleatoireButton.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("bouton inspecter");
+                System.out.println("bouton aleatoire");
             }
 
         });
