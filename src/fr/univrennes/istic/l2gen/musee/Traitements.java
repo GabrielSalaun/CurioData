@@ -51,6 +51,11 @@ public class Traitements {
     private List<String> listMusee;
 
     /**
+     * Liste noms musée
+     */
+    private List<String> nomsMusee;
+
+    /**
      * Constructeur de l'objet {@code Traitements}.
      * <p>
      * Initialise les listes des thèmes, départements, régions et protections.
@@ -273,6 +278,7 @@ public class Traitements {
                     isProtected.add(false);
                 }
                 listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
+                nomsMusee.add(elements[6]);
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier CSV");
@@ -424,5 +430,8 @@ public class Traitements {
     // Méthode de filtrage par critère sélectionner                                                              //
     //###########################################################################################################//
 
+    public List<String> protectedMusee(){
+
+    }
     
 }
