@@ -44,6 +44,11 @@ public class Traitements {
     private List<String> listProtections;
 
     /**
+     * Liste de boolean de musées protégers
+     */
+    private List<Boolean> isProtected;
+
+    /**
      * Constructeur de l'objet {@code Traitements}.
      * <p>
      * Initialise les listes des thèmes, départements, régions et protections.
@@ -54,6 +59,7 @@ public class Traitements {
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
         listProtections = new ArrayList<>();
+        isProtected = new ArrayList<>();
     }
 
     /**
@@ -249,6 +255,11 @@ public class Traitements {
                 listTheme.add(elements[0]); // Ajouter le domaine thématique à la liste
                 listDepartements.add(elements[1]); // Ajouter le département à la liste
                 listRegions.add(elements[2]); // Ajouter la région à la liste
+                if(!(elements[5].equals("N/A"))){
+                    isProtected.add(true);
+                }else{
+                    isProtected.add(false);
+                }
                 listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
             }
         } catch (IOException e) {
