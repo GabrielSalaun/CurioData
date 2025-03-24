@@ -2,6 +2,7 @@ package src.fr.univrennes.istic.l2gen.musee;
 
 import java.io.IOException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -37,20 +38,38 @@ public class Importation {
      */
     public static void telechargerJSON(String cheminFichierJson) {
         try {
+            String url = Propriete.getUrlJson();
+            if (url == null || url.isBlank()) { // vérifie si l'URL est vide ou nulle.
+                throw new IllegalArgumentException("L'URL du fichier JSON est invalide.");
+            }
+
             HttpClient client = HttpClient.newHttpClient(); // Crée un client HTTP.
             // Crée une requête HTTP.
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Propriete.getUrlJson())).build(); 
+            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).build(); 
             // Envoie la requête et récupère la réponse.
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             // Écrit le contenu de la réponse dans un fichier local.
+
+            if (response.statusCode() != 200) { // Vérifie si le code de statut de la réponse est différent de 200 (code 200 = OK).
+                throw new IOException("Erreur HTTP : " + response.statusCode() + " - Impossible de télécharger le fichier JSON.");
+            }
+
             Files.write(Paths.get(cheminFichierJson), response.body().getBytes());
             System.out.println("Fichier JSON téléchargé !");
+
         } catch (IOException e) { // Gère les exceptions d'entrée/sortie.
             GestionErreur.logException("Erreur lors du téléchargement du JSON.", e);
+
         } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             // Ordonne l'interruption du thread car l'exception est levée par un thread.
             Thread.currentThread().interrupt();
             GestionErreur.logException("Le téléchargement du JSON a été interrompu.", e);
+
+        } catch (IllegalArgumentException e) { // Gère les exceptions d'argument illégal.
+            GestionErreur.logException("L'URL du JSON est incorrecte.", e);
+
+        } catch (Exception e) { // Gère les exceptions inattendues.
+            GestionErreur.logException("Une erreur inattendue est survenue.", e);
         }
     }
 

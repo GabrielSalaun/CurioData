@@ -1,0 +1,13 @@
+--------------------------------------------------
+Type d'erreur : Erreur lors de la lecture du fichier JSON
+[2025-03-24T15:16:34.305497500] java.io.FileNotFoundException: projetmusee\data\musees-de-france-base-musee.json (The system cannot find the file specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:219)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:159)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:112)
+	at java.base/java.io.FileReader.<init>(FileReader.java:60)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.lireFichier(Traitements.java:139)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.convertiseurCSVenJSON(Traitements.java:117)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:86)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.main(Traitements.java:243)
+--------------------------------------------------

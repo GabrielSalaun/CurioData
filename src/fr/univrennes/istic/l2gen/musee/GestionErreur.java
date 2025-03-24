@@ -26,16 +26,17 @@ public class GestionErreur {
      * message d'erreur à l'utilisateur et écrit l'erreur dans un fichier de log.
      * </p>
      * 
-     * @param erreur {@code String} le message d'erreur à afficher
-     * @param e      {@code Exception} l'exception à logguer
+     * @param message {@code String} le message d'erreur à afficher
+     * @param erreur  {@code Exception} l'exception à logguer
      * 
      * @see #ecritureException(String, Exception)
      */
-    public static void logException(String erreur, Exception e) {
-        ecritureException(erreur, e); // Ecriture de l'erreur dans le fichier de log
+    public static void logException(String message, Exception erreur) {
+        ecritureException(message, erreur); // Ecriture de l'erreur dans le fichier de log
 
         // Affichage du message d'erreur
-        JOptionPane.showMessageDialog(null, erreur + " voir erreur.log", "Erreur", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(null, message + " voir " + Propriete.getCheminFichierErreur(), "Erreur",
+                JOptionPane.ERROR_MESSAGE);
     }
 
     /**
@@ -44,23 +45,23 @@ public class GestionErreur {
      * Cette méthode écrit une exception dans un fichier de log.
      * </p>
      * 
-     * @param erreur {@code String} le message d'erreur à afficher
-     * @param e      {@code Exception} l'exception à logguer
+     * @param message {@code String} le message d'erreur à afficher
+     * @param erreur  {@code Exception} l'exception à logguer
      */
-    private static void ecritureException(String erreur, Exception e) {
+    private static void ecritureException(String message, Exception erreur) {
         try (PrintWriter writer = new PrintWriter(Propriete.getCheminFichierErreur())) {
 
             writer.println("--------------------------------------------------");
-            writer.println("Type d'erreur : " + erreur);
-            writer.println("[" + LocalDateTime.now() + "] " + e.toString());
-            for (StackTraceElement element : e.getStackTrace()) {
-                writer.println("\tat " + element);
+            writer.println("Type d'erreur : " + message); // Ecriture du message d'erreur qui résument l'erreur
+            writer.println("[" + LocalDateTime.now() + "] " + erreur.toString()); // Ecriture de l'erreur avec la date
+            for (StackTraceElement element : erreur.getStackTrace()) { // Ecriture de la pile d'exécution
+                writer.println("\tat " + element); // Ecriture de la ligne de la pile d'exécution
             }
             writer.println("--------------------------------------------------");
 
-        } catch (IOException es) {
+        } catch (IOException e) {
             System.out.println("Erreur lors de l'écriture du fichier de log.");
-            es.printStackTrace();
+            e.printStackTrace();
         }
     }
 }
