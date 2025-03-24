@@ -48,6 +48,8 @@ public class Traitements {
      */
     private List<Boolean> isProtected;
 
+    private List<String> listMusee;
+
     /**
      * Constructeur de l'objet {@code Traitements}.
      * <p>
@@ -60,6 +62,7 @@ public class Traitements {
         listRegions = new ArrayList<>();
         listProtections = new ArrayList<>();
         isProtected = new ArrayList<>();
+        listMusee = new ArrayList<>();
     }
 
     /**
@@ -183,7 +186,7 @@ public class Traitements {
         // Ecrire les données en récupérant le chemin absolu du fichier
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
             // Ecrire les en-têtes du fichier CSV
-            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment\n");
+            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
 
             for (int i = 0; i < tableauJson.length(); i++) { // Parcourir le tableau JSON
                 JSONObject musee = tableauJson.getJSONObject(i); // Récupérer l'objet JSON
@@ -214,20 +217,29 @@ public class Traitements {
 
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
 
+                String museeNom = musee.optString("nom_officiel", "N/A");
+
                 // Ecrire les données dans le fichier CSV au format
                 // domaine_thematique;departement;region;annee_creation;url
-                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%n",
+                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%n",
                         domaineThematique,
                         departement,
                         region,
                         anneeCreation,
                         url,
-                        protectionBatiment));
+                        protectionBatiment,
+                        museeNom
+                        ));
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de l'écriture du fichier CSV");
             e.printStackTrace();
         }
+    }
+
+    public static void main(String[] args) {
+        Traitements traitements = new Traitements();
+        traitements.initialisation();
     }
 
     //###########################################################################################################//
