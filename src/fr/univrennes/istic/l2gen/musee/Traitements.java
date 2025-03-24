@@ -49,6 +49,11 @@ public class Traitements {
     private List<Boolean> isProtected;
 
     /**
+     * Liste noms musée
+     */
+    private List<String> nomsMusee;
+
+    /**
      * Constructeur de l'objet {@code Traitements}.
      * <p>
      * Initialise les listes des thèmes, départements, régions et protections.
@@ -183,7 +188,7 @@ public class Traitements {
         // Ecrire les données en récupérant le chemin absolu du fichier
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
             // Ecrire les en-têtes du fichier CSV
-            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment\n");
+            fichierCSV.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
 
             for (int i = 0; i < tableauJson.length(); i++) { // Parcourir le tableau JSON
                 JSONObject musee = tableauJson.getJSONObject(i); // Récupérer l'objet JSON
@@ -214,20 +219,29 @@ public class Traitements {
 
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
 
+                String museeNom = musee.optString("nom_officiel", "N/A");
+
                 // Ecrire les données dans le fichier CSV au format
                 // domaine_thematique;departement;region;annee_creation;url
-                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%n",
+                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%n",
                         domaineThematique,
                         departement,
                         region,
                         anneeCreation,
                         url,
-                        protectionBatiment));
+                        protectionBatiment,
+                        museeNom
+                        ));
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de l'écriture du fichier CSV");
             e.printStackTrace();
         }
+    }
+
+    public static void main(String[] args) {
+        Traitements traitements = new Traitements();
+        traitements.initialisation();
     }
 
     //###########################################################################################################//
@@ -261,6 +275,7 @@ public class Traitements {
                     isProtected.add(false);
                 }
                 listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
+                nomsMusee.add(elements[6]);
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier CSV");
@@ -412,5 +427,14 @@ public class Traitements {
     // Méthode de filtrage par critère sélectionner                                                              //
     //###########################################################################################################//
 
+    public List<String> protectedMusee(){
+        List<String> protectedMusee = new ArrayList<>();
+        for(int i = 0; i < isProtected.size(); i++){
+            if (isProtected.get(i)) {
+                protectedMusee.add(nomsMusee.get(i));
+            }
+        }
+        return protectedMusee;
+    }
     
 }
