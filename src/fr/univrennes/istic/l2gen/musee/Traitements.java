@@ -48,8 +48,6 @@ public class Traitements {
      */
     private List<Boolean> isProtected;
 
-    private List<String> listMusee;
-
     /**
      * Liste noms musée
      */
@@ -67,7 +65,6 @@ public class Traitements {
         listRegions = new ArrayList<>();
         listProtections = new ArrayList<>();
         isProtected = new ArrayList<>();
-        listMusee = new ArrayList<>();
     }
 
     /**
@@ -431,7 +428,13 @@ public class Traitements {
     //###########################################################################################################//
 
     public List<String> protectedMusee(){
-
+        List<String> protectedMusee = new ArrayList<>();
+        for(int i = 0; i < isProtected.size(); i++){
+            if (isProtected.get(i)) {
+                protectedMusee.add(nomsMusee.get(i));
+            }
+        }
+        return protectedMusee;
     }
     
 }
