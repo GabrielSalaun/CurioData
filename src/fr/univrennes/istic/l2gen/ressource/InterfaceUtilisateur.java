@@ -18,8 +18,8 @@ public class InterfaceUtilisateur extends JPanel {
     private PanelRecherche panelRecherche;
     private PanelTypeGraphique panelTypeGraphique;
     private PanelDescription panelDescription;
-    private JPanel panelG;
-    private PanelResultat panelD;
+    private JPanel panelGauche;
+    private PanelResultat panelDroit;
     private Color resultBackground;
     private Color background;
     private Traitements donnees;
@@ -51,8 +51,8 @@ public class InterfaceUtilisateur extends JPanel {
      *
      * @return {@code JPanel} le panneau de gauche
      */
-    public JPanel getPanelG() {
-        return panelG;
+    public JPanel getPanelGauche() {
+        return panelGauche;
     }
 
     /**
@@ -60,8 +60,8 @@ public class InterfaceUtilisateur extends JPanel {
      *
      * @return {@code PanelResultat} le panneau de droite
      */
-    public PanelResultat getPanelD() {
-        return panelD;
+    public PanelResultat getPanelDroit() {
+        return panelDroit;
     }
 
     /**
@@ -94,17 +94,17 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public void lancerPanels() {
         // Créer les panneaux
-        panelG = new JPanel();
-        panelD = new PanelResultat(resultBackground);
+        panelGauche = new JPanel();
+        panelDroit = new PanelResultat(resultBackground);
         JPanel panelRapport = new JPanel();
 
         // Spécifier la position et la taille du JPanel
-        panelG.setBounds(0, 0, 360, 680);
-        panelD.setBounds(360, 0, 713, 681);
+        panelGauche.setBounds(0, 0, 360, 680);
+        panelDroit.setBounds(360, 0, 713, 681);
 
         // Définir la couleur de fond du JPanel
-        panelG.setBackground(background);
-        panelD.setBackground(resultBackground);
+        panelGauche.setBackground(background);
+        panelDroit.setBackground(resultBackground);
 
         panelRecherche = new PanelRecherche();
         panelRecherche.initialisationPanel();
@@ -118,18 +118,18 @@ public class InterfaceUtilisateur extends JPanel {
         // Mettre en place les écouteurs d'actions après l'initialisation complète du panneau de recherche
         panelRecherche.setActionListener();
 
-        panelG.add(panelRecherche);
+        panelGauche.add(panelRecherche);
 
         // Composants du panneau de type graphique
         panelTypeGraphique = new PanelTypeGraphique();
-        panelG.add(panelTypeGraphique);
+        panelGauche.add(panelTypeGraphique);
 
         // Composants du panneau de rapport
-        panelRapport = new PanelRapport(panelD);
-        panelG.add(panelRapport);
+        panelRapport = new PanelRapport(panelDroit);
+        panelGauche.add(panelRapport);
 
         panelDescription = new PanelDescription();
-        panelG.add(panelDescription);
+        panelGauche.add(panelDescription);
 
         // Ajouter l'objet description dans les autres objets pour récupérer les choix utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
@@ -147,8 +147,8 @@ public class InterfaceUtilisateur extends JPanel {
         frame.setLayout(null);
 
         // Ajouter les panneaux à la fenêtre
-        frame.add(panelG, BorderLayout.WEST);
-        frame.add(panelD, BorderLayout.CENTER);
+        frame.add(panelGauche, BorderLayout.WEST);
+        frame.add(panelDroit, BorderLayout.CENTER);
 
         // Configurer et afficher la fenêtre
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
