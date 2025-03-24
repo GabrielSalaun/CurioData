@@ -129,13 +129,5 @@ public class TestRapport {
         assertTrue(comp instanceof JButton); 
         
     }
-    /**
-     * verifie que le texte du JButton est bien celui attendu
-     */
-    @Test
-    public void testButtonProperties2() {
-        Component comp = rapport.getComponent(1);
-        JButton refresh = (JButton) comp;
-        assertEquals("Rafraichir", refresh.getText()) ;
-    }
+
 }

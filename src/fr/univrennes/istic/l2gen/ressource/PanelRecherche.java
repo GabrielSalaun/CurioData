@@ -75,6 +75,7 @@ public class PanelRecherche extends JPanel {
     aleatoireButton.addActionListener(new ActionListener() {
         @Override
         public void actionPerformed(ActionEvent e) {
+            panelDescription.reset();
             panelDescription.ajoutDomaineThematique(getRandomElement(listTheme));
             panelDescription.ajoutDepartement(getRandomElement(listDepartements));
             panelDescription.ajoutRegion(getRandomElement(listRegions));
