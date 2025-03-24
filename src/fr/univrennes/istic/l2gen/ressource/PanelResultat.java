@@ -12,20 +12,34 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 
-/*
-    — Nombre de musées de chaque domaine thematique selon la granularité choisie.
-    — Nombre de musées par d´epartements/régions choisis répondant aux critères sélectionnés.
-    — Statistique d’âge des musées sélectionnés (champs annee creation).
-    — Liste des musées (avec leur URL) répondant aux critères sélectionnés.
+/**
+ * La classe {@code PanelResultat}.
+ * <p>
+ * Cette classe représente un panneau de résultats qui affiche des diagrammes et des informations
+ * sur les musées en fonction des critères et granularités sélectionnés. Elle hérite de {@code JScrollPane}.
+ * </p>
+ *
+ * @author Groupe A
  */
-
 public class PanelResultat extends JScrollPane {
     public static List<IDataVisualiseur> diags;
     private Color backgroundColor;
     private JPanel panelDiags;
 
+    /**
+     * Classe interne {@code ImagePanel} qui hérite de {@code JLabel}.
+     * <p>
+     * Cette classe permet d'afficher une image SVG avec des dimensions spécifiques.
+     * </p>
+     */
     public class ImagePanel extends JLabel {
-
+        /**
+         * Constructeur de la classe {@code ImagePanel}.
+         *
+         * @param filename Le nom du fichier SVG à afficher.
+         * @param width La largeur de l'image.
+         * @param height La hauteur de l'image.
+         */
         public ImagePanel(String filename, int width, int height) {
             FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
             img = img.derive((float) 0.15);
@@ -33,6 +47,15 @@ public class PanelResultat extends JScrollPane {
         }
     }
 
+    /**
+     * Constructeur du panneau de résultats.
+     * <p>
+     * Initialise le panneau de résultats avec une couleur de fond spécifiée et configure
+     * les propriétés de base du panneau.
+     * </p>
+     *
+     * @param backgroundColor La couleur de fond du panneau.
+     */
     public PanelResultat(Color backgroundColor) {
         this.backgroundColor = backgroundColor;
         PanelResultat.diags = new ArrayList<>();
@@ -41,40 +64,43 @@ public class PanelResultat extends JScrollPane {
         setFocusable(true);
 
         panelDiags = new JPanel();
-
         panelDiags.setBackground(backgroundColor);
         panelDiags.setSize(1000, 720);
 
         setViewportView(panelDiags);
         setAlignmentY(LEFT_ALIGNMENT);
-
     }
 
+    /**
+     * Affiche le panneau de résultats avec les diagrammes et les informations correspondantes.
+     * <p>
+     * Génère les diagrammes en fonction des granularités et critères sélectionnés, puis les affiche
+     * dans le panneau. Ajoute également une zone de texte pour afficher les liens des musées correspondants.
+     * </p>
+     *
+     * @param granulites La liste des granularités sélectionnées.
+     * @param criteres La liste des critères sélectionnés.
+     */
     public void afficherPanelResultat(List<String> granulites, List<String> criteres) {
         diags.clear();
         DiagrammeGenerator.genererDiagrammes(granulites, criteres);
 
         panelDiags.setLayout(new GridLayout(diags.size() + 1, 0, 0, 0));
 
-        JTextArea texte = new JTextArea("Liens des musées correspondants à la selection :\n");
-
+        JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n");
         texte.setFocusable(false);
         texte.setBackground(backgroundColor);
-        texte.setForeground(Color.black);
+        texte.setForeground(Color.BLACK);
 
         panelDiags.removeAll();
 
         for (IDataVisualiseur diag : diags) {
-
             JLabel image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
                     (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
-
             panelDiags.add(image);
         }
 
         panelDiags.add(texte);
-
         setViewportView(panelDiags);
     }
-
 }
