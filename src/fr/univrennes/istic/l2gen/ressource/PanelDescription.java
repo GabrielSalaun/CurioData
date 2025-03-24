@@ -10,40 +10,48 @@ import javax.swing.*;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 
 public class PanelDescription extends JPanel{
-    private List<String> domaineThematiques;
-    private List<String> regions;
-    private List<String> departements;
-    private List<String> typeGraphique;
-    private JLabel descriptionDT;
-    private JLabel descriptionDepart;
-    private JLabel descriptionReg;
-    private JLabel descriptionTypeGraphique;
+    private List<String> domaineThematiques; //Liste contenant les domaines thematiques selectionnés par l'utilisateur
+    private List<String> regions; // Liste contenant les regions selectionnées
+    private List<String> departements; //Liste contenant les départements selectionnées 
+    private List<String> typeGraphique; // Liste contenant le type Graphique selectionné
+    private JLabel descriptionDT; // JLabel affichant la liste domaine thematique
+    private JLabel descriptionDepart; // Jlabel affichant la liste departements
+    private JLabel descriptionReg; // JLabel affichant la liste regions 
+    private JLabel descriptionTypeGraphique; // Jlabel affichant les types graphique 
 
+    /**
+     * Création de l'object PanelDescription, avec es attributs primaire 
+     */
     public PanelDescription(){
-        setLayout(new GridLayout(5,1,0,0));
-        setPreferredSize(new Dimension(360, 250));
+        setLayout(new GridLayout(5,1,0,0)); //Création d'une grille de 5 lignes avec 1 colonne 
+        setPreferredSize(new Dimension(360, 250)); //Dimensions de l'objet PanelDescription
 
-        setBackground(new Color(71, 78, 104));
-        JLabel titre = new JLabel( "Description : ", JLabel.CENTER);
+        setBackground(new Color(71, 78, 104)); //Couleur de fond 
+        JLabel titre = new JLabel( "Description : ", JLabel.CENTER); //JLabel titre au centre 
         titre.setForeground(Color.WHITE);
-        add(titre);
-        setBackground(new Color(71, 78, 104));
+        add(titre); // Ajout du titre a la ligne 1 
        
-        add(titre);
-        contenuPanelDescription();
+        contenuPanelDescription(); // Lancement de la méthode d'initialisation des listes de stockages des données selectionnées par l'utilisateur
     }
 
 
+    /**
+     * Création des listes contenant les données 
+     */
     public void contenuPanelDescription(){
+        //Initialisation des listes
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
         typeGraphique = new ArrayList<>();
+        //Reset des listes pour ajouter le titre de chaque liste en élément 0
         reset();
         
+        //Initialisation des JLabel
+        //Actualisation des JLabel pour afficher l'éléments 0 des listes, qui sont les titres de celles-ci
         descriptionDT = new JLabel();
         descriptionDT.setForeground(Color.WHITE); // Couleur du texte
-        actualiseDT();
+        actualiseDT(); 
 
         descriptionDepart = new JLabel();
         descriptionDepart.setForeground(Color.WHITE); // Couleur du texte
@@ -57,38 +65,50 @@ public class PanelDescription extends JPanel{
         descriptionTypeGraphique.setForeground(Color.WHITE); // Couleur du texte
         actualiseTypeGraphique();
 
-        add(descriptionDT);
-        add(descriptionDepart);
-        add(descriptionReg);
-        add(descriptionTypeGraphique);
+        //Ajouter les JLabel au PanelDescription
+        add(descriptionDT); // Ligne 2
+        add(descriptionDepart); // Ligne 3
+        add(descriptionReg); // Ligne 4
+        add(descriptionTypeGraphique); // Ligne 5
 
 
     }
 
+    /**
+     * Remise a 0 des éléments selectionnés, en gardant les titres 
+     * 
+     */
     public void reset(){
-        domaineThematiques.clear();
-        domaineThematiques.add("Domaine thématique : ");
+        domaineThematiques.clear(); // Enlever tous les élements de la liste 
+        domaineThematiques.add("Domaine thématique : "); // Ajout du titre de celle-ci en tant que premier élément
 
-        departements.clear();
-        departements.add("Département : ");
+        departements.clear(); // Enlever tous les élements de la liste 
+        departements.add("Département : "); // Ajout du titre de celle-ci en tant que premier element
 
-        regions.clear();
-        regions.add("Région : ");
+        regions.clear();// Enlever tous les élements de la liste 
+        regions.add("Région : ");// Ajout du titre de celle-ci en tant que premier element
 
-        typeGraphique.clear();
-        typeGraphique.add("Type graphique : ");
+        typeGraphique.clear();// Enlever tous les élements de la liste 
+        typeGraphique.add("Type graphique : ");// Ajout du titre de celle-ci en tant que premier element
     }
 
+    /**
+     * Changer le type graphique selectionné
+     * @param s Une {@code String} qui correspond au nouveau type graphique selectionné
+     */
     public void changeTypeGraphique(String s){
-        typeGraphique.clear();
-        typeGraphique.add("Type graphique : ");
-        typeGraphique.add(s);
-        actualiseTypeGraphique();
+        typeGraphique.clear(); // Enlever tous les éléments de la lite
+        typeGraphique.add("Type graphique : "); // Ajout du titre de celle-ci
+        typeGraphique.add(s); // Ajouter le nouveau choix utilisateur en scond élément
+        actualiseTypeGraphique(); // Actualiser le type graphique, pour afficher le changement 
     }
 
+    /**
+     * Actualiser le Domaine thématique
+     */
     public void actualiseDT(){
-        StringBuilder line = new StringBuilder("");
-        line.append(domaineThematiques.get(0));
+        StringBuilder line = new StringBuilder(""); // Création d'un String Builder, dans le but de stocker tous les éléments de la liste domaineThematique
+        line.append(domaineThematiques.get(0)); // Ajout de la liste domaine thématique 
         for(int i = 1; i < domaineThematiques.size(); i++){
             if(i == domaineThematiques.size()-1){
                 line.append(domaineThematiques.get(i));
@@ -100,6 +120,9 @@ public class PanelDescription extends JPanel{
         descriptionDT.setText(line.toString());
     }
 
+    /**
+     * Actualiser la le departement
+     */
     public void actualiseDepart(){
         StringBuilder line = new StringBuilder();
         line.append(departements.get(0));
