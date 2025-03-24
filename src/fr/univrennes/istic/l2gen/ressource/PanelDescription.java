@@ -117,7 +117,7 @@ public class PanelDescription extends JPanel{
             }
             
         }
-        descriptionDT.setText(line.toString());
+        descriptionDT.setText(line.toString()); // Ajout de l'attribut line, dans le JLabel Domaine thématique 
     }
 
     /**
@@ -168,10 +168,10 @@ public class PanelDescription extends JPanel{
     public boolean verificationDupli(List<String> l, String s){
         for(int i = 0; i < l.size(); i++){
             if(l.get(i).equals(s)){
-                return false;
+                return false; // Si l'élément est présent dans la liste, alors renvoyer faux 
             }
         }
-        return true;
+        return true; // Sinon vrai
     }
 
     /**
@@ -179,7 +179,7 @@ public class PanelDescription extends JPanel{
      */
     public void ajoutTypeGraphique(){
 
-        DiagType tGraphique = PanelTypeGraphique.typeDiagramme;
+        DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Recuperation attribut statique, enum TypeDiagrame
         if(tGraphique.equals(DiagType.DIAGCAMEMBERTS)){
             changeTypeGraphique("Diagramme Cammembert");
         }else if(tGraphique.equals(DiagType.DIAGBARRES)){
@@ -191,27 +191,27 @@ public class PanelDescription extends JPanel{
 
     /**
      * Ajout des domaines de thematique selectionnés par l'utilisateur a la description
-     * @param s
+     * @param s Element a ajouter
      */
     public void ajoutDomaineThematique(String s){
-        boolean b = verificationDupli(domaineThematiques, s);
+        boolean b = verificationDupli(domaineThematiques, s); // Verification Duplication
 
         if(b){
-            domaineThematiques.add(s);
-            actualiseDT();
+            domaineThematiques.add(s); // Ajouter element a la liste domaine thématique
+            actualiseDT(); // Synchroniser la liste avec le JLabel
         }
     }
 
     /**
      * Ajout des Départements  selectionnées par l'utilisateur a la description
-     * @param s
+     * @param s Element a ajouter
      */
     public void ajoutDepartement(String s){
-        boolean b = verificationDupli(departements, s);
+        boolean b = verificationDupli(departements, s); //Verification duplication d'élément 
 
         if(b){
-            departements.add(s);
-            actualiseDepart();
+            departements.add(s); // Ajouter element a la liste departements
+            actualiseDepart(); // Synchroniser la liste avec le JLabel
         }
     }
 
@@ -220,11 +220,11 @@ public class PanelDescription extends JPanel{
      * @param s
      */
     public void ajoutRegion(String s){
-        boolean b = verificationDupli(regions, s);
+        boolean b = verificationDupli(regions, s); //Verification duplication d'élément 
 
         if(b){
-            regions.add(s);
-            actualiseRegion();
+            regions.add(s); // Ajouter element a la liste departements
+            actualiseRegion(); // Synchroniser la liste avec le JLabel
         }
     }
 
