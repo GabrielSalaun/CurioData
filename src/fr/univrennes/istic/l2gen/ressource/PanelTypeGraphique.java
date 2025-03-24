@@ -9,11 +9,15 @@ import javax.swing.*;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 
 /**
- * Classe {@code PanelTypeGraphique}.
+ * La classe {@code PanelTypeGraphique}.
+ * <p>
  * Cette classe permet de créer un panneau de sélection de type de graphique
  * personnalisé qui hérite de {@code JPanel}. Le panneau propose différents types
  * de graphiques (camembert, faisceau horizontal, faisceau vertical) que l'utilisateur
  * peut sélectionner via des boutons.
+ * </p>
+ *
+ * @author Groupe A
  */
 public class PanelTypeGraphique extends JPanel {
     private JButton camembert;
@@ -24,18 +28,21 @@ public class PanelTypeGraphique extends JPanel {
 
     /**
      * Constructeur du panneau de choix de type de graphique.
-     * Appelle l'initialisateur du PanelTypeGraphque
+     * <p>
+     * Initialise le panneau de choix de type de graphique en appelant la méthode
+     * d'initialisation et en définissant le type de diagramme par défaut.
+     * </p>
      */
     public PanelTypeGraphique() {
         typeDiagramme = DiagType.DIAGCOLONNES;
-        initialisationPanelGraphique();     
+        initialisationPanelGraphique();
     }
 
     /**
      * Initialise un nouveau panneau avec des boutons pour sélectionner le type de
      * graphique souhaité. Le type de graphique par défaut est le diagramme en colonnes.
      */
-    public void initialisationPanelGraphique(){
+    public void initialisationPanelGraphique() {
         setLayout(new GridLayout(2, 1));
         setPreferredSize(new Dimension(360, 100));
         setBackground(new Color(71, 78, 104));
@@ -47,7 +54,9 @@ public class PanelTypeGraphique extends JPanel {
         camembert.addActionListener(new ActionListener() {
             /**
              * Action à effectuer lorsque le bouton "Camembert" est cliqué.
+             * <p>
              * Change le type de diagramme à {@code DiagType.DIAGCAMEMBERTS}.
+             * </p>
              *
              * @param e {@code ActionEvent} correspondant à l'événement déclenché
              */
@@ -61,7 +70,9 @@ public class PanelTypeGraphique extends JPanel {
         fHorizontal.addActionListener(new ActionListener() {
             /**
              * Action à effectuer lorsque le bouton "Faisceau Horizontal" est cliqué.
+             * <p>
              * Change le type de diagramme à {@code DiagType.DIAGBARRES}.
+             * </p>
              *
              * @param e {@code ActionEvent} correspondant à l'événement déclenché
              */
@@ -75,7 +86,9 @@ public class PanelTypeGraphique extends JPanel {
         fVertical.addActionListener(new ActionListener() {
             /**
              * Action à effectuer lorsque le bouton "Faisceau Vertical" est cliqué.
+             * <p>
              * Change le type de diagramme à {@code DiagType.DIAGCOLONNES}.
+             * </p>
              *
              * @param e {@code ActionEvent} correspondant à l'événement déclenché
              */
@@ -88,10 +101,10 @@ public class PanelTypeGraphique extends JPanel {
 
         // Ajout du titre
         JLabel titre = new JLabel("Type de graphique :", JLabel.CENTER);
-        titre.setForeground(Color.white);
+        titre.setForeground(Color.WHITE);
         add(titre);
 
-        // Ajout d'un panel contenant les boutons
+        // Ajout d'un panneau contenant les boutons
         JPanel boutons = new JPanel();
         boutons.setLayout(new GridLayout(1, 3));
         boutons.add(camembert);
@@ -101,7 +114,15 @@ public class PanelTypeGraphique extends JPanel {
         add(boutons);
     }
 
-    public void getPanelDesc(PanelDescription p){
+    /**
+     * Récupère le panneau de description.
+     * <p>
+     * Met à jour le panneau de description avec une nouvelle instance fournie.
+     * </p>
+     *
+     * @param p {@code PanelDescription} correspondant au nouveau panneau de description
+     */
+    public void getPanelDesc(PanelDescription p) {
         panelDescription = p;
     }
 }
