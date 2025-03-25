@@ -279,24 +279,4 @@ public class PanelDescription extends JPanel {
             donnees.museesCorrespondants();
         }
     }
-
-    public static List<String> getDomainesSelectionnees() {
-        return domaineThematiques;
-    }
-
-    public static List<String> getDepartementsSelectionnees() {
-        return departements;
-    }
-
-    public static List<String> getRegionsSelectionnees() {
-        return regions;
-    }
-
-    public static Traitements getDonnees() {
-        return donnees;
-    }
-
-    public void setTraitement(Traitements t) {
-        donnees = t;
-    }
 }
