@@ -70,7 +70,7 @@ public class Traitements {
     /**
      * Création d'une map pour lier les noms des musées avec leurs caractéristiques
      */
-    private HashMap<String,List<List<String>>> mapMusee;
+    private HashMap<String, List<List<String>>> mapMusee;
 
     /**
      * Liste des noms de musées qui correspondent aux critères de selection
@@ -112,7 +112,8 @@ public class Traitements {
         convertiseurCSVenJSON(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
-        listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent individuellements
+        listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent
+                                                              // individuellements
         // Supprimer les doublons dans les listes
         listTheme = suppressionDoublons(listTheme);
         listDepartements = suppressionDoublons(listDepartements);
@@ -398,11 +399,11 @@ public class Traitements {
 
                 r.add(elements[2]);
 
-                if(!(elements[5].equals("N/A"))){
+                if (!(elements[5].equals("N/A"))) {
                     isProtected.add(true);
                     p.add("true");
 
-                }else{
+                } else {
                     isProtected.add(false);
                     p.add("false");
                 }
@@ -627,6 +628,18 @@ public class Traitements {
         return listProtections;
     }
 
+    /**
+     * Getter de la liste des musées qui correspondent à la sélection.
+     * <p>
+     * Retourne la liste des musées qui correspondent à la sélection.
+     * </p>
+     *
+     * @return {@List<String>} Liste des musées de la sélection
+     */
+    public List<String> getMuseesSelectionnes() {
+        return museesSelectionnes;
+    }
+
     // ###########################################################################################################//
     // Méthode de filtrage par critère sélectionner //
     // ###########################################################################################################//
@@ -649,43 +662,45 @@ public class Traitements {
         return protectedMusee;
     }
 
-    public void museesCorrespondants(){
+    public void museesCorrespondants() {
 
         museesSelectionnes.clear();
 
-        if(!(donneesSelectionnees.getDomainesSelectionnees().isEmpty() || donneesSelectionnees.getDepartementsSelectionnees().isEmpty() ||donneesSelectionnees.getRegionsSelectionnees().isEmpty())){
-        
-            // Map contenant toutes les données de tous les musées 
-            Set<String> key =  mapMusee.keySet();
+        if (!(PanelDescription.getDomainesSelectionnees().isEmpty()
+                || PanelDescription.getDepartementsSelectionnees().isEmpty()
+                || PanelDescription.getRegionsSelectionnees().isEmpty())) {
+
+            // Map contenant toutes les données de tous les musées
+            Set<String> key = mapMusee.keySet();
             // Données entrée par l'utilisateur
-            List<String> dtU = new ArrayList<>(donneesSelectionnees.getDomainesSelectionnees());
-            List<String> dU = new ArrayList<>(donneesSelectionnees.getDepartementsSelectionnees());
-            List<String> rU = new ArrayList<>(donneesSelectionnees.getRegionsSelectionnees());
+            List<String> dtU = new ArrayList<>(PanelDescription.getDomainesSelectionnees());
+            List<String> dU = new ArrayList<>(PanelDescription.getDepartementsSelectionnees());
+            List<String> rU = new ArrayList<>(PanelDescription.getRegionsSelectionnees());
             dtU.remove(0);
             dU.remove(0);
             rU.remove(0);
 
-            for(String m : key){ // On parcourt tous les musées 
+            for (String m : key) { // On parcourt tous les musées
 
                 // Décompose les listes pour les comparer au choix de l'utilisateur
                 List<List<String>> elements = mapMusee.get(m);
                 List<String> dt = elements.get(0);
                 List<String> d = elements.get(1);
                 List<String> r = elements.get(2);
-                //List<String> p = elements.get(3);
+                // List<String> p = elements.get(3);
 
                 // Booléen qui permettront de savoir si toutes les conditions ont été rempli
                 Boolean isPresentDT = true;
                 Boolean isPresentD = true;
                 Boolean isPresentR = true;
 
-                //Comparaison des domaines thematique
-                for(int i = 0; i < dtU.size() && isPresentDT; i++){
+                // Comparaison des domaines thematique
+                for (int i = 0; i < dtU.size() && isPresentDT; i++) {
                     isPresentDT = false;
 
-                    for(int j = 0; j < dt.size(); j++){
+                    for (int j = 0; j < dt.size(); j++) {
 
-                        if(dtU.get(i).equals(dt.get(j))){
+                        if (dtU.get(i).equals(dt.get(j))) {
                             isPresentDT = true;
 
                         }
@@ -693,34 +708,35 @@ public class Traitements {
                 }
 
                 // Comparaison des departements
-                for(int i = 0; i < dU.size() && isPresentD; i++){
+                for (int i = 0; i < dU.size() && isPresentD; i++) {
                     isPresentD = false;
 
-                    for(int j = 0; j < d.size(); j++){
+                    for (int j = 0; j < d.size(); j++) {
 
-                        if(dU.get(i).equals(d.get(j))){
+                        if (dU.get(i).equals(d.get(j))) {
                             isPresentD = true;
 
                         }
                     }
                 }
 
-                // Comparaison des regions 
-                for(int i = 0; i < rU.size() && isPresentR; i++){
+                // Comparaison des regions
+                for (int i = 0; i < rU.size() && isPresentR; i++) {
                     isPresentR = false;
-                    for(int j = 0; j < r.size(); j++){
+                    for (int j = 0; j < r.size(); j++) {
 
-                        if(rU.get(i).equals(r.get(j))){
+                        if (rU.get(i).equals(r.get(j))) {
                             isPresentR = true;
 
                         }
                     }
                 }
-                if (isPresentD && isPresentDT && isPresentR) { // Si un musé comporte les mêmes thématiques, départements et regions, alors l'ajouter a la liste
+                if (isPresentD && isPresentDT && isPresentR) { // Si un musé comporte les mêmes thématiques,
+                                                               // départements et regions, alors l'ajouter a la liste
                     museesSelectionnes.add(m);
                 }
 
-                for(int i =0; i < museesSelectionnes.size() ; i++){
+                for (int i = 0; i < museesSelectionnes.size(); i++) {
                     System.out.println(museesSelectionnes.get(i));
                 }
                 System.out.println("--------------");
@@ -728,5 +744,5 @@ public class Traitements {
             }
         }
     }
-    
+
 }

@@ -14,6 +14,7 @@ import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
+import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ressource.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
 
@@ -34,8 +35,8 @@ public class DiagrammeGenerator {
      */
     private static Map<String, Map<String, Integer>> museesParThematiques;
     private static Map<String, Integer> museesParCriteres;
-    private static List<String> criteres = new ArrayList<>();
-    private static List<String> granulites = new ArrayList<>();
+    private static List<String> criteres;
+    private static List<String> granulites;
 
     /**
      * Genere le diagramme qui représente les domaines thematiques des granulites
@@ -43,9 +44,16 @@ public class DiagrammeGenerator {
      * @param granulites {@List<String>} région, département
      * @param criteres   {@List<String>} domaine thematique
      */
-    public static void genererDiagrammes(List<String> granulites, List<String> criteres) {
-        DiagrammeGenerator.granulites = granulites;
-        DiagrammeGenerator.criteres = criteres;
+    public static void genererDiagrammes() {
+        criteres = new ArrayList<>();
+        granulites = new ArrayList<>();
+
+        List<String> g = PanelDescription.getRegionsSelectionnees();
+        g.addAll(PanelDescription.getDepartementsSelectionnees());
+
+        granulites = g;
+        criteres = PanelDescription.getDomainesSelectionnees();
+
         creationDiagrammeDomainesThematiques();
         creationDiagrammeCriteres();
     }
@@ -178,8 +186,6 @@ public class DiagrammeGenerator {
             for (int i = 0; i < museesParCriteres.size(); i++) {
                 granulitesArray[i] = (String) museesParCriteres.keySet().toArray()[i];
             }
-
-            System.out.println(granulitesArray.length);
 
             // Creation du diagramme en fonction du type de diagramme voulus.
             switch (PanelTypeGraphique.typeDiagramme) {

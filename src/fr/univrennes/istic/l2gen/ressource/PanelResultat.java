@@ -87,13 +87,19 @@ public class PanelResultat extends JScrollPane {
      * @param granulites La liste des granularités sélectionnées.
      * @param criteres   La liste des critères sélectionnés.
      */
-    public void afficherPanelResultat(List<String> granulites, List<String> criteres) {
+    public void afficherPanelResultat() {
         diags.clear();
-        DiagrammeGenerator.genererDiagrammes(granulites, criteres);
+        DiagrammeGenerator.genererDiagrammes();
 
         panelDiags.setLayout(new GridLayout(diags.size() + 1, 0, 0, 0));
 
-        JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n");
+        String str = "";
+
+        for (String s : PanelDescription.getDonnees().getMuseesSelectionnes()) {
+            str += s + "\n";
+        }
+
+        JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n" + str);
         texte.setFocusable(false);
         texte.setBackground(backgroundColor);
         texte.setForeground(Color.BLACK);

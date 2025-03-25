@@ -12,8 +12,10 @@ import javax.swing.*;
 /**
  * La classe {@code PanelRecherche}.
  * <p>
- * Cette classe permet de créer un panneau de recherche personnalisé qui hérite de {@code JPanel}.
- * Elle gère les listes de thématiques, départements et régions, ainsi que les interactions utilisateur.
+ * Cette classe permet de créer un panneau de recherche personnalisé qui hérite
+ * de {@code JPanel}.
+ * Elle gère les listes de thématiques, départements et régions, ainsi que les
+ * interactions utilisateur.
  * </p>
  *
  * @author Groupe A
@@ -33,7 +35,8 @@ public class PanelRecherche extends JPanel {
     /**
      * Constructeur du panneau de recherche.
      * <p>
-     * Initialise un nouveau panneau de recherche avec des listes vides pour les thématiques,
+     * Initialise un nouveau panneau de recherche avec des listes vides pour les
+     * thématiques,
      * les départements et les régions. Initialise également les listes déroulantes.
      * </p>
      */
@@ -57,20 +60,16 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void initialisationPanel() {
-            // Initialisation des boutons
+        // Initialisation des boutons
         resetButton = new JButton("Reset");
-            // Ajout d'un écouteur d'action pour le bouton de réinitialisation
+        // Ajout d'un écouteur d'action pour le bouton de réinitialisation
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 panelDescription.reset();
-                panelDescription.ajoutDomaineThematique("");
-                panelDescription.ajoutDepartement("");
-                panelDescription.ajoutRegion("");
             }
         });
 
-            
         aleatoireButton = new JButton("Aléatoire");
         // Ajout d'un écouteur d'action pour le bouton aléatoire
         aleatoireButton.addActionListener(new ActionListener() {
@@ -122,7 +121,8 @@ public class PanelRecherche extends JPanel {
     /**
      * Actualise les éléments de la JComboBox de domaine thématique.
      * <p>
-     * Ajoute les éléments de la liste des thématiques à la JComboBox correspondante.
+     * Ajoute les éléments de la liste des thématiques à la JComboBox
+     * correspondante.
      * </p>
      */
     public void initialiseJcomboxThematiques() {
@@ -134,7 +134,8 @@ public class PanelRecherche extends JPanel {
     /**
      * Actualise les éléments de la JComboBox des départements.
      * <p>
-     * Ajoute les éléments de la liste des départements à la JComboBox correspondante.
+     * Ajoute les éléments de la liste des départements à la JComboBox
+     * correspondante.
      * </p>
      */
     public void initialiseJcomboxDepartements() {
@@ -169,9 +170,11 @@ public class PanelRecherche extends JPanel {
     }
 
     /**
-     * Met en place les écouteurs d'actions pour récupérer les sélections de l'utilisateur.
+     * Met en place les écouteurs d'actions pour récupérer les sélections de
+     * l'utilisateur.
      * <p>
-     * Ajoute des écouteurs d'actions aux JComboBox et aux boutons pour mettre à jour
+     * Ajoute des écouteurs d'actions aux JComboBox et aux boutons pour mettre à
+     * jour
      * les informations en fonction des sélections de l'utilisateur.
      * </p>
      */
@@ -181,7 +184,6 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 String s = (String) comboDomaineThematique.getSelectedItem();
                 panelDescription.ajoutDomaineThematique(s);
-                PanelRapport.ajouteCritere(s);
             }
         });
 
@@ -190,7 +192,6 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 String s = (String) comboDepartements.getSelectedItem();
                 panelDescription.ajoutDepartement(s);
-                PanelRapport.ajouteGranulite(s);
             }
         });
 
@@ -199,7 +200,6 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 String s = (String) comboRegions.getSelectedItem();
                 panelDescription.ajoutRegion(s);
-                PanelRapport.ajouteGranulite(s);
             }
         });
 
@@ -240,7 +240,8 @@ public class PanelRecherche extends JPanel {
      * Met à jour la liste des thématiques avec une nouvelle liste fournie.
      * </p>
      *
-     * @param theme {@code List<String>} correspondant à la nouvelle liste des thématiques
+     * @param theme {@code List<String>} correspondant à la nouvelle liste des
+     *              thématiques
      */
     public void setThemes(List<String> theme) {
         listTheme = theme;
@@ -252,7 +253,8 @@ public class PanelRecherche extends JPanel {
      * Met à jour la liste des départements avec une nouvelle liste fournie.
      * </p>
      *
-     * @param departement {@code List<String>} correspondant à la nouvelle liste des départements
+     * @param departement {@code List<String>} correspondant à la nouvelle liste des
+     *                    départements
      */
     public void setDepartements(List<String> departement) {
         listDepartements = departement;
@@ -264,7 +266,8 @@ public class PanelRecherche extends JPanel {
      * Met à jour la liste des régions avec une nouvelle liste fournie.
      * </p>
      *
-     * @param region {@code List<String>} correspondant à la nouvelle liste des régions
+     * @param region {@code List<String>} correspondant à la nouvelle liste des
+     *               régions
      */
     public void setRegions(List<String> region) {
         listRegions = region;
@@ -276,7 +279,8 @@ public class PanelRecherche extends JPanel {
      * Met à jour le panneau de description avec une nouvelle instance fournie.
      * </p>
      *
-     * @param p {@code PanelDescription} correspondant au nouveau panneau de description
+     * @param p {@code PanelDescription} correspondant au nouveau panneau de
+     *          description
      */
     public void getPanelDesc(PanelDescription p) {
         panelDescription = p;
