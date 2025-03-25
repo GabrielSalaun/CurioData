@@ -11,9 +11,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
-
-import javax.swing.text.StyledEditorKit.BoldAction;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -239,7 +236,7 @@ public class Traitements {
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
             GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
 
-        } catch (IOException e) {
+        } catch (IOException e) { // Si une erreur est survenue dans le chemin absolu du fichier
             GestionErreur.logException("Erreur dans le chemin absolu du fichier.", Traitements.class, e);
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier

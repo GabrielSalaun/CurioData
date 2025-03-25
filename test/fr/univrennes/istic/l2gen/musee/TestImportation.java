@@ -57,29 +57,29 @@ public class TestImportation {
     }
 
     /**
-     * Teste si le fichier existe 
+     * Test si le fichier existe 
      */
     @Test
-    public void testBienJason1() {
+    public void testBienJson1() {
         String contenu = Traitements.lireFichier(fichier.getAbsolutePath());
         assertNotNull(contenu);
     }
     
 
     /**
-     * test si le fichier n'est pas vide
+     * Test si le fichier n'est pas vide
      */
     @Test
-    public void testBienJason2() {
+    public void testBienJson2() {
         String contenu = Traitements.lireFichier(fichier.getAbsolutePath());
         assertTrue(contenu.length() > 0);
     }
 
     /**
-     * teste si le fichier est bien un fichier ecrit en json
+     * Test si le fichier est bien un fichier ecrit en json
      */
     @Test
-    public void testBienJason3() {
+    public void testBienJson3() {
         String contenu = Traitements.lireFichier(fichier.getAbsolutePath());
         assertTrue( contenu.startsWith("["));
     }

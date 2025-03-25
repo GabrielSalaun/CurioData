@@ -17,5 +17,6 @@ avec en dessous une liste des musées respectant les critères avec leur URL
 
 # III - Bonus
 
-Implémentation de différents critères
-Gestion des erreurs et log
+ - Implémentation de différents critères
+ - Gestion des erreurs et log
+ - Importation de la base de donnée si manquante 
