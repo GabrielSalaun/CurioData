@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -728,16 +729,10 @@ public class Traitements {
                         }
                     }
                 }
-                if (isPresentD && isPresentDT && isPresentR) { // Si un musé comporte les mêmes thématiques,
-                                                               // départements et regions, alors l'ajouter a la liste
+                if (isPresentD && (isPresentDT || isPresentR)) { // Si un musé comporte les mêmes thématiques,
+                                                                 // départements ou regions, alors l'ajouter a la liste
                     museesSelectionnes.add(m);
                 }
-
-                for (int i = 0; i < museesSelectionnes.size(); i++) {
-                    System.out.println(museesSelectionnes.get(i));
-                }
-                System.out.println("--------------");
-
             }
         }
     }
