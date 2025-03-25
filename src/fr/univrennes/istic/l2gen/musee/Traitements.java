@@ -686,8 +686,6 @@ public class Traitements {
                     for(int j = 0; j < dt.size(); j++){
 
                         if(dtU.get(i).equals(dt.get(j))){
-                            System.out.println("dt");
-                            System.out.println(dt.get(j));
                             isPresentDT = true;
 
                         }
@@ -701,7 +699,6 @@ public class Traitements {
                     for(int j = 0; j < d.size(); j++){
 
                         if(dU.get(i).equals(d.get(j))){
-                            System.out.println("d");
                             isPresentD = true;
 
                         }
@@ -719,10 +716,14 @@ public class Traitements {
                         }
                     }
                 }
-                System.out.println(isPresentD+ " " + isPresentDT + " "+ isPresentR);
                 if (isPresentD && isPresentDT && isPresentR) { // Si un musé comporte les mêmes thématiques, départements et regions, alors l'ajouter a la liste
                     museesSelectionnes.add(m);
                 }
+
+                for(int i =0; i < museesSelectionnes.size() ; i++){
+                    System.out.println(museesSelectionnes.get(i));
+                }
+                System.out.println("--------------");
 
             }
         }
