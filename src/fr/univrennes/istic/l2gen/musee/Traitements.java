@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
-import java.io.IO;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -12,11 +11,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
 
 /**
@@ -100,7 +97,7 @@ public class Traitements {
      * multiples thématiques, élimine les doublons et harmonise les caractères.
      * </p>
      * 
-     * @see #convertiseurCSVenJSON()
+     * @see #convertiseurJSONenCSV()
      * @see #recuperationDonnees()
      * @see #supprimerMultiplesThematiques()
      * @see #suppressionDoublons(List)
@@ -108,7 +105,7 @@ public class Traitements {
      */
     public void initialisation() {
         // Convertir le fichier JSON en fichier CSV
-        convertiseurCSVenJSON(); // Convertir le fichier JSON en fichier CSV
+        convertiseurJSONenCSV(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
         listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent
@@ -137,7 +134,7 @@ public class Traitements {
      * @see #sauvegardeCsv(JSONArray, String)
      * @see #getCheminAbsolue(String)
      */
-    public void convertiseurCSVenJSON() {
+    public void convertiseurJSONenCSV() {
         // Créer un objet File avec le chemin du fichier CSV
         File fichierCSV = new File(Propriete.getCheminFichierCsv());
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
@@ -186,16 +183,20 @@ public class Traitements {
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
             GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
             return null;
+
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
             GestionErreur.logException("Fichier introuvable : " + cheminFichier, Traitements.class, e);
             return null;
+
         } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
             GestionErreur.logException("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
             return null;
+
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
             GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
                     Traitements.class, e);
             return null;
+
         }
         return contenu.toString();
     }
@@ -277,7 +278,7 @@ public class Traitements {
         // Vérifier si le tableau JSON et le chemin du fichier ne sont pas null ou vides
         saisiValide(tableauJson, cheminFichier);
         // Écrire les données dans le fichier CSV
-        try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
+        try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(Propriete.getCheminFichierCsv()))) {
             // Écrire les en-têtes du fichier CSV
             fichierCSV.write(
                     "domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");

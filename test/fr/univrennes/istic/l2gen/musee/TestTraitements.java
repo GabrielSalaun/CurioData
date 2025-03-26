@@ -52,7 +52,7 @@ public class TestTraitements {
         // Initialiser l'objet Traitements
         traitements = new Traitements();
         // Création d'un fichier CSV temporaire pour la fonction recuperationDonnees
-        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(Propriete.getCheminFichierCsv()))) {
+        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(Propriete.getCheminTestTraitementCsv()))) {
             writer.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
             writer.write("Art;Finistère;Bretagne;1980;http://example.com;true;Musee d'Art\n");
         } catch (Exception e) {
