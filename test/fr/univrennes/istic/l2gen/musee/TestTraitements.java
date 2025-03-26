@@ -3,6 +3,8 @@ package test.fr.univrennes.istic.l2gen.musee;
 import org.junit.Test;
 import org.junit.Before;
 import org.json.JSONArray;
+
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -26,6 +28,11 @@ public class TestTraitements {
     private String cheminTestCsv = Propriete.getCheminTestTraitementCsv();
 
     /**
+     * Objet Traitements pour les tests
+     */
+    private Traitements traitements;
+
+    /**
      * Contenu du fichier JSON de test
      */
     private static final String JSON_DATA = "[{\"domaine_thematique\": [\"Science\"], " + 
@@ -40,6 +47,18 @@ public class TestTraitements {
     public void setUp() throws IOException {
         // Créer le fichier de test JSON
         Files.write(Paths.get(Propriete.getCheminTestTraitementJson()), JSON_DATA.getBytes());
+
+
+        // Initialiser l'objet Traitements
+        traitements = new Traitements();
+        // Création d'un fichier CSV temporaire pour la fonction recuperationDonnees
+        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(Propriete.getCheminFichierCsv()))) {
+            writer.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
+            writer.write("Art;Finistère;Bretagne;1980;http://example.com;true;Musee d'Art\n");
+        } catch (Exception e) {
+            fail("Erreur lors de la création du fichier CSV temporaire.");
+        }
+        traitements.recuperationDonnees();
     }
     /**
      * Test de la fonction lireFichier (fichier non null)
@@ -214,6 +233,108 @@ public class TestTraitements {
             e.printStackTrace();
             fail("Erreur lors de la lecture du fichier CSV.");
         }
+    }
+
+    /**
+     * Test de la fonction sauvegardeCsv (avec valeur null)
+     */
+    @Test
+    public void testSauvegarde5() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            Traitements.sauvegardeCsv(null, cheminTestCsv);
+        });
+        assertEquals("Le tableau JSON ne peut pas être null ou vide.", exception.getMessage());
+    }
+
+    /**
+     * Test de la fonction sauvegardeCsv (avec valeur vide)
+     */
+    @Test
+    public void testSauvegardeCsv6() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            Traitements.sauvegardeCsv(new JSONArray(), cheminTestCsv);
+        });
+        assertEquals("Le tableau JSON ne peut pas être null ou vide.", exception.getMessage());
+    }
+
+    /**
+     * Test de la fonction sauvegardeCsv (avec chemin null)
+     */
+    @Test
+    public void testSauvegardeCsv7() {
+        JSONArray jsonArray = new JSONArray();
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            Traitements.sauvegardeCsv(jsonArray, null);
+        });
+        assertEquals("Le chemin du fichier ne peut pas être null ou vide.", exception.getMessage());
+    }
+
+    /**
+     * Test de la fonction sauvegardeCsv (avec chemin vide)
+     */
+    @Test
+    public void testSauvegardeCsv8() {
+        JSONArray jsonArray = new JSONArray();
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            Traitements.sauvegardeCsv(jsonArray, "");
+        });
+        assertEquals("Le chemin du fichier ne peut pas être null ou vide.", exception.getMessage());
+    }
+
+    /**
+     * Test de la fonction recuperationDonnees (vérifie le nom du thème)
+     */
+    @Test
+    public void testRecuperationDonnees1() {
+        assertEquals("Art", traitements.getTheme().get(0));
+    }
+
+    /**
+     * Test de la fonction recuperationDonnees (vérifie le nombre de départements)
+     */
+    @Test
+    public void testRecuperationDonnees3() {
+        assertEquals(1, traitements.getDepartements().size());
+    }
+
+    /**
+     * Test de la fonction recuperationDonnees (vérifie le nom du département)
+     */
+    @Test
+    public void testRecuperationDonnees4() {
+        assertEquals("Finistère", traitements.getDepartements().get(0));
+    }
+
+    /**
+     * Test de la fonction recuperationDonnees (vérifie le nombre de régions)
+     */
+    @Test
+    public void testRecuperationDonnees5() {
+        assertEquals(1, traitements.getRegions().size());
+    }
+
+    /**
+     * Test de la fonction recuperationDonnees (vérifie le nom de la région)
+     */
+    @Test
+    public void testRecuperationDonnees6() {
+        assertEquals("Bretagne", traitements.getRegions().get(0));
+    }
+
+    /**
+     * Test de la fonction recuperationDonnees (vérifie le nombre de musées)
+     */
+    @Test
+    public void testRecuperationDonnees7() {
+        assertEquals(1, traitements.getProtections().size());
+    }
+
+    /**
+     * Test de la fonction recuperationDonnees (vérifie le nom du musée)
+     */
+    @Test
+    public void testRecuperationDonnees8() {
+        assertEquals("true", traitements.getProtections().get(0));
     }
 
 

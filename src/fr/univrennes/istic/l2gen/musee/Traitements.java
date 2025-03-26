@@ -395,28 +395,35 @@ public class Traitements {
      * Lit le fichier CSV et remplit les listes de thèmes, départements et régions.
      * </p>
      * 
-     * @throws IOException {@IOException} Erreur lors de la lecture du fichier CSV
+     * @throws IllegalArgumentException {@IllegalArgumentException} Le fichier CSV
+     *                                  est
+     *                                  introuvable
+     * @throws IOException              {@IOException} Erreur lors de la lecture du
+     *                                  fichier CSV
+     * @throws Exception                {@Exception} Une erreur inattendue est
+     *                                  survenue lors de la lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
      */
     public void recuperationDonnees() {
 
         File fichier = new File(Propriete.getCheminFichierCsv());
+        // Vérifier si le fichier CSV existe
         if (!fichier.exists() || !fichier.isFile()) {
             throw new IllegalArgumentException(
                     "Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv());
         }
 
-        // lire le fichier csv
+        // Lire le fichier CSV
         try (BufferedReader reader = new BufferedReader(
                 new FileReader(fichier))) {
             String ligne;
             reader.readLine(); // Passer la première ligne
             while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
-                List<String> dom = new ArrayList<>();
-                List<String> d = new ArrayList<>();
-                List<String> r = new ArrayList<>();
-                List<String> p = new ArrayList<>();
+                List<String> domaineThematique = new ArrayList<>();
+                List<String> departement = new ArrayList<>();
+                List<String> region = new ArrayList<>();
+                List<String> museeProtection = new ArrayList<>();
 
                 String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
 
@@ -429,34 +436,34 @@ public class Traitements {
 
                 listTheme.add(elements[0]); // Ajouter le domaine thématique à la liste
 
-                dom.add(elements[0]);
-                dom = supprimerMultiplesThematiques(dom);
-                dom = harmonisationDesCaracteres(dom);
+                domaineThematique.add(elements[0]);
+                domaineThematique = supprimerMultiplesThematiques(domaineThematique);
+                domaineThematique = harmonisationDesCaracteres(domaineThematique);
 
                 listDepartements.add(elements[1]); // Ajouter le département à la liste
 
-                d.add(elements[1]);
+                departement.add(elements[1]);
 
                 listRegions.add(elements[2]); // Ajouter la région à la liste
 
-                r.add(elements[2]);
+                region.add(elements[2]);
 
                 if (!(elements[5].equals("N/A"))) {
                     isProtected.add(true);
-                    p.add("true");
+                    museeProtection.add("true");
 
                 } else {
                     isProtected.add(false);
-                    p.add("false");
+                    museeProtection.add("false");
                 }
                 listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
                 nomsMusee.add(elements[6]);
 
                 List<List<String>> listeDeListes = new ArrayList<>();
-                listeDeListes.add(dom);
-                listeDeListes.add(d);
-                listeDeListes.add(r);
-                listeDeListes.add(p);
+                listeDeListes.add(domaineThematique);
+                listeDeListes.add(departement);
+                listeDeListes.add(region);
+                listeDeListes.add(museeProtection);
 
                 mapMusee.put(elements[6], listeDeListes);
             }
@@ -630,7 +637,7 @@ public class Traitements {
      *
      * @return {@List<String>} Liste des thèmes
      */
-    public List<String> getThem() {
+    public List<String> getTheme() {
         return listTheme;
     }
 
