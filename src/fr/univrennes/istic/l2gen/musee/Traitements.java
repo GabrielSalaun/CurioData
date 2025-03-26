@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.IO;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -250,68 +251,60 @@ public class Traitements {
     /**
      * Enregistre les données dans un fichier CSV.
      * <p>
-     * Ouvre le fichier en écriture et écrit les données du tableau JSON dans le
-     * fichier CSV.
+     * Ouvre le fichier et écrit les données du tableau JSON dans le fichier CSV.
      * </p>
      *
      * @param tableauJson   {@JSONArray} Tableau JSON contenant les données
      * @param cheminFichier {@String} Chemin du fichier CSV
-     * @throws IOException {@IOException} Erreur lors de l'écriture du fichier CSV
+     * @throws IllegalArgumentException {@IllegalArgumentException} Le tableau JSON
+     *                                  ou
+     *                                  le chemin du fichier ne peuvent pas être
+     *                                  null ou
+     *                                  vides
+     * @throws JSONException            {@JSONException} Erreur lors de la lecture
+     *                                  du tableau JSON
+     * @throws IOException              {@IOException} Erreur lors de l'écriture du
+     *                                  fichier CSV
+     * @throws Exception                {@Exception} Une erreur inattendue est
+     *                                  survenue lors de la
+     *                                  lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
+     * @see #saisiValide(JSONArray, String)
+     * @see #getDomaineThematique(JSONObject)
      */
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
-        if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
-            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
-        }
-
-        if (tableauJson == null || tableauJson.isEmpty()) { // Si le tableau JSON est null ou vide
-            throw new IllegalArgumentException("Le tableau JSON ne peut pas être null ou vide.");
-        }
-
-        // Ecrire les données en récupérant le chemin absolu du fichier
+        // Vérifier si le tableau JSON et le chemin du fichier ne sont pas null ou vides
+        saisiValide(tableauJson, cheminFichier);
+        // Écrire les données dans le fichier CSV
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(getCheminAbsolue(cheminFichier)))) {
-
-            // Ecrire les en-têtes du fichier CSV
+            // Écrire les en-têtes du fichier CSV
             fichierCSV.write(
                     "domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
-
-            for (int i = 0; i < tableauJson.length(); i++) { // Parcourir le tableau JSON
-                JSONObject musee = tableauJson.getJSONObject(i); // Récupérer l'objet JSON
-
+            // Itérer sur le tableau JSON
+            for (int i = 0; i < tableauJson.length(); i++) {
+                JSONObject musee = tableauJson.getJSONObject(i);
                 if (musee == null) {
                     throw new JSONException("Un des objets JSON est null.");
                 }
 
-                // Récupérer les données de l'objet JSON
-                JSONArray tableauDomaines = musee.optJSONArray("domaine_thematique");
-                String domaineThematique;
-                if (tableauDomaines != null) { // Si le domaine thématique n'est pas vide
-                    List<String> listeDomaines = tableauDomaines.toList().stream()
-                            .map(Object::toString) // Convertir les objets en String
-                            .toList(); // Convertir les objets en liste
-                    domaineThematique = String.join(",", listeDomaines); // Convertir la liste en String
-                } else {
-                    domaineThematique = "N/A"; // Sinon, domaine thématique = N/A (Null)
-                }
-
+                // Récupérer les données du musée
+                String domaineThematique = getDomaineThematique(musee);
                 String departement = musee.optString("departement", "N/A");
                 String region = musee.optString("region", "N/A");
-
                 String anneeCreation;
-                if (musee.has("annee_creation") && !musee.isNull("annee_creation")) { // Si l'année de création existe
-                    anneeCreation = musee.get("annee_creation").toString(); // Récupérer l'année de création en String
-                } else { // Sinon, année de création = N/A
+                if (musee.has("annee_creation") && !musee.isNull("annee_creation")) {
+                    anneeCreation = musee.get("annee_creation").toString();
+                } else {
                     anneeCreation = "N/A";
                 }
 
                 String url = musee.optString("url", "N/A");
-
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
-
                 String museeNom = musee.optString("nom_officiel", "N/A");
 
-                // Ecrire données dans fichier CSV au format (%s = String, %n = saut de ligne)
+                // Écrire les données dans le fichier CSV
+                // %s = chaîne de caractères et %n = saut de ligne
                 fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%n",
                         domaineThematique,
                         departement,
@@ -321,18 +314,69 @@ public class Traitements {
                         protectionBatiment,
                         museeNom));
             }
-        } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
+        } catch (IllegalArgumentException e) {
+            GestionErreur.logException("Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
+                    Traitements.class, e);
 
-        } catch (JSONException e) { // Si une erreur est survenue lors de la lecture du fichier JSON
-            GestionErreur.logException("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
+        } catch (JSONException e) {
+            GestionErreur.logException("Erreur lors de la lecture du tableau JSON.", Traitements.class, e);
 
-        } catch (IOException e) { // Si une erreur est survenue lors de l'écriture du fichier
+        } catch (IOException e) {
             GestionErreur.logException("Erreur lors de l'écriture du fichier CSV.", Traitements.class, e);
 
-        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+        } catch (Exception e) {
             GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
                     Traitements.class, e);
+        }
+    }
+
+    /**
+     * Valide les entrées de la méthode {@code sauvegardeCsv}.
+     * <p>
+     * Vérifie si le tableau JSON et le chemin du fichier ne sont pas null ou vides.
+     * </p>
+     *
+     * @param tableauJson   {@JSONArray} Tableau JSON contenant les données
+     * @param cheminFichier {@String} Chemin du fichier CSV
+     * @throws IllegalArgumentException {@IllegalArgumentException} Le tableau JSON
+     *                                  ou
+     *                                  le chemin du fichier ne peuvent pas être
+     *                                  null ou
+     *                                  vides
+     */
+    private static void saisiValide(JSONArray tableauJson, String cheminFichier) {
+        // Vérifie si le tableau JSON et le chemin du fichier ne sont pas null ou vides
+        if (cheminFichier == null || cheminFichier.isBlank()) {
+            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
+        }
+        if (tableauJson == null || tableauJson.isEmpty()) {
+            throw new IllegalArgumentException("Le tableau JSON ne peut pas être null ou vide.");
+        }
+    }
+
+    /**
+     * Récupère le domaine thématique d'un musée.
+     * <p>
+     * Récupère le domaine thématique d'un musée sous forme de chaîne de caractères.
+     * </p>
+     *
+     * @param musee {@JSONObject} Objet JSON contenant les données d'un musée
+     * @return {@String} Domaine thématique du musée
+     */
+    private static String getDomaineThematique(JSONObject musee) {
+        // Récupérer le domaine thématique du musée
+        JSONArray tableauDomaines = musee.optJSONArray("domaine_thematique");
+        // Vérifie si le domaine thématique est null
+        if (tableauDomaines != null) {
+            // Convertir le tableau en liste de chaînes de caractères
+            List<String> listeDomaines = tableauDomaines.toList().stream()
+                    // Convertir chaque élément en chaîne de caractères
+                    .map(Object::toString)
+                    // Collecter les éléments dans une liste
+                    .toList();
+            return String.join(",", listeDomaines);
+        } else {
+            return "N/A";
         }
     }
 

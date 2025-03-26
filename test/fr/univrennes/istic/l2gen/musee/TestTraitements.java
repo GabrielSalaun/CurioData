@@ -1,15 +1,9 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IO;
-
 import org.junit.Test;
-
-import com.github.weisj.jsvg.nodes.Path;
-
 import org.junit.Before;
 import org.json.JSONArray;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -17,23 +11,42 @@ import static org.junit.Assert.*;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
+/**
+ * Classe de test pour les fonctions de la classe Traitements
+ */
 public class TestTraitements {
-    private String fichierTestJson = Propriete.getCheminTestTraitementJson();
-    private String fichierTestCsv = Propriete.getCheminTestTraitementCsv();
+    /**
+     * Chemin du fichier de test JSON
+     */
+    private String cheminTestJson = Propriete.getCheminTestTraitementJson();
+
+    /**
+     * Chemin du fichier de test CSV
+     */
+    private String cheminTestCsv = Propriete.getCheminTestTraitementCsv();
+
+    /**
+     * Contenu du fichier JSON de test
+     */
+    private static final String JSON_DATA = "[{\"domaine_thematique\": [\"Science\"], " + 
+                                            "\"departement\": \"44\", " +
+                                            "\"region\": \"Pays de la Loire\", " + 
+                                            "\"annee_creation\": 1985, " + 
+                                            "\"url\": \"http://musee.example.com\", " +
+                                            "\"protection_batiment\": \"Ancien Musée\", " +
+                                            "\"nom_officiel\": \"Musée des Beaux-Arts\"}]";
 
     @Before
     public void setUp() throws IOException {
-        // Créer un fichier JSON de test
-        String jsonData = "[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]";
-        Files.write(Paths.get(Propriete.getCheminTestTraitementJson()), jsonData.getBytes());
-        
+        // Créer le fichier de test JSON
+        Files.write(Paths.get(Propriete.getCheminTestTraitementJson()), JSON_DATA.getBytes());
     }
     /**
      * Test de la fonction lireFichier (fichier non null)
      */
     @Test
     public void testLireFichier1() {
-        String contenu = Traitements.lireFichier(fichierTestJson);
+        String contenu = Traitements.lireFichier(cheminTestJson);
         assertNotNull(contenu);
     }
     
@@ -43,7 +56,7 @@ public class TestTraitements {
      */
     @Test
     public void testLireFichier2() {
-        String contenu = Traitements.lireFichier(fichierTestJson);
+        String contenu = Traitements.lireFichier(cheminTestJson);
         assertTrue(contenu.length() > 0);
     }
 
@@ -52,7 +65,7 @@ public class TestTraitements {
      */
     @Test
     public void testLireFichier3() {
-        String contenu = Traitements.lireFichier(fichierTestJson);
+        String contenu = Traitements.lireFichier(cheminTestJson);
         assertTrue( contenu.startsWith("["));
     }
 
@@ -61,8 +74,8 @@ public class TestTraitements {
      */
     @Test
     public void testLireFichier4() {
-        String result = Traitements.lireFichier(fichierTestJson);
-        assertEquals("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]", result);
+        String result = Traitements.lireFichier(cheminTestJson);
+        assertEquals(JSON_DATA, result);
     }
 
     /**
@@ -92,7 +105,7 @@ public class TestTraitements {
      */
     @Test
     public void testLireFichier7() {
-        String result = Traitements.lireFichier(Paths.get(Propriete.getCheminFichierJson()).resolve("fichier.json").toString());
+        String result = Traitements.lireFichier(Paths.get(cheminTestJson).resolve("fichier.json").toString());
         assertNull(result);
     }      
 
@@ -101,7 +114,7 @@ public class TestTraitements {
      */
     @Test
     public void testGetCheminAbsolue() {
-        String cheminAbsolu = Traitements.getCheminAbsolue(Propriete.getCheminTestTraitementJson());
+        String cheminAbsolu = Traitements.getCheminAbsolue(cheminTestJson);
         assertNotNull(cheminAbsolu);
     }
 
@@ -110,7 +123,7 @@ public class TestTraitements {
      */
     @Test
     public void testGetCheminAbsolue2() {
-        String cheminAbsolu = Traitements.getCheminAbsolue(Propriete.getCheminTestTraitementJson());
+        String cheminAbsolu = Traitements.getCheminAbsolue(cheminTestJson);
         assertTrue(cheminAbsolu.endsWith("test_traitement.json"));
     }
 
@@ -135,13 +148,13 @@ public class TestTraitements {
      */
     @Test
     public void testSauvegardeCsv() {
-        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+        JSONArray jsonArray = new JSONArray(JSON_DATA);
 
         // Appel de la méthode
-        Traitements.sauvegardeCsv(jsonArray, Propriete.getCheminTestTraitementCsv());
+        Traitements.sauvegardeCsv(jsonArray, cheminTestCsv);
 
         // Vérifier si le fichier CSV a bien été créé
-        File csvFile = new File(Propriete.getCheminTestTraitementCsv());
+        File csvFile = new File(cheminTestCsv);
         assertTrue(csvFile.exists());
 
         
@@ -152,17 +165,17 @@ public class TestTraitements {
      */
     @Test
     public void testSauvegardeCsv2() {
-        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\", \"protection_batiment\": \"Ancien Musée\", \"nom_officiel\": \"Musée des Beaux-Arts\"}]");
 
         // Appel de la méthode
-        Traitements.sauvegardeCsv(jsonArray, Propriete.getCheminTestTraitementCsv());
+        Traitements.sauvegardeCsv(jsonArray, cheminTestCsv);
 
         try {
-            String csvContent = new String(Files.readAllBytes(Paths.get(Propriete.getCheminTestTraitementCsv())));
-            assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url"));
+            String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv)));
+            assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel"));
         } catch (IOException e) {
             e.printStackTrace();
-            fail("IOException was thrown while reading the CSV file.");
+            fail("Erreur lors de la lecture du fichier CSV.");
         }
     }
 
@@ -171,20 +184,37 @@ public class TestTraitements {
      */
     @Test
     public void testSauvegardeCsv3() {
-        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\", \"protection_batiment\": \"Ancien Musée\", \"nom_officiel\": \"Musée des Beaux-Arts\"}]");
     
         // Appel de la méthode
-        Traitements.sauvegardeCsv(jsonArray, Propriete.getCheminTestTraitementCsv());
+        Traitements.sauvegardeCsv(jsonArray, cheminTestCsv);
     
         try {
-            String csvContent = new String(Files.readAllBytes(Paths.get(Propriete.getCheminTestTraitementCsv())));
-            assertTrue(csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com"));
+            String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv)));
+            assertTrue(csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com;Ancien Musée;Musée des Beaux-Arts"));
         } catch (IOException e) {
             e.printStackTrace();
-            fail("IOException was thrown while reading the CSV file.");
+            fail("Erreur lors de la lecture du fichier CSV.");
         }
     }  
 
+    /**
+     * Test de la fonction sauvegardeCsv (avec valeur manquante)
+     */
+    @Test
+    public void testSauvegardeCsv4() {
+        // valeur manquante pour le champ "protection_batiment" et "nom_officiel"
+        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+    
+        Traitements.sauvegardeCsv(jsonArray, cheminTestCsv); // Appel de la méthode
+        try {
+            String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv))); // Lecture du fichier CSV 
+            assertTrue(csvContent.contains("Science;44;Pays de la Loire;1985;")); // Vérification du contenu
+        } catch (IOException e) {
+            e.printStackTrace();
+            fail("Erreur lors de la lecture du fichier CSV.");
+        }
+    }
 
 
 

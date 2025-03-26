@@ -41,7 +41,6 @@ public class GestionErreur {
      */
     public static void logException(String message, Class<?> nomClass, Exception erreur) {
         ecritureException(message, nomClass, erreur); // Ecriture de l'erreur dans le fichier de log
-
         // Affichage du message d'erreur
         JOptionPane.showMessageDialog(null,
                 message + " dans " + nomClass + ", \nplus d'information : " + getNomFichierErreur(),
@@ -60,7 +59,7 @@ public class GestionErreur {
      * @param erreur   {@code Exception} l'exception à logguer
      */
     private static void ecritureException(String message, Class<?> nomClass, Exception erreur) {
-        // Mode append = ne pas écraser le fichier
+        // Mode append = ne pas écraser le fichier existant
         try (PrintWriter writer = new PrintWriter(new FileWriter(getNomFichierErreur(), true))) {
             writer.println("--------------------------------------------------");
             writer.println("Type d'erreur : " + message + " dans " + nomClass); // Ecriture du message d'erreur qui
