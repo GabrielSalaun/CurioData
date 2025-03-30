@@ -124,9 +124,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelTypeGraphique = new PanelTypeGraphique();
         panelGauche.add(panelTypeGraphique);
 
-        // Composants du panneau de rapport
-        panelRapport = new PanelRapport(panelDroit);
-        panelGauche.add(panelRapport);
+        
 
         panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
@@ -135,6 +133,10 @@ public class InterfaceUtilisateur extends JPanel {
         // Ajouter l'objet description dans les autres objets pour récupérer les choix utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
         panelRecherche.getPanelDesc(panelDescription);
+
+        // Composants du panneau de rapport
+        panelRapport = new PanelRapport(panelDroit);
+        panelGauche.add(panelRapport);
 
         donnees.setPanelDescription(panelDescription); // Lier l'objet panel description a l'objet traitement pour être en capacité de recuperer les données selectionnées par l'utilisateur
     }
