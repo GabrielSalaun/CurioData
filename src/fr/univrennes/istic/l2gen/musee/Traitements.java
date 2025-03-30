@@ -123,7 +123,6 @@ public class Traitements {
         listDepartements = triFusionListe(listDepartements);
         listRegions = triFusionListe(listRegions);
 
-        listTheme = suppressionDoublons(listTheme);
     }
 
     // ###########################################################################################################//
