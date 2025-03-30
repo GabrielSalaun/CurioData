@@ -1,6 +1,8 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
 import java.io.File;
+
+import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import src.fr.univrennes.istic.l2gen.musee.Importation;
@@ -16,11 +18,14 @@ import src.fr.univrennes.istic.l2gen.musee.Propriete;
 public class TestImportation {
 
     /**
-     * Nom du fichier JSON
-     * URL du fichier JSON
-     * Fichier JSON
+     * Chemin du fichier test JSON local
      */
-    File fichier = new File(Propriete.getCheminTestImportationJson());
+    File localFichier;
+
+    @Before
+    public void setUp() {
+        localFichier = new File(Propriete.getCheminTestImportationJson());   
+    }
 
     /**
      * Test de la fonction telechargerJSON
@@ -61,17 +66,16 @@ public class TestImportation {
      */
     @Test
     public void testBienJson1() {
-        String contenu = Traitements.lireFichier(fichier.getAbsolutePath());
+        String contenu = Traitements.lireFichier(localFichier.getAbsolutePath());
         assertNotNull(contenu);
     }
     
-
     /**
      * Test si le fichier n'est pas vide
      */
     @Test
     public void testBienJson2() {
-        String contenu = Traitements.lireFichier(fichier.getAbsolutePath());
+        String contenu = Traitements.lireFichier(localFichier.getAbsolutePath());
         assertTrue(contenu.length() > 0);
     }
 
@@ -80,11 +84,7 @@ public class TestImportation {
      */
     @Test
     public void testBienJson3() {
-        String contenu = Traitements.lireFichier(fichier.getAbsolutePath());
+        String contenu = Traitements.lireFichier(localFichier.getAbsolutePath());
         assertTrue( contenu.startsWith("["));
     }
-
-    
-    
-    
 }

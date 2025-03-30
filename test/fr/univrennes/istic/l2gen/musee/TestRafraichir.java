@@ -16,14 +16,16 @@ import src.fr.univrennes.istic.l2gen.ressource.*;
  * test des composants du panel
  *  
  */
-public class TestRapport {
-    private PanelRapport rapport;
-    private PanelResultat panelD;
+public class TestRafraichir {
+    /**
+     * PanelRafraichir à tester
+     */
+    private PanelRafraichir rafraichir;
 
     @Before
     public void setUp() {
-        panelD = new PanelResultat(Color.white);
-        rapport = new PanelRapport(panelD);
+        PanelResultat panelDroite = new PanelResultat(Color.white);
+        rafraichir = new PanelRafraichir(panelDroite);
     }
 
     /**
@@ -32,7 +34,7 @@ public class TestRapport {
      */
     @Test
     public void testPanelProperties1() {
-        assertNotNull(rapport); 
+        assertNotNull(rafraichir); 
          
     }
 
@@ -42,7 +44,7 @@ public class TestRapport {
      */
     @Test
     public void testPanelProperties2() {
-        assertEquals(GridLayout.class, rapport.getLayout().getClass()); 
+        assertEquals(GridLayout.class, rafraichir.getLayout().getClass()); 
     }
 
     /**
@@ -51,7 +53,7 @@ public class TestRapport {
      */
     @Test
     public void testPanelProperties3() {
-        assertEquals(new Color(71, 78, 104), rapport.getBackground()); 
+        assertEquals(new Color(71, 78, 104), rafraichir.getBackground()); 
 
     }
 
@@ -61,7 +63,7 @@ public class TestRapport {
      */
     @Test
     public void testPanelProperties4() {
-        assertEquals(new Dimension(360, 100), rapport.getPreferredSize());
+        assertEquals(new Dimension(360, 100), rafraichir.getPreferredSize());
     }
 
 
@@ -73,7 +75,7 @@ public class TestRapport {
      */
     @Test
     public void testComponentCount() {
-        assertEquals( 2, rapport.getComponentCount()); 
+        assertEquals( 2, rafraichir.getComponentCount()); 
     }
     
     /**
@@ -82,7 +84,7 @@ public class TestRapport {
      */
     @Test
     public void testLabelProperties() {
-        Component comp = rapport.getComponent(0);
+        Component comp = rafraichir.getComponent(0);
         assertTrue(comp instanceof JLabel); 
          
     }
@@ -91,7 +93,7 @@ public class TestRapport {
      */
     @Test
     public void testLabelProperties2() {
-        Component comp = rapport.getComponent(0);
+        Component comp = rafraichir.getComponent(0);
         JLabel titre = (JLabel) comp;
         assertEquals("Rapport :", titre.getText()); 
     
@@ -102,7 +104,7 @@ public class TestRapport {
      */
     @Test
     public void testLabelProperties3() {
-        Component comp = rapport.getComponent(0);
+        Component comp = rafraichir.getComponent(0);
         JLabel titre = (JLabel) comp;
         assertEquals(JLabel.CENTER, titre.getHorizontalAlignment()); 
     }
@@ -112,7 +114,7 @@ public class TestRapport {
      */
     @Test
     public void testLabelProperties4() {
-        Component comp = rapport.getComponent(0);
+        Component comp = rafraichir.getComponent(0);
         JLabel titre = (JLabel) comp;
         assertEquals(Color.white, titre.getForeground());
     }
@@ -125,7 +127,7 @@ public class TestRapport {
      */
     @Test
     public void testButtonProperties1() {
-        Component comp = rapport.getComponent(1);
+        Component comp = rafraichir.getComponent(1);
         assertTrue(comp instanceof JButton); 
         
     }

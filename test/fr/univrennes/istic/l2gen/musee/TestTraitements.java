@@ -3,7 +3,6 @@ package test.fr.univrennes.istic.l2gen.musee;
 import org.junit.Test;
 import org.junit.Before;
 import org.json.JSONArray;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.IOException;

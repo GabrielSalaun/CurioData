@@ -20,7 +20,7 @@ import javax.swing.*;
  *
  * @author Groupe A
  */
-public class PanelRapport extends JPanel {
+public class PanelRafraichir extends JPanel {
     private JButton refresh; // Bouton pour rafraîchir les diagrammes affichés dans PanelResultat.
 
     /**
@@ -36,7 +36,7 @@ public class PanelRapport extends JPanel {
      * @param panelDroit Le panneau de résultats ({@code PanelResultat}) à
      *                   actualiser.
      */
-    public PanelRapport(PanelResultat panelDroit) {
+    public PanelRafraichir(PanelResultat panelDroit) {
         // Mise en forme du panneau
         setLayout(new GridLayout(2, 2));
         setPreferredSize(new Dimension(360, 100));

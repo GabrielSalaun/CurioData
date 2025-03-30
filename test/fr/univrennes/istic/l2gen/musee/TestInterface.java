@@ -12,8 +12,6 @@ import src.fr.univrennes.istic.l2gen.ressource.*;
  * test de la fenetre
  */
 public class TestInterface {
-    //private PanelRecherche panelRecherche;
-    //private PanelTypeGraphique panelTypeGraphique;
 
     /**
      * La fenetre de l'application
