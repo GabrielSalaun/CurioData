@@ -63,12 +63,14 @@ public class PanelRecherche extends JPanel {
         setThemes(donnees.getTheme());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
+        // Initialisation des JComboBox avec les listes de thématiques, départements et régions
         actualiseJcombobox();
 
         // Mettre en place les écouteurs d'actions après l'initialisation complète du panneau de recherche
         setActionListener();
-        // Initialisation des JComboBox avec les listes de thématiques, départements et régions
-        actualiseJcombobox();
+        
+
+    
     }
 
     /**
@@ -121,26 +123,26 @@ public class PanelRecherche extends JPanel {
             }
         });
 
-        JLabel activerProtectionMusee = new JLabel("Selection Musée historique");
+        JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
         activerProtectionMusee.setForeground(Color.WHITE);
 
         // Initialisation du bouton de protection du musée
         protectionMusee = new NewToggleButton();
 
         // Initialisation du panneau de recherche de musée
-        JLabel rechercheMusee = new JLabel("Domaine Thématique");
+        JLabel rechercheMusee = new JLabel("  Domaine Thématique");
         rechercheMusee.setForeground(Color.WHITE);
         add(rechercheMusee);
         add(comboDomaineThematique);
 
         // Initialisation du panneau de département
-        JLabel rechercheDepartement = new JLabel("Département");
+        JLabel rechercheDepartement = new JLabel("  Département");
         rechercheDepartement.setForeground(Color.WHITE);
         add(rechercheDepartement);
         add(comboDepartements);
 
         // Initialisation du panneau de région
-        JLabel rechercheRegion = new JLabel("Région");
+        JLabel rechercheRegion = new JLabel("  Région");
         rechercheRegion.setForeground(Color.WHITE);
         add(rechercheRegion);
         add(comboRegions);

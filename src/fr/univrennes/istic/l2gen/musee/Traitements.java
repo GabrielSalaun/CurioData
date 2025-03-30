@@ -108,22 +108,23 @@ public class Traitements {
         convertiseurJSONenCSV(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
+
         listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent
                                                               // individuellements
+        // Enlever les espaces et mettre la première lettre en majuscule
+        listTheme = harmonisationDesCaracteres(listTheme);
         // Supprimer les doublons dans les listes
         listTheme = suppressionDoublons(listTheme);
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
-        // Enlever les espaces et mettre la première lettre en majuscule
-        listTheme = harmonisationDesCaracteres(listTheme);
+        
 
         // Trier les listes par ordre alphabétique 
         listTheme = triFusionListe(listTheme);
         listDepartements = triFusionListe(listDepartements);
         listRegions = triFusionListe(listRegions);
 
-        listTheme = suppressionDoublons(listTheme);
     }
 
     // ###########################################################################################################//
