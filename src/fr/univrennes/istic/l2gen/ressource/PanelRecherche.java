@@ -66,7 +66,6 @@ public class PanelRecherche extends JPanel {
         setThemes(donnees.getTheme());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
-        actualiseJcombobox();
 
         // Mettre en place les écouteurs d'actions après l'initialisation complète du panneau de recherche
         setActionListener();
