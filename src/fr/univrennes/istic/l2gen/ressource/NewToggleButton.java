@@ -211,7 +211,7 @@ public class NewToggleButton extends JPanel {
 
         // Dessin du cercle
         bouton.setColor(Color.WHITE); // Couleur du cercle
-        bouton.fillOval(rondX, 5, 20, 20); // Dessin du cercle
+        bouton.fillOval(rondX, 3, 20, 20); // Dessin du cercle
 
         // Texte du bouton en arriere-plan
         bouton.setColor(Color.WHITE); // Couleur du texte
