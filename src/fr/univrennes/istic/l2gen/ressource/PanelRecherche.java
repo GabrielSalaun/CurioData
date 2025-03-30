@@ -243,14 +243,14 @@ public class PanelRecherche extends JPanel {
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("bouton reset");
+                // System.out.println("bouton reset");
             }
         });
 
         aleatoireButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("bouton aléatoire");
+                // System.out.println("bouton aléatoire");
             }
         });
     }
