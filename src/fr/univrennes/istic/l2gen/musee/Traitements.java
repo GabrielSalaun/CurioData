@@ -117,6 +117,11 @@ public class Traitements {
 
         // Enlever les espaces et mettre la première lettre en majuscule
         listTheme = harmonisationDesCaracteres(listTheme);
+
+        // Trier les listes par ordre alphabétique 
+        listTheme = triFusionListe(listTheme);
+        listDepartements = triFusionListe(listDepartements);
+        listRegions = triFusionListe(listRegions);
     }
 
     // ###########################################################################################################//
@@ -787,6 +792,68 @@ public class Traitements {
                 }
             }
         }
+    }
+    /**
+     * Trie une liste de chaînes de caractères en utilisant l'algorithme de tri par
+     * fusion.
+     * <p>
+     * Divise la liste en deux moitiés, trie chaque moitié récursivement et fusionne
+     * les deux moitiés triées.
+     * </p>
+     *
+     * @param liste {@List<String>} Liste de chaînes de caractères à trier
+     * @return {@List<String>} Liste triée
+     */
+    public List<String> triFusionListe(List<String> liste){
+        if (liste== null|| liste.size() <= 1) {
+            return liste;
+        }
+        
+        int milieu = liste.size() / 2;
+        // Diviser la liste en deux moitiés
+        List<String> gauche = new ArrayList<>(liste.subList(0, milieu)); 
+        List<String> droite = new ArrayList<>(liste.subList(milieu, liste.size()));
+        
+        return fusion(triFusionListe(gauche), triFusionListe(droite));
+    }
+
+    /**
+     * Fusionne deux listes triées en une seule liste triée.
+     * <p>
+     * Compare les éléments des deux listes et les ajoute à la liste résultat dans
+     * l'ordre croissant.
+     * </p>
+     *
+     * @param gauche  {@List<String>} Première liste triée
+     * @param droite  {@List<String>} Deuxième liste triée
+     * @return {@List<String>} Liste fusionnée et triée
+     */
+    private List<String> fusion(List<String> gauche, List<String> droite){
+        List<String> resultat = new ArrayList<>();
+        int i = 0, j = 0;
+        // Parcourir les deux listes et comparer les éléments entre eux 
+        while (i < gauche.size() && j < droite.size()) {
+            if (gauche.get(i).compareTo(droite.get(j)) <= 0) {
+                resultat.add(gauche.get(i));
+                i++;
+            } 
+            else {
+                resultat.add(droite.get(j));
+                j++;
+            }
+        }
+        // Ajouter les éléments restants de la liste gauche
+        while (i < gauche.size()) {
+            resultat.add(gauche.get(i));
+            i++;
+        }
+        // Ajouter les éléments restants de la liste droite
+        while (j < droite.size()) {
+            resultat.add(droite.get(j));
+            j++;
+        }
+        
+        return resultat;
     }
 
 }
