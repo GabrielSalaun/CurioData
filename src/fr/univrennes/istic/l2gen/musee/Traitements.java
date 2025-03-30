@@ -386,10 +386,6 @@ public class Traitements {
         }
     }
 
-    public static void main(String[] args) { // TODO: Supprimer la méthode main
-        Traitements traitements = new Traitements();
-        traitements.initialisation();
-    }
 
     // ###########################################################################################################//
     // Méthodes de traitement des données pour l'interface graphique //
