@@ -110,9 +110,6 @@ public class PanelRecherche extends JPanel {
         // Initialisation des JComboBox avec les listes de thématiques, départements et
         // régions
         actualiseJcombobox();
-        // Mettre en place les écouteurs d'actions après l'initialisation complète du
-        // panneau de recherche
-        setActionListener();
     }
 
     /**
@@ -245,55 +242,6 @@ public class PanelRecherche extends JPanel {
         initialiseJcomboxThematiques();
         initialiseJcomboxDepartements();
         initialiseJcomboxRegions();
-    }
-
-    /**
-     * Met en place les écouteurs d'actions pour récupérer les sélections de
-     * l'utilisateur.
-     * <p>
-     * Ajoute des écouteurs d'actions aux JComboBox et aux boutons pour mettre à
-     * jour
-     * les informations en fonction des sélections de l'utilisateur.
-     * </p>
-     */
-    public void setActionListener() {
-        comboDomaineThematique.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s = (String) comboDomaineThematique.getSelectedItem();
-                panelDescription.ajoutDomaineThematique(s);
-            }
-        });
-
-        comboDepartements.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s = (String) comboDepartements.getSelectedItem();
-                panelDescription.ajoutDepartement(s);
-            }
-        });
-
-        comboRegions.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s = (String) comboRegions.getSelectedItem();
-                panelDescription.ajoutRegion(s);
-            }
-        });
-
-        resetButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // System.out.println("bouton reset");
-            }
-        });
-
-        aleatoireButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // System.out.println("bouton aléatoire");
-            }
-        });
     }
 
     /**

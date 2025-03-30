@@ -163,9 +163,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelRapport = new PanelRafraichir(panelDroit);
         panelGauche.add(panelRapport);
 
-        donnees.setPanelDescription(panelDescription); // Lier l'objet panel description a l'objet traitement pour être
-                                                       // en capacité de recuperer les données selectionnées par
-                                                       // l'utilisateur
+        donnees.setPanelDescription(panelDescription);
     }
 
     /**
@@ -187,14 +185,5 @@ public class InterfaceUtilisateur extends JPanel {
         frame.setSize(1080, 720);
         frame.setResizable(false);
         frame.setVisible(true);
-    }
-
-    /**
-     * Lance l'application.
-     *
-     * @param args Arguments de la ligne de commande.
-     */
-    public static void main(String[] args) { // TODO : à supprimer
-        new InterfaceUtilisateur();
     }
 }
