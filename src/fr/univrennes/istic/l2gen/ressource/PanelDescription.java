@@ -123,7 +123,7 @@ public class PanelDescription extends JPanel {
      */
     public void changeTypeGraphique(String s) {
         typeGraphique.clear(); // Vider la liste
-        typeGraphique.add("Type graphique : "); // Ajout du titre
+        typeGraphique.add("  Type graphique : "); // Ajout du titre
         typeGraphique.add(s); // Ajout du nouveau choix utilisateur
         actualiseTypeGraphique(); // Actualiser le type de graphique
     }
@@ -137,7 +137,7 @@ public class PanelDescription extends JPanel {
      */
     public void actualiseDT() {
         StringBuilder line = new StringBuilder(""); // Création d'un StringBuilder pour stocker les éléments
-        line.append("Domaine thématique : "); // Ajout du titre
+        line.append("  Domaine thématique : "); // Ajout du titre
         for (int i = 0; i < domaineThematiques.size(); i++) {
             if (i == domaineThematiques.size() - 1) {
                 line.append(domaineThematiques.get(i)); // Ajout du dernier élément sans virgule
@@ -157,7 +157,7 @@ public class PanelDescription extends JPanel {
      */
     public void actualiseDepart() {
         StringBuilder line = new StringBuilder();
-        line.append("Département : ");
+        line.append("  Département : ");
         for (int i = 0; i < departements.size(); i++) {
             if (i == departements.size() - 1) {
                 line.append(departements.get(i));
@@ -176,7 +176,7 @@ public class PanelDescription extends JPanel {
      */
     public void actualiseRegion() {
         StringBuilder line = new StringBuilder();
-        line.append("Région : ");
+        line.append("  Région : ");
         for (int i = 0; i < regions.size(); i++) {
             if (i == regions.size() - 1) {
                 line.append(regions.get(i));
@@ -195,7 +195,7 @@ public class PanelDescription extends JPanel {
      */
     public void actualiseTypeGraphique() {
         StringBuilder line = new StringBuilder();
-        line.append("Type graphique : ");
+        line.append("  Type graphique : ");
         for (int i = 1; i < typeGraphique.size(); i++) {
             line.append(typeGraphique.get(i));
         }
