@@ -6,7 +6,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.*;
-
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
@@ -23,15 +22,50 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
  * @author Groupe A
  */
 public class PanelDescription extends JPanel {
-    private static List<String> domaineThematiques; // Liste contenant les domaines thématiques sélectionnés par
-                                                    // l'utilisateur
-    private static List<String> regions; // Liste contenant les régions sélectionnées
-    private static List<String> departements; // Liste contenant les départements sélectionnés
-    private List<String> typeGraphique; // Liste contenant le type de graphique sélectionné
-    private JLabel descriptionDT; // JLabel affichant la liste des domaines thématiques
-    private JLabel descriptionDepart; // JLabel affichant la liste des départements
-    private JLabel descriptionReg; // JLabel affichant la liste des régions
-    private JLabel descriptionTypeGraphique; // JLabel affichant le type de graphique
+
+    /**
+     * Liste contenant les domaines thématiques sélectionnés par l'utilisateur.
+     */
+    private static List<String> domaineThematiques;
+
+    /**
+     * Liste contenant les régions sélectionnés par l'utilisateur.
+     */
+    private static List<String> regions;
+
+    /**
+     * Liste contenant les départements sélectionnés par l'utilisateur.
+     */
+    private static List<String> departements;
+
+    /**
+     * Liste contenant le type de graphique sélectionné par l'utilisateur.
+     */
+    private List<String> typeGraphique;
+
+    /**
+     * JLabel affichant la liste des domaines thématiques.
+     */
+    private JLabel descriptionDT;
+
+    /**
+     * JLabel affichant la liste des départements.
+     */
+    private JLabel descriptionDepart;
+
+    /**
+     * JLabel affichant la liste des régions.
+     */
+    private JLabel descriptionReg;
+
+    /**
+     * JLabel affichant le type de graphique sélectionné.
+     */
+    private JLabel descriptionTypeGraphique;
+
+    /**
+     * Instance de la classe {@code Traitements} pour gérer les données.
+     */
     private static Traitements donnees;
 
     /**
@@ -74,11 +108,11 @@ public class PanelDescription extends JPanel {
         // Initialisation des JLabels
         descriptionDT = new JLabel();
         descriptionDT.setForeground(Color.WHITE); // Couleur du texte
-        actualiseDT();
+        actualiseDomaineThematique();
 
         descriptionDepart = new JLabel();
         descriptionDepart.setForeground(Color.WHITE); // Couleur du texte
-        actualiseDepart();
+        actualiseDepartement();
 
         descriptionReg = new JLabel();
         descriptionReg.setForeground(Color.WHITE); // Couleur du texte
@@ -109,8 +143,8 @@ public class PanelDescription extends JPanel {
         regions.clear(); // Vider la liste
         typeGraphique.clear(); // Vider la liste
 
-        actualiseDT();
-        actualiseDepart();
+        actualiseDomaineThematique();
+        actualiseDepartement();
         actualiseRegion();
         actualiseTypeGraphique();
     }
@@ -118,13 +152,13 @@ public class PanelDescription extends JPanel {
     /**
      * Change le type de graphique sélectionné.
      *
-     * @param s Une {@code String} correspondant au nouveau type de graphique
-     *          sélectionné.
+     * @param nouveauGraphique Une {@code String} correspondant au nouveau type de
+     *                         graphique sélectionné.
      */
-    public void changeTypeGraphique(String s) {
+    public void changeTypeGraphique(String nouveauGraphique) {
         typeGraphique.clear(); // Vider la liste
         typeGraphique.add("  Type graphique : "); // Ajout du titre
-        typeGraphique.add(s); // Ajout du nouveau choix utilisateur
+        typeGraphique.add(nouveauGraphique); // Ajout du nouveau choix utilisateur
         actualiseTypeGraphique(); // Actualiser le type de graphique
     }
 
@@ -135,7 +169,7 @@ public class PanelDescription extends JPanel {
      * thématiques.
      * </p>
      */
-    public void actualiseDT() {
+    public void actualiseDomaineThematique() {
         StringBuilder line = new StringBuilder(""); // Création d'un StringBuilder pour stocker les éléments
         line.append("  Domaine thématique : "); // Ajout du titre
         for (int i = 0; i < domaineThematiques.size(); i++) {
@@ -155,7 +189,7 @@ public class PanelDescription extends JPanel {
      * départements.
      * </p>
      */
-    public void actualiseDepart() {
+    public void actualiseDepartement() {
         StringBuilder line = new StringBuilder();
         line.append("  Département : ");
         for (int i = 0; i < departements.size(); i++) {
@@ -205,14 +239,14 @@ public class PanelDescription extends JPanel {
     /**
      * Vérifie qu'un élément à ajouter dans la description n'est pas déjà présent.
      *
-     * @param l Une {@code List<String>} correspondant aux données.
-     * @param s Une {@code String} à comparer avec la liste.
+     * @param listDonnee Une {@code List<String>} correspondant aux données.
+     * @param variable   Une {@code String} à comparer avec la liste.
      * @return {@code boolean} true si l'élément n'est pas dans la liste, sinon
      *         false.
      */
-    public boolean verificationDupli(List<String> l, String s) {
-        for (int i = 0; i < l.size(); i++) {
-            if (l.get(i).equals(s)) {
+    public boolean verificationDupli(List<String> listDonnee, String variable) {
+        for (int i = 0; i < listDonnee.size(); i++) {
+            if (listDonnee.get(i).equals(variable)) {
                 return false; // L'élément est déjà présent dans la liste
             }
         }
@@ -241,13 +275,13 @@ public class PanelDescription extends JPanel {
     /**
      * Ajoute un domaine thématique sélectionné par l'utilisateur à la description.
      *
-     * @param s Élément à ajouter.
+     * @param variableAjouter {@code String} élément à ajouter.
      */
-    public void ajoutDomaineThematique(String s) {
-        boolean b = verificationDupli(domaineThematiques, s); // Vérification de la duplication
-        if (b) {
-            domaineThematiques.add(s); // Ajout de l'élément à la liste
-            actualiseDT(); // Synchronisation de la liste avec le JLabel
+    public void ajoutDomaineThematique(String variableAjouter) {
+        boolean estPresent = verificationDupli(domaineThematiques, variableAjouter); // Vérification de la duplication
+        if (estPresent) {
+            domaineThematiques.add(variableAjouter); // Ajout de l'élément à la liste
+            actualiseDomaineThematique(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants();
         }
     }
@@ -255,13 +289,13 @@ public class PanelDescription extends JPanel {
     /**
      * Ajoute un département sélectionné par l'utilisateur à la description.
      *
-     * @param s Élément à ajouter.
+     * @param variableAjouter {@code String} élément à ajouter.
      */
-    public void ajoutDepartement(String s) {
-        boolean b = verificationDupli(departements, s); // Vérification de la duplication
-        if (b) {
-            departements.add(s); // Ajout de l'élément à la liste
-            actualiseDepart(); // Synchronisation de la liste avec le JLabel
+    public void ajoutDepartement(String variableAjouter) {
+        boolean estPresent = verificationDupli(departements, variableAjouter); // Vérification de la duplication
+        if (estPresent) {
+            departements.add(variableAjouter); // Ajout de l'élément à la liste
+            actualiseDepartement(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants();
         }
     }
@@ -269,34 +303,75 @@ public class PanelDescription extends JPanel {
     /**
      * Ajoute une région sélectionnée par l'utilisateur à la description.
      *
-     * @param s Élément à ajouter.
+     * @param variableAjouter {@code String} élément à ajouter.
      */
-    public void ajoutRegion(String s) {
-        boolean b = verificationDupli(regions, s); // Vérification de la duplication
-        if (b) {
-            regions.add(s); // Ajout de l'élément à la liste
+    public void ajoutRegion(String variableAjouter) {
+        boolean estPresent = verificationDupli(regions, variableAjouter); // Vérification de la duplication
+        if (estPresent) {
+            regions.add(variableAjouter); // Ajout de l'élément à la liste
             actualiseRegion(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants();
         }
     }
+
+    /**
+     * Récupère la liste des domaines thématiques sélectionnés.
+     * <p>
+     * Renvoie la liste des domaines thématiques sélectionnés par l'utilisateur.
+     * </p>
+     * 
+     * @return {@code List<String>} Liste des domaines thématiques sélectionnés.
+     */
     public static List<String> getDomainesSelectionnees() {
         return domaineThematiques;
     }
 
+    /**
+     * Récupère la liste des départements sélectionnés.
+     * <p>
+     * Renvoie la liste des départements sélectionnés par l'utilisateur.
+     * </p>
+     * 
+     * @return {@code List<String>} Liste des départements sélectionnés.
+     */
     public static List<String> getDepartementsSelectionnees() {
         return departements;
     }
 
+    /**
+     * Récupère la liste des régions sélectionnées.
+     * <p>
+     * Renvoie la liste des régions sélectionnées par l'utilisateur.
+     * </p>
+     * 
+     * @return {@code List<String>} Liste des régions sélectionnées.
+     */
     public static List<String> getRegionsSelectionnees() {
         return regions;
     }
 
+    /**
+     * Récupère la liste des types de graphiques sélectionnés.
+     * <p>
+     * Renvoie la liste des types de graphiques sélectionnés par l'utilisateur.
+     * </p>
+     * 
+     * @return {@code List<String>} Liste des types de graphiques sélectionnés.
+     */
     public static Traitements getDonnees() {
         return donnees;
     }
 
-    public void setTraitement(Traitements t) {
-        donnees = t;
+    /**
+     * Définit les données à utiliser pour le traitement.
+     * <p>
+     * Permet de définir une instance de la classe {@code Traitements} pour gérer
+     * les données.
+     * </p>
+     * 
+     * @param traitement Une instance de la classe {@code Traitements}.
+     */
+    public void setTraitement(Traitements traitement) {
+        donnees = traitement;
     }
-
 }

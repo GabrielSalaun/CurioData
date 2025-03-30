@@ -8,32 +8,68 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
 /**
  * La classe {@code InterfaceUtilisateur}.
  * <p>
- * Cette classe regroupe les panneaux pour créer l'interface utilisateur de l'application.
- * Elle gère la création, le positionnement et la configuration des panneaux et de la fenêtre principale.
+ * Cette classe regroupe les panneaux pour créer l'interface utilisateur de
+ * l'application.
+ * Elle gère la création, le positionnement et la configuration des panneaux et
+ * de la fenêtre principale.
  * </p>
  *
  * @author Groupe A
  */
 public class InterfaceUtilisateur extends JPanel {
+
+    /**
+     * Panneau de recherche pour la sélection des critères de recherche.
+     */
     private PanelRecherche panelRecherche;
+
+    /**
+     * Panneau de type graphique pour la sélection du type de graphique à afficher.
+     */
     private PanelTypeGraphique panelTypeGraphique;
-    private PanelDescription panelDescription;
+
+    /**
+     * Panneau de gauche contenant les panneaux de recherche, type graphique et
+     * description.
+     */
     private JPanel panelGauche;
+
+    /**
+     * Panneau de droite pour l'affichage des résultats et des diagrammes.
+     */
     private PanelResultat panelDroit;
-    private Color resultBackground;
-    private Color background;
+
+    /**
+     * Couleur de fond 1 pour le panneau de droite.
+     */
+    private Color couleurBackground1;
+
+    /**
+     * Couleur de fond 2 pour le panneau de gauche.
+     */
+    private Color couleurBackground2;
+
+    /**
+     * Instance de la classe Traitements pour gérer les données et les traitements
+     * associés.
+     * <p>
+     * Cette instance est utilisée pour initialiser les données et gérer les
+     * interactions entre les panneaux.
+     * </p>
+     */
     private Traitements donnees;
 
     /**
      * Constructeur de l'interface utilisateur de l'application.
      * <p>
-     * Crée les panneaux, spécifie leurs positions et tailles, définit leurs couleurs de fond,
+     * Crée les panneaux, spécifie leurs positions et tailles, définit leurs
+     * couleurs de fond,
      * les ajoute à la fenêtre principale, et configure et affiche cette fenêtre.
      * </p>
      */
     public InterfaceUtilisateur() {
-        resultBackground = new Color(107, 114, 142);
-        background = new Color(80, 87, 122);
+        couleurBackground1 = new Color(107, 114, 142);
+        couleurBackground2 = new Color(80, 87, 122);
 
         donnees = new Traitements();
         donnees.initialisation();
@@ -42,9 +78,9 @@ public class InterfaceUtilisateur extends JPanel {
         lancerFrame();
     }
 
-    //###########################################################################################################//
-    // Getters pour les tests                                                                                    //
-    //###########################################################################################################//
+    // ###########################################################################################################//
+    // Getters pour les tests //
+    // ###########################################################################################################//
 
     /**
      * Récupère le panneau de gauche.
@@ -82,20 +118,21 @@ public class InterfaceUtilisateur extends JPanel {
         return panelTypeGraphique;
     }
 
-    //###########################################################################################################//
-    // Méthode pour la fenêtre principale de l'interface graphique                                               //
-    //###########################################################################################################//
+    // ###########################################################################################################//
+    // Méthode pour la fenêtre principale de l'interface graphique //
+    // ###########################################################################################################//
 
     /**
      * Initialise et configure les panneaux.
      * <p>
-     * Crée les panneaux, définit leurs positions et tailles, et les ajoute à la fenêtre principale.
+     * Crée les panneaux, définit leurs positions et tailles, et les ajoute à la
+     * fenêtre principale.
      * </p>
      */
     public void lancerPanels() {
         // Créer les panneaux
         panelGauche = new JPanel();
-        panelDroit = new PanelResultat(resultBackground);
+        panelDroit = new PanelResultat(couleurBackground1);
         JPanel panelRapport = new JPanel();
 
         // Spécifier la position et la taille du JPanel
@@ -103,10 +140,9 @@ public class InterfaceUtilisateur extends JPanel {
         panelDroit.setBounds(360, 0, 713, 681);
 
         // Définir la couleur de fond du JPanel
-        panelGauche.setBackground(background);
-        panelDroit.setBackground(resultBackground);
+        panelGauche.setBackground(couleurBackground2);
+        panelDroit.setBackground(couleurBackground1);
 
-        
         panelRecherche = new PanelRecherche(donnees);
         panelGauche.add(panelRecherche);
 
@@ -114,13 +150,12 @@ public class InterfaceUtilisateur extends JPanel {
         panelTypeGraphique = new PanelTypeGraphique();
         panelGauche.add(panelTypeGraphique);
 
-        
-
-        panelDescription = new PanelDescription();
+        PanelDescription panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
         panelDescription.setTraitement(donnees);
 
-        // Ajouter l'objet description dans les autres objets pour récupérer les choix utilisateurs
+        // Ajouter l'objet description dans les autres objets pour récupérer les choix
+        // utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
         panelRecherche.getPanelDesc(panelDescription);
 
@@ -128,7 +163,9 @@ public class InterfaceUtilisateur extends JPanel {
         panelRapport = new PanelRafraichir(panelDroit);
         panelGauche.add(panelRapport);
 
-        donnees.setPanelDescription(panelDescription); // Lier l'objet panel description a l'objet traitement pour être en capacité de recuperer les données selectionnées par l'utilisateur
+        donnees.setPanelDescription(panelDescription); // Lier l'objet panel description a l'objet traitement pour être
+                                                       // en capacité de recuperer les données selectionnées par
+                                                       // l'utilisateur
     }
 
     /**

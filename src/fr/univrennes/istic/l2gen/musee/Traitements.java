@@ -537,8 +537,7 @@ public class Traitements {
      * </p>
      * 
      * @throws IllegalStateException {@IllegalStateException} La liste des thèmes
-     *                               est
-     *                               null
+     *                               est null
      * @throws Exception             {@Exception} Une erreur inattendue est survenue
      *                               lors de la lecture du fichier
      */
@@ -854,5 +853,4 @@ public class Traitements {
         
         return resultat;
     }
-
 }

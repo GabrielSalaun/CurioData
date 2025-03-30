@@ -29,29 +29,50 @@ import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
  */
 
 public class DiagrammeGenerator {
+    
     /**
-     * Liste des musées en fonction des granulites, pour chaque domaine
-     * // thématique.
+     * Liste des musées en fonction des granulites, pour chaque domaine thématique.
      */
     private static Map<String, Map<String, Integer>> museesParThematiques;
+
+    /**
+     * Liste des musées en fonction des granulites, pour chaque critère de
+     * sélection.
+     */
     private static Map<String, Integer> museesParCriteres;
+
+    /**
+     * Liste des critères de sélection.
+     */
     private static List<String> criteres;
+
+    /**
+     * Liste des granulites sélectionnées.
+     */
     private static List<String> granulites;
 
     /**
+     * Constructeur privé pour empêcher l'instanciation de la classe utilitaire.
+     */
+    private DiagrammeGenerator() {
+        try {
+            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
+        } catch (UnsupportedOperationException e) {
+            GestionErreur.logException("Classe utilitaire instanciée", getClass(), e);
+        }
+    }
+
+    /**
      * Genere le diagramme qui représente les domaines thematiques des granulites
-     * 
-     * @param granulites {@List<String>} région, département
-     * @param criteres   {@List<String>} domaine thematique
      */
     public static void genererDiagrammes() {
         criteres = new ArrayList<>();
         granulites = new ArrayList<>();
 
-        List<String> g = PanelDescription.getRegionsSelectionnees();
-        g.addAll(PanelDescription.getDepartementsSelectionnees());
+        List<String> listRegion = PanelDescription.getRegionsSelectionnees();
+        listRegion.addAll(PanelDescription.getDepartementsSelectionnees());
 
-        granulites = g;
+        granulites = listRegion;
         criteres = PanelDescription.getDomainesSelectionnees();
 
         creationDiagrammeDomainesThematiques();
@@ -142,7 +163,7 @@ public class DiagrammeGenerator {
                 }
             }
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            GestionErreur.logException("Erreur Fichier introuvable", DiagrammeGenerator.class, e);
         }
     }
 
@@ -187,7 +208,7 @@ public class DiagrammeGenerator {
                 granulitesArray[i] = (String) museesParCriteres.keySet().toArray()[i];
             }
 
-            // Creation du diagramme en fonction du type de diagramme voulus.
+            //Creation du diagramme en fonction du type de diagramme voulus.
             switch (PanelTypeGraphique.typeDiagramme) {
                 case DIAGCAMEMBERTS -> {
                     DiagCamemberts diag = new DiagCamemberts(title);
@@ -214,10 +235,8 @@ public class DiagrammeGenerator {
                     PanelResultat.diags.add(diag);
                 }
             }
-        } catch (
-
-        FileNotFoundException e) {
-            e.printStackTrace();
+        } catch (FileNotFoundException e) {
+            GestionErreur.logException("Erreur Fichier introuvable", DiagrammeGenerator.class, e);
         }
     }
 
@@ -292,8 +311,7 @@ public class DiagrammeGenerator {
                     "<g transform=\"matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)\">"));
             ecriture.write("\n</svg>");
         } catch (IOException e) {
-            e.printStackTrace();
+            GestionErreur.logException("Erreur d'écriture dans le fichier", DiagrammeGenerator.class, e);
         }
     }
-
 }

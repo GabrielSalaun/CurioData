@@ -16,9 +16,23 @@ import java.nio.file.Paths;
  * effectuer des requêtes HTTP et gérer les fichiers.
  * </p>
  * 
- * @autor Groupe A
+ * @author Groupe A
  */
 public class Importation {
+
+    /**
+     * Constructeur privé pour empêcher l'instanciation de la classe.
+     * <p>
+     * Cette classe est une classe utilitaire et ne doit pas être instanciée.
+     * </p>
+     */
+    private Importation() {
+        try {
+            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
+        } catch (UnsupportedOperationException e) {
+            GestionErreur.logException("Classe utilitaire instanciée", getClass(), e);
+        }
+    }
 
     /**
      * Télécharge un fichier JSON.
@@ -30,12 +44,9 @@ public class Importation {
      * local.
      * </p>
      * 
-     * @throws IOException              Si une erreur d'entrée/sortie se produit
-     *                                  lors de l'écriture du fichier.
-     * @throws InterruptedException     Si le thread est interrompu pendant le
-     *                                  téléchargement.
+     * @param cheminFichierJson Le chemin du fichier JSON local où le contenu
+     * 
      * @throws IllegalArgumentException Si l'URL du fichier JSON est invalide.
-     * @throws Exception                Si une erreur inattendue se produit.
      */
     public static void telechargerJSON(String cheminFichierJson) {
         try {
@@ -74,9 +85,5 @@ public class Importation {
         } catch (Exception e) { // Gère les exceptions inattendues.
             GestionErreur.logException("Une erreur inattendue est survenue.", Importation.class, e);
         }
-    }
-
-    public static void main(String[] args) { // TODO : à supprimer
-        telechargerJSON(Propriete.getCheminFichierJson());
     }
 }

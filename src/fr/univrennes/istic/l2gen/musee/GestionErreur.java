@@ -6,6 +6,16 @@ import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 
+/**
+ * La classe {@code GestionErreur} est une classe utilitaire qui gère les
+ * erreurs dans l'application.
+ * <p>
+ * Elle fournit des méthodes pour afficher des messages d'erreur et écrire des
+ * exceptions dans un fichier de log.
+ * </p>
+ * 
+ * @author Groupe A
+ */
 public class GestionErreur {
 
     /**
@@ -37,7 +47,6 @@ public class GestionErreur {
      * @param nomClass {@code Class<?>} le nom de la classe où l'erreur est survenue
      * @param erreur   {@code Exception} l'exception à logguer
      * 
-     * @see #ecritureException(String, Exception)
      */
     public static void logException(String message, Class<?> nomClass, Exception erreur) {
         ecritureException(message, nomClass, erreur); // Ecriture de l'erreur dans le fichier de log

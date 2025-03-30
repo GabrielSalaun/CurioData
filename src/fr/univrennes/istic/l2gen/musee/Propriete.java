@@ -4,7 +4,7 @@ import java.awt.Color;
 
 /**
  * Classe contenant les propriétés du package.
- * <p>
+
  * Ce fichier contient les propriétés du package. Il contient les propriétés
  * suivantes :
  * <ul>
@@ -17,9 +17,8 @@ import java.awt.Color;
  * <li>COLOR_OFF : Couleur du bouton désactivé pour le ToggleButton.</li>
  * <li>COLOR_ON : Couleur du bouton activé pour le ToggleButton.</li>
  * </ul>
- * </p>
  * 
- * @autor Groupe A
+ * @author Groupe A
  */
 public class Propriete {
 

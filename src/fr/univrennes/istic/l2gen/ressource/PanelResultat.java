@@ -24,8 +24,23 @@ import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
  * @author Groupe A
  */
 public class PanelResultat extends JScrollPane {
+
+    /**
+     * Liste des diagrammes à afficher dans le panneau de résultats.
+     * <p>
+     * Cette liste est initialisée dans la méthode {@code afficherPanelResultat()}.
+     * </p>
+     */
     public static List<IDataVisualiseur> diags;
+
+    /**
+     * Couleur de fond du panneau de résultats.
+     */
     private Color backgroundColor;
+
+    /**
+     * Panneau interne pour afficher les diagrammes et les informations.
+     */
     private JPanel panelDiags;
 
     /**
@@ -79,13 +94,9 @@ public class PanelResultat extends JScrollPane {
      * correspondantes.
      * <p>
      * Génère les diagrammes en fonction des granularités et critères sélectionnés,
-     * puis les affiche
-     * dans le panneau. Ajoute également une zone de texte pour afficher les liens
-     * des musées correspondants.
+     * puis les affiche dans le panneau. Ajoute également une zone de texte pour
+     * afficher les liens des musées correspondants.
      * </p>
-     *
-     * @param granulites La liste des granularités sélectionnées.
-     * @param criteres   La liste des critères sélectionnés.
      */
     public void afficherPanelResultat() {
         diags.clear();
@@ -96,7 +107,7 @@ public class PanelResultat extends JScrollPane {
         String str = "";
 
         for (String s : PanelDescription.getDonnees().getMuseesSelectionnes()) {
-            str += s + "\n";
+        str += s + "\n";
         }
 
         JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n" + str);
@@ -108,18 +119,20 @@ public class PanelResultat extends JScrollPane {
 
         for (int i = 0; i < diags.size(); i++) {
 
-            IDataVisualiseur diag = diags.get(i);
-            JLabel image = new JLabel();
+        IDataVisualiseur diag = diags.get(i);
+        JLabel image = new JLabel();
 
-            if (i == 0) {
-                image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
-                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
-            } else if (i == 1) {
-                image = new ImagePanel("temporaire/DiagrammeCriteres.svg", (int) diag.largeur(),
-                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
-            }
+        if (i == 0) {
+        image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int)
+        diag.largeur(),
+        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+        } else if (i == 1) {
+        image = new ImagePanel("temporaire/DiagrammeCriteres.svg", (int)
+        diag.largeur(),
+        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+        }
 
-            panelDiags.add(image);
+        panelDiags.add(image);
         }
 
         panelDiags.add(texte);

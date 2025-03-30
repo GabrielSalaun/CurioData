@@ -23,15 +23,55 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
  * @author Groupe A
  */
 public class PanelRecherche extends JPanel {
+
+    /**
+     * Liste des thématiques.
+     */
     private List<String> listTheme;
+
+    /**
+     * Liste des départements.
+     */
     private List<String> listDepartements;
+
+    /**
+     * Liste des régions.
+     */
     private List<String> listRegions;
+
+    /**
+     * Liste des domaines thématiques à afficher dans le JComboBox.
+     */
     private JComboBox<String> comboDomaineThematique;
+
+    /**
+     * Liste des départements à afficher dans le JComboBox.
+     */
     private JComboBox<String> comboDepartements;
+
+    /**
+     * Liste des régions à afficher dans le JComboBox.
+     */
     private JComboBox<String> comboRegions;
+
+    /**
+     * Bouton de réinitialisation.
+     */
     private JButton resetButton;
+
+    /**
+     * Bouton aléatoire.
+     */
     private JButton aleatoireButton;
-    private NewToggleButton protectionMusee;
+
+    /**
+     * Bouton de protection du musée.
+     */
+    private ToggleButtonModerne protectionMusee;
+
+    /**
+     * Panneau de description associé.
+     */
     private PanelDescription panelDescription;
 
     /**
@@ -41,6 +81,9 @@ public class PanelRecherche extends JPanel {
      * thématiques,
      * les départements et les régions. Initialise également les listes déroulantes.
      * </p>
+     * 
+     * @param donnees {@code Traitements} contenant les données à afficher dans le
+     *                panneau.
      */
     public PanelRecherche(Traitements donnees) {
         // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
@@ -52,25 +95,24 @@ public class PanelRecherche extends JPanel {
 
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
         titre.setForeground(Color.WHITE);
-        
+
         add(titre); // Ajout du titre à la ligne supérieure du panneau
         add(new JLabel(" ")); // Ajout d'un espace vide pour l'alignement
 
         initialisationPanel();
-        contenuPanel(); 
+        contenuPanel();
 
         // Initialisation des listes de thématiques, départements et régions
         setThemes(donnees.getTheme());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
-        // Initialisation des JComboBox avec les listes de thématiques, départements et régions
+
+        // Initialisation des JComboBox avec les listes de thématiques, départements et
+        // régions
         actualiseJcombobox();
-
-        // Mettre en place les écouteurs d'actions après l'initialisation complète du panneau de recherche
+        // Mettre en place les écouteurs d'actions après l'initialisation complète du
+        // panneau de recherche
         setActionListener();
-        
-
-    
     }
 
     /**
@@ -127,7 +169,7 @@ public class PanelRecherche extends JPanel {
         activerProtectionMusee.setForeground(Color.WHITE);
 
         // Initialisation du bouton de protection du musée
-        protectionMusee = new NewToggleButton();
+        protectionMusee = new ToggleButtonModerne();
 
         // Initialisation du panneau de recherche de musée
         JLabel rechercheMusee = new JLabel("  Domaine Thématique");

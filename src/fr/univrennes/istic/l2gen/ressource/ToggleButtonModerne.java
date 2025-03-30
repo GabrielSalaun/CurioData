@@ -12,7 +12,18 @@ import java.awt.event.MouseEvent;
 import src.fr.univrennes.istic.l2gen.musee.GestionErreur;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 
-public class NewToggleButton extends JPanel {
+/**
+ * La classe {@code NewToggleButton} représente un bouton à bascule
+ * personnalisé.
+ * <p>
+ * Cette classe hérite de {@code JPanel} et permet de créer un bouton qui
+ * change d'état (activé/désactivé) lorsqu'on clique dessus. Le bouton affiche un
+ * texte et un cercle qui se déplace pour indiquer l'état actuel du bouton.
+ * </p>
+ * 
+ * @author Groupe A
+ */
+public class ToggleButtonModerne extends JPanel {
 
     /**
      * Booléen indiquant si le bouton est activé ou non.
@@ -40,7 +51,7 @@ public class NewToggleButton extends JPanel {
      * Crée un bouton personnalisé avec un texte et un effet de bascule.
      * </p>
      */
-    public NewToggleButton() {
+    public ToggleButtonModerne() {
         setPreferredSize(new Dimension(80, 30)); // Taille du toggle Button
         setOpaque(false); // Permet de voir l'arrière-plan
 
