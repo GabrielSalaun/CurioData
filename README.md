@@ -2,9 +2,9 @@
 
 # I - Installation
 
-Exécuter le .jar.
+Exécuter le .jar ou le lancer via Main.java
 
-# II - Utilisation de l'applciation
+# II - Utilisation de l'application
 
 L'interface graphique se divise en 2 parties :
 
