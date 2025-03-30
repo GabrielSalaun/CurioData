@@ -43,13 +43,10 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public PanelRecherche(Traitements donnees) {
-
-
-
-        // Paramètres d'affichage du panneau avec une grille de 6 lignes et 3 colonnes
+        // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
         // avec un espacement de 0 pixels entre les cellules
         // et un espacement de 0 pixels entre les lignes
-        setLayout(new GridLayout(6, 3, 0, 0));
+        setLayout(new GridLayout(6, 2, 0, 0));
         setPreferredSize(new Dimension(360, 150));
         setBackground(new Color(71, 78, 104));
 
@@ -72,11 +69,7 @@ public class PanelRecherche extends JPanel {
         setActionListener();
         // Initialisation des JComboBox avec les listes de thématiques, départements et régions
         actualiseJcombobox();
-
-    
     }
-
-    
 
     /**
      * Initialise le panneau de recherche.
@@ -86,7 +79,6 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void initialisationPanel() {
-
         // Initialisation des listes de thématiques, départements et régions
         listTheme = new ArrayList<>();
         listDepartements = new ArrayList<>();
@@ -96,14 +88,17 @@ public class PanelRecherche extends JPanel {
         comboDomaineThematique = new JComboBox<>();
         comboDepartements = new JComboBox<>();
         comboRegions = new JComboBox<>();
-        
-        
     }
 
-
-
+    /**
+     * Crée le contenu du panneau de recherche.
+     * <p>
+     * Ajoute les composants graphiques au panneau, y compris les boutons de
+     * réinitialisation et aléatoire,
+     * ainsi que les JComboBox pour les thématiques, départements et régions.
+     * </p>
+     */
     public void contenuPanel() {
-    
         // Initialisation des boutons
         resetButton = new JButton("Reset");
         // Ajout d'un écouteur d'action pour le bouton de réinitialisation
