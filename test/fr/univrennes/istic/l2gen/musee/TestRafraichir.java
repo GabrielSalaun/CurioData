@@ -1,14 +1,14 @@
 package test.fr.univrennes.istic.l2gen.musee;
+
 import static org.junit.Assert.*;
 import java.awt.Color;
 import java.awt.Component;
-import javax.swing.JButton;
-import javax.swing.JLabel;
 import java.awt.GridLayout;
 import java.awt.Dimension;
 import org.junit.Before;
 import org.junit.Test;
-
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import src.fr.univrennes.istic.l2gen.ressource.*;
 
 /**

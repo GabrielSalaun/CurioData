@@ -21,33 +21,37 @@ import javax.swing.*;
  * @author Groupe A
  */
 public class PanelRafraichir extends JPanel {
-    private JButton refresh; // Bouton pour rafraîchir les diagrammes affichés dans PanelResultat.
+
+    /**
+     * Bouton pour rafraîchir les diagrammes affichés dans PanelResultat.
+     */
+    private JButton rafraichir;
 
     /**
      * Constructeur du panneau de rapport.
      * <p>
      * Initialise les listes de granulités et de critères, configure le panneau,
-     * crée un bouton
-     * "Rafraîchir" pour actualiser l'affichage du panneau de résultats, et ajoute
-     * un label "Rapport"
-     * pour identifier le panneau.
+     * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de résultats, et ajoute
+     * un label "Rapport" pour identifier le panneau.
      * </p>
      *
      * @param panelDroit Le panneau de résultats ({@code PanelResultat}) à
      *                   actualiser.
      */
     public PanelRafraichir(PanelResultat panelDroit) {
-        // Mise en forme du panneau
+        // Mise en forme du panneau avec une grille de 2 lignes et 2 colonnes
         setLayout(new GridLayout(2, 2));
+        // Définition de la taille du panneau
         setPreferredSize(new Dimension(360, 100));
+        // Couleur de l'arrière-plan du panneau
         setBackground(new Color(71, 78, 104));
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat
-        refresh = new JButton("Rafraîchir");
+        rafraichir = new JButton("Rafraîchir");
 
         // Détection d'un clic sur le bouton
-        refresh.addActionListener(new ActionListener() {
+        rafraichir.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
@@ -57,13 +61,13 @@ public class PanelRafraichir extends JPanel {
         });
 
         // Création d'un label "Rapport" pour identifier le panneau
-        JLabel titre = new JLabel("Rapport :", JLabel.CENTER);
+        JLabel titre = new JLabel("Actualisation :", JLabel.CENTER);
 
         // Coloration du label en blanc
         titre.setForeground(Color.white);
 
         // Ajout du label et du bouton au panneau
         add(titre);
-        add(refresh);
+        add(rafraichir);
     }
 }

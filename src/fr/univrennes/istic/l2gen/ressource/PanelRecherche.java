@@ -46,12 +46,14 @@ public class PanelRecherche extends JPanel {
 
 
 
-        // Paramètres d'affichage du panneau
+        // Paramètres d'affichage du panneau avec une grille de 6 lignes et 3 colonnes
+        // avec un espacement de 0 pixels entre les cellules
+        // et un espacement de 0 pixels entre les lignes
         setLayout(new GridLayout(6, 3, 0, 0));
         setPreferredSize(new Dimension(360, 150));
         setBackground(new Color(71, 78, 104));
 
-        JLabel titre = new JLabel("liste des musées : ", JLabel.CENTER); // JLabel titre au centre
+        JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
         titre.setForeground(Color.WHITE);
         
         add(titre); // Ajout du titre à la ligne supérieure du panneau
