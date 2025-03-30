@@ -106,18 +106,8 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche.setBackground(background);
         panelDroit.setBackground(resultBackground);
 
-        panelRecherche = new PanelRecherche();
-        panelRecherche.initialisationPanel();
-
-        // Récupération des données du fichier CSV dans le panneau de recherche et mise à jour
-        panelRecherche.setThemes(donnees.getTheme());
-        panelRecherche.setDepartements(donnees.getDepartements());
-        panelRecherche.setRegions(donnees.getRegions());
-        panelRecherche.actualiseJcombobox();
-
-        // Mettre en place les écouteurs d'actions après l'initialisation complète du panneau de recherche
-        panelRecherche.setActionListener();
-
+        
+        panelRecherche = new PanelRecherche(donnees);
         panelGauche.add(panelRecherche);
 
         // Composants du panneau de type graphique

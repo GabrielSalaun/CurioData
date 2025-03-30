@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
+import src.fr.univrennes.istic.l2gen.musee.Traitements;
+
 /**
  * La classe {@code PanelRecherche}.
  * <p>
@@ -40,17 +42,37 @@ public class PanelRecherche extends JPanel {
      * les départements et les régions. Initialise également les listes déroulantes.
      * </p>
      */
-    public PanelRecherche() {
-        // Initialisation des listes de thématiques, départements et régions
-        listTheme = new ArrayList<>();
-        listDepartements = new ArrayList<>();
-        listRegions = new ArrayList<>();
+    public PanelRecherche(Traitements donnees) {
 
-        // Initialisation des listes déroulantes
-        comboDomaineThematique = new JComboBox<>();
-        comboDepartements = new JComboBox<>();
-        comboRegions = new JComboBox<>();
+
+
+         // Paramètres d'affichage du panneau
+         setLayout(new GridLayout(5, 3, 0, 0));
+         setPreferredSize(new Dimension(360, 150));
+         setBackground(new Color(71, 78, 104));
+
+        // JLabel titre = new JLabel("liste des musées : ", JLabel.CENTER); // JLabel titre au centre
+        // titre.setForeground(Color.WHITE);
+        // add(titre); // Ajout du titre à la ligne supérieure du panneau
+
+        initialisationPanel();
+        contenuPanel(); 
+
+        // Initialisation des listes de thématiques, départements et régions
+        setThemes(donnees.getTheme());
+        setDepartements(donnees.getDepartements());
+        setRegions(donnees.getRegions());
+        actualiseJcombobox();
+
+        // Mettre en place les écouteurs d'actions après l'initialisation complète du panneau de recherche
+        setActionListener();
+        // Initialisation des JComboBox avec les listes de thématiques, départements et régions
+        actualiseJcombobox();
+
+    
     }
+
+    
 
     /**
      * Initialise le panneau de recherche.
@@ -60,6 +82,22 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void initialisationPanel() {
+
+        // Initialisation des listes de thématiques, départements et régions
+        listTheme = new ArrayList<>();
+        listDepartements = new ArrayList<>();
+        listRegions = new ArrayList<>();
+
+        // Initialisation des listes déroulantes
+        comboDomaineThematique = new JComboBox<>();
+        comboDepartements = new JComboBox<>();
+        comboRegions = new JComboBox<>();
+        
+        
+    }
+
+    public void contenuPanel() {
+    
         // Initialisation des boutons
         resetButton = new JButton("Reset");
         // Ajout d'un écouteur d'action pour le bouton de réinitialisation
@@ -82,31 +120,26 @@ public class PanelRecherche extends JPanel {
             }
         });
 
-        JLabel activerProtectionMusee = new JLabel("Selection Musée historique", JLabel.CENTER);
+        JLabel activerProtectionMusee = new JLabel("Selection Musée historique");
         activerProtectionMusee.setForeground(Color.WHITE);
 
         // Initialisation du bouton de protection du musée
         protectionMusee = new NewToggleButton();
 
-        // Paramètres d'affichage du panneau
-        setLayout(new GridLayout(5, 3, 0, 0));
-        setPreferredSize(new Dimension(360, 150));
-        setBackground(new Color(71, 78, 104));
-
         // Initialisation du panneau de recherche de musée
-        JLabel rechercheMusee = new JLabel("Domaine Thématique", JLabel.CENTER);
+        JLabel rechercheMusee = new JLabel("Domaine Thématique");
         rechercheMusee.setForeground(Color.WHITE);
         add(rechercheMusee);
         add(comboDomaineThematique);
 
         // Initialisation du panneau de département
-        JLabel rechercheDepartement = new JLabel("Département", JLabel.CENTER);
+        JLabel rechercheDepartement = new JLabel("Département");
         rechercheDepartement.setForeground(Color.WHITE);
         add(rechercheDepartement);
         add(comboDepartements);
 
         // Initialisation du panneau de région
-        JLabel rechercheRegion = new JLabel("Région", JLabel.CENTER);
+        JLabel rechercheRegion = new JLabel("Région");
         rechercheRegion.setForeground(Color.WHITE);
         add(rechercheRegion);
         add(comboRegions);
