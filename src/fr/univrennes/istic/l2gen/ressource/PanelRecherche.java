@@ -46,14 +46,16 @@ public class PanelRecherche extends JPanel {
 
 
 
-         // Paramètres d'affichage du panneau
-         setLayout(new GridLayout(5, 3, 0, 0));
-         setPreferredSize(new Dimension(360, 150));
-         setBackground(new Color(71, 78, 104));
+        // Paramètres d'affichage du panneau
+        setLayout(new GridLayout(6, 3, 0, 0));
+        setPreferredSize(new Dimension(360, 150));
+        setBackground(new Color(71, 78, 104));
 
-        // JLabel titre = new JLabel("liste des musées : ", JLabel.CENTER); // JLabel titre au centre
-        // titre.setForeground(Color.WHITE);
-        // add(titre); // Ajout du titre à la ligne supérieure du panneau
+        JLabel titre = new JLabel("liste des musées : ", JLabel.CENTER); // JLabel titre au centre
+        titre.setForeground(Color.WHITE);
+        
+        add(titre); // Ajout du titre à la ligne supérieure du panneau
+        add(new JLabel(" ")); // Ajout d'un espace vide pour l'alignement
 
         initialisationPanel();
         contenuPanel(); 
@@ -95,6 +97,8 @@ public class PanelRecherche extends JPanel {
         
         
     }
+
+
 
     public void contenuPanel() {
     
