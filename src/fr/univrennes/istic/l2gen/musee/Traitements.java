@@ -49,7 +49,7 @@ public class Traitements {
     private List<String> listProtections;
 
     /**
-     * Liste de boolean de musées protégés
+     * Liste de boolean de musées protégers
      */
     private List<Boolean> isProtected;
 
@@ -108,6 +108,7 @@ public class Traitements {
         convertiseurJSONenCSV(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
+
         listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent
                                                               // individuellements
         // Enlever les espaces et mettre la première lettre en majuscule
@@ -117,7 +118,11 @@ public class Traitements {
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
-        // Trier les listes par ordre alphabétique
+        listTheme = suppressionCaracSpe(listTheme); 
+
+        
+
+        // Trier les listes par ordre alphabétique 
         listTheme = triFusionListe(listTheme);
         listDepartements = triFusionListe(listDepartements);
         listRegions = triFusionListe(listRegions);
@@ -386,6 +391,7 @@ public class Traitements {
         }
     }
 
+
     // ###########################################################################################################//
     // Méthodes de traitement des données pour l'interface graphique //
     // ###########################################################################################################//
@@ -571,6 +577,28 @@ public class Traitements {
         return new ArrayList<>(); // Retourner une liste vide en cas d'exception
     }
 
+    public List<String> suppressionCaracSpe(List<String> l){
+        List<String> resultat = new ArrayList<>();
+        try {
+            if (l == null) {
+                throw new IllegalStateException("La liste des thématiques est null.");
+            }
+
+            if (l.isEmpty()) {
+                return l; // Rien à faire si la liste est vide
+            }
+
+            for(int i = 0 ;i<l.size(); i++ ){
+                if(!"N/A".equals(l.get(i))){
+                    resultat.add(l.get(i)); 
+                }
+            }
+        } catch (IllegalStateException e) {
+            GestionErreur.logException("La liste des thématiques est null.", Traitements.class, e);
+        }
+        return resultat;
+    }
+
     /**
      * Harmonise les caractères d'une liste de chaînes de caractères.
      * <p>
@@ -701,12 +729,6 @@ public class Traitements {
         donneesSelectionnees = p;
     }
 
-    /**
-     * Fonction qui range dans une liste les musées marqué comme protégés
-     *
-     * @return {@List<String>} Liste des noms des musées protégés
-     */
-
     public List<String> protectedMusee() {
         List<String> protectedMusee = new ArrayList<>();
         for (int i = 0; i < isProtected.size(); i++) {
@@ -717,27 +739,23 @@ public class Traitements {
         return protectedMusee;
     }
 
-    /**
-     * Fonction qui prend en compte la demande de l'utilisateur et la compare
-     * aux données de tous les musées afin d'ajouter à une liste tous les musées
-     * qui corresponde à la demande.
-     * 
-     */
-
     public void museesCorrespondants() {
 
         museesSelectionnes.clear();
 
-        if (!(PanelDescription.getDomainesSelectionnees().isEmpty())
-                && (!PanelDescription.getDepartementsSelectionnees().isEmpty()
-                        || !PanelDescription.getRegionsSelectionnees().isEmpty())) {
+        if (!(PanelDescription.getDomainesSelectionnees().isEmpty()
+                || PanelDescription.getDepartementsSelectionnees().isEmpty()
+                || PanelDescription.getRegionsSelectionnees().isEmpty())) {
 
             // Map contenant toutes les données de tous les musées
             Set<String> key = mapMusee.keySet();
             // Données entrée par l'utilisateur
-            List<String> dtU = PanelDescription.getDomainesSelectionnees();
-            List<String> dU = PanelDescription.getDepartementsSelectionnees();
-            List<String> rU = PanelDescription.getRegionsSelectionnees();
+            List<String> dtU = new ArrayList<>(PanelDescription.getDomainesSelectionnees());
+            List<String> dU = new ArrayList<>(PanelDescription.getDepartementsSelectionnees());
+            List<String> rU = new ArrayList<>(PanelDescription.getRegionsSelectionnees());
+            dtU.remove(0);
+            dU.remove(0);
+            rU.remove(0);
 
             for (String m : key) { // On parcourt tous les musées
 
@@ -790,14 +808,13 @@ public class Traitements {
                         }
                     }
                 }
-                if (isPresentDT && (isPresentD || isPresentR)) { // Si un musé comporte les mêmes thématiques,
+                if (isPresentD && (isPresentDT || isPresentR)) { // Si un musé comporte les mêmes thématiques,
                                                                  // départements ou regions, alors l'ajouter a la liste
                     museesSelectionnes.add(m);
                 }
             }
         }
     }
-
     /**
      * Trie une liste de chaînes de caractères en utilisant l'algorithme de tri par
      * fusion.
@@ -809,16 +826,16 @@ public class Traitements {
      * @param liste {@List<String>} Liste de chaînes de caractères à trier
      * @return {@List<String>} Liste triée
      */
-    public List<String> triFusionListe(List<String> liste) {
-        if (liste == null || liste.size() <= 1) {
+    public List<String> triFusionListe(List<String> liste){
+        if (liste== null|| liste.size() <= 1) {
             return liste;
         }
-
+        
         int milieu = liste.size() / 2;
         // Diviser la liste en deux moitiés
-        List<String> gauche = new ArrayList<>(liste.subList(0, milieu));
+        List<String> gauche = new ArrayList<>(liste.subList(0, milieu)); 
         List<String> droite = new ArrayList<>(liste.subList(milieu, liste.size()));
-
+        
         return fusion(triFusionListe(gauche), triFusionListe(droite));
     }
 
@@ -829,19 +846,20 @@ public class Traitements {
      * l'ordre croissant.
      * </p>
      *
-     * @param gauche {@List<String>} Première liste triée
-     * @param droite {@List<String>} Deuxième liste triée
+     * @param gauche  {@List<String>} Première liste triée
+     * @param droite  {@List<String>} Deuxième liste triée
      * @return {@List<String>} Liste fusionnée et triée
      */
-    private List<String> fusion(List<String> gauche, List<String> droite) {
+    private List<String> fusion(List<String> gauche, List<String> droite){
         List<String> resultat = new ArrayList<>();
         int i = 0, j = 0;
-        // Parcourir les deux listes et comparer les éléments entre eux
+        // Parcourir les deux listes et comparer les éléments entre eux 
         while (i < gauche.size() && j < droite.size()) {
             if (gauche.get(i).compareTo(droite.get(j)) <= 0) {
                 resultat.add(gauche.get(i));
                 i++;
-            } else {
+            } 
+            else {
                 resultat.add(droite.get(j));
                 j++;
             }
@@ -856,7 +874,7 @@ public class Traitements {
             resultat.add(droite.get(j));
             j++;
         }
-
+        
         return resultat;
     }
 }
