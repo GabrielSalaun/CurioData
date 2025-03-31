@@ -189,10 +189,10 @@ public class PanelRecherche extends JPanel {
         add(comboRegions);
 
         // Ajout des composants graphiques au panneau
-        add(resetButton);
-        add(aleatoireButton);
         add(activerProtectionMusee);
         add(protectionMusee);
+        add(resetButton);
+        add(aleatoireButton);
     }
 
     /**
