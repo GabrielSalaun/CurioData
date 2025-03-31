@@ -49,7 +49,7 @@ public class Traitements {
     private List<String> listProtections;
 
     /**
-     * Liste de boolean de musées protégers
+     * Liste de boolean de musées protégés
      */
     private List<Boolean> isProtected;
 
@@ -705,6 +705,12 @@ public class Traitements {
         donneesSelectionnees = p;
     }
 
+    /**
+     * Fonction qui range dans une liste les musées marqué comme protégés
+     *
+     * @return {@List<String>} Liste des noms des musées protégés
+     */
+
     public List<String> protectedMusee() {
         List<String> protectedMusee = new ArrayList<>();
         for (int i = 0; i < isProtected.size(); i++) {
@@ -714,6 +720,13 @@ public class Traitements {
         }
         return protectedMusee;
     }
+
+    /**
+     * Fonction qui prend en compte la demande de l'utilisateur et la compare
+     * aux données de tous les musées afin d'ajouter à une liste tous les musées
+     * qui corresponde à la demande.
+     * 
+     */
 
     public void museesCorrespondants() {
 
