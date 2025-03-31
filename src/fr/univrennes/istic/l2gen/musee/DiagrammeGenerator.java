@@ -66,29 +66,32 @@ public class DiagrammeGenerator {
      * Genere le diagramme qui représente les domaines thematiques des granulites
      */
     public static void genererDiagrammes() {
-        //
+        // Initilaisation des listes pour la gneration.
         criteres = new ArrayList<>();
         granulites = new ArrayList<>();
 
+        // Ajoute toutes les regions et départements à granulités.
         List<String> listRegion = PanelDescription.getRegionsSelectionnees();
         listRegion.addAll(PanelDescription.getDepartementsSelectionnees());
-
         granulites = listRegion;
+
+        // Ajoutes les domaines thématiques sélectionnés à criteres.
         criteres = PanelDescription.getDomainesSelectionnees();
 
+        // Appel les méthodes de creation de diagramme.
         creationDiagrammeDomainesThematiques();
         creationDiagrammeCriteres();
     }
 
     /**
-     * Initialise une HashMap des nombre de musees par thématiques.
-     * 
-     * @param granulites {@List<String>} région, département
+     * Génère le diagramme "Nombres de musée pour chaque domaine thématique par
+     * granulitées".
      */
     private static void creationDiagrammeDomainesThematiques() {
+        // Initialise une HashMap pour stocker les données pour la generation.
         DiagrammeGenerator.museesParThematiques = new HashMap<>();
 
-        //
+        // Génère le diagramme des domaines thématiques en fonction des granulitées.
         try (Scanner reader = new Scanner(new File("data/musees.csv"))) {
             reader.nextLine(); // Saute la premiere ligne (titres des categories).
             String title = "Nombres de musée pour chaque domaine thématique par granulitées";
@@ -187,6 +190,7 @@ public class DiagrammeGenerator {
         // Initialisation de la Map des nombre de musees par criteres.
         DiagrammeGenerator.museesParCriteres = new HashMap<>();
 
+        // Génère le diagramme des domaines thématiques en fonction des granulitées.
         try (Scanner reader = new Scanner(new File("data/musees.csv"))) {
             reader.nextLine(); // Saute la premiere ligne (titres des categories).
             String title = "Nombres de musée de chaque granulites correspondants aux critères de sélection";
@@ -199,14 +203,20 @@ public class DiagrammeGenerator {
                 String[] values = line.split(";");
                 boolean corresponds = true;
 
+                // Parcours la liste des granulites.
                 for (String granulite : granulites) {
+                    // Si le musée est dans une granulite.
                     if (values[1].contains(granulite) || values[2].contains(granulite)) {
+                        // Parcours les criteres et mets correspond à faux si le musée ne possede pas
+                        // tout les criteres.
                         for (String critere : criteres) {
                             if (!values[0].contains(critere)) {
                                 corresponds = false;
                             }
                         }
 
+                        // Ajoute le musée à la liste des musées correspondant si il correspond aux
+                        // criteres.
                         if (corresponds) {
                             if (museesParCriteres.get(granulite) == null) {
                                 museesParCriteres.put(granulite, 1);

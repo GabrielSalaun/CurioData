@@ -108,7 +108,6 @@ public class Traitements {
         convertiseurJSONenCSV(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
-
         listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent
                                                               // individuellements
         // Enlever les espaces et mettre la première lettre en majuscule
@@ -118,11 +117,9 @@ public class Traitements {
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
-        listTheme = suppressionCaracSpe(listTheme); 
+        listTheme = suppressionCaracSpe(listTheme);
 
-        
-
-        // Trier les listes par ordre alphabétique 
+        // Trier les listes par ordre alphabétique
         listTheme = triFusionListe(listTheme);
         listDepartements = triFusionListe(listDepartements);
         listRegions = triFusionListe(listRegions);
@@ -391,7 +388,6 @@ public class Traitements {
         }
     }
 
-
     // ###########################################################################################################//
     // Méthodes de traitement des données pour l'interface graphique //
     // ###########################################################################################################//
@@ -577,7 +573,7 @@ public class Traitements {
         return new ArrayList<>(); // Retourner une liste vide en cas d'exception
     }
 
-    public List<String> suppressionCaracSpe(List<String> l){
+    public List<String> suppressionCaracSpe(List<String> l) {
         List<String> resultat = new ArrayList<>();
         try {
             if (l == null) {
@@ -588,9 +584,9 @@ public class Traitements {
                 return l; // Rien à faire si la liste est vide
             }
 
-            for(int i = 0 ;i<l.size(); i++ ){
-                if(!"N/A".equals(l.get(i))){
-                    resultat.add(l.get(i)); 
+            for (int i = 0; i < l.size(); i++) {
+                if (!"N/A".equals(l.get(i))) {
+                    resultat.add(l.get(i));
                 }
             }
         } catch (IllegalStateException e) {
@@ -754,7 +750,6 @@ public class Traitements {
             List<String> dU = PanelDescription.getDepartementsSelectionnees();
             List<String> rU = PanelDescription.getRegionsSelectionnees();
 
-
             for (String m : key) { // On parcourt tous les musées
 
                 // Décompose les listes pour les comparer au choix de l'utilisateur
@@ -806,13 +801,14 @@ public class Traitements {
                         }
                     }
                 }
-                if (isPresentD && (isPresentDT || isPresentR)) { // Si un musé comporte les mêmes thématiques,
+                if (isPresentDT && (isPresentD || isPresentR)) { // Si un musé comporte les mêmes thématiques,
                                                                  // départements ou regions, alors l'ajouter a la liste
                     museesSelectionnes.add(m);
                 }
             }
         }
     }
+
     /**
      * Trie une liste de chaînes de caractères en utilisant l'algorithme de tri par
      * fusion.
@@ -824,16 +820,16 @@ public class Traitements {
      * @param liste {@List<String>} Liste de chaînes de caractères à trier
      * @return {@List<String>} Liste triée
      */
-    public List<String> triFusionListe(List<String> liste){
-        if (liste== null|| liste.size() <= 1) {
+    public List<String> triFusionListe(List<String> liste) {
+        if (liste == null || liste.size() <= 1) {
             return liste;
         }
-        
+
         int milieu = liste.size() / 2;
         // Diviser la liste en deux moitiés
-        List<String> gauche = new ArrayList<>(liste.subList(0, milieu)); 
+        List<String> gauche = new ArrayList<>(liste.subList(0, milieu));
         List<String> droite = new ArrayList<>(liste.subList(milieu, liste.size()));
-        
+
         return fusion(triFusionListe(gauche), triFusionListe(droite));
     }
 
@@ -844,20 +840,19 @@ public class Traitements {
      * l'ordre croissant.
      * </p>
      *
-     * @param gauche  {@List<String>} Première liste triée
-     * @param droite  {@List<String>} Deuxième liste triée
+     * @param gauche {@List<String>} Première liste triée
+     * @param droite {@List<String>} Deuxième liste triée
      * @return {@List<String>} Liste fusionnée et triée
      */
-    private List<String> fusion(List<String> gauche, List<String> droite){
+    private List<String> fusion(List<String> gauche, List<String> droite) {
         List<String> resultat = new ArrayList<>();
         int i = 0, j = 0;
-        // Parcourir les deux listes et comparer les éléments entre eux 
+        // Parcourir les deux listes et comparer les éléments entre eux
         while (i < gauche.size() && j < droite.size()) {
             if (gauche.get(i).compareTo(droite.get(j)) <= 0) {
                 resultat.add(gauche.get(i));
                 i++;
-            } 
-            else {
+            } else {
                 resultat.add(droite.get(j));
                 j++;
             }
@@ -872,7 +867,7 @@ public class Traitements {
             resultat.add(droite.get(j));
             j++;
         }
-        
+
         return resultat;
     }
 }
