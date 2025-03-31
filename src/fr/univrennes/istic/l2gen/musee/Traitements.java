@@ -750,12 +750,10 @@ public class Traitements {
             // Map contenant toutes les données de tous les musées
             Set<String> key = mapMusee.keySet();
             // Données entrée par l'utilisateur
-            List<String> dtU = new ArrayList<>(PanelDescription.getDomainesSelectionnees());
-            List<String> dU = new ArrayList<>(PanelDescription.getDepartementsSelectionnees());
-            List<String> rU = new ArrayList<>(PanelDescription.getRegionsSelectionnees());
-            dtU.remove(0);
-            dU.remove(0);
-            rU.remove(0);
+            List<String> dtU = PanelDescription.getDomainesSelectionnees();
+            List<String> dU = PanelDescription.getDepartementsSelectionnees();
+            List<String> rU = PanelDescription.getRegionsSelectionnees();
+
 
             for (String m : key) { // On parcourt tous les musées
 
