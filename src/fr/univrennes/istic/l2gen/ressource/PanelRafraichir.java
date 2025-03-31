@@ -8,6 +8,8 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
+import src.fr.univrennes.istic.l2gen.musee.Traitements;
+
 /**
  * La classe {@code PanelRapport}.
  * <p>
@@ -27,11 +29,14 @@ public class PanelRafraichir extends JPanel {
      */
     private JButton rafraichir;
 
+    private Traitements donnees;
+
     /**
      * Constructeur du panneau de rapport.
      * <p>
      * Initialise les listes de granulités et de critères, configure le panneau,
-     * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de résultats, et ajoute
+     * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de
+     * résultats, et ajoute
      * un label "Rapport" pour identifier le panneau.
      * </p>
      *
@@ -56,6 +61,7 @@ public class PanelRafraichir extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
                 // PanelResultat
+                donnees.museesCorrespondants();
                 panelDroit.afficherPanelResultat();
             }
         });
@@ -69,5 +75,9 @@ public class PanelRafraichir extends JPanel {
         // Ajout du label et du bouton au panneau
         add(titre);
         add(rafraichir);
+    }
+
+    public void setDonnees(Traitements d) {
+        donnees = d;
     }
 }
