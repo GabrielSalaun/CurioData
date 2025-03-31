@@ -35,7 +35,8 @@ public class PanelRafraichir extends JPanel {
      * Constructeur du panneau de rapport.
      * <p>
      * Initialise les listes de granulités et de critères, configure le panneau,
-     * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de résultats, et ajoute
+     * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de
+     * résultats, et ajoute
      * un label "Rapport" pour identifier le panneau.
      * </p>
      *
@@ -76,7 +77,7 @@ public class PanelRafraichir extends JPanel {
         add(rafraichir);
     }
 
-    public void setDonnees(Traitements d){
+    public void setDonnees(Traitements d) {
         donnees = d;
     }
 }

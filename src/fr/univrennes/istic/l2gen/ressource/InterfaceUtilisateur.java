@@ -2,6 +2,7 @@ package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.*;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
@@ -73,7 +74,7 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public InterfaceUtilisateur() {
         couleurBackground1 = new Color(107, 114, 142);
-        couleurBackground2 = new Color(80, 87, 122);
+        couleurBackground2 =new Color(71, 78, 104);
 
         donnees = new Traitements();
         donnees.initialisation();
@@ -138,6 +139,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche = new JPanel();
         panelDroit = new PanelResultat(couleurBackground1);
 
+
         // Spécifier la position et la taille du JPanel
         panelGauche.setBounds(0, 0, 360, 680);
         panelDroit.setBounds(360, 0, 713, 681);
@@ -145,6 +147,11 @@ public class InterfaceUtilisateur extends JPanel {
         // Définir la couleur de fond du JPanel
         panelGauche.setBackground(couleurBackground2);
         panelDroit.setBackground(couleurBackground1);
+
+
+        JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
+        titre.setForeground(Color.WHITE);
+        panelGauche.add(titre); // Ajout du titre à la ligne supérieure du panneau
 
         panelRecherche = new PanelRecherche(donnees);
         panelGauche.add(panelRecherche);

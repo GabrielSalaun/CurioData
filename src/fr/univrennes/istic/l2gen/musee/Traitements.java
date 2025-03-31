@@ -117,6 +117,8 @@ public class Traitements {
         listDepartements = suppressionDoublons(listDepartements);
         listRegions = suppressionDoublons(listRegions);
 
+        listTheme = suppressionCaracSpe(listTheme); 
+
         
 
         // Trier les listes par ordre alphabétique 
@@ -575,6 +577,28 @@ public class Traitements {
         return new ArrayList<>(); // Retourner une liste vide en cas d'exception
     }
 
+    public List<String> suppressionCaracSpe(List<String> l){
+        List<String> resultat = new ArrayList<>();
+        try {
+            if (l == null) {
+                throw new IllegalStateException("La liste des thématiques est null.");
+            }
+
+            if (l.isEmpty()) {
+                return l; // Rien à faire si la liste est vide
+            }
+
+            for(int i = 0 ;i<l.size(); i++ ){
+                if(!"N/A".equals(l.get(i))){
+                    resultat.add(l.get(i)); 
+                }
+            }
+        } catch (IllegalStateException e) {
+            GestionErreur.logException("La liste des thématiques est null.", Traitements.class, e);
+        }
+        return resultat;
+    }
+
     /**
      * Harmonise les caractères d'une liste de chaînes de caractères.
      * <p>
@@ -737,12 +761,10 @@ public class Traitements {
             // Map contenant toutes les données de tous les musées
             Set<String> key = mapMusee.keySet();
             // Données entrée par l'utilisateur
-            List<String> dtU = new ArrayList<>(PanelDescription.getDomainesSelectionnees());
-            List<String> dU = new ArrayList<>(PanelDescription.getDepartementsSelectionnees());
-            List<String> rU = new ArrayList<>(PanelDescription.getRegionsSelectionnees());
-            dtU.remove(0);
-            dU.remove(0);
-            rU.remove(0);
+            List<String> dtU = PanelDescription.getDomainesSelectionnees();
+            List<String> dU = PanelDescription.getDepartementsSelectionnees();
+            List<String> rU = PanelDescription.getRegionsSelectionnees();
+
 
             for (String m : key) { // On parcourt tous les musées
 

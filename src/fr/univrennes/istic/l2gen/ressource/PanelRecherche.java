@@ -93,11 +93,12 @@ public class PanelRecherche extends JPanel {
         setPreferredSize(new Dimension(360, 150));
         setBackground(new Color(71, 78, 104));
 
-        JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
-        titre.setForeground(Color.WHITE);
+        // JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au
+        // centre
+        // titre.setForeground(Color.WHITE);
 
-        add(titre); // Ajout du titre à la ligne supérieure du panneau
-        add(new JLabel(" ")); // Ajout d'un espace vide pour l'alignement
+        // add(titre); // Ajout du titre à la ligne supérieure du panneau
+        // add(new JLabel(" ")); // Ajout d'un espace vide pour l'alignement
 
         initialisationPanel();
         contenuPanel();
@@ -246,7 +247,7 @@ public class PanelRecherche extends JPanel {
         initialiseJcomboxRegions();
     }
 
-        /**
+    /**
      * Met en place les écouteurs d'actions pour récupérer les sélections de
      * l'utilisateur.
      * <p>
@@ -283,19 +284,15 @@ public class PanelRecherche extends JPanel {
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // System.out.println("bouton reset");
             }
         });
 
         aleatoireButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // System.out.println("bouton aléatoire");
             }
         });
     }
-
-
 
     /**
      * recupere une liste de string et retourne un element aleatoire de cette liste
