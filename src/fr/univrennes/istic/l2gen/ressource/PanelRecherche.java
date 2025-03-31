@@ -93,11 +93,11 @@ public class PanelRecherche extends JPanel {
         setPreferredSize(new Dimension(360, 150));
         setBackground(new Color(71, 78, 104));
 
-        JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
-        titre.setForeground(Color.WHITE);
+        //JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
+        //titre.setForeground(Color.WHITE);
 
-        add(titre); // Ajout du titre à la ligne supérieure du panneau
-        add(new JLabel(" ")); // Ajout d'un espace vide pour l'alignement
+        //add(titre); // Ajout du titre à la ligne supérieure du panneau
+        //add(new JLabel(" ")); // Ajout d'un espace vide pour l'alignement
 
         initialisationPanel();
         contenuPanel();
