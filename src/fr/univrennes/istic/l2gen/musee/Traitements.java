@@ -715,9 +715,9 @@ public class Traitements {
 
         museesSelectionnes.clear();
 
-        if (!(PanelDescription.getDomainesSelectionnees().isEmpty()
-                || PanelDescription.getDepartementsSelectionnees().isEmpty()
-                || PanelDescription.getRegionsSelectionnees().isEmpty())) {
+        if (!(PanelDescription.getDomainesSelectionnees().isEmpty())
+                && (!PanelDescription.getDepartementsSelectionnees().isEmpty()
+                        || !PanelDescription.getRegionsSelectionnees().isEmpty())) {
 
             // Map contenant toutes les données de tous les musées
             Set<String> key = mapMusee.keySet();
