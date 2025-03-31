@@ -28,6 +28,10 @@ public class InterfaceUtilisateur extends JPanel {
      */
     private PanelTypeGraphique panelTypeGraphique;
 
+    private PanelRafraichir panelRapport;
+
+    private PanelDescription panelDescription;
+
     /**
      * Panneau de gauche contenant les panneaux de recherche, type graphique et
      * description.
@@ -133,7 +137,6 @@ public class InterfaceUtilisateur extends JPanel {
         // Créer les panneaux
         panelGauche = new JPanel();
         panelDroit = new PanelResultat(couleurBackground1);
-        JPanel panelRapport = new JPanel();
 
         // Spécifier la position et la taille du JPanel
         panelGauche.setBounds(0, 0, 360, 680);
@@ -150,7 +153,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelTypeGraphique = new PanelTypeGraphique();
         panelGauche.add(panelTypeGraphique);
 
-        PanelDescription panelDescription = new PanelDescription();
+        panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
         panelDescription.setTraitement(donnees);
 
@@ -164,6 +167,8 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche.add(panelRapport);
 
         donnees.setPanelDescription(panelDescription);
+
+        panelRapport.setDonnees(donnees);
     }
 
     /**
