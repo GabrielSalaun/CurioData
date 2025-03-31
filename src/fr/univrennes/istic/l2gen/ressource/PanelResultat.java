@@ -100,17 +100,21 @@ public class PanelResultat extends JScrollPane {
      */
     public void afficherPanelResultat() {
         diags.clear();
-        DiagrammeGenerator.genererDiagrammes();
+
+        /*
+         * Suppression temporaire des diagrammes pour la presentation
+         * DiagrammeGenerator.genererDiagrammes();
+         */
 
         panelDiags.setLayout(new GridLayout(diags.size() + 1, 0, 0, 0));
 
         String str = "";
 
         for (String s : PanelDescription.getDonnees().getMuseesSelectionnes()) {
-        str += s + "\n";
+            str += s + "\n";
         }
 
-        JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n" + str);
+        JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n\n" + str);
         texte.setFocusable(false);
         texte.setBackground(backgroundColor);
         texte.setForeground(Color.BLACK);
@@ -119,20 +123,18 @@ public class PanelResultat extends JScrollPane {
 
         for (int i = 0; i < diags.size(); i++) {
 
-        IDataVisualiseur diag = diags.get(i);
-        JLabel image = new JLabel();
+            IDataVisualiseur diag = diags.get(i);
+            JLabel image = new JLabel();
 
-        if (i == 0) {
-        image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int)
-        diag.largeur(),
-        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
-        } else if (i == 1) {
-        image = new ImagePanel("temporaire/DiagrammeCriteres.svg", (int)
-        diag.largeur(),
-        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
-        }
+            if (i == 0) {
+                image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
+                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+            } else if (i == 1) {
+                image = new ImagePanel("temporaire/DiagrammeCriteres.svg", (int) diag.largeur(),
+                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+            }
 
-        panelDiags.add(image);
+            panelDiags.add(image);
         }
 
         panelDiags.add(texte);
