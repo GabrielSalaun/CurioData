@@ -29,7 +29,7 @@ import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
  */
 
 public class DiagrammeGenerator {
-    
+
     /**
      * Liste des musées en fonction des granulites, pour chaque domaine thématique.
      */
@@ -66,6 +66,7 @@ public class DiagrammeGenerator {
      * Genere le diagramme qui représente les domaines thematiques des granulites
      */
     public static void genererDiagrammes() {
+        //
         criteres = new ArrayList<>();
         granulites = new ArrayList<>();
 
@@ -138,26 +139,41 @@ public class DiagrammeGenerator {
             // Creation du diagramme en fonction du type de diagramme voulus.
             switch (PanelTypeGraphique.typeDiagramme) {
                 case DIAGCAMEMBERTS -> {
+                    // Creer un diagramme de type Camembert.
                     DiagCamemberts diag = new DiagCamemberts(title);
+
+                    // Initialisation du diagramme avec les valeurs.
                     diag.legender(granulitesArray);
                     addDonneesDomaines(diag);
                     diag.colorier(genererCouleurs(granulites.size()));
+
+                    // Sauvegarde du diagramme en svg et export à PanelResultat.
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
                     PanelResultat.diags.add(diag);
                 }
                 case DIAGBARRES -> {
+                    // Creer un diagramme de type FaisceauH.
                     DiagBarres diag = new DiagBarres(title);
+
+                    // Initialisation du diagramme avec les valeurs.
                     diag.legender(granulitesArray);
                     addDonneesDomaines(diag);
                     diag.colorier(genererCouleurs(granulites.size()));
+
+                    // Sauvegarde du diagramme en svg et export à PanelResultat.
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
                     PanelResultat.diags.add(diag);
                 }
                 case DIAGCOLONNES -> {
+                    // Creer un diagramme de type FaisceauV.
                     DiagColonnes diag = new DiagColonnes(title);
+
+                    // Initialisation du diagramme avec les valeurs.
                     diag.legender(granulitesArray);
                     addDonneesDomaines(diag);
                     diag.colorier(genererCouleurs(granulites.size()));
+
+                    // Sauvegarde du diagramme en svg et export à PanelResultat.
                     sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
                     PanelResultat.diags.add(diag);
                 }
@@ -208,7 +224,7 @@ public class DiagrammeGenerator {
                 granulitesArray[i] = (String) museesParCriteres.keySet().toArray()[i];
             }
 
-            //Creation du diagramme en fonction du type de diagramme voulus.
+            // Creation du diagramme en fonction du type de diagramme voulus.
             switch (PanelTypeGraphique.typeDiagramme) {
                 case DIAGCAMEMBERTS -> {
                     DiagCamemberts diag = new DiagCamemberts(title);
