@@ -99,7 +99,6 @@ public class Traitements {
      * 
      * @see #convertiseurJSONenCSV()
      * @see #recuperationDonnees()
-     * @see #supprimerMultiplesThematiques()
      * @see #suppressionDoublons(List)
      * @see #harmonisationDesCaracteres(List)
      */
@@ -138,7 +137,6 @@ public class Traitements {
      * </p>
      * 
      * @see #lireFichier(String)
-     * @see #sauvegardeCsv(JSONArray, String)
      * @see #getCheminAbsolue(String)
      */
     public void convertiseurJSONenCSV() {
@@ -162,15 +160,15 @@ public class Traitements {
      * caractères.
      * </p>
      *
-     * @param cheminFichier {@String} Chemin du fichier JSON
-     * @return {@String} Contenu du fichier sous forme de chaîne de caractères
-     * @throws IllegalArgumentException {@IllegalArgumentException} Le chemin du
-     *                                  fichier ne peut pas être null ou vide
-     * @throws FileNotFoundException    {@FileNotFoundException} Fichier introuvable
-     * @throws IOException              {@IOException} Erreur lors de la lecture du
-     *                                  fichier JSON
-     * @throws Exception                {@Exception} Une erreur inattendue est
-     *                                  survenue lors de la lecture du fichier
+     * @param cheminFichier Chemin du fichier JSON
+     * @return Contenu du fichier sous forme de chaîne de caractères
+     * @throws IllegalArgumentException {@exception} Le chemin du
+     *                                 fichier ne peut pas être null ou vide
+     * @throws FileNotFoundException    {@exception} Fichier introuvable
+     * @throws IOException              {@exception} Erreur lors de la lecture du
+     *                                 fichier JSON
+     * @throws Exception                {@exception} Une erreur inattendue est
+     *                                 survenue lors de la lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
      */
@@ -214,14 +212,14 @@ public class Traitements {
      * Retourne le chemin absolu du fichier en utilisant le chemin canonique.
      * </p>
      *
-     * @param cheminFichier {@String} Chemin du fichier
-     * @return {@String} Chemin absolu du fichier
-     * @throws IOException              {@IOException} Erreur dans le chemin absolu
+     * @param cheminFichier  Chemin du fichier
+     * @return  Chemin absolu du fichier
+     * @throws IOException              {@exception} Erreur dans le chemin absolu
      *                                  du fichier
-     * @throws FileNotFoundException    {@FileNotFoundException} Fichier introuvable
-     * @throws IllegalArgumentException {@IllegalArgumentException} Le chemin du
+     * @throws FileNotFoundException    {@exception} Fichier introuvable
+     * @throws IllegalArgumentException {@exception} Le chemin du
      *                                  fichier ne peut pas être null ou vide
-     * @throws Exception                {@Exception} Une erreur inattendue est
+     * @throws Exception                {@exception} Une erreur inattendue est
      *                                  survenue lors de la lecture du fichier
      */
     public static String getCheminAbsolue(String cheminFichier) {
@@ -398,12 +396,12 @@ public class Traitements {
      * Lit le fichier CSV et remplit les listes de thèmes, départements et régions.
      * </p>
      * 
-     * @throws IllegalArgumentException {@IllegalArgumentException} Le fichier CSV
+     * @throws IllegalArgumentException {@exception} Le fichier CSV
      *                                  est
      *                                  introuvable
-     * @throws IOException              {@IOException} Erreur lors de la lecture du
+     * @throws IOException              {@exception} Erreur lors de la lecture du
      *                                  fichier CSV
-     * @throws Exception                {@Exception} Une erreur inattendue est
+     * @throws Exception                {@exception} Une erreur inattendue est
      *                                  survenue lors de la lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
@@ -489,11 +487,11 @@ public class Traitements {
      * Parcourt la liste et ajoute les éléments uniques à une nouvelle liste.
      * </p>
      *
-     * @param list {@List<String>} Liste de chaînes de caractères
+     * @param list Liste de chaînes de caractères
      * @return Liste de chaînes de caractères sans doublons
-     * @throws IllegalArgumentException {@IllegalArgumentException} La liste ne peut
+     * @throws IllegalArgumentException {@exception} La liste ne peut
      *                                  pas être null
-     * @throws Exception                {@Exception} Une erreur inattendue est
+     * @throws Exception                {@exception} Une erreur inattendue est
      *                                  survenue lors de la lecture du fichier
      */
     public List<String> suppressionDoublons(List<String> list) {
@@ -534,10 +532,12 @@ public class Traitements {
      * Sépare les thématiques multiples et les ajoute individuellement à la liste.
      * </p>
      * 
-     * @throws IllegalStateException {@IllegalStateException} La liste des thèmes
+     * @throws IllegalStateException {@exception} La liste des thèmes
      *                               est null
-     * @throws Exception             {@Exception} Une erreur inattendue est survenue
+     * @throws Exception             {@exception} Une erreur inattendue est survenue
      *                               lors de la lecture du fichier
+     * @param l  La liste des différentes thématiques
+     * @return Liste des thématiques sans doublons
      */
     public List<String> supprimerMultiplesThematiques(List<String> l) {
         try {
@@ -602,11 +602,11 @@ public class Traitements {
      * lettre de chaque mot.
      * </p>
      *
-     * @param list {@List<String>} Liste de chaînes de caractères
+     * @param list  Liste de chaînes de caractères
      * @return Liste de chaînes de caractères harmonisées
-     * @throws IllegalArgumentException {@IllegalArgumentException} La liste ne peut
+     * @throws IllegalArgumentException {@exception} La liste ne peut
      *                                  pas être null
-     * @throws Exception                {@Exception} Une erreur inattendue est
+     * @throws Exception                {@exception} Une erreur inattendue est
      *                                  survenue lors de la lecture du fichier
      */
     public List<String> harmonisationDesCaracteres(List<String> list) {
@@ -659,7 +659,7 @@ public class Traitements {
      * Retourne la liste des thèmes des musées.
      * </p>
      *
-     * @return {@List<String>} Liste des thèmes
+     * @return  Liste des thèmes
      */
     public List<String> getTheme() {
         return listTheme;
@@ -671,7 +671,7 @@ public class Traitements {
      * Retourne la liste des départements des musées.
      * </p>
      *
-     * @return {@List<String>} Liste des départements
+     * @return  Liste des départements
      */
     public List<String> getDepartements() {
         return listDepartements;
@@ -683,7 +683,7 @@ public class Traitements {
      * Retourne la liste des régions des musées.
      * </p>
      *
-     * @return {@List<String>} Liste des régions
+     * @return  Liste des régions
      */
     public List<String> getRegions() {
         return listRegions;
@@ -695,7 +695,7 @@ public class Traitements {
      * Retourne la liste des musées historiques sous protection.
      * </p>
      *
-     * @return {@List<String>} Liste des musées sous protection
+     * @return  Liste des musées sous protection
      */
     public List<String> getProtections() {
         return listProtections;
@@ -707,7 +707,7 @@ public class Traitements {
      * Retourne la liste des musées qui correspondent à la sélection.
      * </p>
      *
-     * @return {@List<String>} Liste des musées de la sélection
+     * @return  Liste des musées de la sélection
      */
     public List<String> getMuseesSelectionnes() {
         return museesSelectionnes;
@@ -719,13 +719,18 @@ public class Traitements {
 
     /**
      * Setter Objet Description qui recupere les données demandée par l'utilisateur
-     * 
+     * @param p  Le PanelDescription Selectionné
      */
     public void setPanelDescription(PanelDescription p) {
         donneesSelectionnees = p;
     }
 
+    /**
+    * Filtrer et créer une liste des Musées historiques protégés.
+    * </p>
+    */
     public List<String> protectedMusee() {
+        //Création d'une liste des Musées historiques protégés
         List<String> protectedMusee = new ArrayList<>();
         for (int i = 0; i < isProtected.size(); i++) {
             if (isProtected.get(i)) {
@@ -735,6 +740,12 @@ public class Traitements {
         return protectedMusee;
     }
 
+    /**
+    * Filtrer les musées correspondant aux critères de sélection.
+    * <p>
+    * Parcourt les musées et vérifie s'ils correspondent aux critères de sélection définis par l'utilisateur.
+    * </p>
+    */
     public void museesCorrespondants() {
 
         museesSelectionnes.clear();
@@ -817,8 +828,8 @@ public class Traitements {
      * les deux moitiés triées.
      * </p>
      *
-     * @param liste {@List<String>} Liste de chaînes de caractères à trier
-     * @return {@List<String>} Liste triée
+     * @param liste  Liste de chaînes de caractères à trier
+     * @return  Liste triée
      */
     public List<String> triFusionListe(List<String> liste) {
         if (liste == null || liste.size() <= 1) {
