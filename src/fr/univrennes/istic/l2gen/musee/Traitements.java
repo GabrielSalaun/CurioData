@@ -107,7 +107,7 @@ public class Traitements {
         listMuseesProtections = listMusees.stream().filter(x -> x.isProtected()).toList();
 
         // Supprime les espaces en trop et met la première lettre en majuscule.
-        themes = themes.stream().map(str -> formatTheme(str)).collect(Collectors.toSet());
+        themes = themes.stream().map(str -> formatString(str)).collect(Collectors.toSet());
 
         // Filtre le theme "N/A" de la liste des thématiques.
         themes = themes.stream().filter(x -> !x.equals("N/A")).collect(Collectors.toSet());
@@ -422,6 +422,7 @@ public class Traitements {
 
                 boolean isProtected = false;
 
+                // Cherche si le musée est protégé ou non.
                 if (!(elements[5].equals("N/A"))) {
                     isProtected = true;
                 }
@@ -434,9 +435,10 @@ public class Traitements {
                 musee.setProtected(isProtected);
                 musee.setNom(elements[6]);
 
+                // Décompose le String contenant les thématiques en plusieurs.
                 for (String theme : elements[0].split(",")) {
                     themes.add(theme); // Ajouter le domaine thématique à la liste
-                    musee.addTheme(theme);
+                    musee.addTheme(theme); // Ajoute le theme à la liste des themes du musée.
                 }
 
                 departements.add(elements[1]); // Ajouter le département à la liste
@@ -458,13 +460,20 @@ public class Traitements {
         }
     }
 
-    private String formatTheme(String s) {
-        String str = s.trim();
+    /**
+     * Formate un String pour mettre la première lettre en
+     * majuscule et retirer les espaces avant et après.
+     * 
+     * @param s de type {@code String}
+     * @return Le String formaté
+     */
+    private String formatString(String s) {
+        String str = s.trim(); // Retire les espaces.
 
-        char c = str.charAt(0);
-        String firstChar = String.valueOf(c);
+        char c = str.charAt(0); // trouve le premier caractère.
+        String firstChar = String.valueOf(c); // Convertit le premier caratère en String.
 
-        return str.replaceFirst(firstChar, firstChar.toUpperCase());
+        return str.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
     }
 
     /**
@@ -549,75 +558,15 @@ public class Traitements {
      */
     public void museesCorrespondants() {
 
+        // Importe les données sélectionnées.
         List<String> departementsSelec = PanelDescription.getDepartementsSelectionnees();
         List<String> themesSelec = PanelDescription.getDomainesSelectionnees();
         List<String> regionsSelec = PanelDescription.getRegionsSelectionnees();
 
+        // Filtre les musées qui correspondent aux critères de sélection.
         museesSelectionnes = listMusees.stream()
                 .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement()))
                         && x.getThemes().containsAll(themesSelec))
                 .map(x -> x.getNom()).toList();
-    }
-
-    /**
-     * Trie une liste de chaînes de caractères en utilisant l'algorithme de tri par
-     * fusion.
-     * <p>
-     * Divise la liste en deux moitiés, trie chaque moitié récursivement et fusionne
-     * les deux moitiés triées.
-     * </p>
-     *
-     * @param liste Liste de chaînes de caractères à trier
-     * @return Liste triée
-     */
-    public List<String> triFusionListe(List<String> liste) {
-        if (liste == null || liste.size() <= 1) {
-            return liste;
-        }
-
-        int milieu = liste.size() / 2;
-        // Diviser la liste en deux moitiés
-        List<String> gauche = new ArrayList<>(liste.subList(0, milieu));
-        List<String> droite = new ArrayList<>(liste.subList(milieu, liste.size()));
-
-        return fusion(triFusionListe(gauche), triFusionListe(droite));
-    }
-
-    /**
-     * Fusionne deux listes triées en une seule liste triée.
-     * <p>
-     * Compare les éléments des deux listes et les ajoute à la liste résultat dans
-     * l'ordre croissant.
-     * </p>
-     *
-     * @param gauche {@List<String>} Première liste triée
-     * @param droite {@List<String>} Deuxième liste triée
-     * @return {@List<String>} Liste fusionnée et triée
-     */
-    private List<String> fusion(List<String> gauche, List<String> droite) {
-        List<String> resultat = new ArrayList<>();
-        int i = 0, j = 0;
-        // Parcourir les deux listes et comparer les éléments entre eux
-        while (i < gauche.size() && j < droite.size()) {
-            if (gauche.get(i).compareTo(droite.get(j)) <= 0) {
-                resultat.add(gauche.get(i));
-                i++;
-            } else {
-                resultat.add(droite.get(j));
-                j++;
-            }
-        }
-        // Ajouter les éléments restants de la liste gauche
-        while (i < gauche.size()) {
-            resultat.add(gauche.get(i));
-            i++;
-        }
-        // Ajouter les éléments restants de la liste droite
-        while (j < droite.size()) {
-            resultat.add(droite.get(j));
-            j++;
-        }
-
-        return resultat;
     }
 }
