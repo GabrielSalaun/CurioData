@@ -2,23 +2,26 @@ package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.border.Border;
 
 public class PanelCI {
     
+    //Fenêtre de l'application
     private JFrame frame;
 
+    //Données
     private String nom;
     private String region;
     private String departement;
-    private String dommainethematique;
+    private String domainethematique;
     private String ville;
     private String adresse;
     private String dateCreation;
@@ -29,25 +32,76 @@ public class PanelCI {
     private String siteWeb;
     private String coordonnees;
 
+    //Organisation des Jpanels
     private JPanel elementsCI;
+
+    private JPanel panelinfosDeBase;
+    private JPanel panelAutreinfos;
+    private JPanel panelADecouvrir;
+    private JPanel panelVisite;
+
+    //Quitter la fenetre
     private JButton quit;
 
 
-    public PanelCI(JFrame f){
+    public PanelCI(JFrame f, List<String> l){
         frame = f;
-        frame.setSize(1380, 720);
+        nom = l.get(0);
+        region = l.get(1);
+        departement = l.get(2);
+        domainethematique = l.get(3);
+        ville = l.get(4);
+        adresse = l.get(5);
+        dateCreation = l.get(6);
+        categorie = l.get(7);
+        histoire = l.get(8);
+        theme = l.get(9);
+        protectionBatiment = l.get(10);
+        siteWeb = l.get(11);
+        coordonnees = l.get(12);
+
+        frame.setSize(1480, 720);
         initialisation();
     }
 
     public void initialisation(){
 
         elementsCI = new JPanel();
-        elementsCI.setBounds(1080, 0, 300, 720);
+        elementsCI.setBounds(1080, 0, 400, 720);
         elementsCI.setBackground(new Color(107, 114, 142));
+        elementsCI.setLayout(new GridLayout(12,1));
+
+        JLabel titre = new JLabel("Information du musée " + nom, JLabel.CENTER);
+        JLabel informationDeBaseJLabel = new JLabel("Information de base :");
+        
+        initPanelInfosDeBase();
+        JLabel autreInfosJLabel = new JLabel("Autres informations :", JLabel.CENTER);
+        initPanelAutreinfos();
+        JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
+        JLabel historieJLabel = new JLabel("Histoire : "+ histoire);
+        initPanelADecouvrir();
+        JLabel siteWebJLabel = new JLabel("Site Web : " + siteWeb);
+
+        JLabel aVisiterJLabel = new JLabel("A Visiter : ", JLabel.CENTER);
+        initPanelVisite();
 
         quit = new JButton("Quitter");
 
+        //Ajout des tours les elements au JPanel
+        elementsCI.add(titre);
+        elementsCI.add(informationDeBaseJLabel);
+        elementsCI.add(panelinfosDeBase);
+        elementsCI.add(autreInfosJLabel);
+        elementsCI.add(panelAutreinfos);
+        elementsCI.add(aDecouvrirJLabel);
+        elementsCI.add(historieJLabel);
+        elementsCI.add(panelADecouvrir);
+        elementsCI.add(siteWebJLabel);
+        elementsCI.add(aVisiterJLabel);
+        elementsCI.add(panelVisite);
         elementsCI.add(quit);
+
+        //Ajout du Jpanel a l'application
         frame.add(elementsCI, BorderLayout.EAST);
 
         frame.revalidate();
@@ -55,17 +109,86 @@ public class PanelCI {
         addActionListenerCI();
     }
 
+    public void initPanelInfosDeBase(){
+        panelinfosDeBase = new JPanel();
+        panelinfosDeBase.setLayout(new GridLayout(3,2));
+        elementspanelInfosDeBase();
+
+    }
+
+    public void initPanelAutreinfos(){
+        panelAutreinfos = new JPanel();
+        panelAutreinfos.setLayout(new GridLayout(1,2));
+        elementspanelAutresInfos();
+    }
+
+    public void initPanelADecouvrir(){
+        panelADecouvrir = new JPanel();
+        panelADecouvrir.setLayout(new GridLayout(1,2));
+        elementsPanelADecouvrir();
+
+    }
+
+    public void initPanelVisite(){
+        panelVisite = new JPanel();
+        panelVisite.setLayout(new GridLayout(2,1));
+        elementsPanelAvisiter();
+    }
+
+    public void elementspanelInfosDeBase(){
+        JLabel nomJLabel = new JLabel("Nom Officiel : "+ nom);
+        JLabel regionJLabel = new JLabel("Région : " + region);
+        JLabel departementJLabel = new JLabel("Département : " + departement);
+        JLabel domaineThematiqueJLabel = new JLabel("Domaine Thématique : " + domainethematique);
+        JLabel villeJLabel = new JLabel("Ville : " + ville);
+        JLabel adressJLabel = new JLabel("Adresse : " + adresse);
+
+        panelinfosDeBase.add(nomJLabel);
+        panelinfosDeBase.add(regionJLabel);
+        panelinfosDeBase.add(departementJLabel);
+        panelinfosDeBase.add(domaineThematiqueJLabel);
+        panelinfosDeBase.add(villeJLabel);
+        panelinfosDeBase.add(adressJLabel);
+    }
+
+    public void elementspanelAutresInfos(){
+        JLabel anneesDeCreationJLabel = new JLabel("Années de Création : " + dateCreation);
+        JLabel categorieJLabel = new JLabel("Catégorie : " + categorie);
+
+        panelAutreinfos.add(anneesDeCreationJLabel);
+        panelAutreinfos.add(categorieJLabel);
+    }
+
+    public void elementsPanelADecouvrir(){
+        JLabel themJLabel = new JLabel("Thème : " + theme);
+        JLabel protectionJLabel = new JLabel("Protection Batiment : " + protectionBatiment);
+
+        panelADecouvrir.add(themJLabel);
+        panelADecouvrir.add(protectionJLabel);
+    }
+
+    public void elementsPanelAvisiter(){
+        JLabel cartLabel = new JLabel("Voir sur la carte : " + coordonnees);
+
+        panelVisite.add(cartLabel);
+    }
+
+
+
     public void addActionListenerCI(){
         quit.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                frame.remove(elementsCI);
-                frame.setSize(1080, 720);
-                
+                quitter();
             }
             
         });
+    }
+
+    public void quitter(){
+        frame.remove(elementsCI);
+        frame.setSize(1080, 720);
     }
 
 
