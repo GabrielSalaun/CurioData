@@ -29,7 +29,12 @@ public class PanelFinition extends JPanel {
      */
     private JButton rafraichir;
 
+    private JButton rapport;
+
     private Traitements donnees;
+
+    private PanelResultat panelDroit;
+
 
     /**
      * Constructeur du panneau de rapport.
@@ -44,8 +49,10 @@ public class PanelFinition extends JPanel {
      *                   actualiser.
      */
     public PanelFinition(PanelResultat panelDroit) {
+        this.panelDroit = panelDroit;
+
         // Mise en forme du panneau avec une grille de 2 lignes et 2 colonnes
-        setLayout(new GridLayout(2, 2));
+        setLayout(new GridLayout(3, 1));
         // Définition de la taille du panneau
         setPreferredSize(new Dimension(360, 100));
         // Couleur de l'arrière-plan du panneau
@@ -54,7 +61,24 @@ public class PanelFinition extends JPanel {
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat
         rafraichir = new JButton("Rafraichir");
+        rapport = new JButton("Générer le rapport");
 
+
+        // Création d'un label "Rapport" pour identifier le panneau
+        JLabel titre = new JLabel("Finition :", JLabel.CENTER);
+
+        // Coloration du label en blanc
+        titre.setForeground(Color.white);
+
+        // Ajout du label et du bouton au panneau
+        add(titre);
+        add(rafraichir);
+        add(rapport);
+
+        actionListenerPanelFinition();
+    }
+
+    public void actionListenerPanelFinition(){
         // Détection d'un clic sur le bouton
         rafraichir.addActionListener(new ActionListener() {
             @Override
@@ -66,15 +90,13 @@ public class PanelFinition extends JPanel {
             }
         });
 
-        // Création d'un label "Rapport" pour identifier le panneau
-        JLabel titre = new JLabel("Finition :", JLabel.CENTER);
-
-        // Coloration du label en blanc
-        titre.setForeground(Color.white);
-
-        // Ajout du label et du bouton au panneau
-        add(titre);
-        add(rafraichir);
+        rapport.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("Vous avez cliquer sur le bouton rapport !! ");
+            }
+            
+        });
     }
 
     public void setDonnees(Traitements d) {
