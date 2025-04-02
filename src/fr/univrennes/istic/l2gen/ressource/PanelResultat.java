@@ -2,28 +2,22 @@ package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.Color;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
 
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseAdapter;
-
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
+import src.fr.univrennes.istic.l2gen.musee.Musee;
 
 /**
  * La classe {@code PanelResultat}.
@@ -56,8 +50,6 @@ public class PanelResultat extends JScrollPane {
      */
     private JPanel panelDiags;
 
-    private JLabel afficherCI;
-
     private JFrame frame;
 
     /**
@@ -81,6 +73,20 @@ public class PanelResultat extends JScrollPane {
         }
     }
 
+    private class TexteBouton extends JLabel {
+
+        public TexteBouton(String texte) {
+            setText(texte);
+            setForeground(Color.black);
+            addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    PanelCI panelCI = new PanelCI(frame);
+                }
+            });
+        }
+    }
+
     /**
      * Constructeur du panneau de résultats.
      * <p>
@@ -97,26 +103,12 @@ public class PanelResultat extends JScrollPane {
 
         setDoubleBuffered(true);
         setFocusable(true);
-        
-        //CECI EST UN TEST
-        afficherCI = new JLabel("Cliquez moi (•̀ᴗ•́)و ̑̑");
-
-        afficherCI.addMouseListener(new MouseAdapter() {
-
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                PanelCI test = new PanelCI(frame);
-            }           
-            
-        });
-
 
         panelDiags = new JPanel();
         panelDiags.setBackground(backgroundColor);
         panelDiags.setSize(1000, 720);
         panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 3));
-        
-        panelDiags.add(afficherCI); // Bouton de test
+
         add(panelDiags);
 
         setViewportView(panelDiags);
@@ -141,18 +133,19 @@ public class PanelResultat extends JScrollPane {
          * DiagrammeGenerator.genererDiagrammes();
          */
 
-        panelDiags.setLayout(new GridLayout(diags.size() + 1, 0, 0, 0));
+        panelDiags.setLayout(new GridLayout(0, 1, 0, 1));
 
-        String str = "";
+        List<JLabel> labels = new ArrayList<>();
 
-        for (String s : PanelDescription.getDonnees().getMuseesSelectionnes()) {
-            str += s + "\n";
+        // Crer les boutons pour afficher le panel de droite.
+        for (Musee m : PanelDescription.getDonnees().getMuseesSelectionnes()) {
+            String str = "";
+            str += m.getNom() + " | " + m.getRegion() + " ; " + m.getDepartement() + "\n";
+            TexteBouton bouton = new TexteBouton(str);
+            labels.add(bouton);
         }
 
-        JTextArea texte = new JTextArea("Liens des musées correspondants à la sélection :\n\n" + str);
-        texte.setFocusable(false);
-        texte.setBackground(backgroundColor);
-        texte.setForeground(Color.BLACK);
+        JLabel texte = new JLabel("Liens des musées correspondants à la sélection :");
 
         panelDiags.removeAll();
 
@@ -173,10 +166,16 @@ public class PanelResultat extends JScrollPane {
         }
 
         panelDiags.add(texte);
+        panelDiags.add(new JLabel(""));
+
+        for (JLabel label : labels) {
+            panelDiags.add(label);
+        }
+
         setViewportView(panelDiags);
     }
 
-    public void setJFrame(JFrame f){
+    public void setJFrame(JFrame f) {
         frame = f;
     }
 

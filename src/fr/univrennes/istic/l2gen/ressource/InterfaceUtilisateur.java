@@ -76,7 +76,7 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public InterfaceUtilisateur() {
         couleurBackground1 = new Color(107, 114, 142);
-        couleurBackground2 =new Color(71, 78, 104);
+        couleurBackground2 = new Color(71, 78, 104);
 
         donnees = new Traitements();
         donnees.initialisation();
@@ -142,15 +142,13 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche = new JPanel();
         panelDroit = new PanelResultat(couleurBackground1);
 
-
         // Spécifier la position et la taille du JPanel
         panelGauche.setBounds(0, 0, 360, 720);
-        panelDroit.setBounds(360, 0, 713, 720);
+        panelDroit.setBounds(360, 0, 720, 720);
 
         // Définir la couleur de fond du JPanel
         panelGauche.setBackground(couleurBackground2);
         panelDroit.setBackground(couleurBackground1);
-
 
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
         titre.setForeground(Color.WHITE);

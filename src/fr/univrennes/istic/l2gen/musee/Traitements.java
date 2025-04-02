@@ -66,9 +66,9 @@ public class Traitements {
     private List<Musee> listMusees;
 
     /**
-     * Liste des noms de musées qui correspondent aux critères de selection
+     * Liste des musées qui correspondent aux critères de selection
      */
-    private List<String> museesSelectionnes;
+    private List<Musee> museesSelectionnes;
 
     /**
      * Constructeur de l'objet {@code Traitements}.
@@ -532,7 +532,7 @@ public class Traitements {
      *
      * @return Liste des musées de la sélection
      */
-    public List<String> getMuseesSelectionnes() {
+    public List<Musee> getMuseesSelectionnes() {
         return museesSelectionnes;
     }
 
@@ -567,6 +567,6 @@ public class Traitements {
         museesSelectionnes = listMusees.stream()
                 .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement()))
                         && x.getThemes().containsAll(themesSelec))
-                .map(x -> x.getNom()).toList();
+                .toList();
     }
 }
