@@ -163,12 +163,12 @@ public class Traitements {
      * @param cheminFichier Chemin du fichier JSON
      * @return Contenu du fichier sous forme de chaîne de caractères
      * @throws IllegalArgumentException {@exception} Le chemin du
-     *                                 fichier ne peut pas être null ou vide
+     *                                  fichier ne peut pas être null ou vide
      * @throws FileNotFoundException    {@exception} Fichier introuvable
      * @throws IOException              {@exception} Erreur lors de la lecture du
-     *                                 fichier JSON
+     *                                  fichier JSON
      * @throws Exception                {@exception} Une erreur inattendue est
-     *                                 survenue lors de la lecture du fichier
+     *                                  survenue lors de la lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
      */
@@ -212,8 +212,8 @@ public class Traitements {
      * Retourne le chemin absolu du fichier en utilisant le chemin canonique.
      * </p>
      *
-     * @param cheminFichier  Chemin du fichier
-     * @return  Chemin absolu du fichier
+     * @param cheminFichier Chemin du fichier
+     * @return Chemin absolu du fichier
      * @throws IOException              {@exception} Erreur dans le chemin absolu
      *                                  du fichier
      * @throws FileNotFoundException    {@exception} Fichier introuvable
@@ -536,7 +536,7 @@ public class Traitements {
      *                               est null
      * @throws Exception             {@exception} Une erreur inattendue est survenue
      *                               lors de la lecture du fichier
-     * @param l  La liste des différentes thématiques
+     * @param l La liste des différentes thématiques
      * @return Liste des thématiques sans doublons
      */
     public List<String> supprimerMultiplesThematiques(List<String> l) {
@@ -602,7 +602,7 @@ public class Traitements {
      * lettre de chaque mot.
      * </p>
      *
-     * @param list  Liste de chaînes de caractères
+     * @param list Liste de chaînes de caractères
      * @return Liste de chaînes de caractères harmonisées
      * @throws IllegalArgumentException {@exception} La liste ne peut
      *                                  pas être null
@@ -659,7 +659,7 @@ public class Traitements {
      * Retourne la liste des thèmes des musées.
      * </p>
      *
-     * @return  Liste des thèmes
+     * @return Liste des thèmes
      */
     public List<String> getTheme() {
         return listTheme;
@@ -671,7 +671,7 @@ public class Traitements {
      * Retourne la liste des départements des musées.
      * </p>
      *
-     * @return  Liste des départements
+     * @return Liste des départements
      */
     public List<String> getDepartements() {
         return listDepartements;
@@ -683,7 +683,7 @@ public class Traitements {
      * Retourne la liste des régions des musées.
      * </p>
      *
-     * @return  Liste des régions
+     * @return Liste des régions
      */
     public List<String> getRegions() {
         return listRegions;
@@ -695,7 +695,7 @@ public class Traitements {
      * Retourne la liste des musées historiques sous protection.
      * </p>
      *
-     * @return  Liste des musées sous protection
+     * @return Liste des musées sous protection
      */
     public List<String> getProtections() {
         return listProtections;
@@ -707,7 +707,7 @@ public class Traitements {
      * Retourne la liste des musées qui correspondent à la sélection.
      * </p>
      *
-     * @return  Liste des musées de la sélection
+     * @return Liste des musées de la sélection
      */
     public List<String> getMuseesSelectionnes() {
         return museesSelectionnes;
@@ -719,18 +719,19 @@ public class Traitements {
 
     /**
      * Setter Objet Description qui recupere les données demandée par l'utilisateur
-     * @param p  Le PanelDescription Selectionné
+     * 
+     * @param p Le PanelDescription Selectionné
      */
     public void setPanelDescription(PanelDescription p) {
         donneesSelectionnees = p;
     }
 
     /**
-    * Filtrer et créer une liste des Musées historiques protégés.
-    * </p>
-    */
+     * Filtrer et créer une liste des Musées historiques protégés.
+     * </p>
+     */
     public List<String> protectedMusee() {
-        //Création d'une liste des Musées historiques protégés
+        // Création d'une liste des Musées historiques protégés
         List<String> protectedMusee = new ArrayList<>();
         for (int i = 0; i < isProtected.size(); i++) {
             if (isProtected.get(i)) {
@@ -741,18 +742,19 @@ public class Traitements {
     }
 
     /**
-    * Filtrer les musées correspondant aux critères de sélection.
-    * <p>
-    * Parcourt les musées et vérifie s'ils correspondent aux critères de sélection définis par l'utilisateur.
-    * </p>
-    */
+     * Filtrer les musées correspondant aux critères de sélection.
+     * <p>
+     * Parcourt les musées et vérifie s'ils correspondent aux critères de sélection
+     * définis par l'utilisateur.
+     * </p>
+     */
     public void museesCorrespondants() {
 
         museesSelectionnes.clear();
 
-        if (!(PanelDescription.getDomainesSelectionnees().isEmpty()
-                || PanelDescription.getDepartementsSelectionnees().isEmpty()
-                || PanelDescription.getRegionsSelectionnees().isEmpty())) {
+        if (!(PanelDescription.getDomainesSelectionnees().isEmpty()) &&
+                (!PanelDescription.getDepartementsSelectionnees().isEmpty()
+                        || !PanelDescription.getRegionsSelectionnees().isEmpty())) {
 
             // Map contenant toutes les données de tous les musées
             Set<String> key = mapMusee.keySet();
@@ -828,8 +830,8 @@ public class Traitements {
      * les deux moitiés triées.
      * </p>
      *
-     * @param liste  Liste de chaînes de caractères à trier
-     * @return  Liste triée
+     * @param liste Liste de chaînes de caractères à trier
+     * @return Liste triée
      */
     public List<String> triFusionListe(List<String> liste) {
         if (liste == null || liste.size() <= 1) {
