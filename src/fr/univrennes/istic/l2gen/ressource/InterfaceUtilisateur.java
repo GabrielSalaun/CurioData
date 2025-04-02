@@ -29,7 +29,7 @@ public class InterfaceUtilisateur extends JPanel {
      */
     private PanelTypeGraphique panelTypeGraphique;
 
-    private PanelRafraichir panelRapport;
+    private PanelFinition panelRapport;
 
     private PanelDescription panelDescription;
 
@@ -170,7 +170,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelRecherche.getPanelDesc(panelDescription);
 
         // Composants du panneau de rafraîchissement
-        panelRapport = new PanelRafraichir(panelDroit);
+        panelRapport = new PanelFinition(panelDroit);
         panelGauche.add(panelRapport);
 
         donnees.setPanelDescription(panelDescription);

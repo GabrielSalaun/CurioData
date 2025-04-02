@@ -22,7 +22,7 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
  *
  * @author Groupe A
  */
-public class PanelRafraichir extends JPanel {
+public class PanelFinition extends JPanel {
 
     /**
      * Bouton pour rafraîchir les diagrammes affichés dans PanelResultat.
@@ -43,7 +43,7 @@ public class PanelRafraichir extends JPanel {
      * @param panelDroit Le panneau de résultats ({@code PanelResultat}) à
      *                   actualiser.
      */
-    public PanelRafraichir(PanelResultat panelDroit) {
+    public PanelFinition(PanelResultat panelDroit) {
         // Mise en forme du panneau avec une grille de 2 lignes et 2 colonnes
         setLayout(new GridLayout(2, 2));
         // Définition de la taille du panneau
