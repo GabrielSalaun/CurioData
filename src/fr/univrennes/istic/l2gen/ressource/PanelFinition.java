@@ -53,7 +53,7 @@ public class PanelFinition extends JPanel {
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat
-        rafraichir = new JButton("Finition :");
+        rafraichir = new JButton("Rafraichir");
 
         // Détection d'un clic sur le bouton
         rafraichir.addActionListener(new ActionListener() {
@@ -67,7 +67,7 @@ public class PanelFinition extends JPanel {
         });
 
         // Création d'un label "Rapport" pour identifier le panneau
-        JLabel titre = new JLabel("Actualisation :", JLabel.CENTER);
+        JLabel titre = new JLabel("Finition :", JLabel.CENTER);
 
         // Coloration du label en blanc
         titre.setForeground(Color.white);

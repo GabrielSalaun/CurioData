@@ -95,7 +95,7 @@ public class TestFinition {
     public void testLabelProperties2() {
         Component comp = rafraichir.getComponent(0);
         JLabel titre = (JLabel) comp;
-        assertEquals("Actualisation :", titre.getText()); 
+        assertEquals("Finition :", titre.getText()); 
     
     }
 
