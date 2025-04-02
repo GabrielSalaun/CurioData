@@ -162,6 +162,10 @@ public class PanelResultat extends JScrollPane {
 
         List<JLabel> labels = new ArrayList<>();
 
+        if (panelCI != null) {
+            panelCI.quitter();
+        }
+
         // Crer les boutons pour afficher le panel de droite.
         for (Musee m : PanelDescription.getDonnees().getMuseesSelectionnes()) {
             TexteBouton bouton = new TexteBouton(m);
