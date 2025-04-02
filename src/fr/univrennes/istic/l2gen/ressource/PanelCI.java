@@ -2,6 +2,8 @@ package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -50,7 +52,20 @@ public class PanelCI {
 
         frame.revalidate();
         frame.repaint();
+        addActionListenerCI();
+    }
 
+    public void addActionListenerCI(){
+        quit.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                frame.remove(elementsCI);
+                frame.setSize(1080, 720);
+                
+            }
+            
+        });
     }
 
 
