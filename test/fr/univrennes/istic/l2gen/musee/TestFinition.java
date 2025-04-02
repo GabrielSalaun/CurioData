@@ -16,16 +16,16 @@ import src.fr.univrennes.istic.l2gen.ressource.*;
  * test des composants du panel
  *  
  */
-public class TestRafraichir {
+public class TestFinition {
     /**
      * PanelRafraichir à tester
      */
-    private PanelRafraichir rafraichir;
+    private PanelFinition rafraichir;
 
     @Before
     public void setUp() {
         PanelResultat panelDroite = new PanelResultat(Color.white);
-        rafraichir = new PanelRafraichir(panelDroite);
+        rafraichir = new PanelFinition(panelDroite);
     }
 
     /**
