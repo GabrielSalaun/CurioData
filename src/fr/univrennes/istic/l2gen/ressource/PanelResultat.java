@@ -1,9 +1,17 @@
 package src.fr.univrennes.istic.l2gen.ressource;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -43,6 +51,9 @@ public class PanelResultat extends JScrollPane {
      */
     private JPanel panelDiags;
 
+    private JButton buttonTest;
+    private JFrame frame;
+
     /**
      * Classe interne {@code ImagePanel} qui hérite de {@code JLabel}.
      * <p>
@@ -80,12 +91,31 @@ public class PanelResultat extends JScrollPane {
 
         setDoubleBuffered(true);
         setFocusable(true);
+        
+        //CECI EST UN TEST
+        buttonTest = new JButton("Test Carte d'itentité");
+
+        buttonTest.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // TODO Auto-generated method stub
+                PanelCI test = new PanelCI(frame);
+            }
+            
+        });
+
 
         panelDiags = new JPanel();
         panelDiags.setBackground(backgroundColor);
         panelDiags.setSize(1000, 720);
+        panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 3));
+        
+        panelDiags.add(buttonTest); // Bouton de test
+        add(panelDiags);
 
         setViewportView(panelDiags);
+
         setAlignmentY(LEFT_ALIGNMENT);
     }
 
@@ -139,5 +169,9 @@ public class PanelResultat extends JScrollPane {
 
         panelDiags.add(texte);
         setViewportView(panelDiags);
+    }
+
+    public void setJFrame(JFrame f){
+        frame = f;
     }
 }

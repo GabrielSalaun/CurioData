@@ -54,6 +54,8 @@ public class InterfaceUtilisateur extends JPanel {
      */
     private Color couleurBackground2;
 
+    private JFrame frame;
+
     /**
      * Instance de la classe Traitements pour gérer les données et les traitements
      * associés.
@@ -81,6 +83,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         lancerPanels();
         lancerFrame();
+        panelDroit.setJFrame(frame);
     }
 
     // ###########################################################################################################//
@@ -141,8 +144,8 @@ public class InterfaceUtilisateur extends JPanel {
 
 
         // Spécifier la position et la taille du JPanel
-        panelGauche.setBounds(0, 0, 360, 680);
-        panelDroit.setBounds(360, 0, 713, 681);
+        panelGauche.setBounds(0, 0, 360, 720);
+        panelDroit.setBounds(360, 0, 713, 720);
 
         // Définir la couleur de fond du JPanel
         panelGauche.setBackground(couleurBackground2);
@@ -185,7 +188,7 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public void lancerFrame() {
-        JFrame frame = new JFrame("Application Musée");
+        frame = new JFrame("Application Musée");
         frame.setLayout(null);
 
         // Ajouter les panneaux à la fenêtre
@@ -195,7 +198,7 @@ public class InterfaceUtilisateur extends JPanel {
         // Configurer et afficher la fenêtre
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1080, 720);
-        frame.setResizable(false);
+        frame.setResizable(true);
         frame.setVisible(true);
     }
 }
