@@ -63,6 +63,10 @@ public class PanelCI {
         initialisation();
     }
 
+    public String getNom() {
+        return nom;
+    }
+
     public void initialisation() {
 
         elementsCI = new JPanel();

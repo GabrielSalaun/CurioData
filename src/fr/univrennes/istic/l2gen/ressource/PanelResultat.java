@@ -52,6 +52,8 @@ public class PanelResultat extends JScrollPane {
 
     private JFrame frame;
 
+    private PanelCI panelCI;
+
     /**
      * Classe interne {@code ImagePanel} qui hérite de {@code JLabel}.
      * <p>
@@ -82,6 +84,14 @@ public class PanelResultat extends JScrollPane {
             addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e) {
+                    if (panelCI != null) {
+                        panelCI.quitter();
+                        if (musee.getNom().equals(panelCI.getNom())) {
+                            panelCI = null;
+                            return;
+                        }
+                    }
+
                     List<String> l = new ArrayList<>();
                     l.add(musee.getNom());
                     l.add(musee.getRegion());
@@ -96,7 +106,7 @@ public class PanelResultat extends JScrollPane {
                     l.add((musee.isProtected() == true ? "OUI" : "NON"));
                     l.add(musee.getUrl());
                     l.add("PLACE DU PALAIS DE JUSTICE 42022 St etienne");
-                    PanelCI panelCI = new PanelCI(frame, l);
+                    panelCI = new PanelCI(frame, l);
                 }
             });
         }
