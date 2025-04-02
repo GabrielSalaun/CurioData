@@ -169,4 +169,8 @@ public class PanelResultat extends JScrollPane {
         setViewportView(panelDiags);
     }
 
+    public void setJFrame(JFrame f){
+        frame = f;
+    }
+
 }
