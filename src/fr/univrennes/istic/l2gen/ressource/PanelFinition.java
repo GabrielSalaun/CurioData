@@ -53,7 +53,7 @@ public class PanelFinition extends JPanel {
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat
-        rafraichir = new JButton("Rafraîchir");
+        rafraichir = new JButton("Finition :");
 
         // Détection d'un clic sur le bouton
         rafraichir.addActionListener(new ActionListener() {
