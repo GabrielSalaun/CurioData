@@ -8,9 +8,11 @@ import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -31,32 +33,27 @@ public class Traitements {
     /**
      * Liste des thèmes des musées.
      */
-    private List<String> listTheme;
+    private Set<String> themes;
 
     /**
      * Liste des départements des musées.
      */
-    private List<String> listDepartements;
+    private Set<String> departements;
 
     /**
      * Liste des régions des musées.
      */
-    private List<String> listRegions;
+    private Set<String> regions;
 
     /**
      * Liste des musées sous protection car historiques.
      */
-    private List<String> listProtections;
-
-    /**
-     * Liste de boolean de musées protégers
-     */
-    private List<Boolean> isProtected;
+    private List<Musee> listMuseesProtections;
 
     /**
      * Liste noms musée
      */
-    private List<String> nomsMusee;
+    private List<String> listNomsMusees;
 
     /**
      * Objet description, pour recuperer les éléments selectionnés par l'utilisateur
@@ -64,9 +61,9 @@ public class Traitements {
     private PanelDescription donneesSelectionnees;
 
     /**
-     * Création d'une map pour lier les noms des musées avec leurs caractéristiques
+     * Liste de tout les musées
      */
-    private HashMap<String, List<List<String>>> mapMusee;
+    private List<Musee> listMusees;
 
     /**
      * Liste des noms de musées qui correspondent aux critères de selection
@@ -80,13 +77,12 @@ public class Traitements {
      * </p>
      */
     public Traitements() {
-        listTheme = new ArrayList<>();
-        listDepartements = new ArrayList<>();
-        listRegions = new ArrayList<>();
-        listProtections = new ArrayList<>();
-        isProtected = new ArrayList<>();
-        nomsMusee = new ArrayList<>();
-        mapMusee = new HashMap<>();
+        themes = new HashSet<>();
+        departements = new HashSet<>();
+        regions = new HashSet<>();
+        listMusees = new ArrayList<>();
+        listMuseesProtections = new ArrayList<>();
+        listNomsMusees = new ArrayList<>();
         museesSelectionnes = new ArrayList<>();
     }
 
@@ -107,22 +103,14 @@ public class Traitements {
         convertiseurJSONenCSV(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
-        listTheme = supprimerMultiplesThematiques(listTheme); // Supprimer les multiples thématiques et les ajoutent
-                                                              // individuellements
-        // Enlever les espaces et mettre la première lettre en majuscule
-        listTheme = harmonisationDesCaracteres(listTheme);
-        // Supprimer les doublons dans les listes
-        listTheme = suppressionDoublons(listTheme);
-        listDepartements = suppressionDoublons(listDepartements);
-        listRegions = suppressionDoublons(listRegions);
+        // Initialise la liste de tout les musées protégés.
+        listMuseesProtections = listMusees.stream().filter(x -> x.isProtected()).toList();
 
-        listTheme = suppressionCaracSpe(listTheme);
+        // Supprime les espaces en trop et met la première lettre en majuscule.
+        themes = themes.stream().map(str -> formatString(str)).collect(Collectors.toSet());
 
-        // Trier les listes par ordre alphabétique
-        listTheme = triFusionListe(listTheme);
-        listDepartements = triFusionListe(listDepartements);
-        listRegions = triFusionListe(listRegions);
-
+        // Filtre le theme "N/A" de la liste des thématiques.
+        themes = themes.stream().filter(x -> !x.equals("N/A")).collect(Collectors.toSet());
     }
 
     // ###########################################################################################################//
@@ -421,11 +409,8 @@ public class Traitements {
             String ligne;
             reader.readLine(); // Passer la première ligne
             while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
-                List<String> domaineThematique = new ArrayList<>();
-                List<String> departement = new ArrayList<>();
-                List<String> region = new ArrayList<>();
-                List<String> museeProtection = new ArrayList<>();
 
+                Musee musee = new Musee();
                 String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
 
                 if (elements.length < 7) {
@@ -435,38 +420,32 @@ public class Traitements {
                     continue;
                 }
 
-                listTheme.add(elements[0]); // Ajouter le domaine thématique à la liste
+                boolean isProtected = false;
 
-                domaineThematique.add(elements[0]);
-                domaineThematique = supprimerMultiplesThematiques(domaineThematique);
-                domaineThematique = harmonisationDesCaracteres(domaineThematique);
-
-                listDepartements.add(elements[1]); // Ajouter le département à la liste
-
-                departement.add(elements[1]);
-
-                listRegions.add(elements[2]); // Ajouter la région à la liste
-
-                region.add(elements[2]);
-
+                // Cherche si le musée est protégé ou non.
                 if (!(elements[5].equals("N/A"))) {
-                    isProtected.add(true);
-                    museeProtection.add("true");
-
-                } else {
-                    isProtected.add(false);
-                    museeProtection.add("false");
+                    isProtected = true;
                 }
-                listProtections.add(elements[5]); // Ajouter la protection du bâtiment à la liste
-                nomsMusee.add(elements[6]);
 
-                List<List<String>> listeDeListes = new ArrayList<>();
-                listeDeListes.add(domaineThematique);
-                listeDeListes.add(departement);
-                listeDeListes.add(region);
-                listeDeListes.add(museeProtection);
+                // Initialise les données du musée.
+                musee.setDepartement(elements[1]);
+                musee.setRegion(elements[2]);
+                musee.setAnneeDeCreation(elements[3]);
+                musee.setUrl(elements[4]);
+                musee.setProtected(isProtected);
+                musee.setNom(elements[6]);
 
-                mapMusee.put(elements[6], listeDeListes);
+                // Décompose le String contenant les thématiques en plusieurs.
+                for (String theme : elements[0].split(",")) {
+                    themes.add(theme); // Ajouter le domaine thématique à la liste
+                    musee.addTheme(theme); // Ajoute le theme à la liste des themes du musée.
+                }
+
+                departements.add(elements[1]); // Ajouter le département à la liste
+                regions.add(elements[2]); // Ajouter la région à la liste
+                listNomsMusees.add(elements[6]); // Ajouter le nom du musée à la liste
+
+                listMusees.add(musee); // Ajoute le musée à la liste de tout les musées
             }
         } catch (IllegalArgumentException e) { // Si le fichier CSV est introuvable
             GestionErreur.logException("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(),
@@ -482,175 +461,19 @@ public class Traitements {
     }
 
     /**
-     * Supprime les doublons dans une liste de {@code String}.
-     * <p>
-     * Parcourt la liste et ajoute les éléments uniques à une nouvelle liste.
-     * </p>
-     *
-     * @param list Liste de chaînes de caractères
-     * @return Liste de chaînes de caractères sans doublons
-     * @throws IllegalArgumentException {@exception} La liste ne peut
-     *                                  pas être null
-     * @throws Exception                {@exception} Une erreur inattendue est
-     *                                  survenue lors de la lecture du fichier
-     */
-    public List<String> suppressionDoublons(List<String> list) {
-        try {
-            if (list == null) {
-                throw new IllegalArgumentException("La liste ne peut pas être null.");
-            }
-
-            List<String> listSansDoublons = new ArrayList<>(); // initialiser la liste sans doublons
-            listSansDoublons.add(list.get(0)); // Ajouter le premier élément à la liste sans doublons
-            boolean dejaDansLaListe;
-
-            for (int i = 0; i < list.size(); i++) { // Parcourir la liste
-                dejaDansLaListe = false;
-                for (int j = 0; j < listSansDoublons.size(); j++) { // Parcourir la liste sans doublons
-                    if (list.get(i).equals(listSansDoublons.get(j))) { // Si l'élément est déjà dans la liste
-                        dejaDansLaListe = true;
-                    }
-                }
-                if (!dejaDansLaListe) { // Si l'élément n'est pas dans la liste
-                    listSansDoublons.add(list.get(i)); // Ajouter l'élément à la liste sans doublons
-                }
-            }
-            return listSansDoublons; // Retourner la liste sans doublons
-        } catch (IllegalArgumentException e) { // Si la liste est null
-            GestionErreur.logException("La liste ne peut pas être null.", Traitements.class, e);
-            return null;
-        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
-                    Traitements.class, e);
-            return null;
-        }
-    }
-
-    /**
-     * Supprime les multiples thématiques.
-     * <p>
-     * Sépare les thématiques multiples et les ajoute individuellement à la liste.
-     * </p>
+     * Formate un String pour mettre la première lettre en
+     * majuscule et retirer les espaces avant et après.
      * 
-     * @throws IllegalStateException {@exception} La liste des thèmes
-     *                               est null
-     * @throws Exception             {@exception} Une erreur inattendue est survenue
-     *                               lors de la lecture du fichier
-     * @param l La liste des différentes thématiques
-     * @return Liste des thématiques sans doublons
+     * @param s de type {@code String}
+     * @return Le String formaté
      */
-    public List<String> supprimerMultiplesThematiques(List<String> l) {
-        try {
-            if (l == null) {
-                throw new IllegalStateException("La liste des thématiques est null.");
-            }
+    private String formatString(String s) {
+        String str = s.trim(); // Retire les espaces.
 
-            if (l.isEmpty()) {
-                return l; // Rien à faire si la liste est vide
-            }
+        char c = str.charAt(0); // trouve le premier caractère.
+        String firstChar = String.valueOf(c); // Convertit le premier caratère en String.
 
-            List<String> listSansMltTh = new ArrayList<>(); // Liste sans multiples thématiques
-            String thematique; // thématique
-            String[] tableauTheme; // tableau de thématiques
-            int size = l.size(); // taille de la liste des thèmes
-            for (int i = 0; i < size; i++) { // Parcourir la liste des thèmes
-                thematique = l.get(i); // Récupérer la thématique
-                tableauTheme = thematique.split(","); // Séparer les thématiques par la virgule
-                if (tableauTheme.length != 0) { // Si le tableau de thématiques n'est pas vide
-                    for (int j = 0; j < tableauTheme.length; j++) {
-                        listSansMltTh.add(tableauTheme[j]); // Ajouter les thématiques à la liste sans multiples
-                    }
-                }
-            }
-            return listSansMltTh; // Remplacer la liste des thèmes par la liste sans multiples
-        } catch (IllegalStateException e) { // Si la liste des thèmes est null
-            GestionErreur.logException("La liste des thématiques est null.", Traitements.class, e);
-
-        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
-                    Traitements.class, e);
-        }
-        return new ArrayList<>(); // Retourner une liste vide en cas d'exception
-    }
-
-    public List<String> suppressionCaracSpe(List<String> l) {
-        List<String> resultat = new ArrayList<>();
-        try {
-            if (l == null) {
-                throw new IllegalStateException("La liste des thématiques est null.");
-            }
-
-            if (l.isEmpty()) {
-                return l; // Rien à faire si la liste est vide
-            }
-
-            for (int i = 0; i < l.size(); i++) {
-                if (!"N/A".equals(l.get(i))) {
-                    resultat.add(l.get(i));
-                }
-            }
-        } catch (IllegalStateException e) {
-            GestionErreur.logException("La liste des thématiques est null.", Traitements.class, e);
-        }
-        return resultat;
-    }
-
-    /**
-     * Harmonise les caractères d'une liste de chaînes de caractères.
-     * <p>
-     * Supprime les espaces entre les éléments et ajoute une majuscule à la première
-     * lettre de chaque mot.
-     * </p>
-     *
-     * @param list Liste de chaînes de caractères
-     * @return Liste de chaînes de caractères harmonisées
-     * @throws IllegalArgumentException {@exception} La liste ne peut
-     *                                  pas être null
-     * @throws Exception                {@exception} Une erreur inattendue est
-     *                                  survenue lors de la lecture du fichier
-     */
-    public List<String> harmonisationDesCaracteres(List<String> list) {
-        try {
-            if (list == null) {
-                throw new IllegalArgumentException("La liste ne peut pas être null.");
-            }
-
-            List<String> cleanList = new ArrayList<>(); // Liste harmonisée
-            char[] caractere; // tableau de caractères
-            String ligne; // ligne de caractères
-            boolean isUpperCase; // avoir une majuscule
-
-            for (int i = 0; i < list.size(); i++) {
-                caractere = list.get(i).toCharArray(); // Convertir la chaîne de caractères en tableau de caractères
-                ligne = "";
-                isUpperCase = false;
-
-                for (int j = 0; j < caractere.length; j++) { // Parcourir le tableau de caractères
-                    boolean espaceEntreCaracteres = (j > 0 && j < caractere.length - 1 // Si l'indice est entre 0 et la
-                                                                                       // taille du tableau
-                            && !(caractere[j - 1] == ' ' && caractere[j + 1] == ' ')); // Espace entre les caractères
-                    if (!(caractere[j] == ' ') || espaceEntreCaracteres) { // Si le caractère n'est pas un espace
-                        if (!isUpperCase) { // Si le caractère n'est pas en majuscule
-                            caractere[j] = Character.toUpperCase(caractere[j]);
-                            isUpperCase = true;
-                        }
-
-                        ligne += caractere[j]; // Ajouter le caractère à la ligne
-                    }
-                }
-
-                cleanList.add(ligne); // Ajouter la ligne à la liste
-            }
-            return cleanList; // Retourner la liste harmonisée
-        } catch (IllegalArgumentException e) { // Si la liste est null
-            GestionErreur.logException("La liste ne peut pas être null.", Traitements.class, e);
-            return null;
-
-        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
-                    Traitements.class, e);
-            return null;
-        }
+        return str.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
     }
 
     /**
@@ -661,8 +484,8 @@ public class Traitements {
      *
      * @return Liste des thèmes
      */
-    public List<String> getTheme() {
-        return listTheme;
+    public List<String> getThemes() {
+        return themes.stream().sorted().toList();
     }
 
     /**
@@ -674,7 +497,7 @@ public class Traitements {
      * @return Liste des départements
      */
     public List<String> getDepartements() {
-        return listDepartements;
+        return departements.stream().sorted().toList();
     }
 
     /**
@@ -686,7 +509,7 @@ public class Traitements {
      * @return Liste des régions
      */
     public List<String> getRegions() {
-        return listRegions;
+        return regions.stream().sorted().toList();
     }
 
     /**
@@ -697,8 +520,8 @@ public class Traitements {
      *
      * @return Liste des musées sous protection
      */
-    public List<String> getProtections() {
-        return listProtections;
+    public List<Musee> getListMuseesProtections() {
+        return listMuseesProtections;
     }
 
     /**
@@ -727,21 +550,6 @@ public class Traitements {
     }
 
     /**
-     * Filtrer et créer une liste des Musées historiques protégés.
-     * </p>
-     */
-    public List<String> protectedMusee() {
-        // Création d'une liste des Musées historiques protégés
-        List<String> protectedMusee = new ArrayList<>();
-        for (int i = 0; i < isProtected.size(); i++) {
-            if (isProtected.get(i)) {
-                protectedMusee.add(nomsMusee.get(i));
-            }
-        }
-        return protectedMusee;
-    }
-
-    /**
      * Filtrer les musées correspondant aux critères de sélection.
      * <p>
      * Parcourt les musées et vérifie s'ils correspondent aux critères de sélection
@@ -750,137 +558,15 @@ public class Traitements {
      */
     public void museesCorrespondants() {
 
-        museesSelectionnes.clear();
+        // Importe les données sélectionnées.
+        List<String> departementsSelec = PanelDescription.getDepartementsSelectionnees();
+        List<String> themesSelec = PanelDescription.getDomainesSelectionnees();
+        List<String> regionsSelec = PanelDescription.getRegionsSelectionnees();
 
-        if (!(PanelDescription.getDomainesSelectionnees().isEmpty()) &&
-                (!PanelDescription.getDepartementsSelectionnees().isEmpty()
-                        || !PanelDescription.getRegionsSelectionnees().isEmpty())) {
-
-            // Map contenant toutes les données de tous les musées
-            Set<String> key = mapMusee.keySet();
-            // Données entrée par l'utilisateur
-            List<String> dtU = PanelDescription.getDomainesSelectionnees();
-            List<String> dU = PanelDescription.getDepartementsSelectionnees();
-            List<String> rU = PanelDescription.getRegionsSelectionnees();
-
-            for (String m : key) { // On parcourt tous les musées
-
-                // Décompose les listes pour les comparer au choix de l'utilisateur
-                List<List<String>> elements = mapMusee.get(m);
-                List<String> dt = elements.get(0);
-                List<String> d = elements.get(1);
-                List<String> r = elements.get(2);
-                // List<String> p = elements.get(3);
-
-                // Booléen qui permettront de savoir si toutes les conditions ont été rempli
-                Boolean isPresentDT = true;
-                Boolean isPresentD = true;
-                Boolean isPresentR = true;
-
-                // Comparaison des domaines thematique
-                for (int i = 0; i < dtU.size() && isPresentDT; i++) {
-                    isPresentDT = false;
-
-                    for (int j = 0; j < dt.size(); j++) {
-
-                        if (dtU.get(i).equals(dt.get(j))) {
-                            isPresentDT = true;
-
-                        }
-                    }
-                }
-
-                // Comparaison des departements
-                for (int i = 0; i < dU.size() && isPresentD; i++) {
-                    isPresentD = false;
-
-                    for (int j = 0; j < d.size(); j++) {
-
-                        if (dU.get(i).equals(d.get(j))) {
-                            isPresentD = true;
-
-                        }
-                    }
-                }
-
-                // Comparaison des regions
-                for (int i = 0; i < rU.size() && isPresentR; i++) {
-                    isPresentR = false;
-                    for (int j = 0; j < r.size(); j++) {
-
-                        if (rU.get(i).equals(r.get(j))) {
-                            isPresentR = true;
-
-                        }
-                    }
-                }
-                if (isPresentDT && (isPresentD || isPresentR)) { // Si un musé comporte les mêmes thématiques,
-                                                                 // départements ou regions, alors l'ajouter a la liste
-                    museesSelectionnes.add(m);
-                }
-            }
-        }
-    }
-
-    /**
-     * Trie une liste de chaînes de caractères en utilisant l'algorithme de tri par
-     * fusion.
-     * <p>
-     * Divise la liste en deux moitiés, trie chaque moitié récursivement et fusionne
-     * les deux moitiés triées.
-     * </p>
-     *
-     * @param liste Liste de chaînes de caractères à trier
-     * @return Liste triée
-     */
-    public List<String> triFusionListe(List<String> liste) {
-        if (liste == null || liste.size() <= 1) {
-            return liste;
-        }
-
-        int milieu = liste.size() / 2;
-        // Diviser la liste en deux moitiés
-        List<String> gauche = new ArrayList<>(liste.subList(0, milieu));
-        List<String> droite = new ArrayList<>(liste.subList(milieu, liste.size()));
-
-        return fusion(triFusionListe(gauche), triFusionListe(droite));
-    }
-
-    /**
-     * Fusionne deux listes triées en une seule liste triée.
-     * <p>
-     * Compare les éléments des deux listes et les ajoute à la liste résultat dans
-     * l'ordre croissant.
-     * </p>
-     *
-     * @param gauche {@List<String>} Première liste triée
-     * @param droite {@List<String>} Deuxième liste triée
-     * @return {@List<String>} Liste fusionnée et triée
-     */
-    private List<String> fusion(List<String> gauche, List<String> droite) {
-        List<String> resultat = new ArrayList<>();
-        int i = 0, j = 0;
-        // Parcourir les deux listes et comparer les éléments entre eux
-        while (i < gauche.size() && j < droite.size()) {
-            if (gauche.get(i).compareTo(droite.get(j)) <= 0) {
-                resultat.add(gauche.get(i));
-                i++;
-            } else {
-                resultat.add(droite.get(j));
-                j++;
-            }
-        }
-        // Ajouter les éléments restants de la liste gauche
-        while (i < gauche.size()) {
-            resultat.add(gauche.get(i));
-            i++;
-        }
-        // Ajouter les éléments restants de la liste droite
-        while (j < droite.size()) {
-            resultat.add(droite.get(j));
-            j++;
-        }
-
-        return resultat;
+        // Filtre les musées qui correspondent aux critères de sélection.
+        museesSelectionnes = listMusees.stream()
+                .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement()))
+                        && x.getThemes().containsAll(themesSelec))
+                .map(x -> x.getNom()).toList();
     }
 }
