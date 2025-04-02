@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,9 +12,15 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseAdapter;
+
+
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
@@ -49,7 +56,8 @@ public class PanelResultat extends JScrollPane {
      */
     private JPanel panelDiags;
 
-    private JButton buttonTest;
+    private JLabel afficherCI;
+
     private JFrame frame;
 
     /**
@@ -91,15 +99,14 @@ public class PanelResultat extends JScrollPane {
         setFocusable(true);
         
         //CECI EST UN TEST
-        buttonTest = new JButton("Test Carte d'itentité");
+        afficherCI = new JLabel("Cliquez moi (•̀ᴗ•́)و ̑̑");
 
-        buttonTest.addActionListener(new ActionListener() {
+        afficherCI.addMouseListener(new MouseAdapter() {
 
             @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO Auto-generated method stub
+            public void mouseClicked(MouseEvent e) {
                 PanelCI test = new PanelCI(frame);
-            }
+            }           
             
         });
 
@@ -109,7 +116,7 @@ public class PanelResultat extends JScrollPane {
         panelDiags.setSize(1000, 720);
         panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 3));
         
-        panelDiags.add(buttonTest); // Bouton de test
+        panelDiags.add(afficherCI); // Bouton de test
         add(panelDiags);
 
         setViewportView(panelDiags);
