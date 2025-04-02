@@ -13,11 +13,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class PanelCI {
-    
-    //Fenêtre de l'application
+
+    // Fenêtre de l'application
     private JFrame frame;
 
-    //Données
+    // Données
     private String nom;
     private String region;
     private String departement;
@@ -32,7 +32,7 @@ public class PanelCI {
     private String siteWeb;
     private String coordonnees;
 
-    //Organisation des Jpanels
+    // Organisation des Jpanels
     private JPanel elementsCI;
 
     private JPanel panelinfosDeBase;
@@ -40,11 +40,10 @@ public class PanelCI {
     private JPanel panelADecouvrir;
     private JPanel panelVisite;
 
-    //Quitter la fenetre
+    // Quitter la fenetre
     private JButton quit;
 
-
-    public PanelCI(JFrame f, List<String> l){
+    public PanelCI(JFrame f, List<String> l) {
         frame = f;
         nom = l.get(0);
         region = l.get(1);
@@ -64,21 +63,21 @@ public class PanelCI {
         initialisation();
     }
 
-    public void initialisation(){
+    public void initialisation() {
 
         elementsCI = new JPanel();
         elementsCI.setBounds(1080, 0, 400, 720);
         elementsCI.setBackground(new Color(107, 114, 142));
-        elementsCI.setLayout(new GridLayout(12,1));
+        elementsCI.setLayout(new GridLayout(12, 1));
 
-        JLabel titre = new JLabel("Information du musée " + nom, JLabel.CENTER);
+        JLabel titre = new JLabel("Information du " + nom, JLabel.CENTER);
         JLabel informationDeBaseJLabel = new JLabel("Information de base :");
-        
+
         initPanelInfosDeBase();
         JLabel autreInfosJLabel = new JLabel("Autres informations :", JLabel.CENTER);
         initPanelAutreinfos();
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
-        JLabel historieJLabel = new JLabel("Histoire : "+ histoire);
+        JLabel historieJLabel = new JLabel("Histoire : " + histoire);
         initPanelADecouvrir();
         JLabel siteWebJLabel = new JLabel("Site Web : " + siteWeb);
 
@@ -87,7 +86,7 @@ public class PanelCI {
 
         quit = new JButton("Quitter");
 
-        //Ajout des tours les elements au JPanel
+        // Ajout des tours les elements au JPanel
         elementsCI.add(titre);
         elementsCI.add(informationDeBaseJLabel);
         elementsCI.add(panelinfosDeBase);
@@ -101,7 +100,7 @@ public class PanelCI {
         elementsCI.add(panelVisite);
         elementsCI.add(quit);
 
-        //Ajout du Jpanel a l'application
+        // Ajout du Jpanel a l'application
         frame.add(elementsCI, BorderLayout.EAST);
 
         frame.revalidate();
@@ -109,34 +108,34 @@ public class PanelCI {
         addActionListenerCI();
     }
 
-    public void initPanelInfosDeBase(){
+    public void initPanelInfosDeBase() {
         panelinfosDeBase = new JPanel();
-        panelinfosDeBase.setLayout(new GridLayout(3,2));
+        panelinfosDeBase.setLayout(new GridLayout(3, 2));
         elementspanelInfosDeBase();
 
     }
 
-    public void initPanelAutreinfos(){
+    public void initPanelAutreinfos() {
         panelAutreinfos = new JPanel();
-        panelAutreinfos.setLayout(new GridLayout(1,2));
+        panelAutreinfos.setLayout(new GridLayout(1, 2));
         elementspanelAutresInfos();
     }
 
-    public void initPanelADecouvrir(){
+    public void initPanelADecouvrir() {
         panelADecouvrir = new JPanel();
-        panelADecouvrir.setLayout(new GridLayout(1,2));
+        panelADecouvrir.setLayout(new GridLayout(1, 2));
         elementsPanelADecouvrir();
 
     }
 
-    public void initPanelVisite(){
+    public void initPanelVisite() {
         panelVisite = new JPanel();
-        panelVisite.setLayout(new GridLayout(2,1));
+        panelVisite.setLayout(new GridLayout(2, 1));
         elementsPanelAvisiter();
     }
 
-    public void elementspanelInfosDeBase(){
-        JLabel nomJLabel = new JLabel("Nom Officiel : "+ nom);
+    public void elementspanelInfosDeBase() {
+        JLabel nomJLabel = new JLabel("Nom Officiel : " + nom);
         JLabel regionJLabel = new JLabel("Région : " + region);
         JLabel departementJLabel = new JLabel("Département : " + departement);
         JLabel domaineThematiqueJLabel = new JLabel("Domaine Thématique : " + domainethematique);
@@ -151,7 +150,7 @@ public class PanelCI {
         panelinfosDeBase.add(adressJLabel);
     }
 
-    public void elementspanelAutresInfos(){
+    public void elementspanelAutresInfos() {
         JLabel anneesDeCreationJLabel = new JLabel("Années de Création : " + dateCreation);
         JLabel categorieJLabel = new JLabel("Catégorie : " + categorie);
 
@@ -159,7 +158,7 @@ public class PanelCI {
         panelAutreinfos.add(categorieJLabel);
     }
 
-    public void elementsPanelADecouvrir(){
+    public void elementsPanelADecouvrir() {
         JLabel themJLabel = new JLabel("Thème : " + theme);
         JLabel protectionJLabel = new JLabel("Protection Batiment : " + protectionBatiment);
 
@@ -167,29 +166,26 @@ public class PanelCI {
         panelADecouvrir.add(protectionJLabel);
     }
 
-    public void elementsPanelAvisiter(){
+    public void elementsPanelAvisiter() {
         JLabel cartLabel = new JLabel("Voir sur la carte : " + coordonnees);
 
         panelVisite.add(cartLabel);
     }
 
-
-
-    public void addActionListenerCI(){
+    public void addActionListenerCI() {
         quit.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
                 quitter();
             }
-            
+
         });
     }
 
-    public void quitter(){
+    public void quitter() {
         frame.remove(elementsCI);
         frame.setSize(1080, 720);
     }
-
 
 }

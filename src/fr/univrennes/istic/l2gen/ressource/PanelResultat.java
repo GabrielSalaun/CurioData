@@ -75,13 +75,28 @@ public class PanelResultat extends JScrollPane {
 
     private class TexteBouton extends JLabel {
 
-        public TexteBouton(String texte) {
-            setText(texte);
+        public TexteBouton(Musee musee) {
+            setText(musee.getNom() + " | " + musee.getRegion() + " ; " + musee.getDepartement() + "\n");
             setForeground(Color.black);
+
             addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e) {
-                    PanelCI panelCI = new PanelCI(frame);
+                    List<String> l = new ArrayList<>();
+                    l.add(musee.getNom());
+                    l.add(musee.getRegion());
+                    l.add(musee.getDepartement());
+                    l.add(musee.getThemes().toString());
+                    l.add("Saint Etienne");
+                    l.add("PLACE DU PALAIS DE JUSTICE");
+                    l.add(musee.getAnneeDeCreation());
+                    l.add("Histoire de la vie");
+                    l.add("Beaucoup, sans être trop, mais un peu quand meme ");
+                    l.add("Histoire sans la vie");
+                    l.add((musee.isProtected() == true ? "OUI" : "NON"));
+                    l.add(musee.getUrl());
+                    l.add("PLACE DU PALAIS DE JUSTICE 42022 St etienne");
+                    PanelCI panelCI = new PanelCI(frame, l);
                 }
             });
         }
@@ -103,32 +118,6 @@ public class PanelResultat extends JScrollPane {
 
         setDoubleBuffered(true);
         setFocusable(true);
-
-        // CECI EST UN TEST
-        afficherCI = new JLabel("Cliquez moi (•̀ᴗ•́)و ̑̑");
-
-        afficherCI.addMouseListener(new MouseAdapter() {
-
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                List<String> l = new ArrayList<>();
-                l.add("Musée du 6*7");
-                l.add("Auvergne-Rhône-Alpes");
-                l.add("Loire");
-                l.add("Tarte aux pommes");
-                l.add("Saint Etienne");
-                l.add("PLACE DU PALAIS DE JUSTICE");
-                l.add("2050");
-                l.add("Histoire de la vie");
-                l.add("Beaucoup, sans être trop, mais un peu quand meme ");
-                l.add("Histoire sans la vie");
-                l.add("NON");
-                l.add("https://www.gnu.org/software/emacs/refcards/pdf/refcard.pdf");
-                l.add("PLACE DU PALAIS DE JUSTICE 42022 St etienne");
-                PanelCI test = new PanelCI(frame, l);
-            }
-
-        });
 
         panelDiags = new JPanel();
         panelDiags.setBackground(backgroundColor);
@@ -165,9 +154,7 @@ public class PanelResultat extends JScrollPane {
 
         // Crer les boutons pour afficher le panel de droite.
         for (Musee m : PanelDescription.getDonnees().getMuseesSelectionnes()) {
-            String str = "";
-            str += m.getNom() + " | " + m.getRegion() + " ; " + m.getDepartement() + "\n";
-            TexteBouton bouton = new TexteBouton(str);
+            TexteBouton bouton = new TexteBouton(m);
             labels.add(bouton);
         }
 
