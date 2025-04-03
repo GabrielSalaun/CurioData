@@ -89,10 +89,7 @@ public class PanelCI {
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
         JLabel historieJLabel = new JLabel("Histoire : " + histoire);
         initPanelADecouvrir();
-        siteWebJLabel = new JTextPane();
-        siteWebJLabel.setContentType("text/html");
-        siteWebJLabel.setText("<html> <a href=" + siteWeb + ">"+ "Site Web"+"</a></html>");
-        siteWebJLabel.setEditable(false);
+        jTextLabelSiteWeb();
 
         JLabel aVisiterJLabel = new JLabel("A Visiter : ", JLabel.CENTER);
         initPanelVisite();
@@ -119,6 +116,13 @@ public class PanelCI {
         frame.revalidate();
         frame.repaint();
         addActionListenerCI();
+    }
+
+    public void jTextLabelSiteWeb(){
+        siteWebJLabel = new JTextPane();
+        siteWebJLabel.setContentType("text/html");
+        siteWebJLabel.setText("<html> <a href=" + siteWeb + ">"+ "Site Web"+"</a></html>");
+        siteWebJLabel.setEditable(false);
     }
 
     public void initPanelInfosDeBase() {
