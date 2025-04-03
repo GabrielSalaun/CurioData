@@ -424,27 +424,27 @@ public class Traitements {
                 boolean isProtected = false;
 
                 // Cherche si le musée est protégé ou non.
-                if (!(elements[5].equals("N/A"))) {
+                if (!(elements[5].trim().equals("N/A"))) {
                     isProtected = true;
                 }
 
                 // Initialise les données du musée.
-                musee.setDepartement(elements[1]);
-                musee.setRegion(elements[2]);
+                musee.setDepartement(formatString(elements[1]));
+                musee.setRegion(formatString(elements[2]));
                 musee.setAnneeDeCreation(elements[3]);
-                musee.setUrl(elements[4]);
+                musee.setUrl(elements[4].trim());
                 musee.setProtected(isProtected);
-                musee.setNom(elements[6]);
+                musee.setNom(formatString(elements[6]));
 
                 // Décompose le String contenant les thématiques en plusieurs.
                 for (String theme : elements[0].split(",")) {
-                    themes.add(theme); // Ajouter le domaine thématique à la liste
-                    musee.addTheme(theme); // Ajoute le theme à la liste des themes du musée.
+                    themes.add(formatString(theme)); // Ajouter le domaine thématique à la liste
+                    musee.addTheme(formatString(theme)); // Ajoute le theme à la liste des themes du musée.
                 }
 
-                departements.add(elements[1]); // Ajouter le département à la liste
-                regions.add(elements[2]); // Ajouter la région à la liste
-                listNomsMusees.add(elements[6]); // Ajouter le nom du musée à la liste
+                departements.add(formatString(elements[1])); // Ajouter le département à la liste
+                regions.add(formatString(elements[2])); // Ajouter la région à la liste
+                listNomsMusees.add(formatString(elements[6])); // Ajouter le nom du musée à la liste
 
                 listMusees.add(musee); // Ajoute le musée à la liste de tout les musées
             }
