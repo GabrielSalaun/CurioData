@@ -77,7 +77,7 @@ public class PanelCI {
 
         elementsCI = new JPanel();
         elementsCI.setBounds(1080, 0, 400, 720);
-        elementsCI.setBackground(new Color(107, 114, 142));
+        elementsCI.setBackground(InterfaceUtilisateur.couleurBackground2);
         elementsCI.setLayout(new GridLayout(12, 1));
 
         JLabel titre = new JLabel("Information du " + nom, JLabel.CENTER);

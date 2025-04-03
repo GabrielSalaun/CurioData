@@ -56,7 +56,7 @@ public class PanelFinition extends JPanel {
         // Définition de la taille du panneau
         setPreferredSize(new Dimension(360, 100));
         // Couleur de l'arrière-plan du panneau
-        setBackground(new Color(71, 78, 104));
+        setBackground(InterfaceUtilisateur.couleurBackground2);
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat

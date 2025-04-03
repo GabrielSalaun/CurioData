@@ -47,12 +47,14 @@ public class InterfaceUtilisateur extends JPanel {
     /**
      * Couleur de fond 1 pour le panneau de droite.
      */
-    private Color couleurBackground1;
+    public static Color couleurBackground1 = new Color(184, 216, 216);
 
     /**
      * Couleur de fond 2 pour le panneau de gauche.
      */
-    private Color couleurBackground2;
+    public static Color couleurBackground2 = new Color(122, 158, 159);
+
+    public static Color couleurElements = new Color(79, 99, 103);;
 
     private JFrame frame;
 
@@ -75,8 +77,8 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public InterfaceUtilisateur() {
-        couleurBackground1 = new Color(107, 114, 142);
-        couleurBackground2 = new Color(71, 78, 104);
+        //couleurBackground1 = new Color(241, 242, 235);
+        //couleurBackground2 = new Color(216, 218, 211);
 
         donnees = new Traitements();
         donnees.initialisation();
