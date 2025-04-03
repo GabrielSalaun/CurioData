@@ -319,7 +319,6 @@ public class DiagrammeGenerator {
         String[] anneesArray = new String[nbMuseesParAnnees.size()];
         for (int i = 0; i < nbMuseesParAnnees.size(); i++) {
             anneesArray[i] = nbMuseesParAnnees.keySet().stream().sorted().toList().get(i);
-            System.out.println(anneesArray[i]);
         }
 
         // Initialisation du diagramme avec les valeurs.

@@ -8,6 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 
@@ -48,6 +49,7 @@ public class PanelCI {
     // Quitter la fenetre
     private JButton quit;
     private JTextPane siteWebJLabel;
+    private JLabel carteLabel;
 
     public PanelCI(JFrame f, List<String> l) {
         frame = f;
@@ -184,9 +186,9 @@ public class PanelCI {
     }
 
     public void elementsPanelAvisiter() {
-        JLabel cartLabel = new JLabel("Voir sur la carte : " + coordonnees);
+        carteLabel = new JLabel("Voir sur la carte : " + adresse);
 
-        panelVisite.add(cartLabel);
+        panelVisite.add(carteLabel);
     }
 
     public void addActionListenerCI() {
@@ -202,14 +204,32 @@ public class PanelCI {
         siteWebJLabel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                try {
-                    Desktop.getDesktop().browse(new URI(siteWeb));
-                } catch (Exception f) {
-                    f.printStackTrace();
+                Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
+                if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
+                    try {
+                        desktop.browse(
+                                new URI(siteWeb));
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                    }
                 }
             }
         });
 
+        carteLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
+                if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
+                    try {
+                        desktop.browse(
+                                new URI("https://www.google.com/maps/place/" + coordonnees));
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                    }
+                }
+            }
+        });
     }
 
     public void quitter() {

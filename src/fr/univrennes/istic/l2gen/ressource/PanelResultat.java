@@ -105,7 +105,7 @@ public class PanelResultat extends JScrollPane {
                     l.add("Histoire sans la vie");
                     l.add((musee.isProtected() == true ? "OUI" : "NON"));
                     l.add(musee.getUrl());
-                    l.add("PLACE DU PALAIS DE JUSTICE 42022 St etienne");
+                    l.add("48.824977,7.482915");
                     panelCI = new PanelCI(frame, l);
                 }
             });
