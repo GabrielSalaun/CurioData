@@ -105,7 +105,7 @@ public class PanelResultat extends JScrollPane {
                     l.add("Histoire sans la vie");
                     l.add((musee.isProtected() == true ? "OUI" : "NON"));
                     l.add(musee.getUrl());
-                    l.add("48.824977,7.482915");
+                    l.add(musee.getCoords());
                     panelCI = new PanelCI(frame, l);
                 }
             });

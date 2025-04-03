@@ -297,17 +297,20 @@ public class Traitements {
                 String url = musee.optString("url", "N/A");
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
                 String museeNom = musee.optString("nom_officiel", "N/A");
+                String museeCoords = musee.optString("coordonnees", "N/A");
+                museeCoords = formatCoords(museeCoords);
 
                 // Écrire les données dans le fichier CSV
                 // %s = chaîne de caractères et %n = saut de ligne
-                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%n",
+                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%s;%n",
                         domaineThematique,
                         departement,
                         region,
                         anneeCreation,
                         url,
                         protectionBatiment,
-                        museeNom));
+                        museeNom,
+                        museeCoords));
             }
         } catch (IllegalArgumentException e) {
             GestionErreur.logException("Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
@@ -375,6 +378,14 @@ public class Traitements {
         }
     }
 
+    private static String formatCoords(String coords) {
+        String[] c = coords.split(",");
+        String lon = c[0].split(":")[1];
+        String lat = c[1].split(":")[1].replace("}", "");
+
+        return lat + "," + lon;
+    }
+
     // ###########################################################################################################//
     // Méthodes de traitement des données pour l'interface graphique //
     // ###########################################################################################################//
@@ -435,6 +446,7 @@ public class Traitements {
                 musee.setUrl(elements[4].trim());
                 musee.setProtected(isProtected);
                 musee.setNom(formatString(elements[6]));
+                musee.setCoords(elements[7]);
 
                 // Décompose le String contenant les thématiques en plusieurs.
                 for (String theme : elements[0].split(",")) {

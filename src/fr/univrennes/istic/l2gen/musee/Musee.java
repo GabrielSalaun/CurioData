@@ -11,6 +11,7 @@ public class Musee {
     private String url;
     private boolean isProtected;
     private String anneeDeCreation;
+    private String coords;
 
     public Musee() {
         this.themes = new ArrayList<>();
@@ -70,6 +71,14 @@ public class Musee {
 
     public void setAnneeDeCreation(String anneeDeCreation) {
         this.anneeDeCreation = anneeDeCreation;
+    }
+
+    public String getCoords() {
+        return coords;
+    }
+
+    public void setCoords(String coords) {
+        this.coords = coords;
     }
 
 }
