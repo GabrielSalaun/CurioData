@@ -17,6 +17,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
+import src.fr.univrennes.istic.l2gen.ressource.PanelRecherche;
 
 /**
  * Classe {@code Traitements}.
@@ -563,10 +564,13 @@ public class Traitements {
         List<String> themesSelec = PanelDescription.getDomainesSelectionnees();
         List<String> regionsSelec = PanelDescription.getRegionsSelectionnees();
 
+        boolean rechercheMuseeProteges = PanelRecherche.getProtectionMusee().isActive();
+
         // Filtre les musées qui correspondent aux critères de sélection.
         museesSelectionnes = listMusees.stream()
                 .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement()))
-                        && x.getThemes().containsAll(themesSelec))
+                        && x.getThemes().containsAll(themesSelec)
+                        && (!x.isProtected() || x.isProtected() && rechercheMuseeProteges))
                 .toList();
     }
 }

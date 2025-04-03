@@ -67,7 +67,7 @@ public class PanelRecherche extends JPanel {
     /**
      * Bouton de protection du musée.
      */
-    private ToggleButtonModerne protectionMusee;
+    private static ToggleButtonModerne protectionMusee;
 
     /**
      * Panneau de description associé.
@@ -360,5 +360,9 @@ public class PanelRecherche extends JPanel {
      */
     public void getPanelDesc(PanelDescription p) {
         panelDescription = p;
+    }
+
+    public static ToggleButtonModerne getProtectionMusee() {
+        return protectionMusee;
     }
 }

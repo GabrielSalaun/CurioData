@@ -118,10 +118,10 @@ public class PanelCI {
         addActionListenerCI();
     }
 
-    public void jTextLabelSiteWeb(){
+    public void jTextLabelSiteWeb() {
         siteWebJLabel = new JTextPane();
         siteWebJLabel.setContentType("text/html");
-        siteWebJLabel.setText("<html> <a href=" + siteWeb + ">"+ "Site Web"+"</a></html>");
+        siteWebJLabel.setText("<html> <a href=" + siteWeb + ">" + "Site Web" + "</a></html>");
         siteWebJLabel.setEditable(false);
     }
 
@@ -184,7 +184,7 @@ public class PanelCI {
     }
 
     public void elementsPanelAvisiter() {
-        JLabel cartLabel = new JLabel("Voir sur la carte : " + coordonnees );
+        JLabel cartLabel = new JLabel("Voir sur la carte : " + coordonnees);
 
         panelVisite.add(cartLabel);
     }
@@ -201,15 +201,14 @@ public class PanelCI {
 
         siteWebJLabel.addMouseListener(new MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e){
-                try{
+            public void mouseClicked(MouseEvent e) {
+                try {
                     Desktop.getDesktop().browse(new URI(siteWeb));
-                } catch (Exception f){
+                } catch (Exception f) {
                     f.printStackTrace();
                 }
             }
         });
-
 
     }
 
