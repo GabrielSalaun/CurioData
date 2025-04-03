@@ -155,8 +155,7 @@ public class PanelResultat extends JScrollPane {
 
         /*
          * Suppression temporaire des diagrammes pour la presentation
-         * DiagrammeGenerator.genererDiagrammes();
-         */
+         */ DiagrammeGenerator.genererDiagrammes();
 
         panelDiags.setLayout(new GridLayout(0, 1, 0, 1));
 
@@ -185,8 +184,7 @@ public class PanelResultat extends JScrollPane {
                 image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
                         (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
             } else if (i == 1) {
-                image = new ImagePanel("temporaire/DiagrammeCriteres.svg", (int) diag.largeur(),
-                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+                image = new ImagePanel("temporaire/DiagrammeCriteres.svg", 480 * 11, 216 * 11);
             }
 
             panelDiags.add(image);

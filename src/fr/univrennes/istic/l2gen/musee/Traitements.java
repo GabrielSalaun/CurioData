@@ -514,6 +514,18 @@ public class Traitements {
     }
 
     /**
+     * Getter de la liste de tout les musées.
+     * <p>
+     * Retourne la liste de tout les musées.
+     * </p>
+     *
+     * @return Liste de tout les musées
+     */
+    public List<Musee> getMusees() {
+        return listMusees;
+    }
+
+    /**
      * Getter de la liste des musées sous protection.
      * <p>
      * Retourne la liste des musées historiques sous protection.

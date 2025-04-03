@@ -6,10 +6,13 @@ import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Scanner;
+
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
@@ -17,6 +20,7 @@ import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ressource.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
+import src.fr.univrennes.istic.l2gen.ressource.Tupple;
 
 /**
  * Classe {@code DiagrammeGenerator}.
@@ -31,17 +35,6 @@ import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
 public class DiagrammeGenerator {
 
     /**
-     * Liste des musées en fonction des granulites, pour chaque domaine thématique.
-     */
-    private static Map<String, Map<String, Integer>> museesParThematiques;
-
-    /**
-     * Liste des musées en fonction des granulites, pour chaque critère de
-     * sélection.
-     */
-    private static Map<String, Integer> museesParCriteres;
-
-    /**
      * Liste des critères de sélection.
      */
     private static List<String> criteres;
@@ -50,6 +43,11 @@ public class DiagrammeGenerator {
      * Liste des granulites sélectionnées.
      */
     private static List<String> granulites;
+
+    /**
+     * Liste des musées sélectionnées.
+     */
+    private static List<Musee> museesSelectionnees;
 
     /**
      * Constructeur privé pour empêcher l'instanciation de la classe utilitaire.
@@ -70,16 +68,20 @@ public class DiagrammeGenerator {
         criteres = new ArrayList<>();
         granulites = new ArrayList<>();
 
+        Traitements donnees = PanelDescription.getDonnees();
+
         // Ajoute toutes les regions et départements à granulités.
-        List<String> listRegion = PanelDescription.getRegionsSelectionnees();
-        listRegion.addAll(PanelDescription.getDepartementsSelectionnees());
-        granulites = listRegion;
+        granulites.addAll(PanelDescription.getRegionsSelectionnees());
+        granulites.addAll(PanelDescription.getDepartementsSelectionnees());
 
         // Ajoutes les domaines thématiques sélectionnés à criteres.
         criteres = PanelDescription.getDomainesSelectionnees();
 
+        // Récupère les musées de la sélection.
+        museesSelectionnees = donnees.getMuseesSelectionnes();
+
         // Appel les méthodes de creation de diagramme.
-        creationDiagrammeDomainesThematiques();
+        creationDiagrammeDomainesThematiques(donnees);
         creationDiagrammeCriteres();
     }
 
@@ -87,183 +89,197 @@ public class DiagrammeGenerator {
      * Génère le diagramme "Nombres de musée pour chaque domaine thématique par
      * granulitées".
      */
-    private static void creationDiagrammeDomainesThematiques() {
-        // Initialise une HashMap pour stocker les données pour la generation.
-        DiagrammeGenerator.museesParThematiques = new HashMap<>();
+    private static void creationDiagrammeDomainesThematiques(Traitements data) {
 
-        // Génère le diagramme des domaines thématiques en fonction des granulitées.
-        try (Scanner reader = new Scanner(new File("data/musees.csv"))) {
-            reader.nextLine(); // Saute la premiere ligne (titres des categories).
-            String title = "Nombres de musée pour chaque domaine thématique par granulitées";
+        String title = "Nombres de musée pour chaque domaine thématique par granulitées";
 
-            // Tant qu'il y a une ligne à lire on traite les donnees de la prochaine ligne.
-            while (reader.hasNextLine()) {
+        // Initialise le set des thématiques présentes dans la sélection.
+        Map<String, Map<String, Integer>> thematiquePresentes = new HashMap<>();
 
-                // Initialise la ligne et les differentes valeurs quelle contient.
-                String line = reader.nextLine();
-                String[] values = line.split(";");
+        IDataVisualiseur diag = new DiagCamemberts(title);
 
-                // Pour toute les granulites on actualise museesParThematiques.
-                for (String granulite : granulites) {
-                    // Si la region ou le departement d'une ligne est l'une des granulites choisis.
-                    if (values[1].contains(granulite) || values[2].contains(granulite)) {
-                        // Separe le String des domaines thematiques en plusieurs pour chaque domaines.
-                        String[] themes = values[0].split(",");
+        List<String> allGranulites = new ArrayList<>();
+        allGranulites.addAll(data.getRegions());
+        allGranulites.addAll(data.getDepartements());
 
-                        // Pour tout les themes de la ligne.
-                        for (String theme : themes) {
-                            // Si la Map ne contient pas le theme on l'ajoute.
-                            if (museesParThematiques.get(theme) == null) {
-                                // Ajoute un nouveau theme dans la Map et ajoute la granulite dans celui-ci.
-                                Map<String, Integer> map = new HashMap<>();
-                                map.put(granulite, 1);
-                                museesParThematiques.put(theme, map);
+        // Convertit la liste des granulites en Array.
+        String[] granulitesArray = new String[allGranulites.size()];
+        for (int i = 0; i < allGranulites.size(); i++) {
+            granulitesArray[i] = allGranulites.stream().sorted().toList().get(i);
+        }
+
+        // Creation du diagramme en fonction du type de diagramme voulus.
+        switch (PanelTypeGraphique.typeDiagramme) {
+            case DIAGCAMEMBERTS -> {
+                // Creer un diagramme de type Camembert.
+                diag = new DiagCamemberts(title);
+            }
+            case DIAGBARRES -> {
+                // Creer un diagramme de type FaisceauH.
+                diag = new DiagBarres(title);
+            }
+            case DIAGCOLONNES -> {
+                // Creer un diagramme de type FaisceauV.
+                diag = new DiagColonnes(title);
+            }
+        }
+
+        // Initialisation du diagramme avec les valeurs.
+        diag.legender(granulitesArray);
+
+        /*
+         * #########################################################################
+         * Ajouts des données au diagramme.
+         * #########################################################################
+         */
+
+        for (Musee musee : data.getMusees()) {
+            // Pour toute les granulites on actualise museesParThematiques.
+            for (String granulite : allGranulites) {
+                // Si la region ou le departement d'une ligne est l'une des granulites choisis.
+                if (musee.getRegion().equals(granulite) || musee.getDepartement().equals(granulite)) {
+
+                    // Pour tout les themes de la ligne.
+                    for (String theme : musee.getThemes()) {
+                        // Si la Map ne contient pas le theme on l'ajoute.
+                        if (thematiquePresentes.get(theme) == null) {
+                            // Ajoute un nouveau theme dans la Map et ajoute la granulite dans celui-ci.
+                            Map<String, Integer> map = new HashMap<>();
+                            map.put(granulite, 1);
+                            thematiquePresentes.put(theme, map);
+                        } else {
+                            // Si un domaine ne contient pas la granulite on l'ajoute.
+                            if (thematiquePresentes.get(theme).get(granulite) == null) {
+                                thematiquePresentes.get(theme).put(granulite, 1);
                             } else {
-                                // Si un domaine ne contient pas la granulite on l'ajoute.
-                                if (museesParThematiques.get(theme).get(granulite) == null) {
-                                    museesParThematiques.get(theme).put(granulite, 1);
-                                } else {
-                                    // Incremente le nombre de musees de la granulite.
-                                    museesParThematiques.get(theme).put(granulite,
-                                            museesParThematiques.get(theme).get(granulite) + 1);
-                                }
+                                // Incremente le nombre de musees de la granulite.
+                                thematiquePresentes.get(theme).put(granulite,
+                                        thematiquePresentes.get(theme).get(granulite) + 1);
                             }
                         }
                     }
                 }
             }
-
-            // Convertit la liste des granulites en Array.
-            String[] granulitesArray = new String[granulites.size()];
-            for (int i = 0; i < granulites.size(); i++) {
-                granulitesArray[i] = granulites.get(i);
-            }
-
-            // Creation du diagramme en fonction du type de diagramme voulus.
-            switch (PanelTypeGraphique.typeDiagramme) {
-                case DIAGCAMEMBERTS -> {
-                    // Creer un diagramme de type Camembert.
-                    DiagCamemberts diag = new DiagCamemberts(title);
-
-                    // Initialisation du diagramme avec les valeurs.
-                    diag.legender(granulitesArray);
-                    addDonneesDomaines(diag);
-                    diag.colorier(genererCouleurs(granulites.size()));
-
-                    // Sauvegarde du diagramme en svg et export à PanelResultat.
-                    sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
-                    PanelResultat.diags.add(diag);
-                }
-                case DIAGBARRES -> {
-                    // Creer un diagramme de type FaisceauH.
-                    DiagBarres diag = new DiagBarres(title);
-
-                    // Initialisation du diagramme avec les valeurs.
-                    diag.legender(granulitesArray);
-                    addDonneesDomaines(diag);
-                    diag.colorier(genererCouleurs(granulites.size()));
-
-                    // Sauvegarde du diagramme en svg et export à PanelResultat.
-                    sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
-                    PanelResultat.diags.add(diag);
-                }
-                case DIAGCOLONNES -> {
-                    // Creer un diagramme de type FaisceauV.
-                    DiagColonnes diag = new DiagColonnes(title);
-
-                    // Initialisation du diagramme avec les valeurs.
-                    diag.legender(granulitesArray);
-                    addDonneesDomaines(diag);
-                    diag.colorier(genererCouleurs(granulites.size()));
-
-                    // Sauvegarde du diagramme en svg et export à PanelResultat.
-                    sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
-                    PanelResultat.diags.add(diag);
-                }
-            }
-        } catch (FileNotFoundException e) {
-            GestionErreur.logException("Erreur Fichier introuvable", DiagrammeGenerator.class, e);
         }
+
+        for (Entry<String, Map<String, Integer>> entry : thematiquePresentes.entrySet()) {
+            String theme = entry.getKey();
+            Map<String, Integer> nbGranulitesDuTheme = entry.getValue();
+
+            double[] donnees = new double[nbGranulitesDuTheme.size()];
+
+            for (int i = 0; i < nbGranulitesDuTheme.size(); i++) {
+                donnees[i] = nbGranulitesDuTheme.values().stream().toList().get(i);
+            }
+
+            diag.ajouterDonnees(theme, donnees);
+        }
+
+        // #########################################################################
+
+        // Colorie le diagramme.
+        diag.colorier(genererCouleurs(allGranulites.size()));
+
+        // Sauvegarde du diagramme en svg et export à PanelResultat.
+        sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
+        PanelResultat.diags.add(diag);
     }
 
     private static void creationDiagrammeCriteres() {
-        // Initialisation de la Map des nombre de musees par criteres.
-        DiagrammeGenerator.museesParCriteres = new HashMap<>();
+        String title = "Nombres de musée de chaque granulites correspondants aux critères de sélection";
 
-        // Génère le diagramme des domaines thématiques en fonction des granulitées.
-        try (Scanner reader = new Scanner(new File("data/musees.csv"))) {
-            reader.nextLine(); // Saute la premiere ligne (titres des categories).
-            String title = "Nombres de musée de chaque granulites correspondants aux critères de sélection";
+        // Initialise la map des musées présents par granulités.
+        Map<String, Integer> nbMuseesPresents = new HashMap<>();
 
-            // Tant qu'il y a une ligne à lire on traite les donnees de la prochaine ligne.
-            while (reader.hasNextLine()) {
+        IDataVisualiseur diag = new DiagCamemberts(title);
 
-                // Initialise la ligne et les differentes valeurs quelle contient.
-                String line = reader.nextLine();
-                String[] values = line.split(";");
-                boolean corresponds = true;
-
-                // Parcours la liste des granulites.
-                for (String granulite : granulites) {
-                    // Si le musée est dans une granulite.
-                    if (values[1].contains(granulite) || values[2].contains(granulite)) {
-                        // Parcours les criteres et mets correspond à faux si le musée ne possede pas
-                        // tout les criteres.
-                        for (String critere : criteres) {
-                            if (!values[0].contains(critere)) {
-                                corresponds = false;
-                            }
-                        }
-
-                        // Ajoute le musée à la liste des musées correspondant si il correspond aux
-                        // criteres.
-                        if (corresponds) {
-                            if (museesParCriteres.get(granulite) == null) {
-                                museesParCriteres.put(granulite, 1);
-                            } else {
-                                museesParCriteres.put(granulite, museesParCriteres.get(granulite) + 1);
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Convertit la liste des granulites en Array.
-            String[] granulitesArray = new String[museesParCriteres.size()];
-            for (int i = 0; i < museesParCriteres.size(); i++) {
-                granulitesArray[i] = (String) museesParCriteres.keySet().toArray()[i];
-            }
-
-            // Creation du diagramme en fonction du type de diagramme voulus.
-            switch (PanelTypeGraphique.typeDiagramme) {
-                case DIAGCAMEMBERTS -> {
-                    DiagCamemberts diag = new DiagCamemberts(title);
-                    diag.legender(granulitesArray);
-                    addDonneesCriteres(diag);
-                    // diag.colorier(genererCouleurs(granulitesArray.length));
-                    sauvegarderSVG("DiagrammeCriteres.svg", diag.agencer().enSVG());
-                    PanelResultat.diags.add(diag);
-                }
-                case DIAGBARRES -> {
-                    DiagBarres diag = new DiagBarres(title);
-                    diag.legender(granulitesArray);
-                    addDonneesCriteres(diag);
-                    // diag.colorier(genererCouleurs(granulitesArray.length));
-                    sauvegarderSVG("DiagrammeCriteres.svg", diag.agencer().enSVG());
-                    PanelResultat.diags.add(diag);
-                }
-                case DIAGCOLONNES -> {
-                    DiagColonnes diag = new DiagColonnes(title);
-                    diag.legender(granulitesArray);
-                    addDonneesCriteres(diag);
-                    // diag.colorier(genererCouleurs(granulitesArray.length));
-                    sauvegarderSVG("DiagrammeCriteres.svg", diag.agencer().enSVG());
-                    PanelResultat.diags.add(diag);
-                }
-            }
-        } catch (FileNotFoundException e) {
-            GestionErreur.logException("Erreur Fichier introuvable", DiagrammeGenerator.class, e);
+        // Convertit la liste des granulites en Array.
+        String[] granulitesArray = new String[granulites.size()];
+        for (int i = 0; i < granulites.size(); i++) {
+            granulitesArray[i] = granulites.stream().sorted().toList().get(i);
         }
+
+        // Creation du diagramme en fonction du type de diagramme voulus.
+        switch (PanelTypeGraphique.typeDiagramme) {
+            case DIAGCAMEMBERTS -> {
+                // Creer un diagramme de type Camembert.
+                diag = new DiagCamemberts(title);
+            }
+            case DIAGBARRES -> {
+                // Creer un diagramme de type FaisceauH.
+                diag = new DiagBarres(title);
+            }
+            case DIAGCOLONNES -> {
+                // Creer un diagramme de type FaisceauV.
+                diag = new DiagColonnes(title);
+            }
+        }
+
+        // Initialisation du diagramme avec les valeurs.
+        diag.legender(granulitesArray);
+
+        /*
+         * #########################################################################
+         * Ajouts des données au diagramme.
+         * #########################################################################
+         */
+
+        // Cherche toutes le nombre de musées sélectionnées par granulités.
+        museesSelectionnees.stream().forEach(x -> {
+            String r = x.getRegion();
+            String d = x.getDepartement();
+
+            if (granulites.contains(r)) {
+                if (nbMuseesPresents.get(r) == null) {
+                    nbMuseesPresents.put(r, 1);
+                } else {
+                    nbMuseesPresents.put(r, nbMuseesPresents.get(r) + 1);
+                }
+            } else if (granulites.contains(d)) {
+                if (nbMuseesPresents.get(d) == null) {
+                    nbMuseesPresents.put(d, 1);
+                } else {
+                    nbMuseesPresents.put(d, nbMuseesPresents.get(d) + 1);
+                }
+            }
+        });
+
+        List<Tupple<String, Integer>> entries = new ArrayList<>();
+
+        for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
+            Tupple<String, Integer> tupple = new Tupple<>(e.getKey(), e.getValue());
+            entries.add(tupple);
+        }
+
+        entries.sort(new Comparator<Tupple<String, Integer>>() {
+            @Override
+            public int compare(Tupple<String, Integer> o1, Tupple<String, Integer> o2) {
+                return o1.compareTo(o2);
+            }
+        });
+
+        for (int i = 0; i < entries.size(); i++) {
+            for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
+                if (e.getKey().equals(entries.get(i).getX())) {
+
+                    double[] donnees = new double[entries.size()];
+                    Arrays.fill(donnees, 0);
+
+                    donnees[i] = entries.get(i).getY();
+
+                    diag.ajouterDonnees(entries.get(i).getX(), donnees);
+                }
+            }
+        }
+
+        // #########################################################################
+
+        // Colorie le diagramme.
+        diag.colorier(genererCouleurs(granulitesArray.length));
+
+        // Sauvegarde du diagramme en svg et export à PanelResultat.
+        sauvegarderSVG("DiagrammeCriteres.svg", diag.agencer().enSVG());
+        PanelResultat.diags.add(diag);
     }
 
     /**
@@ -287,35 +303,6 @@ public class DiagrammeGenerator {
             }
         }
         return couleurs;
-    }
-
-    /**
-     * Ajoute les données au diagramme.
-     * 
-     * @param diag diagramme en {@code IDataVisualiseur}
-     */
-    private static void addDonneesDomaines(IDataVisualiseur diag) {
-        for (Entry<String, Map<String, Integer>> theme : museesParThematiques.entrySet()) {
-            double[] donnees = new double[granulites.size()];
-            int i = 0;
-            for (Integer val : theme.getValue().values()) {
-                donnees[i] = val.intValue();
-                i++;
-            }
-
-            diag.ajouterDonnees(theme.getKey(), donnees);
-        }
-    }
-
-    /**
-     * Ajoute les données au diagramme.
-     * 
-     * @param diag diagramme en {@code IDataVisualiseur}
-     */
-    private static void addDonneesCriteres(IDataVisualiseur diag) {
-        for (String granulite : museesParCriteres.keySet()) {
-            diag.ajouterDonnees(granulite, museesParCriteres.get(granulite));
-        }
     }
 
     /**
