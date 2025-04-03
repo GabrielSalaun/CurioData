@@ -568,7 +568,8 @@ public class Traitements {
 
         // Filtre les musées qui correspondent aux critères de sélection.
         museesSelectionnes = listMusees.stream()
-                .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement()))
+                .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement())
+                        || (regionsSelec.isEmpty() && departementsSelec.isEmpty() && !themesSelec.isEmpty()))
                         && x.getThemes().containsAll(themesSelec)
                         && (!x.isProtected() || x.isProtected() && rechercheMuseeProteges))
                 .toList();
