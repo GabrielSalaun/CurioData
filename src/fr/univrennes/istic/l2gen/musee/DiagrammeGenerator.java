@@ -2,7 +2,6 @@ package src.fr.univrennes.istic.l2gen.musee;
 
 import java.util.List;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -11,7 +10,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Scanner;
+import java.util.TreeMap;
 
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
@@ -94,18 +93,14 @@ public class DiagrammeGenerator {
         String title = "Nombres de musée pour chaque domaine thématique par granulitées";
 
         // Initialise le set des thématiques présentes dans la sélection.
-        Map<String, Map<String, Integer>> thematiquePresentes = new HashMap<>();
+        Map<String, Map<String, Integer>> thematiquePresentes = new TreeMap<>();
 
         IDataVisualiseur diag = new DiagCamemberts(title);
 
-        List<String> allGranulites = new ArrayList<>();
-        allGranulites.addAll(data.getRegions());
-        allGranulites.addAll(data.getDepartements());
-
         // Convertit la liste des granulites en Array.
-        String[] granulitesArray = new String[allGranulites.size()];
-        for (int i = 0; i < allGranulites.size(); i++) {
-            granulitesArray[i] = allGranulites.stream().sorted().toList().get(i);
+        String[] granulitesArray = new String[granulites.size()];
+        for (int i = 0; i < granulites.size(); i++) {
+            granulitesArray[i] = granulites.stream().sorted().toList().get(i);
         }
 
         // Creation du diagramme en fonction du type de diagramme voulus.
@@ -135,7 +130,7 @@ public class DiagrammeGenerator {
 
         for (Musee musee : data.getMusees()) {
             // Pour toute les granulites on actualise museesParThematiques.
-            for (String granulite : allGranulites) {
+            for (String granulite : granulites) {
                 // Si la region ou le departement d'une ligne est l'une des granulites choisis.
                 if (musee.getRegion().equals(granulite) || musee.getDepartement().equals(granulite)) {
 
@@ -144,7 +139,7 @@ public class DiagrammeGenerator {
                         // Si la Map ne contient pas le theme on l'ajoute.
                         if (thematiquePresentes.get(theme) == null) {
                             // Ajoute un nouveau theme dans la Map et ajoute la granulite dans celui-ci.
-                            Map<String, Integer> map = new HashMap<>();
+                            Map<String, Integer> map = new TreeMap<>();
                             map.put(granulite, 1);
                             thematiquePresentes.put(theme, map);
                         } else {
@@ -163,13 +158,22 @@ public class DiagrammeGenerator {
         }
 
         for (Entry<String, Map<String, Integer>> entry : thematiquePresentes.entrySet()) {
+
             String theme = entry.getKey();
             Map<String, Integer> nbGranulitesDuTheme = entry.getValue();
 
-            double[] donnees = new double[nbGranulitesDuTheme.size()];
+            List<String> sortedgranulites = granulites.stream().sorted().toList();
 
-            for (int i = 0; i < nbGranulitesDuTheme.size(); i++) {
-                donnees[i] = nbGranulitesDuTheme.values().stream().toList().get(i);
+            double[] donnees = new double[granulites.size()];
+            Arrays.fill(donnees, 0);
+
+            for (int i = 0; i < sortedgranulites.size(); i++) {
+                for (String granulite : nbGranulitesDuTheme.keySet()) {
+                    if (granulite.equals(sortedgranulites.get(i))) {
+                        donnees[i] = nbGranulitesDuTheme.get(granulite);
+                    }
+                }
+
             }
 
             diag.ajouterDonnees(theme, donnees);
@@ -178,7 +182,7 @@ public class DiagrammeGenerator {
         // #########################################################################
 
         // Colorie le diagramme.
-        diag.colorier(genererCouleurs(allGranulites.size()));
+        diag.colorier(genererCouleurs(granulites.size()));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
         sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
@@ -189,7 +193,7 @@ public class DiagrammeGenerator {
         String title = "Nombres de musée de chaque granulites correspondants aux critères de sélection";
 
         // Initialise la map des musées présents par granulités.
-        Map<String, Integer> nbMuseesPresents = new HashMap<>();
+        Map<String, Integer> nbMuseesPresents = new TreeMap<>();
 
         IDataVisualiseur diag = new DiagCamemberts(title);
 
@@ -244,32 +248,17 @@ public class DiagrammeGenerator {
             }
         });
 
-        List<Tupple<String, Integer>> entries = new ArrayList<>();
+        int i = 0;
 
         for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
-            Tupple<String, Integer> tupple = new Tupple<>(e.getKey(), e.getValue());
-            entries.add(tupple);
-        }
+            double[] donnees = new double[nbMuseesPresents.size()];
+            Arrays.fill(donnees, 0);
 
-        entries.sort(new Comparator<Tupple<String, Integer>>() {
-            @Override
-            public int compare(Tupple<String, Integer> o1, Tupple<String, Integer> o2) {
-                return o1.compareTo(o2);
-            }
-        });
+            donnees[i] = e.getValue();
 
-        for (int i = 0; i < entries.size(); i++) {
-            for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
-                if (e.getKey().equals(entries.get(i).getX())) {
+            diag.ajouterDonnees(e.getKey(), donnees);
 
-                    double[] donnees = new double[entries.size()];
-                    Arrays.fill(donnees, 0);
-
-                    donnees[i] = entries.get(i).getY();
-
-                    diag.ajouterDonnees(entries.get(i).getX(), donnees);
-                }
-            }
+            i++;
         }
 
         // #########################################################################
