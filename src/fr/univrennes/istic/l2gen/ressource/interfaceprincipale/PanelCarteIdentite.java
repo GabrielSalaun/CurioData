@@ -1,24 +1,21 @@
-package src.fr.univrennes.istic.l2gen.ressource;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Desktop;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.io.IOException;
 import java.net.URI;
 import java.util.List;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
 
-public class PanelCI {
+public class PanelCarteIdentite {
 
     // Fenêtre de l'application
     private JFrame frame;
@@ -51,7 +48,7 @@ public class PanelCI {
     private JTextPane siteWebJLabel;
     private JLabel carteLabel;
 
-    public PanelCI(JFrame f, List<String> l) {
+    public PanelCarteIdentite(JFrame f, List<String> l) {
         frame = f;
         nom = l.get(0);
         region = l.get(1);

@@ -1,4 +1,4 @@
-package src.fr.univrennes.istic.l2gen.ressource;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -8,7 +8,6 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
-
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 /**

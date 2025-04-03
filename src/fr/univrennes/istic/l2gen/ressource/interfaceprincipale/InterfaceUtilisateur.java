@@ -1,6 +1,7 @@
-package src.fr.univrennes.istic.l2gen.ressource;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;

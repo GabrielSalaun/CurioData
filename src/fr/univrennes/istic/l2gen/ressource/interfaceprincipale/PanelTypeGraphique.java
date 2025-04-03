@@ -1,4 +1,4 @@
-package src.fr.univrennes.istic.l2gen.ressource;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.Color;
 import java.awt.Dimension;

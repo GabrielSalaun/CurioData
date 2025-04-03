@@ -1,4 +1,4 @@
-package src.fr.univrennes.istic.l2gen.ressource;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import javax.swing.JPanel;
 import java.awt.Color;

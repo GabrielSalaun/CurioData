@@ -14,9 +14,9 @@ import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
-import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
-import src.fr.univrennes.istic.l2gen.ressource.PanelResultat;
-import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelResultat;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelTypeGraphique;
 
 /**
  * Classe {@code DiagrammeGenerator}.

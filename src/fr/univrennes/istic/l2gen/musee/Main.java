@@ -1,6 +1,6 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
-import src.fr.univrennes.istic.l2gen.ressource.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 
 /**
  * La classe {@code Main} est le point d'entrée de l'application.

@@ -1,4 +1,4 @@
-package src.fr.univrennes.istic.l2gen.ressource;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 public class Tupple<K extends Comparable<K>, V extends Comparable<V>> implements Comparable<Tupple<K, V>> {
     private K x;

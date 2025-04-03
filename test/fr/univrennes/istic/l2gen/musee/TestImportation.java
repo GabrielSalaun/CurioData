@@ -1,13 +1,12 @@
 package test.fr.univrennes.istic.l2gen.musee;
 
 import java.io.File;
-
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import src.fr.univrennes.istic.l2gen.musee.Importation;
-import src.fr.univrennes.istic.l2gen.musee.Traitements;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
+import src.fr.univrennes.istic.l2gen.musee.Traitements;
 
 /**
  * Test de la classe Importation

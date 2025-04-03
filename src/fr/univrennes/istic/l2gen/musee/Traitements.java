@@ -16,8 +16,9 @@ import java.util.stream.Collectors;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
-import src.fr.univrennes.istic.l2gen.ressource.PanelRecherche;
+
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
 
 /**
  * Classe {@code Traitements}.

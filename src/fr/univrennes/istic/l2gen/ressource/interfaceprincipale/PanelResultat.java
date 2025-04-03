@@ -1,19 +1,16 @@
-package src.fr.univrennes.istic.l2gen.ressource;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-
 import java.awt.event.MouseEvent;
-
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
@@ -52,7 +49,7 @@ public class PanelResultat extends JScrollPane {
 
     private JFrame frame;
 
-    private PanelCI panelCI;
+    private PanelCarteIdentite panelCI;
 
     /**
      * Classe interne {@code ImagePanel} qui hérite de {@code JLabel}.
@@ -106,7 +103,7 @@ public class PanelResultat extends JScrollPane {
                     l.add((musee.isProtected() == true ? "OUI" : "NON"));
                     l.add(musee.getUrl());
                     l.add(musee.getCoords());
-                    panelCI = new PanelCI(frame, l);
+                    panelCI = new PanelCarteIdentite(frame, l);
                 }
             });
         }
