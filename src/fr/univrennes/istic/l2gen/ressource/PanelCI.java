@@ -2,15 +2,20 @@ package src.fr.univrennes.istic.l2gen.ressource;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Desktop;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.net.URI;
 import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextPane;
 
 public class PanelCI {
 
@@ -42,6 +47,7 @@ public class PanelCI {
 
     // Quitter la fenetre
     private JButton quit;
+    private JTextPane siteWebJLabel;
 
     public PanelCI(JFrame f, List<String> l) {
         frame = f;
@@ -83,7 +89,10 @@ public class PanelCI {
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
         JLabel historieJLabel = new JLabel("Histoire : " + histoire);
         initPanelADecouvrir();
-        JLabel siteWebJLabel = new JLabel("Site Web : " + siteWeb);
+        siteWebJLabel = new JTextPane();
+        siteWebJLabel.setContentType("text/html");
+        siteWebJLabel.setText("<html> <a href=" + siteWeb + ">"+ "Site Web"+"</a></html>");
+        siteWebJLabel.setEditable(false);
 
         JLabel aVisiterJLabel = new JLabel("A Visiter : ", JLabel.CENTER);
         initPanelVisite();
@@ -171,7 +180,7 @@ public class PanelCI {
     }
 
     public void elementsPanelAvisiter() {
-        JLabel cartLabel = new JLabel("Voir sur la carte : " + coordonnees);
+        JLabel cartLabel = new JLabel("Voir sur la carte : " + coordonnees );
 
         panelVisite.add(cartLabel);
     }
@@ -185,6 +194,19 @@ public class PanelCI {
             }
 
         });
+
+        siteWebJLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e){
+                try{
+                    Desktop.getDesktop().browse(new URI(siteWeb));
+                } catch (Exception f){
+                    f.printStackTrace();
+                }
+            }
+        });
+
+
     }
 
     public void quitter() {
