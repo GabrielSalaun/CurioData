@@ -80,5 +80,4 @@ public class Musee {
     public void setCoords(String coords) {
         this.coords = coords;
     }
-
 }

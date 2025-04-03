@@ -1,0 +1,36 @@
+--------------------------------------------------
+Type d'erreur : Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides. dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-03T23:50:19.400256700] java.util.MissingFormatArgumentException: Format specifier '%s'
+	at java.base/java.util.Formatter.format(Formatter.java:2760)
+	at java.base/java.util.Formatter.format(Formatter.java:2698)
+	at java.base/java.lang.String.format(String.java:4468)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.sauvegardeCsv(Traitements.java:345)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.convertiseurJSONenCSV(Traitements.java:142)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:105)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides. dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-03T23:51:00.118668500] java.util.MissingFormatArgumentException: Format specifier '%s'
+	at java.base/java.util.Formatter.format(Formatter.java:2760)
+	at java.base/java.util.Formatter.format(Formatter.java:2698)
+	at java.base/java.lang.String.format(String.java:4468)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.sauvegardeCsv(Traitements.java:345)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.convertiseurJSONenCSV(Traitements.java:142)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:105)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides. dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-03T23:57:58.153071800] java.util.MissingFormatArgumentException: Format specifier '%s'
+	at java.base/java.util.Formatter.format(Formatter.java:2760)
+	at java.base/java.util.Formatter.format(Formatter.java:2698)
+	at java.base/java.lang.String.format(String.java:4468)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.sauvegardeCsv(Traitements.java:351)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.convertiseurJSONenCSV(Traitements.java:142)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:105)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------

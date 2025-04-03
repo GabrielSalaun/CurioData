@@ -276,7 +276,21 @@ public class Traitements {
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(Propriete.getCheminFichierCsv()))) {
             // Écrire les en-têtes du fichier CSV
             fichierCSV.write(
-                    "domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
+                "nom_officiel;"
+                 + "region;"
+                 + "departement;"
+                 + "domaine_thematique;"
+                 + "ville;"
+                 + "adresse;"
+                 + "annee_creation;"
+                 + "categorie;"
+                 + "histoire;"
+                 + "themes;"
+                 + "protection_batiment;"
+                 + "url;"
+                 + "coordonnees;"
+                 + "\n"
+            );
             // Itérer sur le tableau JSON
             for (int i = 0; i < tableauJson.length(); i++) {
                 JSONObject musee = tableauJson.getJSONObject(i);
@@ -285,33 +299,51 @@ public class Traitements {
                 }
 
                 // Récupérer les données du musée
-                String domaineThematique = getDomaineThematique(musee);
-                String departement = musee.optString("departement", "N/A");
+
+                String museeNom = musee.optString("nom_officiel", "N/A");
+
                 String region = musee.optString("region", "N/A");
-                String anneeCreation;
-                if (musee.has("annee_creation") && !musee.isNull("annee_creation")) {
-                    anneeCreation = musee.get("annee_creation").toString();
-                } else {
-                    anneeCreation = "N/A";
-                }
+
+                String departement = musee.optString("departement", "N/A");
+
+                String domaineThematique = getDomaineThematique(musee);
+
+                String ville = musee.optString("ville", "N/A");
+
+                String adresse = musee.optString("adresse", "N/A");
+
+                String anneeCreation = musee.optString("annee_creation", "N/A");
+
+                String categorie = musee.optString("categorie", "N/A");
+
+                String histoire = musee.optString("histoire", "N/A");
+
+                String theme = musee.optString("themes", "N/A");
+
+                String protectionBatiment = musee.optString("protection_batiment", "N/A");
 
                 String url = musee.optString("url", "N/A");
-                String protectionBatiment = musee.optString("protection_batiment", "N/A");
-                String museeNom = musee.optString("nom_officiel", "N/A");
+
                 String museeCoords = musee.optString("coordonnees", "N/A");
                 museeCoords = formatCoords(museeCoords);
 
                 // Écrire les données dans le fichier CSV
                 // %s = chaîne de caractères et %n = saut de ligne
-                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%s;%n",
-                        domaineThematique,
-                        departement,
-                        region,
-                        anneeCreation,
-                        url,
-                        protectionBatiment,
-                        museeNom,
-                        museeCoords));
+                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%n",
+                    museeNom,
+                    region,
+                    departement,
+                    domaineThematique,
+                    ville,
+                    adresse,
+                    anneeCreation,
+                    categorie,
+                    histoire,
+                    theme,
+                    protectionBatiment,
+                    url,
+                    museeCoords
+                ));
             }
         } catch (IllegalArgumentException e) {
             GestionErreur.logException("Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
