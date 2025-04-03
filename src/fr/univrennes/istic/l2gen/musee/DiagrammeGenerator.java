@@ -6,8 +6,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
@@ -19,7 +17,6 @@ import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.ressource.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ressource.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ressource.PanelTypeGraphique;
-import src.fr.univrennes.istic.l2gen.ressource.Tupple;
 
 /**
  * Classe {@code DiagrammeGenerator}.
@@ -32,11 +29,6 @@ import src.fr.univrennes.istic.l2gen.ressource.Tupple;
  */
 
 public class DiagrammeGenerator {
-
-    /**
-     * Liste des critères de sélection.
-     */
-    private static List<String> criteres;
 
     /**
      * Liste des granulites sélectionnées.
@@ -63,8 +55,7 @@ public class DiagrammeGenerator {
      * Genere le diagramme qui représente les domaines thematiques des granulites
      */
     public static void genererDiagrammes() {
-        // Initilaisation des listes pour la gneration.
-        criteres = new ArrayList<>();
+        // Initilaisation des listes pour la generation.
         granulites = new ArrayList<>();
 
         Traitements donnees = PanelDescription.getDonnees();
@@ -73,15 +64,13 @@ public class DiagrammeGenerator {
         granulites.addAll(PanelDescription.getRegionsSelectionnees());
         granulites.addAll(PanelDescription.getDepartementsSelectionnees());
 
-        // Ajoutes les domaines thématiques sélectionnés à criteres.
-        criteres = PanelDescription.getDomainesSelectionnees();
-
         // Récupère les musées de la sélection.
         museesSelectionnees = donnees.getMuseesSelectionnes();
 
         // Appel les méthodes de creation de diagramme.
         creationDiagrammeDomainesThematiques(donnees);
         creationDiagrammeCriteres();
+        creationDiagrammeAgeMusees(donnees);
     }
 
     /**
@@ -268,6 +257,79 @@ public class DiagrammeGenerator {
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
         sauvegarderSVG("DiagrammeCriteres.svg", diag.agencer().enSVG());
+        PanelResultat.diags.add(diag);
+    }
+
+    private static void creationDiagrammeAgeMusees(Traitements data) {
+        String title = "Nombres de musée par année de création";
+
+        // Initialise la map du nombre de musées par années.
+        Map<String, Integer> nbMuseesParAnnees = new TreeMap<>();
+
+        IDataVisualiseur diag = new DiagCamemberts(title);
+
+        // Creation du diagramme en fonction du type de diagramme voulus.
+        switch (PanelTypeGraphique.typeDiagramme) {
+            case DIAGCAMEMBERTS -> {
+                // Creer un diagramme de type Camembert.
+                diag = new DiagCamemberts(title);
+            }
+            case DIAGBARRES -> {
+                // Creer un diagramme de type FaisceauH.
+                diag = new DiagBarres(title);
+            }
+            case DIAGCOLONNES -> {
+                // Creer un diagramme de type FaisceauV.
+                diag = new DiagColonnes(title);
+            }
+        }
+
+        /*
+         * #########################################################################
+         * Ajouts des données au diagramme.
+         * #########################################################################
+         */
+
+        museesSelectionnees.stream().forEach(x -> {
+            String a = x.getAnneeDeCreation();
+
+            if (nbMuseesParAnnees.get(a) == null) {
+                nbMuseesParAnnees.put(a, 1);
+            } else {
+                nbMuseesParAnnees.put(a, nbMuseesParAnnees.get(a) + 1);
+            }
+        });
+
+        int x = 0;
+
+        for (Entry<String, Integer> e : nbMuseesParAnnees.entrySet()) {
+            double[] donnees = new double[nbMuseesParAnnees.size()];
+            Arrays.fill(donnees, 0);
+
+            donnees[x] = e.getValue();
+
+            diag.ajouterDonnees(e.getKey(), donnees);
+
+            x++;
+        }
+
+        // #########################################################################
+
+        // Convertit la liste des années en Array.
+        String[] anneesArray = new String[nbMuseesParAnnees.size()];
+        for (int i = 0; i < nbMuseesParAnnees.size(); i++) {
+            anneesArray[i] = nbMuseesParAnnees.keySet().stream().sorted().toList().get(i);
+            System.out.println(anneesArray[i]);
+        }
+
+        // Initialisation du diagramme avec les valeurs.
+        diag.legender(anneesArray);
+
+        // Colorie le diagramme.
+        diag.colorier(genererCouleurs(anneesArray.length));
+
+        // Sauvegarde du diagramme en svg et export à PanelResultat.
+        sauvegarderSVG("DiagrammeAnneesCreation.svg", diag.agencer().enSVG());
         PanelResultat.diags.add(diag);
     }
 

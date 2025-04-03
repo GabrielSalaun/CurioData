@@ -1,72 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <g transform="matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)">
-  <text x=" 697.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée de chaque granulites correspondants aux critères de sélection</text>
+  <text x=" 355.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée de chaque granulites correspondants aux critères de sélection</text>
   <g>
   <g>
-  <rect x="43.0" y="510.05063291139237" width="200.0" height="75.9493670886076" fill="red" stroke="black" />
-  <rect x="43.0" y="510.0506329113924" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="43.0" y="510.0506329113924" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="43.0" y="510.0506329113924" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="43.0" y="510.0506329113924" width="200.0" height="0.0" fill="green" stroke="black" />
-  <text x=" 143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Ain</text>
-</g>
-  <g>
-  <rect x="293.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="293.0" y="453.0886075949368" width="200.0" height="132.91139240506328" fill="orange" stroke="black" />
-  <rect x="293.0" y="453.0886075949367" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="293.0" y="453.0886075949367" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="293.0" y="453.0886075949367" width="200.0" height="0.0" fill="green" stroke="black" />
-  <text x=" 393.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Bretagne</text>
-</g>
-  <g>
-  <rect x="543.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="543.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="543.0" y="491.06329113924045" width="200.0" height="94.9367088607595" fill="yellow" stroke="black" />
-  <rect x="543.0" y="491.0632911392405" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="543.0" y="491.0632911392405" width="200.0" height="0.0" fill="green" stroke="black" />
-  <text x=" 643.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">DROM</text>
-</g>
-  <g>
-  <rect x="793.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="793.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="793.0" y="586.0" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="793.0" y="560.6835443037974" width="200.0" height="25.31645569620253" fill="lime" stroke="black" />
-  <rect x="793.0" y="560.6835443037975" width="200.0" height="0.0" fill="green" stroke="black" />
-  <text x=" 893.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Doubs</text>
-</g>
-  <g>
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="1043.0" y="86.0" width="200.0" height="500.0" fill="green" stroke="black" />
-  <text x=" 1143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Provence-Alpes-Côte d'Azur</text>
+  <rect x="43.0" y="86.0" width="200.0" height="500.0" fill="red" stroke="black" />
+  <text x=" 143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Ile-de-France</text>
 </g>
 </g>
   <g>
   <g>
-  <rect x="252.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 301.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Ain</text>
-</g>
-  <g>
-  <rect x="339.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
-  <text x=" 424.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Alpes-Maritimes</text>
-</g>
-  <g>
-  <rect x="534.5" y="662.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
-  <text x=" 598.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">Bretagne</text>
-</g>
-  <g>
-  <rect x="666.5" y="662.0" width="30.0" height="10.0" fill="lime" stroke="black" />
-  <text x=" 718.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="lime" stroke="black">DROM</text>
-</g>
-  <g>
-  <rect x="762.5" y="662.0" width="30.0" height="10.0" fill="green" stroke="black" />
-  <text x=" 817.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="green" stroke="black">Doubs</text>
-</g>
-  <g>
-  <rect x="867.5" y="662.0" width="30.0" height="10.0" fill="cyan" stroke="black" />
-  <text x=" 985.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="cyan" stroke="black">Provence-Alpes-Côte d'Azur</text>
+  <rect x="276.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 355.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Ile-de-France</text>
 </g>
 </g>
   <g>
@@ -77,13 +21,13 @@
   <polyline points ="43.0 86.0 23.0 86.0 " fill="white" stroke="black" />
   <polyline points ="43.0 586.0 23.0 586.0 " fill="white" stroke="black" />
   <text x=" 15.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 12.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">15</text>
-  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">31</text>
-  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">47</text>
-  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">63</text>
-  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">79</text>
+  <text x=" 12.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">13</text>
+  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">27</text>
+  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">40</text>
+  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">54</text>
+  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">68</text>
   <polyline points ="43.0 586.0 43.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="18.0 586.0 1351.0 586.0 " fill="white" stroke="black" />
+  <polyline points ="18.0 586.0 247.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>

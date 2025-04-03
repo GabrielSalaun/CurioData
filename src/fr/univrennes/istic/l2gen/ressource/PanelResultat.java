@@ -175,6 +175,11 @@ public class PanelResultat extends JScrollPane {
 
         panelDiags.removeAll();
 
+        double time = System.currentTimeMillis();
+
+        while (System.currentTimeMillis() - time < 500) {
+        }
+
         for (int i = 0; i < diags.size(); i++) {
 
             IDataVisualiseur diag = diags.get(i);
@@ -185,6 +190,8 @@ public class PanelResultat extends JScrollPane {
                         (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
             } else if (i == 1) {
                 image = new ImagePanel("temporaire/DiagrammeCriteres.svg", 480 * 11, 216 * 11);
+            } else if (i == 2) {
+                image = new ImagePanel("temporaire/DiagrammeAnneesCreation.svg", 480 * 11, 216 * 11);
             }
 
             panelDiags.add(image);
