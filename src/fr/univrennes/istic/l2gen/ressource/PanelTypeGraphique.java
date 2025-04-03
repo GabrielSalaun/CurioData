@@ -74,7 +74,7 @@ public class PanelTypeGraphique extends JPanel {
     public void initialisationPanelGraphique() {
         setLayout(new GridLayout(2, 1));
         setPreferredSize(new Dimension(360, 100));
-        setBackground(new Color(71, 78, 104));
+        setBackground(InterfaceUtilisateur.couleurBackground2);
 
         camembert = new JButton("Camembert");
         fHorizontal = new JButton("Faisceau Horizontal");

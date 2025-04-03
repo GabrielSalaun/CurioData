@@ -80,7 +80,7 @@ public class PanelDescription extends JPanel {
     public PanelDescription() {
         setLayout(new GridLayout(5, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
         setPreferredSize(new Dimension(360, 250)); // Dimensions du panneau
-        setBackground(new Color(71, 78, 104)); // Couleur de fond
+        setBackground(InterfaceUtilisateur.couleurBackground2); // Couleur de fond
 
         JLabel titre = new JLabel("Description : ", JLabel.CENTER); // JLabel titre au centre
         titre.setForeground(Color.WHITE);

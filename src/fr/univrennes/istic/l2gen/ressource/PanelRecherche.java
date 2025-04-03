@@ -91,7 +91,7 @@ public class PanelRecherche extends JPanel {
         // et un espacement de 0 pixels entre les lignes
         setLayout(new GridLayout(6, 2, 0, 0));
         setPreferredSize(new Dimension(360, 150));
-        setBackground(new Color(71, 78, 104));
+        setBackground(InterfaceUtilisateur.couleurBackground2);
 
         // JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au
         // centre
@@ -166,26 +166,26 @@ public class PanelRecherche extends JPanel {
         });
 
         JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
-        activerProtectionMusee.setForeground(Color.WHITE);
+        activerProtectionMusee.setForeground(Color.BLACK);
 
         // Initialisation du bouton de protection du musée
         protectionMusee = new ToggleButtonModerne();
 
         // Initialisation du panneau de recherche de musée
         JLabel rechercheMusee = new JLabel("  Domaine Thématique");
-        rechercheMusee.setForeground(Color.WHITE);
+        rechercheMusee.setForeground(Color.BLACK);
         add(rechercheMusee);
         add(comboDomaineThematique);
 
         // Initialisation du panneau de département
         JLabel rechercheDepartement = new JLabel("  Département");
-        rechercheDepartement.setForeground(Color.WHITE);
+        rechercheDepartement.setForeground(Color.BLACK);
         add(rechercheDepartement);
         add(comboDepartements);
 
         // Initialisation du panneau de région
         JLabel rechercheRegion = new JLabel("  Région");
-        rechercheRegion.setForeground(Color.WHITE);
+        rechercheRegion.setForeground(Color.BLACK);
         add(rechercheRegion);
         add(comboRegions);
 
