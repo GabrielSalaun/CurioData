@@ -80,6 +80,21 @@ public class Propriete {
      */
     private static final String CHEMIN_FICHIER_ERREUR = "data/Erreur/log_erreur_";
 
+    private static final String ENTETE_FICHIER_CSV = "nom_officiel;"
+                                                        + "region;"
+                                                        + "departement;"
+                                                        + "domaine_thematique;"
+                                                        + "ville;"
+                                                        + "adresse;"
+                                                        + "annee_creation;"
+                                                        + "categorie;"
+                                                        + "histoire;"
+                                                        + "themes;"
+                                                        + "protection_batiment;"
+                                                        + "url;"
+                                                        + "coordonnees;"
+                                                        + "\n";
+
     /**
      * Couleur du bouton désactivé pour le ToggleButton.
      */
@@ -184,6 +199,10 @@ public class Propriete {
      */
     public static String getCheminFichierErreur() {
         return CHEMIN_FICHIER_ERREUR;
+    }
+
+    public static String getEnteteFichierCsv() {
+        return ENTETE_FICHIER_CSV;
     }
 
     /**
