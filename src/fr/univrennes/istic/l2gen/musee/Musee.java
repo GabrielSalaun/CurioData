@@ -4,21 +4,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Musee {
-    private String nom;
+    private String nomOfficiel;
     private String region;
     private String departement;
-    private List<String> themes;
-    private String url;
-    private boolean isProtected;
+    private List<String> domaineThematiques;
+    private String ville;
+    private String adresse;
     private String anneeDeCreation;
-    private String coords;
+    private String categorie;
+    private String histoire;
+    private String themes;
+    private boolean isProtected;
+    private String url;
+    private String coordonnees;
 
     public Musee() {
-        this.themes = new ArrayList<>();
+        this.domaineThematiques = new ArrayList<>();
     }
 
-    public String getNom() {
-        return nom;
+    public String getNomOfficiel() {
+        return nomOfficiel;
     }
 
     public String getRegion() {
@@ -29,24 +34,48 @@ public class Musee {
         return departement;
     }
 
-    public List<String> getThemes() {
-        return themes;
+    public String getVille() {
+        return ville;
     }
 
-    public String getUrl() {
-        return url;
-    }
-
-    public boolean isProtected() {
-        return isProtected;
+    public String getAdresse() {
+        return adresse;
     }
 
     public String getAnneeDeCreation() {
         return anneeDeCreation;
     }
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public String getCategorie() {
+        return categorie;
+    }
+
+    public String getHistoire() {
+        return histoire;
+    }
+
+    public String getThemes() {
+        return themes;
+    }
+
+    public List<String> getDomaineThematiques() {
+        return domaineThematiques;
+    }
+
+    public boolean isProtected() {
+        return isProtected;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public String getCoordonnees() {
+        return coordonnees;
+    }
+
+    public void setNomOfficiel(String nom) {
+        this.nomOfficiel = nom;
     }
 
     public void setRegion(String region) {
@@ -57,27 +86,43 @@ public class Musee {
         this.departement = departement;
     }
 
-    public void addTheme(String theme) {
-        this.themes.add(theme);
+    public void setVille(String ville) {
+        this.ville = ville;
     }
 
-    public void setUrl(String url) {
-        this.url = url;
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
+    }
+
+    public void setAnneeDeCreation(String annee) {
+        this.anneeDeCreation = annee;
+    }
+
+    public void setCategorie(String categorie) {
+        this.categorie = categorie;
+    }
+
+    public void setHistoire(String histoire) {
+        this.histoire = histoire;
+    }
+
+    public void setTheme(String themes) {
+        this.themes = themes;
+    }
+
+    public void addDomaineThematiques(String domaineThematique) {
+        this.domaineThematiques.add(domaineThematique);
     }
 
     public void setProtected(boolean isProtected) {
         this.isProtected = isProtected;
     }
 
-    public void setAnneeDeCreation(String anneeDeCreation) {
-        this.anneeDeCreation = anneeDeCreation;
+    public void setUrl(String url) {
+        this.url = url;
     }
 
-    public String getCoords() {
-        return coords;
-    }
-
-    public void setCoords(String coords) {
-        this.coords = coords;
+    public void setCoordonnees(String coordonnees) {
+        this.coordonnees = coordonnees;
     }
 }
