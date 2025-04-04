@@ -5,7 +5,6 @@ import java.awt.Color;
 import org.junit.Before;
 import javax.swing.JPanel;
 import static org.junit.Assert.*;
-import src.fr.univrennes.istic.l2gen.ressource.*;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelResultat;

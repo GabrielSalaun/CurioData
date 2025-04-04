@@ -1,33 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <g transform="matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)">
-  <text x=" 186.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
+  <text x=" 162.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
   <g>
-  <g>
-  <rect x="34.0" y="86.0" width="200.0" height="500.0" fill="red" stroke="black" />
-  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
-</g>
 </g>
   <g>
-  <g>
-  <rect x="152.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 201.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">N/A</text>
-</g>
-</g>
-  <g>
-  <polyline points ="34.0 286.0 14.0 286.0 " fill="white" stroke="black" />
-  <polyline points ="34.0 386.0 14.0 386.0 " fill="white" stroke="black" />
-  <polyline points ="34.0 186.0 14.0 186.0 " fill="white" stroke="black" />
-  <polyline points ="34.0 486.0 14.0 486.0 " fill="white" stroke="black" />
-  <polyline points ="34.0 86.0 14.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="34.0 586.0 14.0 586.0 " fill="white" stroke="black" />
-  <text x=" 6.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
-  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
-  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">2</text>
-  <polyline points ="34.0 586.0 34.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="9.0 586.0 234.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>

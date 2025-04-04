@@ -110,14 +110,17 @@ public class PanelDescription extends JPanel {
         descriptionDT.setForeground(Color.WHITE); // Couleur du texte
         actualiseDomaineThematique();
 
+        // Ajout du titre pour le département
         descriptionDepart = new JLabel();
         descriptionDepart.setForeground(Color.WHITE); // Couleur du texte
         actualiseDepartement();
 
+        // Ajout du titre pour la région
         descriptionReg = new JLabel();
         descriptionReg.setForeground(Color.WHITE); // Couleur du texte
         actualiseRegion();
 
+        // Ajout du titre pour le type de graphique
         descriptionTypeGraphique = new JLabel();
         descriptionTypeGraphique.setForeground(Color.WHITE); // Couleur du texte
         actualiseTypeGraphique();
@@ -134,15 +137,17 @@ public class PanelDescription extends JPanel {
      * <p>
      * Vide les listes de domaines thématiques, départements, régions et types de
      * graphiques,
-     * puis ajoute les titres en tant que premier élément de chaque liste.
+     * puis prend le premier element de chaque liste pour en faire un titre .
      * </p>
      */
     public void reset() {
+        // Réinitialisation des listes
         domaineThematiques.clear(); // Vider la liste
         departements.clear(); // Vider la liste
         regions.clear(); // Vider la liste
         typeGraphique.clear(); // Vider la liste
 
+        // Ajout des titres
         actualiseDomaineThematique();
         actualiseDepartement();
         actualiseRegion();
@@ -192,6 +197,7 @@ public class PanelDescription extends JPanel {
     public void actualiseDepartement() {
         StringBuilder line = new StringBuilder();
         line.append("  Département : ");
+        // parcours de la liste des départements et le rajoute à la liste line
         for (int i = 0; i < departements.size(); i++) {
             if (i == departements.size() - 1) {
                 line.append(departements.get(i));
@@ -199,6 +205,7 @@ public class PanelDescription extends JPanel {
                 line.append(departements.get(i) + " , ");
             }
         }
+        // Ajout du dernier élément sans virgule
         descriptionDepart.setText(line.toString());
     }
 
@@ -211,6 +218,7 @@ public class PanelDescription extends JPanel {
     public void actualiseRegion() {
         StringBuilder line = new StringBuilder();
         line.append("  Région : ");
+        // parcours de la liste des régions et le rajoute à la liste line
         for (int i = 0; i < regions.size(); i++) {
             if (i == regions.size() - 1) {
                 line.append(regions.get(i));
@@ -230,6 +238,7 @@ public class PanelDescription extends JPanel {
     public void actualiseTypeGraphique() {
         StringBuilder line = new StringBuilder();
         line.append("  Type graphique : ");
+        // parcours de la liste des types de graphiques et le rajoute à la liste line
         for (int i = 1; i < typeGraphique.size(); i++) {
             line.append(typeGraphique.get(i));
         }
@@ -261,14 +270,15 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void ajoutTypeGraphique() {
-        DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Récupération de l'attribut statique
+        DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Récupération de l'attribut statique 
         if (tGraphique.equals(DiagType.DIAGCAMEMBERTS)) {
             changeTypeGraphique("Diagramme Camembert");
-        } else if (tGraphique.equals(DiagType.DIAGBARRES)) {
+        } else if (tGraphique.equals(DiagType.DIAGBARRES)) { 
             changeTypeGraphique("Diagramme Horizontal");
         } else if (tGraphique.equals(DiagType.DIAGCOLONNES)) {
             changeTypeGraphique("Diagramme Vertical");
         }
+        // Ajout du type de graphique sélectionné a la description
         donnees.museesCorrespondants();
     }
 

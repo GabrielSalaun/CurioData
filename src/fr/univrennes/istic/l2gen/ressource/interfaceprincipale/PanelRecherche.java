@@ -151,16 +151,17 @@ public class PanelRecherche extends JPanel {
                 panelDescription.reset();
             }
         });
-
+        // Initialisation du bouton aléatoire
         aleatoireButton = new JButton("Aléatoire");
         // Ajout d'un écouteur d'action pour le bouton aléatoire
         aleatoireButton.addActionListener(new ActionListener() {
+
             @Override
             public void actionPerformed(ActionEvent e) {
-                panelDescription.reset();
-                panelDescription.ajoutDomaineThematique(getRandomElement(listTheme));
-                panelDescription.ajoutDepartement(getRandomElement(listDepartements));
-                panelDescription.ajoutRegion(getRandomElement(listRegions));
+                panelDescription.reset(); // Réinitialise le panneau de description
+                panelDescription.ajoutDomaineThematique(getRandomElement(listTheme)); // Ajoute un domaine thématique aléatoire
+                panelDescription.ajoutDepartement(getRandomElement(listDepartements)); // Ajoute un département aléatoire
+                panelDescription.ajoutRegion(getRandomElement(listRegions)); // Ajoute une région aléatoire
             }
         });
 
@@ -173,23 +174,23 @@ public class PanelRecherche extends JPanel {
         // Initialisation du panneau de recherche de musée
         JLabel rechercheMusee = new JLabel("  Domaine Thématique");
         rechercheMusee.setForeground(Color.BLACK);
-        add(rechercheMusee);
-        add(comboDomaineThematique);
+        add(rechercheMusee); // Ajout du label de recherche de musée
+        add(comboDomaineThematique); // Ajout de la JComboBox de domaine thématique
 
         // Initialisation du panneau de département
         JLabel rechercheDepartement = new JLabel("  Département");
         rechercheDepartement.setForeground(Color.BLACK);
-        add(rechercheDepartement);
-        add(comboDepartements);
+        add(rechercheDepartement); // Ajout du label de recherche de département
+        add(comboDepartements); // Ajout de la JComboBox de département
 
         // Initialisation du panneau de région
         JLabel rechercheRegion = new JLabel("  Région");
         rechercheRegion.setForeground(Color.BLACK);
-        add(rechercheRegion);
-        add(comboRegions);
+        add(rechercheRegion); // Ajout du label de recherche de région
+        add(comboRegions); // Ajout de la JComboBox de région
 
         // Ajout des composants graphiques au panneau
-        add(activerProtectionMusee);
+        add(activerProtectionMusee); 
         add(protectionMusee);
         add(resetButton);
         add(aleatoireButton);
@@ -256,6 +257,7 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void setActionListener() {
+        // Ajout d'écouteurs d'actions pour le JComboBox de thématiques
         comboDomaineThematique.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -263,7 +265,7 @@ public class PanelRecherche extends JPanel {
                 panelDescription.ajoutDomaineThematique(s);
             }
         });
-
+        // Ajout d'écouteurs d'actions pour le JComboBox de départements
         comboDepartements.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -271,7 +273,7 @@ public class PanelRecherche extends JPanel {
                 panelDescription.ajoutDepartement(s);
             }
         });
-
+        // Ajout d'écouteurs d'actions pour le JComboBox de régions
         comboRegions.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -279,13 +281,13 @@ public class PanelRecherche extends JPanel {
                 panelDescription.ajoutRegion(s);
             }
         });
-
+        // Ajout d'écouteurs d'actions pour le boutons de réinitialisation 
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
             }
         });
-
+        // Ajout d'écouteurs d'actions pour le boutons aléatoires
         aleatoireButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -306,7 +308,7 @@ public class PanelRecherche extends JPanel {
         if (list == null || list.isEmpty()) {
             return null;
         }
-        return list.get((int) (Math.random() * list.size()));
+        return list.get((int) (Math.random() * list.size())); // Renvoie un élément aléatoire de la liste
     }
 
     /**
