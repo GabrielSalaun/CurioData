@@ -123,7 +123,7 @@ public class DiagrammeGenerator {
                 if (musee.getRegion().equals(granulite) || musee.getDepartement().equals(granulite)) {
 
                     // Pour tout les themes de la ligne.
-                    for (String theme : musee.getThemes()) {
+                    for (String theme : musee.getDomainesThematiques()) {
                         // Si la Map ne contient pas le theme on l'ajoute.
                         if (thematiquePresentes.get(theme) == null) {
                             // Ajoute un nouveau theme dans la Map et ajoute la granulite dans celui-ci.

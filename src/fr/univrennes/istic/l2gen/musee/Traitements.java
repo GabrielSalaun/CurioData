@@ -276,21 +276,20 @@ public class Traitements {
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(Propriete.getCheminFichierCsv()))) {
             // Écrire les en-têtes du fichier CSV
             fichierCSV.write(
-                "nom_officiel;"
-                 + "region;"
-                 + "departement;"
-                 + "domaine_thematique;"
-                 + "ville;"
-                 + "adresse;"
-                 + "annee_creation;"
-                 + "categorie;"
-                 + "histoire;"
-                 + "themes;"
-                 + "protection_batiment;"
-                 + "url;"
-                 + "coordonnees;"
-                 + "\n"
-            );
+                    "nom_officiel;"
+                            + "region;"
+                            + "departement;"
+                            + "domaine_thematique;"
+                            + "ville;"
+                            + "adresse;"
+                            + "annee_creation;"
+                            + "categorie;"
+                            + "histoire;"
+                            + "themes;"
+                            + "protection_batiment;"
+                            + "url;"
+                            + "coordonnees;"
+                            + "\n");
             // Itérer sur le tableau JSON
             for (int i = 0; i < tableauJson.length(); i++) {
                 JSONObject musee = tableauJson.getJSONObject(i);
@@ -330,20 +329,19 @@ public class Traitements {
                 // Écrire les données dans le fichier CSV
                 // %s = chaîne de caractères et %n = saut de ligne
                 fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%n",
-                    museeNom,
-                    region,
-                    departement,
-                    domaineThematique,
-                    ville,
-                    adresse,
-                    anneeCreation,
-                    categorie,
-                    histoire,
-                    theme,
-                    protectionBatiment,
-                    url,
-                    museeCoords
-                ));
+                        museeNom,
+                        region,
+                        departement,
+                        domaineThematique,
+                        ville,
+                        adresse,
+                        anneeCreation,
+                        categorie,
+                        histoire,
+                        theme,
+                        protectionBatiment,
+                        url,
+                        museeCoords));
             }
         } catch (IllegalArgumentException e) {
             GestionErreur.logException("Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
@@ -442,6 +440,7 @@ public class Traitements {
     public void recuperationDonnees() {
 
         File fichier = new File(Propriete.getCheminFichierCsv());
+
         // Vérifier si le fichier CSV existe
         if (!fichier.exists() || !fichier.isFile()) {
             throw new IllegalArgumentException(
@@ -468,28 +467,40 @@ public class Traitements {
                 boolean isProtected = false;
 
                 // Cherche si le musée est protégé ou non.
-                if (!(elements[5].trim().equals("N/A"))) {
+                if (!(elements[10].trim().equals("N/A"))) {
                     isProtected = true;
                 }
 
                 // Initialise les données du musée.
-                musee.setDepartement(formatString(elements[1]));
-                musee.setRegion(formatString(elements[2]));
-                musee.setAnneeDeCreation(elements[3]);
-                musee.setUrl(elements[4].trim());
-                musee.setProtected(isProtected);
-                musee.setNom(formatString(elements[6]));
-                musee.setCoords(elements[7]);
+                musee.setNom(formatString(elements[0]));
+                musee.setRegion(formatString(elements[1]));
+                musee.setDepartement(formatString(elements[2]));
 
                 // Décompose le String contenant les thématiques en plusieurs.
-                for (String theme : elements[0].split(",")) {
+                for (String theme : elements[3].split(",")) {
                     themes.add(formatString(theme)); // Ajouter le domaine thématique à la liste
+                    musee.addDomaineThematique(formatString(theme)); // Ajoute le theme à la liste des domaines du
+                                                                     // musée.
+                }
+
+                musee.setVille(formatString(elements[4]));
+                musee.setAdresse(formatString(elements[5]));
+                musee.setAnneeDeCreation(elements[6]);
+                musee.setCategorie(formatString(elements[7]));
+                musee.setHistoire(formatString(elements[8]));
+
+                // Décompose le String contenant les thèmes en plusieurs.
+                for (String theme : elements[9].split(",")) {
                     musee.addTheme(formatString(theme)); // Ajoute le theme à la liste des themes du musée.
                 }
 
-                departements.add(formatString(elements[1])); // Ajouter le département à la liste
-                regions.add(formatString(elements[2])); // Ajouter la région à la liste
-                listNomsMusees.add(formatString(elements[6])); // Ajouter le nom du musée à la liste
+                musee.setProtected(isProtected);
+                musee.setUrl(elements[11].trim());
+                musee.setCoords(elements[12]);
+
+                listNomsMusees.add(formatString(elements[0])); // Ajouter le nom du musée à la liste
+                regions.add(formatString(elements[1])); // Ajouter la région à la liste
+                departements.add(formatString(elements[2])); // Ajouter le département à la liste
 
                 listMusees.add(musee); // Ajoute le musée à la liste de tout les musées
             }
@@ -516,8 +527,8 @@ public class Traitements {
     private String formatString(String s) {
         String str = s.trim(); // Retire les espaces.
 
-        char c = str.charAt(0); // trouve le premier caractère.
-        String firstChar = String.valueOf(c); // Convertit le premier caratère en String.
+        // trouve le premier caractère.
+        String firstChar = str.substring(0, 0);
 
         return str.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
     }
@@ -627,7 +638,7 @@ public class Traitements {
         museesSelectionnes = listMusees.stream()
                 .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement())
                         || (regionsSelec.isEmpty() && departementsSelec.isEmpty() && !themesSelec.isEmpty()))
-                        && x.getThemes().containsAll(themesSelec)
+                        && x.getDomainesThematiques().containsAll(themesSelec)
                         && (!x.isProtected() || x.isProtected() && rechercheMuseeProteges))
                 .toList();
     }
