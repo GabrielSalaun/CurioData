@@ -12,11 +12,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
 
@@ -35,7 +33,7 @@ public class Traitements {
     /**
      * Liste des thèmes des musées.
      */
-    private Set<String> themes;
+    private Set<String> domaineThematique;
 
     /**
      * Liste des départements des musées.
@@ -79,7 +77,7 @@ public class Traitements {
      * </p>
      */
     public Traitements() {
-        themes = new HashSet<>();
+        domaineThematique = new HashSet<>();
         departements = new HashSet<>();
         regions = new HashSet<>();
         listMusees = new ArrayList<>();
@@ -109,10 +107,10 @@ public class Traitements {
         listMuseesProtections = listMusees.stream().filter(x -> x.isProtected()).toList();
 
         // Supprime les espaces en trop et met la première lettre en majuscule.
-        themes = themes.stream().map(str -> formatString(str)).collect(Collectors.toSet());
+        domaineThematique = domaineThematique.stream().map(str -> formatString(str)).collect(Collectors.toSet());
 
         // Filtre le theme "N/A" de la liste des thématiques.
-        themes = themes.stream().filter(x -> !x.equals("N/A")).collect(Collectors.toSet());
+        domaineThematique = domaineThematique.stream().filter(x -> !x.equals("N/A")).collect(Collectors.toSet());
     }
 
     // ###########################################################################################################//
@@ -299,7 +297,7 @@ public class Traitements {
 
                 // Récupérer les données du musée
 
-                String museeNom = musee.optString("nom_officiel", "N/A");
+                String nomOfficiel = musee.optString("nom_officiel", "N/A");
 
                 String region = musee.optString("region", "N/A");
 
@@ -317,19 +315,19 @@ public class Traitements {
 
                 String histoire = musee.optString("histoire", "N/A");
 
-                String theme = musee.optString("themes", "N/A");
+                String themes = musee.optString("themes", "N/A");
 
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
 
                 String url = musee.optString("url", "N/A");
 
-                String museeCoords = musee.optString("coordonnees", "N/A");
-                museeCoords = formatCoords(museeCoords);
+                String coordonnes = musee.optString("coordonnees", "N/A");
+                coordonnes = formatCoords(coordonnes);
 
                 // Écrire les données dans le fichier CSV
                 // %s = chaîne de caractères et %n = saut de ligne
                 fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%n",
-                        museeNom,
+                        nomOfficiel,
                         region,
                         departement,
                         domaineThematique,
@@ -338,10 +336,10 @@ public class Traitements {
                         anneeCreation,
                         categorie,
                         histoire,
-                        theme,
+                        themes,
                         protectionBatiment,
                         url,
-                        museeCoords));
+                        coordonnes));
             }
         } catch (IllegalArgumentException e) {
             GestionErreur.logException("Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
@@ -457,7 +455,7 @@ public class Traitements {
                 Musee musee = new Musee();
                 String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
 
-                if (elements.length < 7) {
+                if (elements.length < 11) { // TODO : test à vérifier
                     // Passer la ligne incomplète mais continuer le programme
                     GestionErreur.logException("Ligne ignorée car incomplète : " + ligne, Traitements.class,
                             new IllegalArgumentException());
@@ -465,22 +463,21 @@ public class Traitements {
                 }
 
                 boolean isProtected = false;
-
                 // Cherche si le musée est protégé ou non.
                 if (!(elements[10].trim().equals("N/A"))) {
                     isProtected = true;
                 }
 
                 // Initialise les données du musée.
-                musee.setNom(formatString(elements[0]));
+                musee.setNomOfficiel(formatString(elements[0]));
                 musee.setRegion(formatString(elements[1]));
                 musee.setDepartement(formatString(elements[2]));
 
                 // Décompose le String contenant les thématiques en plusieurs.
                 for (String theme : elements[3].split(",")) {
-                    themes.add(formatString(theme)); // Ajouter le domaine thématique à la liste
-                    musee.addDomaineThematique(formatString(theme)); // Ajoute le theme à la liste des domaines du
-                                                                     // musée.
+                    domaineThematique.add(formatString(theme)); // Ajouter le domaine thématique à la liste
+                    musee.addDomainesThematiques(formatString(theme)); // Ajoute le theme à la liste des domaines du
+                                                                       // musée.
                 }
 
                 musee.setVille(formatString(elements[4]));
@@ -491,12 +488,12 @@ public class Traitements {
 
                 // Décompose le String contenant les thèmes en plusieurs.
                 for (String theme : elements[9].split(",")) {
-                    musee.addTheme(formatString(theme)); // Ajoute le theme à la liste des themes du musée.
+                    musee.addThemes(formatString(theme)); // Ajoute le theme à la liste des themes du musée.
                 }
 
                 musee.setProtected(isProtected);
                 musee.setUrl(elements[11].trim());
-                musee.setCoords(elements[12]);
+                musee.setCoordonnees(elements[12]);
 
                 listNomsMusees.add(formatString(elements[0])); // Ajouter le nom du musée à la liste
                 regions.add(formatString(elements[1])); // Ajouter la région à la liste
@@ -541,8 +538,8 @@ public class Traitements {
      *
      * @return Liste des thèmes
      */
-    public List<String> getThemes() {
-        return themes.stream().sorted().toList();
+    public List<String> getDomaineThematique() {
+        return domaineThematique.stream().sorted().toList();
     }
 
     /**

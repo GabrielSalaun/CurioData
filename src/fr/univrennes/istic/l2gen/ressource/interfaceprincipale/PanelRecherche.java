@@ -103,7 +103,7 @@ public class PanelRecherche extends JPanel {
         contenuPanel();
 
         // Initialisation des listes de thématiques, départements et régions
-        setThemes(donnees.getThemes());
+        setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
 

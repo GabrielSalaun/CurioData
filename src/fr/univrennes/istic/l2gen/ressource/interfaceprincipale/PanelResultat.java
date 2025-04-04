@@ -75,7 +75,7 @@ public class PanelResultat extends JScrollPane {
     private class TexteBouton extends JLabel {
 
         public TexteBouton(Musee musee) {
-            setText(musee.getNom() + " | " + musee.getRegion() + " ; " + musee.getDepartement() + "\n");
+            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement() + "\n");
             setForeground(Color.black);
 
             addMouseListener(new MouseAdapter() {
@@ -83,14 +83,14 @@ public class PanelResultat extends JScrollPane {
                 public void mouseClicked(MouseEvent e) {
                     if (panelCI != null) {
                         panelCI.quitter();
-                        if (musee.getNom().equals(panelCI.getNom())) {
+                        if (musee.getNomOfficiel().equals(panelCI.getNom())) {
                             panelCI = null;
                             return;
                         }
                     }
 
                     List<String> l = new ArrayList<>();
-                    l.add(musee.getNom());
+                    l.add(musee.getNomOfficiel());
                     l.add(musee.getRegion());
                     l.add(musee.getDepartement());
                     l.add(musee.getDomainesThematiques().toString());
@@ -102,7 +102,7 @@ public class PanelResultat extends JScrollPane {
                     l.add(musee.getThemes().toString());
                     l.add((musee.isProtected() == true ? "OUI" : "NON"));
                     l.add(musee.getUrl());
-                    l.add(musee.getCoords());
+                    l.add(musee.getCoordonnees());
                     panelCI = new PanelCarteIdentite(frame, l);
                 }
             });
