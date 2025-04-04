@@ -298,6 +298,7 @@ public class Traitements {
                 // Récupérer les données du musée
 
                 String nomOfficiel = musee.optString("nom_officiel", "N/A");
+                nomOfficiel = nomOfficiel.split(";")[0]; // prends le premier nom d'un musée si il en a plusieurs.
 
                 String region = musee.optString("region", "N/A");
 
