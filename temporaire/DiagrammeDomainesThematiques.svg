@@ -69,6 +69,7 @@
 </g>
   <g>
   <g>
+<<<<<<< HEAD
   <rect x="2144.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
   <text x=" 2199.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Rhône</text>
 </g>
@@ -89,5 +90,15 @@
   <polyline points ="34.0 586.0 34.0 86.0 " fill="white" stroke="black" />
   <polyline points ="9.0 586.0 4340.0 586.0 " fill="white" stroke="black" />
 </g>
+=======
+  <rect x="1818.5" y="443.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 1873.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Corse</text>
+</g>
+  <g>
+  <rect x="1923.5" y="443.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 1975.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Jura</text>
+</g>
+</g>
+>>>>>>> ec59ca51e0024e9b26307e157e69ca3b8fba7a70
 </g>
 </svg>

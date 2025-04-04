@@ -5,7 +5,6 @@ import java.awt.Color;
 import org.junit.Before;
 import javax.swing.JPanel;
 import static org.junit.Assert.*;
-import src.fr.univrennes.istic.l2gen.ressource.*;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelResultat;
@@ -103,7 +102,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelGauche4() {
-        assertTrue(panelGauche.getBounds().getHeight() == 680);
+        assertTrue( panelGauche.getBounds().getHeight() == 720);
     }
 
     /**
@@ -111,7 +110,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelGauche5() {
-        assertEquals(4, panelGauche.getComponentCount());
+        assertEquals(5 , panelGauche.getComponentCount());
     }
 
     /**
@@ -119,7 +118,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelGauche6() {
-        assertEquals(new Color(80, 87, 122), panelGauche.getBackground());
+        assertEquals(new Color(122, 158, 159), panelGauche.getBackground());
     }
 
     /**
@@ -151,7 +150,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelDroite3() {
-        assertTrue(panelDroite.getBounds().getWidth() == 713);
+        assertTrue(panelDroite.getBounds().getWidth() == 720);
     }
 
     /**
@@ -159,7 +158,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelDroite4() {
-        assertTrue(panelDroite.getBounds().getHeight() == 681);
+        assertTrue(panelDroite.getBounds().getHeight() == 720);
     }
 
     /**
@@ -175,7 +174,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelDroite6() {
-        assertEquals(new Color(107, 114, 142), panelDroite.getBackground());
+        assertEquals(new Color(184, 216, 216), panelDroite.getBackground());
     }
 
     /**
@@ -214,4 +213,49 @@ public class TestInterface {
         JPanel panelDescription = (JPanel) panelGauche.getComponent(3);
         assertNotNull(panelDescription);
     }
+
+     /**
+     * Test du panneau de recherche 
+     */
+    @Test
+    public void testPanelRecherche1() {
+        // vérifie que le panneau de recherche est bien présent à la 1ère position du panneau de gauche
+        PanelRecherche panelRecherche = (PanelRecherche) panelGauche.getComponent(1);
+        // vérifie que le panneau de recherche est bien présent
+        assertNotNull(panelRecherche);
+    }
+
+    /**
+     * Test du panneau de type de graphique
+     */
+    @Test
+    public void testPanelTypeGraphique1() {
+        // vérifie que le panneau de type de graphique est bien présent à la 2ème position du panneau de gauche
+        PanelTypeGraphique panelTypeGraphique = (PanelTypeGraphique) panelGauche.getComponent(2);
+        // vérifie que le panneau de type de graphique est bien présent
+        assertNotNull(panelTypeGraphique);
+    }
+    /**
+     * Test du panneau de rapport
+     */
+    @Test
+    public void testPanelRapport1() {
+        // vérifie que le panneau de rapport est bien présent à la 3ème position du panneau de gauche
+        JPanel panelRapport = (JPanel) panelGauche.getComponent(3);
+        // vérifie que le panneau de rapport est bien présent
+        assertNotNull(panelRapport);
+    }
+    /**
+     * Test du panneau de description
+     */
+    @Test
+    public void testPanelDescription1() {
+        // vérifie que le panneau de description est bien présent à la 4ème position du panneau de gauche
+        JPanel panelDescription = (JPanel) panelGauche.getComponent(4);
+        // vérifie que le panneau de description est bien présent
+        assertNotNull(panelDescription);
+    }
+
+   
+    
 }

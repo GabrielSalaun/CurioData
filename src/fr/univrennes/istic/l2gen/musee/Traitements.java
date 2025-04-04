@@ -273,21 +273,7 @@ public class Traitements {
         // Écrire les données dans le fichier CSV
         try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(Propriete.getCheminFichierCsv()))) {
             // Écrire les en-têtes du fichier CSV
-            fichierCSV.write(
-                    "nom_officiel;"
-                            + "region;"
-                            + "departement;"
-                            + "domaine_thematique;"
-                            + "ville;"
-                            + "adresse;"
-                            + "annee_creation;"
-                            + "categorie;"
-                            + "histoire;"
-                            + "themes;"
-                            + "protection_batiment;"
-                            + "url;"
-                            + "coordonnees;"
-                            + "\n");
+            fichierCSV.write(Propriete.getEnteteFichierCsv());
             // Itérer sur le tableau JSON
             for (int i = 0; i < tableauJson.length(); i++) {
                 JSONObject musee = tableauJson.getJSONObject(i);
@@ -411,10 +397,10 @@ public class Traitements {
 
     private static String formatCoords(String coords) {
         String[] c = coords.split(",");
-        String lon = c[0].split(":")[1];
-        String lat = c[1].split(":")[1].replace("}", "");
+        String longitude = c[0].split(":")[1];
+        String latitude = c[1].split(":")[1].replace("}", "");
 
-        return lat + "," + lon;
+        return latitude + "," + longitude;
     }
 
     // ###########################################################################################################//
@@ -521,16 +507,16 @@ public class Traitements {
      * Formate un String pour mettre la première lettre en
      * majuscule et retirer les espaces avant et après.
      * 
-     * @param s de type {@code String}
+     * @param mot de type {@code String}
      * @return Le String formaté
      */
-    private String formatString(String s) {
-        String str = s.trim(); // Retire les espaces.
+    private String formatString(String mot) {
+        String newMot = mot.trim(); // Retire les espaces.
 
         // trouve le premier caractère.
-        String firstChar = str.substring(0, 0);
+        String firstChar = newMot.substring(0, 0);
 
-        return str.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
+        return newMot.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
     }
 
     /**
