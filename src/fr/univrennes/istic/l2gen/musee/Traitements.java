@@ -316,6 +316,7 @@ public class Traitements {
                 String histoire = musee.optString("histoire", "N/A");
 
                 String themes = musee.optString("themes", "N/A");
+                themes = themes.replaceAll(";", ",");
 
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
 
@@ -488,7 +489,8 @@ public class Traitements {
 
                 // Décompose le String contenant les thèmes en plusieurs.
                 for (String theme : elements[9].split(",")) {
-                    musee.addThemes(formatString(theme)); // Ajoute le theme à la liste des themes du musée.
+                    musee.addThemes(formatString(theme)); // Ajoute le theme à la liste des themes
+                                                          // du musée.
                 }
 
                 musee.setProtected(isProtected);
