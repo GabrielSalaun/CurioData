@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
 
 /**
  * La classe {@code PanelRecherche}.
@@ -143,7 +144,7 @@ public class PanelRecherche extends JPanel {
      */
     public void contenuPanel() {
         // Initialisation des boutons
-        resetButton = new JButton("Reset");
+        resetButton = new Boutons("Reset");
         // Ajout d'un écouteur d'action pour le bouton de réinitialisation
         resetButton.addActionListener(new ActionListener() {
             @Override
@@ -152,7 +153,7 @@ public class PanelRecherche extends JPanel {
             }
         });
         // Initialisation du bouton aléatoire
-        aleatoireButton = new JButton("Aléatoire");
+        aleatoireButton = new Boutons("Aléatoire");
         // Ajout d'un écouteur d'action pour le bouton aléatoire
         aleatoireButton.addActionListener(new ActionListener() {
 
