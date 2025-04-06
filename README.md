@@ -71,6 +71,27 @@ L'interface graphique est divisée en deux sections principales :
         4. **À visiter** :
             - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
-## IV - Remarques
+## IV - Bibliothèques utilisées
+
+### Conversion JSON vers CSV
+- **json-20210307.jar** : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
+
+### Génération de diagrammes au format SVG
+- **jsvg-1.7.0.jar** : Permet la création de diagrammes au format SVG.
+- **flatlaf-3.5.4.jar** : Fournit un thème moderne pour l'interface graphique.
+- **flatlaf-extras-3.5.4.jar** : Extensions supplémentaires pour FlatLaf.
+- **hamcrest-core-1.3.jar** : À vérifier pour son utilité concrète dans le projet.
+
+### Tests unitaires
+- **junit-4.13.2.jar** : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
+
+### Génération des diagrammes
+- **L2GEN.jar** : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
+
+## V - Remarques
+
+- Le projet a été principalement testé sur Windows et certaines distributions Linux. Une compatibilité complète avec d'autres systèmes d'exploitation n'est pas garantie.
+- Assurez-vous d'utiliser les versions exactes des bibliothèques mentionnées pour éviter tout problème de compatibilité.
+- Si vous rencontrez des problèmes, consultez les journaux d'erreurs ou la documentation incluse pour plus d'informations.
 
 Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet, pour respecter le RTFM (Read The Fine Manual).
