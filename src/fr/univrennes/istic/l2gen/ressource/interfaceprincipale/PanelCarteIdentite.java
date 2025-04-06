@@ -15,6 +15,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
 
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
+
 public class PanelCarteIdentite {
 
     // Fenêtre de l'application
@@ -93,7 +95,7 @@ public class PanelCarteIdentite {
         JLabel aVisiterJLabel = new JLabel("A Visiter : ", JLabel.CENTER);
         initPanelVisite();
 
-        quit = new JButton("Quitter");
+        quit = new Boutons("Quitter");
 
         // Ajout des tours les elements au JPanel
         elementsCI.add(titre);

@@ -10,5 +10,6 @@ public class Boutons extends JButton{
         super(name);
 
         setBackground(InterfaceUtilisateur.couleurElements);
+        setForeground(InterfaceUtilisateur.couleurBackground1);
     }
 }

@@ -7,6 +7,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
 
 /**
  * La classe {@code PanelRapport}.
@@ -58,8 +59,8 @@ public class PanelFinition extends JPanel {
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat
-        rafraichir = new JButton("Rafraichir");
-        rapport = new JButton("Générer le rapport");
+        rafraichir = new Boutons("Rafraichir");
+        rapport = new Boutons("Générer le rapport");
 
 
         // Création d'un label "Rapport" pour identifier le panneau

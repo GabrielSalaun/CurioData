@@ -7,6 +7,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
 
 /**
  * La classe {@code PanelTypeGraphique}.
@@ -76,9 +77,9 @@ public class PanelTypeGraphique extends JPanel {
         setPreferredSize(new Dimension(360, 100));
         setBackground(InterfaceUtilisateur.couleurBackground2);
 
-        camembert = new JButton("Camembert");
-        fHorizontal = new JButton("Faisceau Horizontal");
-        fVertical = new JButton("Faisceau Vertical");
+        camembert = new Boutons("Camembert");
+        fHorizontal = new Boutons("Faisceau Horizontal");
+        fVertical = new Boutons("Faisceau Vertical");
 
         camembert.addActionListener(new ActionListener() {
             @Override
