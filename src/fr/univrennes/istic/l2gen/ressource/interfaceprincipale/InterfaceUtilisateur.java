@@ -30,8 +30,14 @@ public class InterfaceUtilisateur extends JPanel {
      */
     private PanelTypeGraphique panelTypeGraphique;
 
+    /**
+     * Panneau de finition pour le rafraîchissement des résultats.
+     */
     private PanelFinition panelRapport;
 
+    /**
+     * Panneau de description pour afficher les détails des résultats.
+     */
     private PanelDescription panelDescription;
 
     /**
@@ -55,8 +61,14 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public static Color couleurBackground2 = new Color(122, 158, 159);
 
+    /**
+     * Couleur des éléments de l'interface utilisateur.
+     */
     public static Color couleurElements = new Color(79, 99, 103);;
 
+    /**
+     * Fenêtre principale de l'application.
+     */
     private JFrame frame;
 
     /**
@@ -78,8 +90,6 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public InterfaceUtilisateur() {
-        //couleurBackground1 = new Color(241, 242, 235);
-        //couleurBackground2 = new Color(216, 218, 211);
 
         donnees = new Traitements();
         donnees.initialisation();
@@ -156,14 +166,16 @@ public class InterfaceUtilisateur extends JPanel {
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
         titre.setForeground(Color.WHITE);
         panelGauche.add(titre); // Ajout du titre à la ligne supérieure du panneau
-
+        
+        // Composants du panneau de recherche
         panelRecherche = new PanelRecherche(donnees);
         panelGauche.add(panelRecherche);
 
         // Composants du panneau de type graphique
         panelTypeGraphique = new PanelTypeGraphique();
         panelGauche.add(panelTypeGraphique);
-
+        
+        // Composants du panneau de description
         panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
         panelDescription.setTraitement(donnees);
