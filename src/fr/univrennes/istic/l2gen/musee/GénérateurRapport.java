@@ -200,7 +200,9 @@ public class GénérateurRapport {
     private String afficherListeMusees() {
         String str = "<p><ins>Liste des musées sélectionés :</p>";
         List<String> listMusees = donnees.getMuseesSelectionnes().stream()
-                .map(x -> "Nom : " + x.getNomOfficiel() + ", Url : https://" + x.getUrl()).toList();
+                .map(x -> "Nom : " + x.getNomOfficiel() + ", Url : <a href=\"https://" + x.getUrl() + "\">"
+                        + x.getUrl() + "</a>")
+                .toList();
         for (String s : listMusees) {
             str += s + "<br>";
         }
