@@ -82,17 +82,25 @@ public class PanelCarteIdentite {
         elementsCI.setLayout(new GridLayout(12, 1));
 
         JLabel titre = new JLabel("Information du " + nom, JLabel.CENTER);
+        titre.setFont(InterfaceUtilisateur.titresFonts);
         JLabel informationDeBaseJLabel = new JLabel("Information de base :");
-
+        informationDeBaseJLabel.setFont(InterfaceUtilisateur.titresFonts);
         initPanelInfosDeBase();
+
         JLabel autreInfosJLabel = new JLabel("Autres informations :", JLabel.CENTER);
+        autreInfosJLabel.setFont(InterfaceUtilisateur.titresFonts);
         initPanelAutreinfos();
+
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
+        aDecouvrirJLabel.setFont(InterfaceUtilisateur.titresFonts);
+
         JLabel historieJLabel = new JLabel("Histoire : " + histoire);
+        historieJLabel.setFont(InterfaceUtilisateur.titresFonts);
         initPanelADecouvrir();
         jTextLabelSiteWeb();
 
         JLabel aVisiterJLabel = new JLabel("A Visiter : ", JLabel.CENTER);
+        aVisiterJLabel.setFont(InterfaceUtilisateur.titresFonts);
         initPanelVisite();
 
         quit = new Boutons("Quitter");
@@ -207,7 +215,7 @@ public class PanelCarteIdentite {
                 if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                     try {
                         desktop.browse(
-                                new URI(siteWeb));
+                                new URI("https://" + siteWeb));
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
