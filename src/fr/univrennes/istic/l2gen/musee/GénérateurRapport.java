@@ -88,6 +88,9 @@ public class GénérateurRapport {
      * @return Une chaîne de caractères représentant le document HTML généré.
      */
     public String générerRapportHTML(String titre, String contenu) {
+        donnees = PanelDescription.getDonnees();
+        donnees.museesCorrespondants();
+
         StringBuilder html = new StringBuilder();
         html.append("<!DOCTYPE html>"); // Déclaration du type de document
         html.append("<html>"); // Début du document HTML
