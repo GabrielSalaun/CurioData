@@ -112,6 +112,7 @@ public class PanelTypeGraphique extends JPanel {
 
         // Ajout d'un panneau contenant les boutons
         JPanel boutons = new JPanel();
+        boutons.setBackground(InterfaceUtilisateur.couleurBackground2);
         boutons.setLayout(new GridLayout(1, 3));
         boutons.add(camembert);
         boutons.add(fHorizontal);
