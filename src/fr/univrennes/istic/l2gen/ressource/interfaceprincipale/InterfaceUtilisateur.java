@@ -72,8 +72,14 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public static Color couleurRouge = new Color(254, 95, 85);
 
+    /**
+     * Font pour les titres
+     */
     public static Font titresFonts = new Font("Arial", Font.PLAIN, 20);
     
+    /**
+     * Font pour le corps de texte
+     */
     public static Font corpsFonts = new Font("Arial", Font.PLAIN, 12);
     /**
      * Fenêtre principale de l'application.

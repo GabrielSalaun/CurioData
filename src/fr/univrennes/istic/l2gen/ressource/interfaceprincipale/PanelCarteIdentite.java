@@ -14,6 +14,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
 
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
 
@@ -81,18 +84,28 @@ public class PanelCarteIdentite {
         elementsCI.setBackground(InterfaceUtilisateur.couleurBackground2);
         elementsCI.setLayout(new GridLayout(12, 1));
 
-        JLabel titre = new JLabel("Information du " + nom, JLabel.CENTER);
-        JLabel informationDeBaseJLabel = new JLabel("Information de base :");
+        JLabel titre = new JLabel(nom, JLabel.CENTER);
+        titre.setFont(InterfaceUtilisateur.titresFonts);
 
+        JLabel informationDeBaseJLabel = new JLabel("Information de base :", JLabel.CENTER);
+        informationDeBaseJLabel.setFont(InterfaceUtilisateur.titresFonts);
         initPanelInfosDeBase();
+
         JLabel autreInfosJLabel = new JLabel("Autres informations :", JLabel.CENTER);
+        autreInfosJLabel.setFont(InterfaceUtilisateur.titresFonts);
         initPanelAutreinfos();
+
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
+        aDecouvrirJLabel.setFont(InterfaceUtilisateur.titresFonts);
+
         JLabel historieJLabel = new JLabel("Histoire : " + histoire);
+        historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
         initPanelADecouvrir();
+
         jTextLabelSiteWeb();
 
         JLabel aVisiterJLabel = new JLabel("A Visiter : ", JLabel.CENTER);
+        aVisiterJLabel.setFont(InterfaceUtilisateur.titresFonts);
         initPanelVisite();
 
         quit = new Boutons("Quitter");
@@ -123,11 +136,18 @@ public class PanelCarteIdentite {
         siteWebJLabel = new JTextPane();
         siteWebJLabel.setContentType("text/html");
         siteWebJLabel.setText("<html> <a href=" + siteWeb + ">" + "Site Web" + "</a></html>");
+        siteWebJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
         siteWebJLabel.setEditable(false);
+
+        StyledDocument d = siteWebJLabel.getStyledDocument();
+        SimpleAttributeSet center = new SimpleAttributeSet();
+        StyleConstants.setAlignment(center, StyleConstants.ALIGN_CENTER);
+        d.setParagraphAttributes(0, d.getLength(), center, false);
     }
 
     public void initPanelInfosDeBase() {
         panelinfosDeBase = new JPanel();
+        panelinfosDeBase.setBackground(InterfaceUtilisateur.couleurBackground1);
         panelinfosDeBase.setLayout(new GridLayout(3, 2));
         elementspanelInfosDeBase();
 
@@ -135,12 +155,14 @@ public class PanelCarteIdentite {
 
     public void initPanelAutreinfos() {
         panelAutreinfos = new JPanel();
+        panelAutreinfos.setBackground(InterfaceUtilisateur.couleurBackground1);
         panelAutreinfos.setLayout(new GridLayout(1, 2));
         elementspanelAutresInfos();
     }
 
     public void initPanelADecouvrir() {
         panelADecouvrir = new JPanel();
+        panelADecouvrir.setBackground(InterfaceUtilisateur.couleurBackground1);
         panelADecouvrir.setLayout(new GridLayout(1, 2));
         elementsPanelADecouvrir();
 
@@ -148,6 +170,7 @@ public class PanelCarteIdentite {
 
     public void initPanelVisite() {
         panelVisite = new JPanel();
+        panelVisite.setBackground(InterfaceUtilisateur.couleurBackground1);
         panelVisite.setLayout(new GridLayout(2, 1));
         elementsPanelAvisiter();
     }
@@ -207,7 +230,7 @@ public class PanelCarteIdentite {
                 if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                     try {
                         desktop.browse(
-                                new URI(siteWeb));
+                                new URI("https://" + siteWeb));
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
