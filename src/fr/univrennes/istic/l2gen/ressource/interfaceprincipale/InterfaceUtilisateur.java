@@ -64,8 +64,12 @@ public class InterfaceUtilisateur extends JPanel {
     /**
      * Couleur des éléments de l'interface utilisateur.
      */
-    public static Color couleurElements = new Color(79, 99, 103);;
+    public static Color couleurElements = new Color(79, 99, 103);
 
+    /**
+     * Couleur rouge allant avec la palette de couleur
+     */
+    public static Color couleurRouge = new Color(254, 95, 85);
     /**
      * Fenêtre principale de l'application.
      */
