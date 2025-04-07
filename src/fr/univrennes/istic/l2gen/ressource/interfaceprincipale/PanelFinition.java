@@ -102,6 +102,7 @@ public class PanelFinition extends JPanel {
                 GénérateurRapport générateur = new GénérateurRapport();
                 String rapportHTML = générateur.générerRapportHTML("Mon Rapport",
                         "Ceci est le contenu de mon rapport.");
+                rafraichir.doClick();
                 générateur.enregistrerRapport(rapportHTML);
 
                 File htmlFile = new File("data/rapport.html");
