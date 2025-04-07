@@ -1,12 +1,16 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -271,7 +275,11 @@ public class Traitements {
         // Vérifier si le tableau JSON et le chemin du fichier ne sont pas null ou vides
         saisiValide(tableauJson, cheminFichier);
         // Écrire les données dans le fichier CSV
-        try (BufferedWriter fichierCSV = new BufferedWriter(new FileWriter(Propriete.getCheminFichierCsv()))) {
+        try (BufferedWriter fichierCSV = new BufferedWriter(
+        new OutputStreamWriter( // Écrire dans le fichier CSV
+                // Créer un FileOutputStream pour écrire dans le fichier CSV
+            new FileOutputStream(Propriete.getCheminFichierCsv()), StandardCharsets.UTF_8))) {
+                // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
             // Écrire les en-têtes du fichier CSV
             fichierCSV.write(Propriete.getEnteteFichierCsv());
             // Itérer sur le tableau JSON
@@ -282,7 +290,6 @@ public class Traitements {
                 }
 
                 // Récupérer les données du musée
-
                 String nomOfficiel = musee.optString("nom_officiel", "N/A");
                 nomOfficiel = nomOfficiel.split(";")[0]; // prends le premier nom d'un musée si il en a plusieurs.
 
@@ -303,7 +310,7 @@ public class Traitements {
                 String histoire = musee.optString("histoire", "N/A");
 
                 String themes = musee.optString("themes", "N/A");
-                themes = themes.replaceAll(";", ",");
+                themes = themes.replaceAll(";", ","); // plusieurs thèmes sont séparés par des points virgules.
 
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
 
@@ -435,7 +442,10 @@ public class Traitements {
 
         // Lire le fichier CSV
         try (BufferedReader reader = new BufferedReader(
-                new FileReader(fichier))) {
+            new InputStreamReader(
+                new FileInputStream(fichier), 
+                StandardCharsets.UTF_8))) { // force la lecture par l'encodage UTF-8
+
             String ligne;
             reader.readLine(); // Passer la première ligne
             while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
