@@ -1,6 +1,7 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -70,6 +71,10 @@ public class InterfaceUtilisateur extends JPanel {
      * Couleur rouge allant avec la palette de couleur
      */
     public static Color couleurRouge = new Color(254, 95, 85);
+
+    public static Font titresFonts = new Font("Arial", Font.PLAIN, 20);
+    
+    public static Font corpsFonts = new Font("Arial", Font.PLAIN, 12);
     /**
      * Fenêtre principale de l'application.
      */
@@ -168,7 +173,8 @@ public class InterfaceUtilisateur extends JPanel {
         panelDroit.setBackground(couleurBackground1);
 
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
-        titre.setForeground(Color.WHITE);
+        titre.setForeground(Color.BLACK);
+        titre.setFont(titresFonts);
         panelGauche.add(titre); // Ajout du titre à la ligne supérieure du panneau
         
         // Composants du panneau de recherche

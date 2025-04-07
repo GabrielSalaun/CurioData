@@ -67,7 +67,8 @@ public class PanelFinition extends JPanel {
         JLabel titre = new JLabel("Finition :", JLabel.CENTER);
 
         // Coloration du label en blanc
-        titre.setForeground(Color.white);
+        titre.setForeground(Color.BLACK);
+        titre.setFont(InterfaceUtilisateur.titresFonts);
 
         // Ajout du label et du bouton au panneau
         add(titre);

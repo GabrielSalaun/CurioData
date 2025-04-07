@@ -168,6 +168,7 @@ public class PanelRecherche extends JPanel {
 
         JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
         activerProtectionMusee.setForeground(Color.BLACK);
+        activerProtectionMusee.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Initialisation du bouton de protection du musée
         protectionMusee = new ToggleButtonModerne();
@@ -175,18 +176,21 @@ public class PanelRecherche extends JPanel {
         // Initialisation du panneau de recherche de musée
         JLabel rechercheMusee = new JLabel("  Domaine Thématique");
         rechercheMusee.setForeground(Color.BLACK);
+        rechercheMusee.setFont(InterfaceUtilisateur.corpsFonts);
         add(rechercheMusee); // Ajout du label de recherche de musée
         add(comboDomaineThematique); // Ajout de la JComboBox de domaine thématique
 
         // Initialisation du panneau de département
         JLabel rechercheDepartement = new JLabel("  Département");
         rechercheDepartement.setForeground(Color.BLACK);
+        rechercheDepartement.setFont(InterfaceUtilisateur.corpsFonts);
         add(rechercheDepartement); // Ajout du label de recherche de département
         add(comboDepartements); // Ajout de la JComboBox de département
 
         // Initialisation du panneau de région
         JLabel rechercheRegion = new JLabel("  Région");
         rechercheRegion.setForeground(Color.BLACK);
+        rechercheRegion.setFont(InterfaceUtilisateur.corpsFonts);
         add(rechercheRegion); // Ajout du label de recherche de région
         add(comboRegions); // Ajout de la JComboBox de région
 

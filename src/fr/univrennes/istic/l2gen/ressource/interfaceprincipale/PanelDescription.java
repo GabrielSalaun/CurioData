@@ -83,7 +83,8 @@ public class PanelDescription extends JPanel {
         setBackground(InterfaceUtilisateur.couleurBackground2); // Couleur de fond
 
         JLabel titre = new JLabel("Description : ", JLabel.CENTER); // JLabel titre au centre
-        titre.setForeground(Color.WHITE);
+        titre.setForeground(Color.BLACK);
+        titre.setFont(InterfaceUtilisateur.titresFonts);
         add(titre); // Ajout du titre à la ligne 1
 
         contenuPanelDescription(); // Initialisation des listes de données
@@ -107,22 +108,26 @@ public class PanelDescription extends JPanel {
 
         // Initialisation des JLabels
         descriptionDT = new JLabel();
-        descriptionDT.setForeground(Color.WHITE); // Couleur du texte
+        descriptionDT.setForeground(Color.BLACK); // Couleur du texte
+        descriptionDT.setFont(InterfaceUtilisateur.corpsFonts);
         actualiseDomaineThematique();
 
         // Ajout du titre pour le département
         descriptionDepart = new JLabel();
-        descriptionDepart.setForeground(Color.WHITE); // Couleur du texte
+        descriptionDepart.setForeground(Color.BLACK); // Couleur du texte
+        descriptionDepart.setFont(InterfaceUtilisateur.corpsFonts);
         actualiseDepartement();
 
         // Ajout du titre pour la région
         descriptionReg = new JLabel();
-        descriptionReg.setForeground(Color.WHITE); // Couleur du texte
+        descriptionReg.setForeground(Color.BLACK); // Couleur du texte
+        descriptionReg.setFont(InterfaceUtilisateur.corpsFonts);
         actualiseRegion();
 
         // Ajout du titre pour le type de graphique
         descriptionTypeGraphique = new JLabel();
-        descriptionTypeGraphique.setForeground(Color.WHITE); // Couleur du texte
+        descriptionTypeGraphique.setForeground(Color.BLACK); // Couleur du texte
+        descriptionTypeGraphique.setFont(InterfaceUtilisateur.corpsFonts);
         actualiseTypeGraphique();
 
         // Ajout des JLabels au panneau

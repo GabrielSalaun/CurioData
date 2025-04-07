@@ -107,7 +107,8 @@ public class PanelTypeGraphique extends JPanel {
 
         // Ajout du titre
         JLabel titre = new JLabel("Type de graphique :", JLabel.CENTER);
-        titre.setForeground(Color.WHITE);
+        titre.setForeground(Color.BLACK);
+        titre.setFont(InterfaceUtilisateur.titresFonts);
         add(titre);
 
         // Ajout d'un panneau contenant les boutons
