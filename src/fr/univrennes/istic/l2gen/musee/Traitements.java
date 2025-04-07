@@ -276,10 +276,10 @@ public class Traitements {
         saisiValide(tableauJson, cheminFichier);
         // Écrire les données dans le fichier CSV
         try (BufferedWriter fichierCSV = new BufferedWriter(
-        new OutputStreamWriter( // Écrire dans le fichier CSV
-                // Créer un FileOutputStream pour écrire dans le fichier CSV
-            new FileOutputStream(Propriete.getCheminFichierCsv()), StandardCharsets.UTF_8))) {
-                // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
+                new OutputStreamWriter( // Écrire dans le fichier CSV
+                        // Créer un FileOutputStream pour écrire dans le fichier CSV
+                        new FileOutputStream(Propriete.getCheminFichierCsv()), StandardCharsets.UTF_8))) {
+            // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
             // Écrire les en-têtes du fichier CSV
             fichierCSV.write(Propriete.getEnteteFichierCsv());
             // Itérer sur le tableau JSON
@@ -302,17 +302,21 @@ public class Traitements {
                 String ville = musee.optString("ville", "N/A");
 
                 String adresse = musee.optString("adresse", "N/A");
+                adresse = adresse.replaceAll(";", ",");
 
                 String anneeCreation = musee.optString("annee_creation", "N/A");
 
                 String categorie = musee.optString("categorie", "N/A");
+                categorie = categorie.replaceAll(";", ",");
 
                 String histoire = musee.optString("histoire", "N/A");
+                histoire = histoire.replaceAll(";", ",");
 
                 String themes = musee.optString("themes", "N/A");
                 themes = themes.replaceAll(";", ","); // plusieurs thèmes sont séparés par des points virgules.
 
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
+                protectionBatiment = protectionBatiment.replaceAll(";", ",");
 
                 String url = musee.optString("url", "N/A");
 
@@ -442,9 +446,9 @@ public class Traitements {
 
         // Lire le fichier CSV
         try (BufferedReader reader = new BufferedReader(
-            new InputStreamReader(
-                new FileInputStream(fichier), 
-                StandardCharsets.UTF_8))) { // force la lecture par l'encodage UTF-8
+                new InputStreamReader(
+                        new FileInputStream(fichier),
+                        StandardCharsets.UTF_8))) { // force la lecture par l'encodage UTF-8
 
             String ligne;
             reader.readLine(); // Passer la première ligne
