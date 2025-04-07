@@ -99,6 +99,7 @@ public class PanelCarteIdentite {
         aDecouvrirJLabel.setFont(InterfaceUtilisateur.titresFonts);
 
         JLabel historieJLabel = new JLabel("Histoire : " + histoire);
+        historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
         historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
         initPanelADecouvrir();
 

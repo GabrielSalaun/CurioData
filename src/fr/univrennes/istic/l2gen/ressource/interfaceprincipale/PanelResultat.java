@@ -38,11 +38,6 @@ public class PanelResultat extends JScrollPane {
     public static List<IDataVisualiseur> diags;
 
     /**
-     * Couleur de fond du panneau de résultats.
-     */
-    private Color backgroundColor;
-
-    /**
      * Panneau interne pour afficher les diagrammes et les informations.
      */
     private JPanel panelDiags;
@@ -120,7 +115,6 @@ public class PanelResultat extends JScrollPane {
      * @param backgroundColor La couleur de fond du panneau.
      */
     public PanelResultat(Color backgroundColor) {
-        this.backgroundColor = backgroundColor;
         PanelResultat.diags = new ArrayList<>();
 
         setDoubleBuffered(true);
@@ -129,7 +123,7 @@ public class PanelResultat extends JScrollPane {
         panelDiags = new JPanel();
         panelDiags.setBackground(backgroundColor);
         panelDiags.setSize(1000, 720);
-        panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 3));
+        //panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 3));
 
         add(panelDiags);
 
