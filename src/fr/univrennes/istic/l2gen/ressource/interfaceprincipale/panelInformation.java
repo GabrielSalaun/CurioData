@@ -1,9 +1,11 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Combobox;
+
 import java.awt.GridLayout;
 import java.awt.Dimension;
 import java.awt.Color;
@@ -13,7 +15,7 @@ import java.awt.event.ActionEvent;
 
 public class panelInformation extends JPanel {
 
-    private JComboBox<String> zoom;
+    private Combobox<String> zoom;
 
     public panelInformation() {
         setLayout(new GridLayout(3, 1)); // Création d'une grille de 3 lignes avec 1 colonne
@@ -24,7 +26,9 @@ public class panelInformation extends JPanel {
         titre.setForeground(Color.BLACK);
         titre.setFont(InterfaceUtilisateur.titresFonts);
 
-        zoom = new JComboBox<>(new String[] { "region", "departement" });
+        zoom = new Combobox<>();
+        zoom.addItem("Region");
+        zoom.addItem("Departement");
         zoom.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
