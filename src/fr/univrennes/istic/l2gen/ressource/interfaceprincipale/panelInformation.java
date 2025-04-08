@@ -1,6 +1,7 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
@@ -8,6 +9,7 @@ import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+
 
 public class panelInformation extends JPanel{
 
@@ -28,16 +30,14 @@ public class panelInformation extends JPanel{
         titre.setForeground(Color.BLACK);
         titre.setFont(InterfaceUtilisateur.titresFonts);
 
-        region = new JButton( "Region");
-        departement = new JButton( "Departement");
+        JComboBox<String> zoom = new JComboBox<>(new String[]{"region", "departement"});
 
         //granularité(region); // la granularité par défaut est la région
 
 
 
         add(titre); // Ajout du titre à la ligne 1
-        add( region); // Ajout du bouton "Region" à la ligne 2
-        add(departement); // Ajout du bouton "Departement" à la ligne 3
+        add(zoom); // Ajout du JComboBox à la ligne 2
     }
 
     public void actionListenerRegion() {
@@ -65,6 +65,7 @@ public class panelInformation extends JPanel{
 
 
     public void granularité(){
+
 
     }
     
