@@ -5,7 +5,11 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
 import javax.swing.*;
+
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
 
@@ -105,6 +109,105 @@ public class PanelTypeGraphique extends JPanel {
             }
         });
 
+        camembert.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                if (typeDiagramme != DiagType.DIAGCAMEMBERTS) {
+                    camembert.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    repaint();
+                }
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                if (typeDiagramme != DiagType.DIAGCAMEMBERTS) {
+                    camembert.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    repaint();
+                } else {
+                    camembert.setBackground(InterfaceUtilisateur.couleurElements);
+                    repaint();
+                }
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                camembert.setBackground(InterfaceUtilisateur.couleurRouge);
+                repaint();
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                camembert.setBackground(InterfaceUtilisateur.couleurElements);
+                repaint();
+            }
+        });
+
+        fHorizontal.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                if (typeDiagramme != DiagType.DIAGBARRES) {
+                    fHorizontal.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    repaint();
+                }
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                if (typeDiagramme != DiagType.DIAGBARRES) {
+                    fHorizontal.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    repaint();
+                } else {
+                    fHorizontal.setBackground(InterfaceUtilisateur.couleurElements);
+                    repaint();
+                }
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                fHorizontal.setBackground(InterfaceUtilisateur.couleurRouge);
+                repaint();
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                fHorizontal.setBackground(InterfaceUtilisateur.couleurElements);
+                repaint();
+            }
+        });
+
+        fVertical.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                if (typeDiagramme != DiagType.DIAGCOLONNES) {
+                    fVertical.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    repaint();
+                }
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                if (typeDiagramme != DiagType.DIAGCOLONNES) {
+                    fVertical.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    repaint();
+                } else {
+                    fVertical.setBackground(InterfaceUtilisateur.couleurElements);
+                    repaint();
+                }
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                fVertical.setBackground(InterfaceUtilisateur.couleurRouge);
+                repaint();
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                fVertical.setBackground(InterfaceUtilisateur.couleurElements);
+                repaint();
+            }
+        });
+
         // Ajout du titre
         JLabel titre = new JLabel("Type de graphique :", JLabel.CENTER);
         titre.setForeground(Color.BLACK);
@@ -132,9 +235,10 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 JButton source = (JButton) e.getSource(); // Récupère le bouton cliqué
-                camembert.setBackground(null); // Réinitialise la couleur des boutons
-                fHorizontal.setBackground(null); // Réinitialise la couleur des boutons
-                fVertical.setBackground(null); // Réinitialise la couleur des boutons
+                camembert.setBackground(InterfaceUtilisateur.couleurBackground3); // Réinitialise la couleur des boutons
+                fHorizontal.setBackground(InterfaceUtilisateur.couleurBackground3); // Réinitialise la couleur des
+                                                                                    // boutons
+                fVertical.setBackground(InterfaceUtilisateur.couleurBackground3); // Réinitialise la couleur des boutons
                 source.setBackground(Color.lightGray); // Change la couleur du bouton cliqué
             }
         };
@@ -156,5 +260,8 @@ public class PanelTypeGraphique extends JPanel {
      */
     public void getPanelDesc(PanelDescription newPanelDescription) {
         panelDescription = newPanelDescription;
+        fVertical.doClick();
+        fVertical.setBackground(InterfaceUtilisateur.couleurElements);
+        fVertical.paint(getGraphics());
     }
 }
