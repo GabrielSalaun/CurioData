@@ -77,6 +77,8 @@ public class PanelTypeGraphique extends JPanel {
      * colonnes.
      */
     public void initialisationPanelGraphique() {
+        removeAll();
+
         setLayout(new GridLayout(2, 1));
         setPreferredSize(new Dimension(360, 100));
         setBackground(InterfaceUtilisateur.couleurBackground2);
@@ -89,7 +91,9 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCAMEMBERTS;
-                panelDescription.ajoutTypeGraphique();
+                if (panelDescription != null) {
+                    panelDescription.ajoutTypeGraphique();
+                }
             }
         });
 
@@ -97,7 +101,9 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGBARRES;
-                panelDescription.ajoutTypeGraphique();
+                if (panelDescription != null) {
+                    panelDescription.ajoutTypeGraphique();
+                }
             }
         });
 
@@ -105,7 +111,9 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 typeDiagramme = DiagType.DIAGCOLONNES;
-                panelDescription.ajoutTypeGraphique();
+                if (panelDescription != null) {
+                    panelDescription.ajoutTypeGraphique();
+                }
             }
         });
 
@@ -247,6 +255,9 @@ public class PanelTypeGraphique extends JPanel {
         // Ajout de l'écouteur d'action pour le bouton "Faisceau Horizontal"
         fHorizontal.addActionListener(boutonListener);
         fVertical.addActionListener(boutonListener); // Ajout de l'écouteur d'action pour le bouton "Faisceau Vertical"
+
+        fVertical.doClick();
+        fVertical.setBackground(InterfaceUtilisateur.couleurElements);
     }
 
     /**
@@ -260,8 +271,5 @@ public class PanelTypeGraphique extends JPanel {
      */
     public void getPanelDesc(PanelDescription newPanelDescription) {
         panelDescription = newPanelDescription;
-        fVertical.doClick();
-        fVertical.setBackground(InterfaceUtilisateur.couleurElements);
-        fVertical.paint(getGraphics());
     }
 }

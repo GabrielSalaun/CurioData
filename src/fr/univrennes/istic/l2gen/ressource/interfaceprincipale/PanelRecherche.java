@@ -75,6 +75,8 @@ public class PanelRecherche extends JPanel {
      */
     private PanelDescription panelDescription;
 
+    private boolean resetting;
+
     /**
      * Constructeur du panneau de recherche.
      * <p>
@@ -146,26 +148,9 @@ public class PanelRecherche extends JPanel {
     public void contenuPanel() {
         // Initialisation des boutons
         resetButton = new Boutons("Reset");
-        // Ajout d'un écouteur d'action pour le bouton de réinitialisation
-        resetButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                panelDescription.reset();
-            }
-        });
+
         // Initialisation du bouton aléatoire
         aleatoireButton = new Boutons("Aléatoire");
-        // Ajout d'un écouteur d'action pour le bouton aléatoire
-        aleatoireButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                panelDescription.reset(); // Réinitialise le panneau de description
-                panelDescription.ajoutDomaineThematique(getRandomElement(listTheme)); // Ajoute un domaine thématique aléatoire
-                panelDescription.ajoutDepartement(getRandomElement(listDepartements)); // Ajoute un département aléatoire
-                panelDescription.ajoutRegion(getRandomElement(listRegions)); // Ajoute une région aléatoire
-            }
-        });
 
         JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
         activerProtectionMusee.setForeground(Color.BLACK);
@@ -196,7 +181,7 @@ public class PanelRecherche extends JPanel {
         add(comboRegions); // Ajout de la JComboBox de région
 
         // Ajout des composants graphiques au panneau
-        add(activerProtectionMusee); 
+        add(activerProtectionMusee);
         add(protectionMusee);
         add(resetButton);
         add(aleatoireButton);
@@ -210,6 +195,7 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void initialiseJcomboxThematiques() {
+        comboDomaineThematique.removeAllItems();
         for (int i = 0; i < listTheme.size(); i++) {
             comboDomaineThematique.addItem(listTheme.get(i));
         }
@@ -223,6 +209,7 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void initialiseJcomboxDepartements() {
+        comboDepartements.removeAllItems();
         for (int i = 0; i < listDepartements.size(); i++) {
             comboDepartements.addItem(listDepartements.get(i));
         }
@@ -235,6 +222,7 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void initialiseJcomboxRegions() {
+        comboRegions.removeAllItems();
         for (int i = 0; i < listRegions.size(); i++) {
             comboRegions.addItem(listRegions.get(i));
         }
@@ -268,7 +256,10 @@ public class PanelRecherche extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String s = (String) comboDomaineThematique.getSelectedItem();
-                panelDescription.ajoutDomaineThematique(s);
+                if (!resetting) {
+                    panelDescription.ajoutDomaineThematique(s);
+                    comboDomaineThematique.removeItem(s);
+                }
             }
         });
         // Ajout d'écouteurs d'actions pour le JComboBox de départements
@@ -276,7 +267,10 @@ public class PanelRecherche extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String s = (String) comboDepartements.getSelectedItem();
-                panelDescription.ajoutDepartement(s);
+                if (!resetting) {
+                    panelDescription.ajoutDepartement(s);
+                    comboDepartements.removeItem(s);
+                }
             }
         });
         // Ajout d'écouteurs d'actions pour le JComboBox de régions
@@ -284,19 +278,32 @@ public class PanelRecherche extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String s = (String) comboRegions.getSelectedItem();
-                panelDescription.ajoutRegion(s);
+                if (!resetting) {
+                    panelDescription.ajoutRegion(s);
+                    comboRegions.removeItem(s);
+                }
             }
         });
-        // Ajout d'écouteurs d'actions pour le boutons de réinitialisation 
+        // Ajout d'écouteurs d'actions pour le boutons de réinitialisation
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                resetting = true;
+                actualiseJcombobox();
+                panelDescription.reset();
+                resetting = false;
             }
         });
         // Ajout d'écouteurs d'actions pour le boutons aléatoires
         aleatoireButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                panelDescription.reset(); // Réinitialise le panneau de description
+                panelDescription.ajoutDomaineThematique(getRandomElement(listTheme)); // Ajoute un domaine thématique
+                                                                                      // aléatoire
+                panelDescription.ajoutDepartement(getRandomElement(listDepartements)); // Ajoute un département
+                                                                                       // aléatoire
+                panelDescription.ajoutRegion(getRandomElement(listRegions)); // Ajoute une région aléatoire
             }
         });
     }

@@ -151,6 +151,8 @@ public class PanelDescription extends JPanel {
         departements.clear(); // Vider la liste
         regions.clear(); // Vider la liste
         typeGraphique.clear(); // Vider la liste
+        typeGraphique.add("Diagramme Vertical");
+        InterfaceUtilisateur.getPanelTypeGraphique().initialisationPanelGraphique();
 
         // Ajout des titres
         actualiseDomaineThematique();
@@ -167,7 +169,6 @@ public class PanelDescription extends JPanel {
      */
     public void changeTypeGraphique(String nouveauGraphique) {
         typeGraphique.clear(); // Vider la liste
-        typeGraphique.add("  Type graphique : "); // Ajout du titre
         typeGraphique.add(nouveauGraphique); // Ajout du nouveau choix utilisateur
         actualiseTypeGraphique(); // Actualiser le type de graphique
     }
@@ -244,7 +245,7 @@ public class PanelDescription extends JPanel {
         StringBuilder line = new StringBuilder();
         line.append("  Type graphique : ");
         // parcours de la liste des types de graphiques et le rajoute à la liste line
-        for (int i = 1; i < typeGraphique.size(); i++) {
+        for (int i = 0; i < typeGraphique.size(); i++) {
             line.append(typeGraphique.get(i));
         }
         descriptionTypeGraphique.setText(line.toString());
@@ -275,10 +276,10 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void ajoutTypeGraphique() {
-        DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Récupération de l'attribut statique 
+        DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Récupération de l'attribut statique
         if (tGraphique.equals(DiagType.DIAGCAMEMBERTS)) {
             changeTypeGraphique("Diagramme Camembert");
-        } else if (tGraphique.equals(DiagType.DIAGBARRES)) { 
+        } else if (tGraphique.equals(DiagType.DIAGBARRES)) {
             changeTypeGraphique("Diagramme Horizontal");
         } else if (tGraphique.equals(DiagType.DIAGCOLONNES)) {
             changeTypeGraphique("Diagramme Vertical");

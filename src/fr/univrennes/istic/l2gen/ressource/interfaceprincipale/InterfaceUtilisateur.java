@@ -29,7 +29,7 @@ public class InterfaceUtilisateur extends JPanel {
     /**
      * Panneau de type graphique pour la sélection du type de graphique à afficher.
      */
-    private PanelTypeGraphique panelTypeGraphique;
+    private static PanelTypeGraphique panelTypeGraphique;
 
     /**
      * Panneau de finition pour le rafraîchissement des résultats.
@@ -155,8 +155,17 @@ public class InterfaceUtilisateur extends JPanel {
      *
      * @return {@code PanelTypeGraphique} le panneau de type graphique
      */
-    public PanelTypeGraphique getPanelTypeGraphique() {
+    public static PanelTypeGraphique getPanelTypeGraphique() {
         return panelTypeGraphique;
+    }
+
+    /**
+     * Récupère le panneau de type description.
+     *
+     * @return {@code PanelTypeGraphique} le panneau de type graphique
+     */
+    public PanelDescription getPanelDescription() {
+        return panelDescription;
     }
 
     // ###########################################################################################################//
