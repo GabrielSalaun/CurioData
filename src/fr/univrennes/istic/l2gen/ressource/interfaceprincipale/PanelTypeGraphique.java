@@ -78,8 +78,8 @@ public class PanelTypeGraphique extends JPanel {
         setBackground(InterfaceUtilisateur.couleurBackground2);
 
         camembert = new Boutons("Camembert");
-        fHorizontal = new Boutons("Faisceau Horizontal");
-        fVertical = new Boutons("Faisceau Vertical");
+        fHorizontal = new Boutons("<html><div style='text-align: center'>Faisceau<br>Horizontal</div></html>");
+        fVertical = new Boutons("<html><div style='text-align: center'>Faisceau<br>Vertical</div></html>");
 
         camembert.addActionListener(new ActionListener() {
             @Override
