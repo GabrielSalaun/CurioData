@@ -1,0 +1,192 @@
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:04:52.272645948] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:05:02.387859227] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:05:03.359355045] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:08:09.260914948] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:08:10.896074080] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:08:11.518075057] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:13:06.816894223] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:13:08.169123846] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:13:08.676584157] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:14:46.683596501] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:14:51.421863629] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:14:52.068520481] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:15:52.194699379] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:15:53.616852632] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:15:54.056551383] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:16:34.250341719] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:16:35.527673573] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:16:36.016409706] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:25:03.469296976] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:25:04.874985416] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:25:05.377043269] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : <<<<<<< HEAD dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:25:34.019147426] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : ======= dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:25:35.752498009] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Ligne ignorée car incomplète : >>>>>>> af6c948 (fix : Review de code pour InterfaceUtilisateur.java) dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-06T19:25:36.223025757] java.lang.IllegalArgumentException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:449)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:104)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.<init>(InterfaceUtilisateur.java:85)
+	at src.fr.univrennes.istic.l2gen.musee.Main.main(Main.java:34)
+--------------------------------------------------

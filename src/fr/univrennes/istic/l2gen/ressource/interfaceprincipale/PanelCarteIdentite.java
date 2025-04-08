@@ -1,6 +1,7 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Desktop;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -138,6 +139,7 @@ public class PanelCarteIdentite {
         siteWebJLabel.setContentType("text/html");
         siteWebJLabel.setText("<html> <a href=" + siteWeb + ">" + "Site Web" + "</a></html>");
         siteWebJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
+        siteWebJLabel.setForeground(Color.BLACK);
         siteWebJLabel.setEditable(false);
 
         StyledDocument d = siteWebJLabel.getStyledDocument();
