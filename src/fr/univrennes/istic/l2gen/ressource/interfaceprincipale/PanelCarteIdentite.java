@@ -85,7 +85,7 @@ public class PanelCarteIdentite {
         elementsCI.setBackground(InterfaceUtilisateur.couleurBackground2);
         elementsCI.setLayout(new GridLayout(12, 1));
 
-        JLabel titre = new JLabel(nom, JLabel.CENTER);
+        JLabel titre = new JLabel(nom.toUpperCase(), JLabel.CENTER);
         titre.setFont(InterfaceUtilisateur.titresFonts);
 
         JLabel informationDeBaseJLabel = new JLabel("Information de base :", JLabel.CENTER);
@@ -99,7 +99,7 @@ public class PanelCarteIdentite {
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
         aDecouvrirJLabel.setFont(InterfaceUtilisateur.titresFonts);
 
-        JLabel historieJLabel = new JLabel("Histoire : " + histoire);
+        JLabel historieJLabel = new JLabel("  Histoire : " + histoire);
         historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
         historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
         initPanelADecouvrir();
@@ -138,8 +138,9 @@ public class PanelCarteIdentite {
         siteWebJLabel = new JTextPane();
         siteWebJLabel.setContentType("text/html");
         siteWebJLabel.setText("<html> <a href=" + siteWeb + ">" + "Site Web" + "</a></html>");
-        siteWebJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
+        siteWebJLabel.setBackground(InterfaceUtilisateur.couleurBackground2);
         siteWebJLabel.setForeground(Color.BLACK);
+        siteWebJLabel.setFont(InterfaceUtilisateur.corpsFonts);
         siteWebJLabel.setEditable(false);
 
         StyledDocument d = siteWebJLabel.getStyledDocument();
@@ -150,7 +151,7 @@ public class PanelCarteIdentite {
 
     public void initPanelInfosDeBase() {
         panelinfosDeBase = new JPanel();
-        panelinfosDeBase.setBackground(InterfaceUtilisateur.couleurBackground1);
+        panelinfosDeBase.setBackground(InterfaceUtilisateur.couleurBackground2);
         panelinfosDeBase.setLayout(new GridLayout(3, 2));
         elementspanelInfosDeBase();
 
@@ -158,14 +159,14 @@ public class PanelCarteIdentite {
 
     public void initPanelAutreinfos() {
         panelAutreinfos = new JPanel();
-        panelAutreinfos.setBackground(InterfaceUtilisateur.couleurBackground1);
+        panelAutreinfos.setBackground(InterfaceUtilisateur.couleurBackground2);
         panelAutreinfos.setLayout(new GridLayout(1, 2));
         elementspanelAutresInfos();
     }
 
     public void initPanelADecouvrir() {
         panelADecouvrir = new JPanel();
-        panelADecouvrir.setBackground(InterfaceUtilisateur.couleurBackground1);
+        panelADecouvrir.setBackground(InterfaceUtilisateur.couleurBackground2);
         panelADecouvrir.setLayout(new GridLayout(1, 2));
         elementsPanelADecouvrir();
 
@@ -173,18 +174,26 @@ public class PanelCarteIdentite {
 
     public void initPanelVisite() {
         panelVisite = new JPanel();
-        panelVisite.setBackground(InterfaceUtilisateur.couleurBackground1);
+        panelVisite.setBackground(InterfaceUtilisateur.couleurBackground2);
         panelVisite.setLayout(new GridLayout(2, 1));
         elementsPanelAvisiter();
     }
 
     public void elementspanelInfosDeBase() {
-        JLabel nomJLabel = new JLabel("Nom Officiel : " + nom);
-        JLabel regionJLabel = new JLabel("Région : " + region);
-        JLabel departementJLabel = new JLabel("Département : " + departement);
-        JLabel domaineThematiqueJLabel = new JLabel("Domaine Thématique : " + domainethematique);
-        JLabel villeJLabel = new JLabel("Ville : " + ville);
-        JLabel adressJLabel = new JLabel("Adresse : " + adresse);
+        JLabel nomJLabel = new JLabel("  Nom Officiel : " + nom);
+        JLabel regionJLabel = new JLabel("  Région : " + region);
+        JLabel departementJLabel = new JLabel("  Département : " + departement);
+        JLabel domaineThematiqueJLabel = new JLabel("  Domaine Thématique : " + domainethematique);
+        JLabel villeJLabel = new JLabel("  Ville : " + ville);
+        JLabel adressJLabel = new JLabel("  Adresse : " + adresse);
+
+        // Changement des fonts
+        nomJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+        regionJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+        departementJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+        domaineThematiqueJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+        villeJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+        adressJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         panelinfosDeBase.add(nomJLabel);
         panelinfosDeBase.add(regionJLabel);
@@ -195,23 +204,31 @@ public class PanelCarteIdentite {
     }
 
     public void elementspanelAutresInfos() {
-        JLabel anneesDeCreationJLabel = new JLabel("Années de Création : " + dateCreation);
-        JLabel categorieJLabel = new JLabel("Catégorie : " + categorie);
+        JLabel anneesDeCreationJLabel = new JLabel("  Années de Création : " + dateCreation);
+        JLabel categorieJLabel = new JLabel("  Catégorie : " + categorie);
+
+        anneesDeCreationJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+        categorieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         panelAutreinfos.add(anneesDeCreationJLabel);
         panelAutreinfos.add(categorieJLabel);
     }
 
     public void elementsPanelADecouvrir() {
-        JLabel themJLabel = new JLabel("Thème : " + theme);
-        JLabel protectionJLabel = new JLabel("Protection Batiment : " + protectionBatiment);
+        JLabel themJLabel = new JLabel("  Thème : " + theme);
+        JLabel protectionJLabel = new JLabel("  Protection Batiment : " + protectionBatiment);
+
+        themJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+        protectionJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         panelADecouvrir.add(themJLabel);
         panelADecouvrir.add(protectionJLabel);
     }
 
     public void elementsPanelAvisiter() {
-        carteLabel = new JLabel("Voir sur la carte : " + adresse);
+        carteLabel = new JLabel("  Voir sur la carte : " + adresse);
+
+        carteLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         panelVisite.add(carteLabel);
     }
