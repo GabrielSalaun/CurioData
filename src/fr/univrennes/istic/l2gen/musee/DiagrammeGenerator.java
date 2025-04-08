@@ -18,6 +18,7 @@ import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelTypeGraphique;
 
@@ -124,7 +125,9 @@ public class DiagrammeGenerator {
             // Pour toute les granulites on actualise museesParThematiques.
             for (String granulite : granulites) {
                 // Si la region ou le departement d'une ligne est l'une des granulites choisis.
-                if (musee.getRegion().equals(granulite) || musee.getDepartement().equals(granulite)) {
+                if ((musee.getRegion().equals(granulite) || musee.getDepartement().equals(granulite))
+                        && (musee.isProtected() && PanelRecherche.getProtectionMusee().isActive()
+                                || !musee.isProtected())) {
 
                     // Pour tout les themes de la ligne.
                     for (String theme : musee.getDomainesThematiques()) {
@@ -371,13 +374,13 @@ public class DiagrammeGenerator {
             // Crée le répertoire s'il n'existe pas
             repertoire.mkdir();
         }
-    
+
         // Crée le fichier dans le répertoire temporaire
         File fichier = new File(repertoire, nomFichier);
         try (BufferedWriter ecriture = new BufferedWriter( // BufferedWriter pour écrire dans le fichier
                 new OutputStreamWriter( // OutputStreamWriter permet de spécifier l'encodage
-                    new FileOutputStream(fichier), // FileOutputStream pour préciser le fichier
-                    StandardCharsets.UTF_8))) {
+                        new FileOutputStream(fichier), // FileOutputStream pour préciser le fichier
+                        StandardCharsets.UTF_8))) {
             // Utilisation de la norme UTF-8 pour l'encodage pour résoudre les problèmes
             // d'incompatibilité d'encodage à cause de la présence de caractères spéciaux
 

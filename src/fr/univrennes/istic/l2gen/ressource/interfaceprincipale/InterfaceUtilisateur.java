@@ -63,6 +63,11 @@ public class InterfaceUtilisateur extends JPanel {
     public static Color couleurBackground2 = new Color(122, 158, 159);
 
     /**
+     * Couleur de fond 3 pour le panneau de gauche.
+     */
+    public static Color couleurBackground3 = new Color(106, 133, 138);
+
+    /**
      * Couleur des éléments de l'interface utilisateur.
      */
     public static Color couleurElements = new Color(79, 99, 103);
@@ -76,7 +81,7 @@ public class InterfaceUtilisateur extends JPanel {
      * Font pour les titres
      */
     public static Font titresFonts = new Font("Arial", Font.PLAIN, 20);
-    
+
     /**
      * Font pour le corps de texte
      */
@@ -182,7 +187,7 @@ public class InterfaceUtilisateur extends JPanel {
         titre.setForeground(Color.BLACK);
         titre.setFont(titresFonts);
         panelGauche.add(titre); // Ajout du titre à la ligne supérieure du panneau
-        
+
         // Composants du panneau de recherche
         panelRecherche = new PanelRecherche(donnees);
         panelGauche.add(panelRecherche);
@@ -190,7 +195,7 @@ public class InterfaceUtilisateur extends JPanel {
         // Composants du panneau de type graphique
         panelTypeGraphique = new PanelTypeGraphique();
         panelGauche.add(panelTypeGraphique);
-        
+
         // Composants du panneau de description
         panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
@@ -208,6 +213,9 @@ public class InterfaceUtilisateur extends JPanel {
         donnees.setPanelDescription(panelDescription);
 
         panelRapport.setDonnees(donnees);
+
+        panelInformation panelInfo = new panelInformation();
+        panelGauche.add(panelInfo);
     }
 
     /**

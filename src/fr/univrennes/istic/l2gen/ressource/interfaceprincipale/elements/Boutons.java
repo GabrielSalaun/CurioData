@@ -1,5 +1,6 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.MouseAdapter;
@@ -9,13 +10,13 @@ import javax.swing.JButton;
 
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 
-public class Boutons extends JButton{
-    
-    public Boutons(String name){
+public class Boutons extends JButton {
+
+    public Boutons(String name) {
         super(name);
         setForeground(InterfaceUtilisateur.couleurBackground1);
         setBackground(InterfaceUtilisateur.couleurElements);
-        //Rendre le fond transparent
+        // Rendre le fond transparent
         setContentAreaFilled(false);
         setFocusPainted(false);
         setBorderPainted(false);
@@ -26,7 +27,7 @@ public class Boutons extends JButton{
     }
 
     @Override
-    protected void paintComponent(Graphics g){
+    protected void paintComponent(Graphics g) {
         Graphics g2 = (Graphics2D) g;
 
         g2.setColor(getBackground());
@@ -38,30 +39,30 @@ public class Boutons extends JButton{
 
     }
 
-    public void listeners(){
-        addMouseListener(new  MouseAdapter() {
-            
-            @Override
-            public void mouseEntered(MouseEvent e){
+    public void listeners() {
+        addMouseListener(new MouseAdapter() {
 
-                setBackground(InterfaceUtilisateur.couleurBackground2);
+            @Override
+            public void mouseEntered(MouseEvent e) {
+
+                setBackground(InterfaceUtilisateur.couleurBackground3);
                 repaint();
             }
 
             @Override
-            public void mouseExited(MouseEvent e){
+            public void mouseExited(MouseEvent e) {
                 setBackground(InterfaceUtilisateur.couleurElements);
                 repaint();
             }
 
             @Override
-            public void mousePressed(MouseEvent e){
+            public void mousePressed(MouseEvent e) {
                 setBackground(InterfaceUtilisateur.couleurRouge);
                 repaint();
             }
 
             @Override
-            public void mouseReleased(MouseEvent e){
+            public void mouseReleased(MouseEvent e) {
                 setBackground(InterfaceUtilisateur.couleurElements);
                 repaint();
             }
