@@ -1,6 +1,5 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.MouseAdapter;
@@ -16,10 +15,11 @@ public class Boutons extends JButton {
         super(name);
         setForeground(InterfaceUtilisateur.couleurBackground1);
         setBackground(InterfaceUtilisateur.couleurElements);
+
         // Rendre le fond transparent
         setContentAreaFilled(false);
+        setOpaque(false);
         setFocusPainted(false);
-        setBorderPainted(false);
         setRolloverEnabled(true);
         setFocusable(true);
 
@@ -30,9 +30,16 @@ public class Boutons extends JButton {
     protected void paintComponent(Graphics g) {
         Graphics g2 = (Graphics2D) g;
 
-        g2.setColor(getBackground());
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
+        int margin = 5;
 
+        // Obtention des dimensions du bouton
+        int x = margin;
+        int y = margin;
+        int w = getWidth() - margin*2;
+        int h = getHeight() - margin*2;
+
+        g2.setColor(getBackground());
+        g2.fillRoundRect(x, y, w, h, 20, 20);
         super.paintComponent(g2);
 
         g2.dispose();
