@@ -305,6 +305,12 @@ public class Traitements {
                 adresse = adresse.replaceAll(";", ",");
 
                 String anneeCreation = musee.optString("annee_creation", "N/A");
+                // Convertit les dates non conformes en "N/A".
+                try {
+                    Integer.valueOf(anneeCreation);
+                } catch (NumberFormatException nfe) {
+                    anneeCreation = "N/A";
+                }
 
                 String categorie = musee.optString("categorie", "N/A");
                 categorie = categorie.replaceAll(";", ",");
