@@ -1,9 +1,13 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
 import java.util.List;
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
@@ -362,12 +366,23 @@ public class DiagrammeGenerator {
      * @param chemin     chemin du fichier en {@code String}
      */
     private static void sauvegarderSVG(String nomFichier, String contenu) {
-        File repertoire = new File("temporaire"); // définit le répertoire de sauvegarde
-        if (!repertoire.exists()) { // vérifie si le répertoire existe
-            repertoire.mkdir(); // crée le répertoire s'il n'existe pas
+        File repertoire = new File("temporaire");
+        if (!repertoire.exists()) { // Vérifie si le répertoire existe
+            // Crée le répertoire s'il n'existe pas
+            repertoire.mkdir();
         }
+    
+        // Crée le fichier dans le répertoire temporaire
+        File fichier = new File(repertoire, nomFichier);
+        try (BufferedWriter ecriture = new BufferedWriter( // BufferedWriter pour écrire dans le fichier
+                new OutputStreamWriter( // OutputStreamWriter permet de spécifier l'encodage
+                    new FileOutputStream(fichier), // FileOutputStream pour préciser le fichier
+                    StandardCharsets.UTF_8))) {
+            // Utilisation de la norme UTF-8 pour l'encodage pour résoudre les problèmes
+            // d'incompatibilité d'encodage à cause de la présence de caractères spéciaux
 
-        try (FileWriter ecriture = new FileWriter(repertoire + "/" + nomFichier)) {
+            // Écrit le contenu SVG dans le fichier
+            ecriture.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
             ecriture.write("<svg xmlns=\"http://www.w3.org/2000/svg\">\n");
             ecriture.write(contenu.replaceFirst("<g>",
                     "<g transform=\"matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)\">"));

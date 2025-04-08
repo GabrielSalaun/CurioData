@@ -1,11 +1,19 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.Color;
+import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+
 import javax.swing.*;
+
+import src.fr.univrennes.istic.l2gen.musee.GénérateurRapport;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
 
@@ -34,7 +42,6 @@ public class PanelFinition extends JPanel {
 
     private PanelResultat panelDroit;
 
-
     /**
      * Constructeur du panneau de rapport.
      * <p>
@@ -62,7 +69,6 @@ public class PanelFinition extends JPanel {
         rafraichir = new Boutons("Rafraichir");
         rapport = new Boutons("Générer le rapport");
 
-
         // Création d'un label "Rapport" pour identifier le panneau
         JLabel titre = new JLabel("Finition :", JLabel.CENTER);
 
@@ -78,7 +84,7 @@ public class PanelFinition extends JPanel {
         actionListenerPanelFinition();
     }
 
-    public void actionListenerPanelFinition(){
+    public void actionListenerPanelFinition() {
         // Détection d'un clic sur le bouton
         rafraichir.addActionListener(new ActionListener() {
             @Override
@@ -93,9 +99,24 @@ public class PanelFinition extends JPanel {
         rapport.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("Vous avez cliquer sur le bouton rapport !! ");
+                GénérateurRapport générateur = new GénérateurRapport();
+                String rapportHTML = générateur.générerRapportHTML("Mon Rapport",
+                        "Ceci est le contenu de mon rapport.");
+                rafraichir.doClick();
+                générateur.enregistrerRapport(rapportHTML);
+
+                File htmlFile = new File("data/rapport.html");
+                try {
+                    Desktop.getDesktop().browse(new URI("file://" + htmlFile.getAbsolutePath()));
+                } catch (URISyntaxException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                } catch (IOException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
             }
-            
+
         });
     }
 
