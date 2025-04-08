@@ -3,7 +3,11 @@ package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Desktop;
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -14,7 +18,9 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextPane;
+import javax.swing.plaf.DimensionUIResource;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
@@ -54,6 +60,8 @@ public class PanelCarteIdentite {
     private JTextPane siteWebJLabel;
     private JLabel carteLabel;
 
+    GridBagConstraints gbc = new GridBagConstraints(); 
+
     public PanelCarteIdentite(JFrame f, List<String> l) {
         frame = f;
         nom = l.get(0);
@@ -83,7 +91,11 @@ public class PanelCarteIdentite {
         elementsCI = new JPanel();
         elementsCI.setBounds(1080, 0, 400, 720);
         elementsCI.setBackground(InterfaceUtilisateur.couleurBackground2);
-        elementsCI.setLayout(new GridLayout(12, 1));
+        elementsCI.setLayout(new GridBagLayout());
+
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
 
         JLabel titre = new JLabel(nom.toUpperCase(), JLabel.CENTER);
         titre.setFont(InterfaceUtilisateur.titresFonts);
@@ -99,9 +111,16 @@ public class PanelCarteIdentite {
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
         aDecouvrirJLabel.setFont(InterfaceUtilisateur.titresFonts);
 
-        JLabel historieJLabel = new JLabel("  Histoire : " + histoire);
-        historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
+        JLabel historieJLabel = new JLabel("<html><div style ='width:300px'>  Histoire : " + histoire + "</div></html>");
+        //historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
         historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+
+        // Ajout d'une scroll bar pour l'affichage de l'histoire
+        JScrollPane scrollBarHistoire = new JScrollPane(historieJLabel,
+            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,  // Afficher la barre verticale seulement si nécessaire
+            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollBarHistoire.setPreferredSize(new Dimension(1000, 500));  // Taille du JScrollPane
+
         initPanelADecouvrir();
 
         jTextLabelSiteWeb();
@@ -113,18 +132,57 @@ public class PanelCarteIdentite {
         quit = new Boutons("Quitter");
 
         // Ajout des tours les elements au JPanel
-        elementsCI.add(titre);
-        elementsCI.add(informationDeBaseJLabel);
-        elementsCI.add(panelinfosDeBase);
-        elementsCI.add(autreInfosJLabel);
-        elementsCI.add(panelAutreinfos);
-        elementsCI.add(aDecouvrirJLabel);
-        elementsCI.add(historieJLabel);
-        elementsCI.add(panelADecouvrir);
-        elementsCI.add(siteWebJLabel);
-        elementsCI.add(aVisiterJLabel);
-        elementsCI.add(panelVisite);
-        elementsCI.add(quit);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        //gbc.fill = GridBagConstraints.NORTH;
+        elementsCI.add(titre, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        elementsCI.add(informationDeBaseJLabel, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        elementsCI.add(panelinfosDeBase, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        elementsCI.add(autreInfosJLabel, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        elementsCI.add(panelAutreinfos, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        elementsCI.add(aDecouvrirJLabel, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        //gbc.gridwidth = 2;
+        gbc.fill = GridBagConstraints.BOTH;
+        elementsCI.add(scrollBarHistoire, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 7;
+        elementsCI.add(panelADecouvrir, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 8;
+        elementsCI.add(siteWebJLabel, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 9;
+        elementsCI.add(aVisiterJLabel, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 10;
+        elementsCI.add(panelVisite, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 13;
+        elementsCI.add(quit, gbc);
 
         // Ajout du Jpanel a l'application
         frame.add(elementsCI, BorderLayout.EAST);
@@ -180,7 +238,7 @@ public class PanelCarteIdentite {
     }
 
     public void elementspanelInfosDeBase() {
-        JLabel nomJLabel = new JLabel("  Nom Officiel : " + nom);
+        JLabel nomJLabel = new JLabel("<html><div style='width:50px'> &nbsp;&nbsp; Nom Officiel : " + nom + "</div><>");
         JLabel regionJLabel = new JLabel("  Région : " + region);
         JLabel departementJLabel = new JLabel("  Département : " + departement);
         JLabel domaineThematiqueJLabel = new JLabel("  Domaine Thématique : " + domainethematique);
