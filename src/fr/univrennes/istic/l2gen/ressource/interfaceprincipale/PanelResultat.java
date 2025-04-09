@@ -5,16 +5,16 @@ import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import java.awt.event.MouseEvent;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 import src.fr.univrennes.istic.l2gen.musee.Musee;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.CheckBox;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Scrollpane;
 
 /**
@@ -72,7 +72,7 @@ public class PanelResultat extends Scrollpane {
 
         public TexteBouton(Musee musee) {
             setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement() + "\n");
-            setForeground(Color.black);
+            setFont(InterfaceUtilisateur.corpsFonts);
 
             addMouseListener(new MouseAdapter() {
                 @Override
@@ -124,7 +124,8 @@ public class PanelResultat extends Scrollpane {
         panelDiags = new JPanel();
         panelDiags.setBackground(backgroundColor);
         panelDiags.setSize(1000, 720);
-        //panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 3));
+        // panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK,
+        // 3));
 
         add(panelDiags);
 
@@ -164,8 +165,28 @@ public class PanelResultat extends Scrollpane {
         }
 
         JLabel texte = new JLabel("Liens des musées correspondants à la sélection :");
+        texte.setFont(InterfaceUtilisateur.titresFonts);
 
         panelDiags.removeAll();
+
+        JCheckBox check1 = new CheckBox();
+        JCheckBox check2 = new CheckBox(100);
+        JCheckBox check3 = new CheckBox(50, Color.GRAY, Color.LIGHT_GRAY, Color.PINK);
+
+        // TEST DES CHECKBOX CUSTOM
+
+        JPanel paneltest = new JPanel();
+        paneltest.setBounds(0, 0, 360, 200);
+        paneltest.setLayout(new GridLayout(3, 1, 0, 5));
+        paneltest.setBackground(InterfaceUtilisateur.couleurBackground1);
+
+        paneltest.add(check1);
+        paneltest.add(check2);
+        paneltest.add(check3);
+
+        panelDiags.add(paneltest);
+
+        // FIN DU TEST
 
         double time = System.currentTimeMillis();
 
@@ -186,15 +207,22 @@ public class PanelResultat extends Scrollpane {
                 image = new ImagePanel("temporaire/DiagrammeAnneesCreation.svg", 480 * 11, 216 * 11);
             }
 
-            panelDiags.add(image);
+            // DIAGRAMME DÉSACTIVER POUR TESTER DES TRUCS.
+            // panelDiags.add(image);
         }
 
-        panelDiags.add(texte);
-        panelDiags.add(new JLabel(""));
+        JPanel panelText = new JPanel();
+        panelText.setBounds(0, 200, 360, 520);
+        panelText.setLayout(new GridLayout(0, 1, 0, 5));
+        panelText.setBackground(InterfaceUtilisateur.couleurBackground1);
+
+        panelText.add(texte);
 
         for (JLabel label : labels) {
-            panelDiags.add(label);
+            panelText.add(label);
         }
+
+        panelDiags.add(panelText);
 
         setViewportView(panelDiags);
     }

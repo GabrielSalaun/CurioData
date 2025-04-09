@@ -1,7 +1,5 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.ui;
 
-import java.awt.Dimension;
-
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.plaf.basic.BasicComboBoxUI;
@@ -16,11 +14,6 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
     }
 
     @Override
-    public void installDefaults() {
-        super.installDefaults();
-    }
-
-    @Override
     protected ComboPopup createPopup() {
         return new BasicComboPopup(comboBox) {
             @Override
@@ -31,8 +24,6 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
                 JScrollBar scrollBar = scroller.getVerticalScrollBar();
 
                 scrollBar.setUI(new CustomScrollBarUI(scrollBar, scrollWidth));
-
-                scrollBar.setPreferredSize(new Dimension(scrollWidth, scrollBar.getHeight()));
 
                 return scroller;
             }
