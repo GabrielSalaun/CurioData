@@ -1,7 +1,6 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
 
 import java.awt.Component;
-import java.awt.Dimension;
 
 import javax.swing.BorderFactory;
 import javax.swing.JScrollPane;
@@ -53,11 +52,6 @@ public class Scrollpane extends JScrollPane {
         getVerticalScrollBar().setUI(new CustomScrollBarUI(getVerticalScrollBar(), 4));
         getHorizontalScrollBar().setUI(new CustomScrollBarUI(getHorizontalScrollBar(), 4));
 
-        // Taille des barres
-        getVerticalScrollBar().setPreferredSize(new Dimension(4, Integer.MAX_VALUE));
-        getHorizontalScrollBar().setPreferredSize(new Dimension(Integer.MAX_VALUE, 4));
-
-        // pas de bordures
         setBorder(BorderFactory.createEmptyBorder());
     }
 
