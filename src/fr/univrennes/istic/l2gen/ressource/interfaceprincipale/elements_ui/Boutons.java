@@ -1,13 +1,11 @@
-package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui;
 
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import javax.swing.JButton;
-
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 
 public class Boutons extends JButton {

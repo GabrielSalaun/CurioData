@@ -10,12 +10,12 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
-
-import javax.swing.*;
-
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.musee.GénérateurRapport;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Boutons;
 
 /**
  * La classe {@code PanelRapport}.

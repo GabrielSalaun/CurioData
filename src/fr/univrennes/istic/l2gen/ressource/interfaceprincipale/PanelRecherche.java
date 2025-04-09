@@ -7,10 +7,13 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.*;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Combobox;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui.CustomToggleButton;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Boutons;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Combobox;
 
 /**
  * La classe {@code PanelRecherche}.
@@ -68,7 +71,7 @@ public class PanelRecherche extends JPanel {
     /**
      * Bouton de protection du musée.
      */
-    private static ToggleButtonModerne protectionMusee;
+    private static CustomToggleButton protectionMusee;
 
     /**
      * Panneau de description associé.
@@ -157,7 +160,7 @@ public class PanelRecherche extends JPanel {
         activerProtectionMusee.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Initialisation du bouton de protection du musée
-        protectionMusee = new ToggleButtonModerne();
+        protectionMusee = new CustomToggleButton();
 
         // Initialisation du panneau de recherche de musée
         JLabel rechercheMusee = new JLabel("  Domaine Thématique");
@@ -385,7 +388,7 @@ public class PanelRecherche extends JPanel {
         panelDescription = p;
     }
 
-    public static ToggleButtonModerne getProtectionMusee() {
+    public static CustomToggleButton getProtectionMusee() {
         return protectionMusee;
     }
 }

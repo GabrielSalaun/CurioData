@@ -1,11 +1,9 @@
-package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui;
 
 import java.awt.Color;
-
 import javax.swing.JCheckBox;
-
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.ui.CustomCheckBoxUI;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui.CustomCheckBoxUI;
 
 public class CheckBox extends JCheckBox {
 

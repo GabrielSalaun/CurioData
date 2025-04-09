@@ -1,4 +1,4 @@
-package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui;
 
 import javax.swing.JPanel;
 import java.awt.Color;
@@ -23,7 +23,7 @@ import src.fr.univrennes.istic.l2gen.musee.Propriete;
  * 
  * @author Groupe A
  */
-public class ToggleButtonModerne extends JPanel {
+public class CustomToggleButton extends JPanel {
 
     /**
      * Booléen indiquant si le bouton est activé ou non.
@@ -51,7 +51,7 @@ public class ToggleButtonModerne extends JPanel {
      * Crée un bouton personnalisé avec un texte et un effet de bascule.
      * </p>
      */
-    public ToggleButtonModerne() {
+    public CustomToggleButton() {
         setPreferredSize(new Dimension(80, 30)); // Taille du toggle Button
         setOpaque(false); // Permet de voir l'arrière-plan
 

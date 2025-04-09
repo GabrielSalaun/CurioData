@@ -1,4 +1,4 @@
-package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.ui;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui;
 
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;

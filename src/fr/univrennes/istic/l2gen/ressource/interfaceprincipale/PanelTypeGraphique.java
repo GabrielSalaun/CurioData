@@ -7,11 +7,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
-import javax.swing.*;
-
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Boutons;
 
 /**
  * La classe {@code PanelTypeGraphique}.

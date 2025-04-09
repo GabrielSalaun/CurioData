@@ -1,16 +1,14 @@
-package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.ui;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui;
 
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
-
 import javax.swing.Icon;
 import javax.swing.plaf.basic.BasicCheckBoxUI;
-
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.CheckBox;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.CheckBox;
 
 public class CustomCheckBoxUI extends BasicCheckBoxUI {
     private int checkSize;

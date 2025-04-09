@@ -1,11 +1,9 @@
-package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui;
 
 import java.awt.Component;
-
 import javax.swing.BorderFactory;
 import javax.swing.JScrollPane;
-
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.ui.CustomScrollBarUI;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui.CustomScrollBarUI;
 
 public class Scrollpane extends JScrollPane {
 

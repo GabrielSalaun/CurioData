@@ -1,16 +1,14 @@
-package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
+package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui;
 
 import java.awt.Component;
-
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
-
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.ui.CustomComboBoxUI;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui.CustomComboBoxUI;
 
 public class Combobox<T> extends JComboBox<T> {
     private int scrollWidth;

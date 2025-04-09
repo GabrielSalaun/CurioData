@@ -9,8 +9,6 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.net.URI;
 import java.util.List;
 import javax.swing.JButton;
@@ -18,9 +16,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Scrollpane;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Boutons;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Scrollpane;
 
 public class PanelCarteIdentite {
 

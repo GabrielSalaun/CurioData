@@ -13,10 +13,9 @@ import src.fr.univrennes.istic.l2gen.musee.Traitements;
  * La classe {@code PanelDescription}.
  * <p>
  * Cette classe représente un panneau de description qui affiche les domaines
- * thématiques,
- * régions, départements et types de graphiques sélectionnés par l'utilisateur.
- * Elle permet
- * également de mettre à jour ces informations dynamiquement.
+ * thématiques, régions, départements et types de graphiques sélectionnés par
+ * l'utilisateur. Elle permet également de mettre à jour ces informations
+ * dynamiquement.
  * </p>
  *
  * @author Groupe A

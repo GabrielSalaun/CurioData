@@ -14,8 +14,8 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 import src.fr.univrennes.istic.l2gen.musee.Musee;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.CheckBox;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Scrollpane;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.CheckBox;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Scrollpane;
 
 /**
  * La classe {@code PanelResultat}.
