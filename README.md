@@ -45,6 +45,15 @@ L'interface graphique est divisée en deux sections principales :
 
 - **Personnalisation de l'interface graphique** :
     - Ajout de couleurs variées pour l'arrière-plan.
+    - **Boutons personnalisés** :
+        - Remplacement des `JButton` standards par des versions personnalisées avec des formes et couleurs spécifiques, ainsi qu'un espacement ajusté entre les boutons.
+        - Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.
+        - Changement de couleur en rouge lors d'un clic sur un bouton.
+        - Animation pour les trois boutons de sélection du "type de graphique" : lorsqu'un bouton est cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.
+
+    - **Composants personnalisés** :
+        - Remplacement des `JComboBox` standards par des versions personnalisées avec des formes et couleurs adaptées.
+        - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
     - Animation du bouton `JToggleButton` "Musées protégés", avec un changement de couleur dynamique (vert à rouge) et inversement.
 
 - **Critères de filtrage avancés** :
@@ -71,6 +80,12 @@ L'interface graphique est divisée en deux sections principales :
         4. **À visiter** :
             - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
+### Compatibilité
+- **Windows 11** : Compatibilité étendue grâce au forçage des fichiers (base de données CSV, Diagramme) grâce à l'encodage en UTF-8.
+- **Linux** : Compatible avec certaines distributions, qui ont été testées pendant le développement.
+- **MacOS** : Non testé officiellement, mais des ajustements mineurs peuvent être nécessaires pour une compatibilité complète.
+Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
+
 ## IV - Bibliothèques utilisées
 
 ### Conversion JSON vers CSV
@@ -90,7 +105,6 @@ L'interface graphique est divisée en deux sections principales :
 
 ## V - Remarques
 
-- Le projet a été principalement testé sur Windows et certaines distributions Linux. Une compatibilité complète avec d'autres systèmes d'exploitation n'est pas garantie.
 - Assurez-vous d'utiliser les versions exactes des bibliothèques mentionnées pour éviter tout problème de compatibilité.
 - Si vous rencontrez des problèmes, consultez les journaux d'erreurs ou la documentation incluse pour plus d'informations.
 
