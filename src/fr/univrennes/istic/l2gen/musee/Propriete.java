@@ -95,6 +95,10 @@ public class Propriete {
                                                         + "coordonnees;"
                                                         + "\n";
 
+    private static final String CHEMIN_FICHIER_RAPPORT_HTML = "data/rapport/rapport.html";
+
+    private static final String CHEMIN_FICHIER_RAPPORT_PDF = "data/rapport/rapport.pdf";
+
     /**
      * Couleur du bouton désactivé pour le ToggleButton.
      */
@@ -227,5 +231,13 @@ public class Propriete {
      */
     public static Color getColorOn() {
         return COLOR_ON;
+    }
+
+    public static String getCheminFichierRapportHtml() {
+        return CHEMIN_FICHIER_RAPPORT_HTML;
+    }
+
+    public static String getCheminFichierRapportPdf() {
+        return CHEMIN_FICHIER_RAPPORT_PDF;
     }
 }

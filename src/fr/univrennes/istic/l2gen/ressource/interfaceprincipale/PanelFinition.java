@@ -10,22 +10,22 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Properties;
+
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.musee.GénérateurRapport;
+import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Boutons;
 
 /**
- * La classe {@code PanelRapport}.
+ * La classe {@code PanelFinition}.
  * <p>
- * Cette classe représente un panneau de rapport qui permet de rafraîchir les
- * diagrammes affichés
- * dans le panneau de résultats ({@code PanelResultat}). Elle gère également les
- * granulités et
- * critères de sélection choisis par l'utilisateur.
- * </p>
+ * Cette classe représente un panneau de finition qui contient des boutons
+ * pour rafraîchir les résultats et générer un rapport. Elle hérite de
+ * {@code JPanel}.
  *
  * @author Groupe A
  */
@@ -47,8 +47,7 @@ public class PanelFinition extends JPanel {
      * <p>
      * Initialise les listes de granulités et de critères, configure le panneau,
      * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de
-     * résultats, et ajoute
-     * un label "Rapport" pour identifier le panneau.
+     * résultats, et ajoute un label "Rapport" pour identifier le panneau.
      * </p>
      *
      * @param panelDroit Le panneau de résultats ({@code PanelResultat}) à
@@ -105,22 +104,19 @@ public class PanelFinition extends JPanel {
                 rafraichir.doClick();
                 générateur.enregistrerRapport(rapportHTML);
 
-                File htmlFile = new File("data/rapport.html");
+                File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
                 try {
                     Desktop.getDesktop().browse(new URI("file://" + htmlFile.getAbsolutePath()));
                 } catch (URISyntaxException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
             }
-
         });
     }
 
-    public void setDonnees(Traitements d) {
-        donnees = d;
+    public void setDonnees(Traitements donnee) {
+        donnees = donnee;
     }
 }

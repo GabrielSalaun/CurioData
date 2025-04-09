@@ -230,5 +230,4 @@ public class PanelResultat extends Scrollpane {
     public void setJFrame(JFrame f) {
         frame = f;
     }
-
 }
