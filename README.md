@@ -5,7 +5,7 @@
 Pour installer et exécuter l'application, suivez ces étapes :
 
 1. Clonez le dépôt ou téléchargez les fichiers sources.
-2. Ouvrez le fichier `Main.java` dans votre environnement de développement préféré.
+2. Ouvrez le fichier `projetmusee\src\fr\univrennes\istic\l2gen\App.java` dans votre environnement de développement préféré.
 3. Compilez et exécutez le fichier pour lancer l'application.
 
 ## II - Utilisation de l'application

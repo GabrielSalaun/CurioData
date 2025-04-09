@@ -110,8 +110,10 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public InterfaceUtilisateur() {
-
         donnees = new Traitements();
+    }
+
+    public void initialisation() {
         donnees.initialisation();
 
         lancerPanels();

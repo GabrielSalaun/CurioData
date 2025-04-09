@@ -10,10 +10,9 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
 
-public class GénérateurRapport {
+public class GenerateurRapport {
     private boolean afficherAgesMusees = true;
     private boolean afficherNbMuseesDomaines = true;
     private boolean afficherNbMuseesRegions = true;
@@ -22,7 +21,7 @@ public class GénérateurRapport {
     private boolean afficherListeMusees = true;
     private Traitements donnees;
 
-    public GénérateurRapport() {
+    public GenerateurRapport() {
         this.donnees = PanelDescription.getDonnees();
     }
 
@@ -222,13 +221,12 @@ public class GénérateurRapport {
      * @param contenu    Le contenu HTML à enregistrer.
      */
     public void enregistrerRapport(String contenu) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("data/rapport.html"))) { // Crée un
-                                                                                                // BufferedWriter pour
-                                                                                                // écrire dans le
-                                                                                                // fichier
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(Propriete.getCheminFichierRapportHtml()))) { 
+            // Crée un BufferedWriter pour écrire dans le fichier
             writer.write(contenu); // Écrit le contenu dans le fichier
+
         } catch (IOException e) {
-            e.printStackTrace();
+            GestionErreur.logException("Une erreur s'est produite lors de l'enregistrement du rapport", GenerateurRapport.class, e);
         }
     }
 }

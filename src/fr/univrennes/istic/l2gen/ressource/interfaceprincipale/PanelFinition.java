@@ -17,7 +17,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import src.fr.univrennes.istic.l2gen.musee.GestionErreur;
-import src.fr.univrennes.istic.l2gen.musee.GénérateurRapport;
+import src.fr.univrennes.istic.l2gen.musee.GenerateurRapport;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Boutons;
@@ -100,7 +100,7 @@ public class PanelFinition extends JPanel {
         rapport.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                GénérateurRapport generateur = new GénérateurRapport();
+                GenerateurRapport generateur = new GenerateurRapport();
                 String rapportHTML = generateur.générerRapportHTML("Mon Rapport",
                         "Ceci est le contenu de mon rapport.");
                 rafraichir.doClick();

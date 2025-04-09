@@ -12,25 +12,9 @@ import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtil
  */
 public class Main {
 
-    private Main() {
-        try {
-            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
-        } catch (UnsupportedOperationException e) {
-            GestionErreur.logException("Classe utilitaire instanciée", getClass(), e);
-        }
-    }
-
-    /**
-     * Méthode principale qui sert de point d'entrée à l'application.
-     * <p>
-     * Elle crée une instance de {@code InterfaceUtilisateur} pour démarrer
-     * l'application.
-     * </p>
-     *
-     * @param args Arguments de la ligne de commande (non utilisés).
-     */
-    public static void main(String[] args) {
+    public void run() {
         // Création d'une instance de l'interface utilisateur
         InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur();
+        interfaceUtilisateur.initialisation();
     }
 }
