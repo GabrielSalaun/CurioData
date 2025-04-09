@@ -51,6 +51,7 @@ public class PanelCarteIdentite {
 
     // Histoire du musée
     private Scrollpane scrollBarHistoire;
+    private Scrollpane scrollBarthem;
 
     // Quitter la fenetre
     private JButton quit;
@@ -330,16 +331,29 @@ public class PanelCarteIdentite {
     public void elementsPanelADecouvrir() {
         // Mise place des thématiques dans un Jlabel avec titre + élément, ainsi qu'un retour a la ligne lorsque celle-ci fait plus de 150px
         JLabel themJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp; Thème : " + theme + "</div></html>"); 
+        // Options de formatage du texte
+        themJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+
+        // Ajout d'une scroll bar pour l'affichage des themes
+        scrollBarthem = new Scrollpane(themJLabel,
+            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,  // Afficher la barre verticale seulement si nécessaire
+            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
+
+        scrollBarthem.getViewport().setBackground(InterfaceUtilisateur.couleurBackground2); // Changer la couleur de fond
+
+        // Définir une taille minimale et maximale pour le JScrollPane
+        scrollBarthem.setMinimumSize(new Dimension(150, 50)); // Taille minimale
+        scrollBarthem.setPreferredSize(new Dimension(150, 100)); // Taille préférée
+        scrollBarthem.setMaximumSize(new Dimension(150, 150)); // Taille maximale
 
         // Mise en place de la protection du batiment, titre + booléen
         JLabel protectionJLabel = new JLabel("  Protection Batiment : " + protectionBatiment);
 
         // Mise en place des options de formatage du texte 
-        themJLabel.setFont(InterfaceUtilisateur.corpsFonts);
         protectionJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Ajouter les éléments au JPanel panelADecouvrir
-        panelADecouvrir.add(themJLabel);
+        panelADecouvrir.add(scrollBarthem);
         panelADecouvrir.add(protectionJLabel);
     }
 
