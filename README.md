@@ -81,7 +81,7 @@ L'interface graphique est divisée en deux sections principales :
             - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
 ### Compatibilité
-- **Windows 11** : Compatibilité étendue grâce au forçage des fichiers (base de données CSV, Diagramme) de l'encodage en UTF-8.
+- **Windows 11** : Compatibilité étendue grâce au forçage des fichiers (base de données CSV, Diagramme) grâce à l'encodage en UTF-8.
 - **Linux** : Compatible avec certaines distributions, qui ont été testées pendant le développement.
 - **MacOS** : Non testé officiellement, mais des ajustements mineurs peuvent être nécessaires pour une compatibilité complète.
 Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
