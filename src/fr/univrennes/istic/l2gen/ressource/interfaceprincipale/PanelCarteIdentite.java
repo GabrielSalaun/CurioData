@@ -59,7 +59,7 @@ public class PanelCarteIdentite {
 
     // Quitter la fenetre
     private JButton quit;
-    private JTextPane siteWebJLabel;
+    private Boutons siteWebBoutons;
     private JLabel carteLabel;
 
     GridBagConstraints gbc = new GridBagConstraints(); 
@@ -164,7 +164,7 @@ public class PanelCarteIdentite {
 
         gbc.gridx = 0;
         gbc.gridy = 8;
-        elementsCI.add(siteWebJLabel, gbc);
+        elementsCI.add(siteWebBoutons, gbc);
 
         gbc.gridx = 0;
         gbc.gridy = 9;
@@ -187,11 +187,11 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * INitialisation du JCrollPane de l'histoire du musée
+     * Initialisation du JCrollPane de l'histoire du musée
      */
     public void initHistoire(){
         // JLabel qui contient l'histoire du musée, ajout d'un retour a la ligne lorsque la ligne fait plus de 300px
-        JLabel historieJLabel = new JLabel("<html><div style ='width:300px'> &nbsp;&nbsp; Histoire : " + histoire + "</div></html>");
+        JLabel historieJLabel = new JLabel("<html><div style ='width:300px'> &nbsp; Histoire : " + histoire + "</div></html>");
         //historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
         historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
@@ -209,18 +209,8 @@ public class PanelCarteIdentite {
     }
 
     public void jTextLabelSiteWeb() {
-        siteWebJLabel = new JTextPane();
-        siteWebJLabel.setContentType("text/html");
-        siteWebJLabel.setText("<html> <a href=" + siteWeb + ">" + "Site Web" + "</a></html>");
-        siteWebJLabel.setBackground(InterfaceUtilisateur.couleurBackground2);
-        siteWebJLabel.setForeground(Color.BLACK);
-        siteWebJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-        siteWebJLabel.setEditable(false);
-
-        StyledDocument d = siteWebJLabel.getStyledDocument();
-        SimpleAttributeSet center = new SimpleAttributeSet();
-        StyleConstants.setAlignment(center, StyleConstants.ALIGN_CENTER);
-        d.setParagraphAttributes(0, d.getLength(), center, false);
+        siteWebBoutons = new Boutons("SiteWeb");
+        
     }
 
     public void initPanelInfosDeBase() {
@@ -295,7 +285,7 @@ public class PanelCarteIdentite {
     }
 
     public void elementsPanelADecouvrir() {
-        JLabel themJLabel = new JLabel("  Thème : " + theme);
+        JLabel themJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp; Thème : " + theme + "</div></html>");
         JLabel protectionJLabel = new JLabel("  Protection Batiment : " + protectionBatiment);
 
         themJLabel.setFont(InterfaceUtilisateur.corpsFonts);
@@ -323,9 +313,10 @@ public class PanelCarteIdentite {
 
         });
 
-        siteWebJLabel.addMouseListener(new MouseAdapter() {
+        siteWebBoutons.addActionListener(new ActionListener() {
+        
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void actionPerformed(ActionEvent e) {
                 Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
                 if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                     try {
