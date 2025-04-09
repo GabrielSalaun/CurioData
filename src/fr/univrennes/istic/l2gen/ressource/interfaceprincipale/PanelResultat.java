@@ -15,6 +15,7 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 import src.fr.univrennes.istic.l2gen.musee.Musee;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Scrollpane;
 
 /**
  * La classe {@code PanelResultat}.
@@ -27,7 +28,7 @@ import src.fr.univrennes.istic.l2gen.musee.Musee;
  *
  * @author Groupe A
  */
-public class PanelResultat extends JScrollPane {
+public class PanelResultat extends Scrollpane {
 
     /**
      * Liste des diagrammes à afficher dans le panneau de résultats.

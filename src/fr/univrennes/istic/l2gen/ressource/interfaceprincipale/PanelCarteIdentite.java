@@ -8,6 +8,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.awt.ScrollPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -26,6 +27,7 @@ import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Boutons;
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements.Scrollpane;
 
 public class PanelCarteIdentite {
 
@@ -55,7 +57,7 @@ public class PanelCarteIdentite {
     private JPanel panelADecouvrir;
     private JPanel panelVisite;
 
-    private JScrollPane scrollBarHistoire;
+    private Scrollpane scrollBarHistoire;
 
     // Quitter la fenetre
     private JButton quit;
@@ -196,7 +198,7 @@ public class PanelCarteIdentite {
         historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Ajout d'une scroll bar pour l'affichage de l'histoire
-        scrollBarHistoire = new JScrollPane(historieJLabel,
+        scrollBarHistoire = new Scrollpane(historieJLabel,
             JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,  // Afficher la barre verticale seulement si nécessaire
             JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
 
