@@ -1,6 +1,5 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -11,7 +10,6 @@ import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-
 
 public class panelInformation extends JPanel {
 
@@ -26,7 +24,7 @@ public class panelInformation extends JPanel {
         titre.setForeground(Color.BLACK);
         titre.setFont(InterfaceUtilisateur.titresFonts);
 
-        zoom = new Combobox<>();
+        zoom = new Combobox<>(10);
         zoom.addItem("Region");
         zoom.addItem("Departement");
         zoom.addActionListener(new ActionListener() {
