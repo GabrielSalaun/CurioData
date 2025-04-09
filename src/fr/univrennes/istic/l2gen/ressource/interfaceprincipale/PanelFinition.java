@@ -15,6 +15,8 @@ import java.util.Properties;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+
+import src.fr.univrennes.istic.l2gen.musee.GestionErreur;
 import src.fr.univrennes.istic.l2gen.musee.GénérateurRapport;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
@@ -98,19 +100,22 @@ public class PanelFinition extends JPanel {
         rapport.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                GénérateurRapport générateur = new GénérateurRapport();
-                String rapportHTML = générateur.générerRapportHTML("Mon Rapport",
+                GénérateurRapport generateur = new GénérateurRapport();
+                String rapportHTML = generateur.générerRapportHTML("Mon Rapport",
                         "Ceci est le contenu de mon rapport.");
                 rafraichir.doClick();
-                générateur.enregistrerRapport(rapportHTML);
+                generateur.enregistrerRapport(rapportHTML);
 
                 File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
                 try {
                     Desktop.getDesktop().browse(new URI("file://" + htmlFile.getAbsolutePath()));
+
                 } catch (URISyntaxException e1) {
-                    e1.printStackTrace();
+                    GestionErreur.logException("Erreur lors de l'ouverture du fichier HTML", PanelFinition.class, e1);
+
                 } catch (IOException e1) {
-                    e1.printStackTrace();
+                    GestionErreur.logException("Une erreur est survenue lors de l'ouverture du fichier HTML",
+                            PanelFinition.class, e1);
                 }
             }
         });

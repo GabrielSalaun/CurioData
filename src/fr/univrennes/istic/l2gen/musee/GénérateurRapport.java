@@ -3,7 +3,6 @@ package src.fr.univrennes.istic.l2gen.musee;
 import java.io.BufferedWriter; // Importation de BufferedWriter pour écrire dans un fichier
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.FileWriter; // Importation de FileWriter pour écrire dans un fichier
 import java.io.IOException;
 import java.util.ArrayList;

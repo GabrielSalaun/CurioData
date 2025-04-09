@@ -14,6 +14,7 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
 import src.fr.univrennes.istic.l2gen.musee.Musee;
+import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.CheckBox;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.Scrollpane;
 
@@ -199,16 +200,16 @@ public class PanelResultat extends Scrollpane {
             JLabel image = new JLabel();
 
             if (i == 0) {
-                image = new ImagePanel("temporaire/DiagrammeDomainesThematiques.svg", (int) diag.largeur(),
+                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique(), (int) diag.largeur(),
                         (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
             } else if (i == 1) {
-                image = new ImagePanel("temporaire/DiagrammeCriteres.svg", 480 * 11, 216 * 11);
+                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(), 480 * 11, 216 * 11);
             } else if (i == 2) {
-                image = new ImagePanel("temporaire/DiagrammeAnneesCreation.svg", 480 * 11, 216 * 11);
+                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(), 480 * 11, 216 * 11);
             }
 
             // DIAGRAMME DÉSACTIVER POUR TESTER DES TRUCS.
-            // panelDiags.add(image);
+            panelDiags.add(image);
         }
 
         JPanel panelText = new JPanel();

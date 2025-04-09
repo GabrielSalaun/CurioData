@@ -4,7 +4,6 @@ import java.util.List;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
@@ -180,7 +179,7 @@ public class DiagrammeGenerator {
         diag.colorier(genererCouleurs(granulites.size()));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
-        sauvegarderSVG("DiagrammeDomainesThematiques.svg", diag.agencer().enSVG());
+        sauvegarderSVG(Propriete.getNomDiagrammeDomaineThematique(), diag.agencer().enSVG());
         PanelResultat.diags.add(diag);
     }
 
@@ -262,7 +261,7 @@ public class DiagrammeGenerator {
         diag.colorier(genererCouleurs(granulitesArray.length));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
-        sauvegarderSVG("DiagrammeCriteres.svg", diag.agencer().enSVG());
+        sauvegarderSVG(Propriete.getNomDiagrammeCritere(), diag.agencer().enSVG());
         PanelResultat.diags.add(diag);
     }
 
@@ -334,7 +333,7 @@ public class DiagrammeGenerator {
         diag.colorier(genererCouleurs(anneesArray.length));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
-        sauvegarderSVG("DiagrammeAnneesCreation.svg", diag.agencer().enSVG());
+        sauvegarderSVG(Propriete.getNomDiagrammeAnneeCreation(), diag.agencer().enSVG());
         PanelResultat.diags.add(diag);
     }
 
@@ -369,7 +368,7 @@ public class DiagrammeGenerator {
      * @param chemin     chemin du fichier en {@code String}
      */
     private static void sauvegarderSVG(String nomFichier, String contenu) {
-        File repertoire = new File("temporaire");
+        File repertoire = new File(Propriete.getCheminDossierDiagramme()); // Crée un objet File pour le répertoire
         if (!repertoire.exists()) { // Vérifie si le répertoire existe
             // Crée le répertoire s'il n'existe pas
             repertoire.mkdir();

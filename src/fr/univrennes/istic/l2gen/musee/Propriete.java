@@ -99,6 +99,14 @@ public class Propriete {
 
     private static final String CHEMIN_FICHIER_RAPPORT_PDF = "data/rapport/rapport.pdf";
 
+    private static final String CHEMIN_DOSSIER_DIAGRAMME = "data/diagramme/";
+
+    private static final String NOM_DIAGRAMME_DOMAINE_THEMATIQUE = "domaine_thematique.svg";
+
+    private static final String NOM_DIAGRAMME_CRITERE = "critere.svg";
+
+    private static final String NOM_DIAGRAMME_ANNEE_CREATION = "annee_creation.svg";
+
     /**
      * Couleur du bouton désactivé pour le ToggleButton.
      */
@@ -239,5 +247,21 @@ public class Propriete {
 
     public static String getCheminFichierRapportPdf() {
         return CHEMIN_FICHIER_RAPPORT_PDF;
+    }
+
+    public static String getCheminDossierDiagramme() {
+        return CHEMIN_DOSSIER_DIAGRAMME;
+    }
+
+    public static String getNomDiagrammeDomaineThematique() {
+        return NOM_DIAGRAMME_DOMAINE_THEMATIQUE;
+    }
+
+    public static String getNomDiagrammeCritere() {
+        return NOM_DIAGRAMME_CRITERE;
+    }
+
+    public static String getNomDiagrammeAnneeCreation() {
+        return NOM_DIAGRAMME_ANNEE_CREATION;
     }
 }
