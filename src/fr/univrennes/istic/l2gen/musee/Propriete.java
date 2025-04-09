@@ -68,12 +68,12 @@ public class Propriete {
     /**
      * Chemin du fichier CSV.
      */
-    private static final String CHEMIN_FICHIER_CSV = "data/musees.csv";
+    private static final String CHEMIN_FICHIER_CSV = "data/base_donnee/musees.csv";
 
     /**
      * Chemin du fichier JSON.
      */
-    private static final String CHEMIN_FICHIER_JSON = "data/musees-de-france-base-musee.json";
+    private static final String CHEMIN_FICHIER_JSON = "data/base_donnee/musees-de-france-base-musee.json";
 
     /**
      * Chemin du fichier du log d'erreur.
