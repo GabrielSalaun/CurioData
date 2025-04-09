@@ -8,7 +8,6 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
-import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
@@ -20,15 +19,13 @@ public class Combobox<T> extends JComboBox<T> {
         super();
 
         setModel(new DefaultComboBoxModel());
-        setBorder(new EmptyBorder(0, 0, 0, 0));
         setRenderer(new CustomComboBoxRenderer());
 
         setUI(new BasicComboBoxUI() {
             @Override
             public void installDefaults() {
                 super.installDefaults();
-                // pas de bordures sur le Jcombobox
-                comboBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+                setBorder(BorderFactory.createLineBorder(InterfaceUtilisateur.couleurElements, 1));
             }
         });
 
