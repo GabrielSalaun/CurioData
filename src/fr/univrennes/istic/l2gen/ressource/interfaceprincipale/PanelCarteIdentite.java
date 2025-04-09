@@ -1,6 +1,7 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -56,7 +57,8 @@ public class PanelCarteIdentite {
     // Quitter la fenetre
     private JButton quit;
     private Boutons siteWebBoutons;
-    private JLabel carteLabel;
+    private Boutons carteBouton;
+    //private JLabel carteLabel;
 
     GridBagConstraints gbc = new GridBagConstraints(); // Règles de présentation du GridBagLayout
 
@@ -121,11 +123,11 @@ public class PanelCarteIdentite {
         initPanelADecouvrir();
         jTextLabelSiteWeb();
 
-        JLabel aVisiterJLabel = new JLabel("A Visiter : ", JLabel.CENTER); // JLabel qui représente le sous-titre 4 (A visiter :)
+        JLabel aVisiterJLabel = new JLabel("Visiter : ", JLabel.CENTER); // JLabel qui représente le sous-titre 4 (A visiter :)
         aVisiterJLabel.setFont(InterfaceUtilisateur.titresFonts); // Ajout options de formatage du texte
         initPanelVisite(); // Initialisation des éléments du sous-titre 4
 
-        quit = new Boutons("Quitter"); // Création du Bouton Quitter
+        quit = new Boutons("Quitter", InterfaceUtilisateur.couleurRouge, Color.white); // Création du Bouton Quitter
 
         // Ajout elements au JPanel en précisant leur position dans la grille ainsi que l'espace qu'ils prenent 
         gbc.gridx = 0;
@@ -165,11 +167,11 @@ public class PanelCarteIdentite {
 
         gbc.gridx = 0;
         gbc.gridy = 8;
-        elementsCI.add(siteWebBoutons, gbc);
+        elementsCI.add(aVisiterJLabel, gbc);
 
         gbc.gridx = 0;
         gbc.gridy = 9;
-        elementsCI.add(aVisiterJLabel, gbc);
+        elementsCI.add(siteWebBoutons, gbc);
 
         gbc.gridx = 0;
         gbc.gridy = 10;
@@ -361,11 +363,11 @@ public class PanelCarteIdentite {
      * Méthode d'ajout des éléments dans le JPanel panelVisite
      */
     public void elementsPanelAvisiter() {
-        carteLabel = new JLabel("  Voir sur la carte : " + adresse); // Mise en place titre + éléments
+        carteBouton = new Boutons("Voir sur la carte"); // Mise en place du bouton
 
-        carteLabel.setFont(InterfaceUtilisateur.corpsFonts); // Ajout des options de formatage du texte
+        //carteLabel.setFont(InterfaceUtilisateur.corpsFonts); // Ajout des options de formatage du texte
 
-        panelVisite.add(carteLabel); // Ajout du JLabel dans le Jpanel panelVisite
+        panelVisite.add(carteBouton); // Ajout du JLabel dans le Jpanel panelVisite
     }
 
     /**
@@ -408,7 +410,7 @@ public class PanelCarteIdentite {
         });
 
         //Mouse Listener du JLabel carteLabel
-        carteLabel.addMouseListener(new MouseAdapter() {
+        carteBouton.addActionListener(new ActionListener() {
 
             /**
              * Detection de clique sur le Jlabel, puis ouverture de la position GPs du musée sur google map 
@@ -416,7 +418,7 @@ public class PanelCarteIdentite {
              * @param e
              */
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void actionPerformed(ActionEvent e) {
                 Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
                 if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                     try {

@@ -1,5 +1,6 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.MouseAdapter;
@@ -11,10 +12,31 @@ import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtil
 
 public class Boutons extends JButton {
 
+    Color baseColor;
+
     public Boutons(String name) {
         super(name);
         setForeground(InterfaceUtilisateur.couleurBackground1);
         setBackground(InterfaceUtilisateur.couleurElements);
+
+        baseColor = InterfaceUtilisateur.couleurElements; // Initialiser la couleur de base de l'objet
+
+        // Rendre le fond transparent
+        setContentAreaFilled(false);
+        setOpaque(false);
+        setFocusPainted(false);
+        setRolloverEnabled(true);
+        setFocusable(true);
+
+        listeners();
+    }
+
+    public Boutons(String name, Color background, Color foreground){
+        super(name);
+        setForeground(foreground);
+        setBackground(background);
+
+        baseColor = background; // initialiser la couleur de base de l'objet
 
         // Rendre le fond transparent
         setContentAreaFilled(false);
@@ -58,7 +80,7 @@ public class Boutons extends JButton {
 
             @Override
             public void mouseExited(MouseEvent e) {
-                setBackground(InterfaceUtilisateur.couleurElements);
+                setBackground(baseColor);
                 repaint();
             }
 
@@ -70,7 +92,7 @@ public class Boutons extends JButton {
 
             @Override
             public void mouseReleased(MouseEvent e) {
-                setBackground(InterfaceUtilisateur.couleurElements);
+                setBackground(baseColor);
                 repaint();
             }
         });
