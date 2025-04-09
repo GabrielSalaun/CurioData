@@ -7,6 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JScrollBar;
@@ -25,6 +26,16 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
         this.trackColor = InterfaceUtilisateur.couleurBackground1;
         this.width = width;
         this.bar = bar;
+
+        bar.setBorder(BorderFactory.createEmptyBorder());
+
+        if (bar.getOrientation() == VERTICAL) {
+            bar.setPreferredSize(new Dimension(width, Integer.MAX_VALUE));
+            bar.setUnitIncrement(20);
+        } else {
+            bar.setPreferredSize(new Dimension(Integer.MAX_VALUE, width));
+            bar.setUnitIncrement(20);
+        }
     }
 
     public CustomScrollBarUI(JScrollBar bar, Color thumbColor, Color trackColor, int width) {
