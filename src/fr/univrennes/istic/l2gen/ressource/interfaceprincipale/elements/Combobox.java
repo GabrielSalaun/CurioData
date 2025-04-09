@@ -1,5 +1,6 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
@@ -56,8 +57,10 @@ public class Combobox<T> extends JComboBox<T> {
 
             if (isSelected) {
                 setBackground(InterfaceUtilisateur.couleurBackground1);
+                setBorder(BorderFactory.createLineBorder(InterfaceUtilisateur.couleurBackground3));
             } else {
                 setBackground(InterfaceUtilisateur.couleurBackground2);
+                setBorder(BorderFactory.createEmptyBorder());
             }
 
             return this;
