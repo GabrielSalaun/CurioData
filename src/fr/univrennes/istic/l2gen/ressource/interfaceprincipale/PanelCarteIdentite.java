@@ -55,6 +55,8 @@ public class PanelCarteIdentite {
     private JPanel panelADecouvrir;
     private JPanel panelVisite;
 
+    private JScrollPane scrollBarHistoire;
+
     // Quitter la fenetre
     private JButton quit;
     private JTextPane siteWebJLabel;
@@ -111,15 +113,7 @@ public class PanelCarteIdentite {
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER);
         aDecouvrirJLabel.setFont(InterfaceUtilisateur.titresFonts);
 
-        JLabel historieJLabel = new JLabel("<html><div style ='width:300px'>  Histoire : " + histoire + "</div></html>");
-        //historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
-        historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-
-        // Ajout d'une scroll bar pour l'affichage de l'histoire
-        JScrollPane scrollBarHistoire = new JScrollPane(historieJLabel,
-            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,  // Afficher la barre verticale seulement si nécessaire
-            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollBarHistoire.setPreferredSize(new Dimension(1000, 500));  // Taille du JScrollPane
+        initHistoire();
 
         initPanelADecouvrir();
 
@@ -132,10 +126,10 @@ public class PanelCarteIdentite {
         quit = new Boutons("Quitter");
 
         // Ajout des tours les elements au JPanel
+        // Ajout du titre
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
-        //gbc.fill = GridBagConstraints.NORTH;
         elementsCI.add(titre, gbc);
 
         gbc.gridx = 0;
@@ -192,6 +186,28 @@ public class PanelCarteIdentite {
         addActionListenerCI();
     }
 
+    /**
+     * INitialisation du JCrollPane de l'histoire du musée
+     */
+    public void initHistoire(){
+        // JLabel qui contient l'histoire du musée, ajout d'un retour a la ligne lorsque la ligne fait plus de 300px
+        JLabel historieJLabel = new JLabel("<html><div style ='width:300px'> &nbsp;&nbsp; Histoire : " + histoire + "</div></html>");
+        //historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
+        historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
+
+        // Ajout d'une scroll bar pour l'affichage de l'histoire
+        scrollBarHistoire = new JScrollPane(historieJLabel,
+            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,  // Afficher la barre verticale seulement si nécessaire
+            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
+
+        scrollBarHistoire.getViewport().setBackground(InterfaceUtilisateur.couleurBackground2);
+
+        // Définir une taille minimale et maximale pour le JScrollPane
+        scrollBarHistoire.setMinimumSize(new Dimension(400, 50)); // Taille minimale
+        scrollBarHistoire.setPreferredSize(new Dimension(400, 100)); // Taille préférée
+        scrollBarHistoire.setMaximumSize(new Dimension(400, 300)); // Taille maximale
+    }
+
     public void jTextLabelSiteWeb() {
         siteWebJLabel = new JTextPane();
         siteWebJLabel.setContentType("text/html");
@@ -211,6 +227,12 @@ public class PanelCarteIdentite {
         panelinfosDeBase = new JPanel();
         panelinfosDeBase.setBackground(InterfaceUtilisateur.couleurBackground2);
         panelinfosDeBase.setLayout(new GridLayout(3, 2));
+
+        // Définir tailles min, pref et max
+        panelinfosDeBase.setMinimumSize(new Dimension(400, 200));
+        panelinfosDeBase.setPreferredSize(new Dimension(400, 200));
+        panelinfosDeBase.setMaximumSize(new Dimension(400, 300));
+
         elementspanelInfosDeBase();
 
     }
@@ -238,10 +260,10 @@ public class PanelCarteIdentite {
     }
 
     public void elementspanelInfosDeBase() {
-        JLabel nomJLabel = new JLabel("<html><div style='width:50px'> &nbsp;&nbsp; Nom Officiel : " + nom + "</div><>");
+        JLabel nomJLabel = new JLabel("<html><div style='width:150px'> &nbsp;&nbsp; Nom Officiel : " + nom + "</div></html>");
         JLabel regionJLabel = new JLabel("  Région : " + region);
         JLabel departementJLabel = new JLabel("  Département : " + departement);
-        JLabel domaineThematiqueJLabel = new JLabel("  Domaine Thématique : " + domainethematique);
+        JLabel domaineThematiqueJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp;&nbsp; Domaine Thématique : " + domainethematique + "</div></html>");
         JLabel villeJLabel = new JLabel("  Ville : " + ville);
         JLabel adressJLabel = new JLabel("  Adresse : " + adresse);
 
