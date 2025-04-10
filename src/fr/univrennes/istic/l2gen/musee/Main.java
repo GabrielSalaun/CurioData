@@ -15,11 +15,21 @@ import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtil
  */
 public class Main {
 
+    public static void main(String[] args) {
+        Main main = new Main();
+        main.run();
+    }
+
     public void run() {
         try {
             // Création d'une instance de l'interface utilisateur
+            Traitements donnees = new Traitements();
+            donnees.initialisation();
+
             InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur();
+            interfaceUtilisateur.setTraitement(donnees);
             interfaceUtilisateur.initialisation();
+
         } catch (ErreurFatale | ErreurCritique | ErreurFonctionnelle e) {
             // Rien à faire ici, les exceptions sont gérées dans les classes respectives
             // le catch est là pour éviter que l'application montre une erreur de compilation
