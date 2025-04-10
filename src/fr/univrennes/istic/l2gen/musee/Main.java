@@ -1,5 +1,8 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
+import src.fr.univrennes.istic.l2gen.exception.ErreurFatale;
+import src.fr.univrennes.istic.l2gen.exception.ErreurFonctionnelle;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 
 /**
@@ -13,8 +16,12 @@ import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtil
 public class Main {
 
     public void run() {
-        // Création d'une instance de l'interface utilisateur
-        InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur();
-        interfaceUtilisateur.initialisation();
+        try {
+            // Création d'une instance de l'interface utilisateur
+            InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur();
+            interfaceUtilisateur.initialisation();
+        } catch (ErreurFatale | ErreurCritique | ErreurFonctionnelle e) {
+            // Rien à faire ici, les exceptions sont gérées dans les classes respectives
+        }
     }
 }

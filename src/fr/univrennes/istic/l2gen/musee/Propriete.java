@@ -2,6 +2,8 @@ package src.fr.univrennes.istic.l2gen.musee;
 
 import java.awt.Color;
 
+import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
+
 /**
  * Classe contenant les propriétés du package.
 
@@ -33,11 +35,7 @@ public class Propriete {
      * @throws UnsupportedOperationException si la classe est instanciée
      */
     private Propriete() {
-        try { // lève une exception si la classe est instanciée
-            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
-        } catch (UnsupportedOperationException e) { // log l'exception
-            GestionErreur.logException("Classe utilitaire instanciée ", getClass(), e);
-        }
+        throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
     }
 
     /**

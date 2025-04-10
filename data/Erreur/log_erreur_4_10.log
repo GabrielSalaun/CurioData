@@ -366,3 +366,21 @@ Type d'erreur : Erreur lors de l'ouverture du fichier HTML dans class src.fr.uni
 	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
 	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
 --------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Le fichier CSV spécifié est introuvable : data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-10T21:58:04.624856100] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:456)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:111)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.initialisation(InterfaceUtilisateur.java:117)
+	at src.fr.univrennes.istic.l2gen.musee.Main.run(Main.java:18)
+	at src.fr.univrennes.istic.l2gen.App.main(App.java:10)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Le fichier CSV spécifié est introuvable : data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-04-10T22:01:03.731801800] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.recuperationDonnees(Traitements.java:456)
+	at src.fr.univrennes.istic.l2gen.musee.Traitements.initialisation(Traitements.java:111)
+	at src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur.initialisation(InterfaceUtilisateur.java:117)
+	at src.fr.univrennes.istic.l2gen.musee.Main.run(Main.java:18)
+	at src.fr.univrennes.istic.l2gen.App.main(App.java:12)
+--------------------------------------------------

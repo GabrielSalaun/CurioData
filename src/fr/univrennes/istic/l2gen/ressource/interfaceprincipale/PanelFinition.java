@@ -16,7 +16,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import src.fr.univrennes.istic.l2gen.musee.GestionErreur;
+import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.musee.GenerateurRapport;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
@@ -111,8 +111,8 @@ public class PanelFinition extends JPanel {
                     Desktop.getDesktop().browse(htmlFile.toURI());
 
                 } catch (IOException e1) {
-                    GestionErreur.logException("Une erreur est survenue lors de l'ouverture du fichier HTML",
-                            PanelFinition.class, e1);
+                    // TraitementsExceptions.afficheException("Une erreur est survenue lors de l'ouverture du fichier HTML",
+                            // PanelFinition.class, e1);
                 }
             }
         });
