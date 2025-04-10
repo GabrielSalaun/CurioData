@@ -53,7 +53,7 @@ L'interface graphique est divisée en deux sections principales :
 
 ## Rapport
 
-![Rapport](doc\img\Rapport.png)
+![Rapport](doc/img/Rapport.png)
 
 En cours de Rédaction !!!
 
@@ -65,7 +65,7 @@ En cours de Rédaction !!!
     - Ajout de couleurs variées pour l'arrière-plan.
     - **Boutons personnalisés** :
 
-        ![Boutons personnaliser](doc\img\Bouton_personnaliser.png)
+        ![Boutons personnaliser](doc/img/Bouton_personnaliser.png)
 
         - Remplacement des `JButton` standards par des versions personnalisées avec des formes et couleurs spécifiques, ainsi qu'un espacement ajusté entre les boutons.
         - Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.
@@ -74,7 +74,7 @@ En cours de Rédaction !!!
 
     - **Composants personnalisés** :
 
-        ![JComboBox](doc\img\JComboBox.png)
+        ![JComboBox](doc/img/JComboBox.png)
 
         - Remplacement des `JComboBox` standards par des versions personnalisées avec des formes et couleurs adaptées.
         - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
@@ -89,7 +89,7 @@ En cours de Rédaction !!!
 
 - **Carte d'identité des musées** :
 
-    ![Carte Identité](doc\img\Carte_identite.png)
+    ![Carte Identité](doc/img/Carte_identite.png)
 
     - Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :
         1. **Informations de base** :
