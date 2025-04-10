@@ -40,5 +40,4 @@ public class Tupple<K extends Comparable<K>, V extends Comparable<V>> implements
     public String toString() {
         return "(" + x + "," + y + ")";
     }
-
 }
