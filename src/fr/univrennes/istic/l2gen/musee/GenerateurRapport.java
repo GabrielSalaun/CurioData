@@ -91,14 +91,12 @@ public class GenerateurRapport {
 
         StringBuilder html = new StringBuilder();
         html.append("<!DOCTYPE html>"); // Déclaration du type de document
-        html.append("<html>"); // Début du document HTML
+        html.append("<html lang=\"fr\">"); // Début du document HTML
         html.append("<head>"); // En-tête du document
+        html.append(
+                "<meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />");
+        html.append("<link rel=\"stylesheet\" href=\"style.css\" />"); // Styles CSS
         html.append("<title>").append(titre).append("</title>"); // Titre de la page
-        html.append("<style>"); // Styles CSS
-        html.append("body { font-family: Arial; margin: 20px; }"); // Style du corps
-        html.append("h1 { color: #333; }"); // Style du titre
-        html.append("p { line-height: 1.6; }"); // Style des paragraphes
-        html.append("</style>"); // Fin des styles CSS
         html.append("</head>"); // Fin de l'en-tête
         html.append("<body>"); // Corps du document
         html.append("<h1>").append(titre).append("</h1>"); // Titre du rapport

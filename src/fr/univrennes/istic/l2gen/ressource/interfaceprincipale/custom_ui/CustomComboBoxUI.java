@@ -1,10 +1,14 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui;
 
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
+
+import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 
 public class CustomComboBoxUI extends BasicComboBoxUI {
     private int scrollWidth;
@@ -29,6 +33,14 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
             }
         };
 
+    }
+
+    @Override
+    protected JButton createArrowButton() {
+        JButton arrowButton = super.createArrowButton();
+        arrowButton.setBackground(InterfaceUtilisateur.couleurBackground1);
+        arrowButton.setBorder(BorderFactory.createEmptyBorder());
+        return arrowButton;
     }
 
 }
