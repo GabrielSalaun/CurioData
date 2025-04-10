@@ -1,4 +1,5 @@
-# 
+# Git ignore 
 .vscode
-.svg
+*.svg
+data/rapport/rapport.html
 bin
