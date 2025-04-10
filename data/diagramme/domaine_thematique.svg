@@ -1,110 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg">
 <g transform="matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)">
-  <text x=" 2521.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée pour chaque domaine thématique par granulitées</text>
+  <text x=" 2736.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée pour chaque domaine thématique par granulitées</text>
   <g>
   <g>
-  <g>
-  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 1 1 136 ,86 Z" transform="rotate(0.0,138,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 138.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Afrique</text>
+  <rect x="43.0" y="512.4705882352941" width="200.0" height="73.52941176470588" fill="red" stroke="black" />
+  <text x=" 143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Afrique</text>
 </g>
   <g>
-  <g>
-  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 1 1 443 ,86 Z" transform="rotate(0.0,444,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 444.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Archéologie</text>
+  <rect x="293.0" y="556.5882352941176" width="200.0" height="29.41176470588235" fill="red" stroke="black" />
+  <text x=" 393.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Amérique</text>
 </g>
   <g>
-  <g>
-  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 1 1 749 ,86 Z" transform="rotate(0.0,750,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 750.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Art moderne et contemporain</text>
+  <rect x="543.0" y="203.64705882352948" width="200.0" height="382.35294117647055" fill="red" stroke="black" />
+  <text x=" 643.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Archéologie</text>
 </g>
   <g>
-  <g>
-  <path d="M1144 214 l0 ,-128 A 128.0 128.0 0 1 1 1143 ,86 Z" transform="rotate(0.0,1144,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 1144.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Arts décoratifs</text>
+  <rect x="793.0" y="453.64705882352933" width="200.0" height="132.35294117647058" fill="red" stroke="black" />
+  <text x=" 893.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Art moderne et contemporain</text>
 </g>
   <g>
-  <g>
-  <path d="M1450 214 l0 ,-128 A 128.0 128.0 0 1 1 1449 ,86 Z" transform="rotate(0.0,1450,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 1450.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Asie</text>
+  <rect x="1159.0" y="233.05882352941174" width="200.0" height="352.94117647058823" fill="red" stroke="black" />
+  <text x=" 1259.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Arts décoratifs</text>
 </g>
   <g>
-  <g>
-  <path d="M1756 214 l0 ,-128 A 128.0 128.0 0 1 1 1755 ,86 Z" transform="rotate(0.0,1756,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 1756.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-Arts</text>
+  <rect x="1429.0" y="541.8823529411766" width="200.0" height="44.11764705882353" fill="red" stroke="black" />
+  <text x=" 1529.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Asie</text>
 </g>
   <g>
-  <g>
-  <path d="M2062 214 l0 ,-128 A 128.0 128.0 0 1 1 2061 ,86 Z" transform="rotate(0.0,2062,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 2062.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-arts</text>
+  <rect x="1679.0" y="512.4705882352941" width="200.0" height="73.52941176470588" fill="red" stroke="black" />
+  <text x=" 1779.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-Arts</text>
 </g>
   <g>
-  <g>
-  <path d="M2368 214 l0 ,-128 A 128.0 128.0 0 1 1 2367 ,86 Z" transform="rotate(0.0,2368,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 2368.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Egyptien</text>
+  <rect x="1929.0" y="291.88235294117646" width="200.0" height="294.11764705882354" fill="red" stroke="black" />
+  <text x=" 2029.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-arts</text>
 </g>
   <g>
-  <g>
-  <path d="M2674 214 l0 ,-128 A 128.0 128.0 0 1 1 2673 ,86 Z" transform="rotate(0.0,2674,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 2674.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Ethnologie</text>
+  <rect x="2179.0" y="571.2941176470588" width="200.0" height="14.705882352941176" fill="red" stroke="black" />
+  <text x=" 2279.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Egyptien</text>
 </g>
   <g>
-  <g>
-  <path d="M2980 214 l0 ,-128 A 128.0 128.0 0 1 1 2979 ,86 Z" transform="rotate(0.0,2980,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 2980.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Gallo-romain</text>
+  <rect x="2429.0" y="203.64705882352948" width="200.0" height="382.35294117647055" fill="red" stroke="black" />
+  <text x=" 2529.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Ethnologie</text>
 </g>
   <g>
-  <g>
-  <path d="M3286 214 l0 ,-128 A 128.0 128.0 0 1 1 3285 ,86 Z" transform="rotate(0.0,3286,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 3286.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Grec</text>
+  <rect x="2679.0" y="86.0" width="200.0" height="500.0" fill="red" stroke="black" />
+  <text x=" 2779.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Histoire</text>
 </g>
   <g>
-  <g>
-  <path d="M3592 214 l0 ,-128 A 128.0 128.0 0 1 1 3591 ,86 Z" transform="rotate(0.0,3592,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 3592.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Histoire</text>
+  <rect x="2929.0" y="571.2941176470588" width="200.0" height="14.705882352941176" fill="red" stroke="black" />
+  <text x=" 3029.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Littérature</text>
 </g>
   <g>
-  <g>
-  <path d="M3898 214 l0 ,-128 A 128.0 128.0 0 1 1 3897 ,86 Z" transform="rotate(0.0,3898,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 3898.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Océanie</text>
+  <rect x="3179.0" y="541.8823529411766" width="200.0" height="44.11764705882353" fill="red" stroke="black" />
+  <text x=" 3279.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
 </g>
   <g>
-  <g>
-  <path d="M4204 214 l0 ,-128 A 128.0 128.0 0 1 1 4203 ,86 Z" transform="rotate(0.0,4204,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 4204.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Photographie</text>
+  <rect x="3429.0" y="571.2941176470588" width="200.0" height="14.705882352941176" fill="red" stroke="black" />
+  <text x=" 3529.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Océanie</text>
 </g>
   <g>
-  <g>
-  <path d="M4510 214 l0 ,-128 A 128.0 128.0 0 1 1 4509 ,86 Z" transform="rotate(0.0,4510,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 4510.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences de la nature</text>
+  <rect x="3679.0" y="468.35294117647067" width="200.0" height="117.6470588235294" fill="red" stroke="black" />
+  <text x=" 3779.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Photographie</text>
 </g>
   <g>
-  <g>
-  <path d="M4856 214 l0 ,-128 A 128.0 128.0 0 1 1 4855 ,86 Z" transform="rotate(0.0,4856,214)" fill="red" stroke="black"/>
+  <rect x="3929.0" y="380.11764705882354" width="200.0" height="205.88235294117646" fill="red" stroke="black" />
+  <text x=" 4029.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences de la nature</text>
 </g>
-  <text x=" 4856.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Technique et industrie</text>
+  <g>
+  <rect x="4247.0" y="556.5882352941176" width="200.0" height="29.41176470588235" fill="red" stroke="black" />
+  <text x=" 4347.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences fondamentales</text>
+</g>
+  <g>
+  <rect x="4573.0" y="188.94117647058826" width="200.0" height="397.05882352941177" fill="red" stroke="black" />
+  <text x=" 4673.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Technique et industrie</text>
+</g>
+  <g>
+  <rect x="4899.0" y="571.2941176470588" width="200.0" height="14.705882352941176" fill="red" stroke="black" />
+  <text x=" 4999.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">archéologie du bâti</text>
+</g>
+  <g>
+  <rect x="5201.0" y="571.2941176470588" width="200.0" height="14.705882352941176" fill="red" stroke="black" />
+  <text x=" 5301.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">musée de société</text>
 </g>
 </g>
   <g>
   <g>
-  <rect x="2465.0" y="443.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 2529.0 " y=" 454.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Bretagne</text>
+  <rect x="2675.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 2742.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Grand Est</text>
 </g>
+</g>
+  <g>
+  <polyline points ="43.0 286.0 23.0 286.0 " fill="white" stroke="black" />
+  <polyline points ="43.0 386.0 23.0 386.0 " fill="white" stroke="black" />
+  <polyline points ="43.0 186.0 23.0 186.0 " fill="white" stroke="black" />
+  <polyline points ="43.0 486.0 23.0 486.0 " fill="white" stroke="black" />
+  <polyline points ="43.0 86.0 23.0 86.0 " fill="white" stroke="black" />
+  <polyline points ="43.0 586.0 23.0 586.0 " fill="white" stroke="black" />
+  <text x=" 15.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 15.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">6</text>
+  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">13</text>
+  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">20</text>
+  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">27</text>
+  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">34</text>
+  <polyline points ="43.0 586.0 43.0 86.0 " fill="white" stroke="black" />
+  <polyline points ="18.0 586.0 5429.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>
