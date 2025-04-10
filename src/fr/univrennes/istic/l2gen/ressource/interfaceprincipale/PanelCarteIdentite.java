@@ -82,7 +82,7 @@ public class PanelCarteIdentite {
         siteWeb = l.get(11);
         coordonnees = l.get(12);
 
-        frame.setSize(1480, 720); // Redimensionner l'application
+        frame.setSize(1580, 720); // Redimensionner l'application
         initialisation(); // intialiser les composants du panelCarteIdentité
     }
 
@@ -93,7 +93,7 @@ public class PanelCarteIdentite {
     public void initialisation() {
 
         elementsCI = new JPanel(); // Création du Jpanel elementsCI qui rassemble tous les elements de la carte d'identité
-        elementsCI.setBounds(1080, 0, 400, 720); // Position + dimensions du Jpanel
+        elementsCI.setBounds(1180, 0, 400, 720); // Position + dimensions du Jpanel
         elementsCI.setBackground(InterfaceUtilisateur.couleurBackground2); // Couleur de fond
         elementsCI.setLayout(new GridBagLayout()); // Création d'un GridBagLayout (Une grille personnalisable)
 
@@ -434,7 +434,7 @@ public class PanelCarteIdentite {
      */
     public void quitter() {
         frame.remove(elementsCI); // Enlever la carte d'identité de l'affichage global
-        frame.setSize(1080, 720); // Redimensionner la fenêtre 
+        frame.setSize(1180, 720); // Redimensionner la fenêtre 
     }
 
     /**
