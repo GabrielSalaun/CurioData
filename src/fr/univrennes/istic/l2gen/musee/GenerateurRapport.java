@@ -116,6 +116,9 @@ public class GenerateurRapport {
                                     %s
                                     %s
                                     %s
+                                    <a href="https://pdf-ace.com/pdfme/" target="_blank">
+                                        <button type="button">Export to PDF</button>
+                                    </a>
                             </body>
                         </html>
                                     """,
