@@ -1,9 +1,12 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.custom_ui;
 
+import java.awt.Color;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
+import javax.swing.plaf.basic.BasicArrowButton;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
@@ -37,8 +40,8 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
 
     @Override
     protected JButton createArrowButton() {
-        JButton arrowButton = super.createArrowButton();
-        arrowButton.setBackground(InterfaceUtilisateur.couleurBackground1);
+        JButton arrowButton = new BasicArrowButton(BasicArrowButton.SOUTH, InterfaceUtilisateur.couleurElements,
+                Color.red, InterfaceUtilisateur.couleurBackground2, Color.green);
         arrowButton.setBorder(BorderFactory.createEmptyBorder());
         return arrowButton;
     }
