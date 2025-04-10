@@ -12,7 +12,7 @@ import javax.swing.JPanel;
 import java.awt.event.MouseEvent;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
-import src.fr.univrennes.istic.l2gen.musee.DiagrammeGenerator;
+import src.fr.univrennes.istic.l2gen.musee.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.musee.Musee;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.elements_ui.CheckBox;
@@ -149,7 +149,7 @@ public class PanelResultat extends Scrollpane {
 
         /*
          * Suppression temporaire des diagrammes pour la presentation
-         */ DiagrammeGenerator.genererDiagrammes();
+         */ GenerateurDiagramme.genererDiagrammes();
 
         panelDiags.setLayout(new GridLayout(0, 1, 0, 1));
 

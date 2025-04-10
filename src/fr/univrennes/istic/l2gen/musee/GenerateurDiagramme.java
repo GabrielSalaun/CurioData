@@ -31,7 +31,7 @@ import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelTypeGrap
  * 
  */
 
-public class DiagrammeGenerator {
+public class GenerateurDiagramme {
 
     /**
      * Liste des granulites sélectionnées.
@@ -46,7 +46,7 @@ public class DiagrammeGenerator {
     /**
      * Constructeur privé pour empêcher l'instanciation de la classe utilitaire.
      */
-    private DiagrammeGenerator() {
+    private GenerateurDiagramme() {
         try {
             throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
         } catch (UnsupportedOperationException e) {
@@ -390,7 +390,7 @@ public class DiagrammeGenerator {
                     "<g transform=\"matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)\">"));
             ecriture.write("\n</svg>");
         } catch (IOException e) {
-            GestionErreur.logException("Erreur d'écriture dans le fichier", DiagrammeGenerator.class, e);
+            GestionErreur.logException("Erreur d'écriture dans le fichier", GenerateurDiagramme.class, e);
         }
     }
 }

@@ -126,5 +126,4 @@ public class Musee {
     public void setCoordonnees(String coordonnees) {
         this.coordonnees = coordonnees;
     }
-
 }
