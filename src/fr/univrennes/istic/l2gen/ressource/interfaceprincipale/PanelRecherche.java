@@ -135,9 +135,9 @@ public class PanelRecherche extends JPanel {
         listRegions = new ArrayList<>();
 
         // Initialisation des listes déroulantes
-        comboDomaineThematique = new Combobox<>(4);
+        comboDomaineThematique = new Combobox<>(6);
         comboDepartements = new Combobox<>(6);
-        comboRegions = new Combobox<>(8);
+        comboRegions = new Combobox<>(6);
     }
 
     /**
