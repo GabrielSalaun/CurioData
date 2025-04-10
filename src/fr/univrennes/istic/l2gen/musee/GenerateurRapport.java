@@ -106,22 +106,22 @@ public class GenerateurRapport {
                             <body>
                                 <h1>%s</h1>
                                     <p>%s</p>
-                                    <h2><ins>Informations sélectionées :</h2>
+                                    <h2>Informations sélectionées :</h2>
                                         <p>%s</p>
-                                    <h2><ins>Nombres total de musées sélectionés :</h2>
+                                    <h2>Nombres total de musées sélectionés :</h2>
                                         <p>%s</p>
-                                    <h2><ins>Nombres de musées par domaine thématique :</h2>
+                                    <h2>Nombres de musées par domaine thématique :</h2>
+                                        <ul>%s</ul>
+                                    <h2>Nombres de musées par région :</h2>
+                                        <ul>%s</ul>
+                                    <h2>Nombres de musées par département :</h2>
+                                        <ul>%s</ul>
+                                    <h2>Ages des musées sélectionés :</h2>
                                         <p>%s</p>
-                                    <h2><ins>Nombres de musées par région :</h2>
+                                    <h2>Diagrammes :</h2>
                                         <p>%s</p>
-                                    <h2><ins>Nombres de musées par département :</h2>
-                                        <p>%s</p>
-                                    <h2><ins>Ages des musées sélectionés :</h2>
-                                        <p>%s</p>
-                                    <h2><ins>Diagrammes :</h2>
-                                        <p>%s</p>
-                                    <h2><ins>Liste des musées sélectionées :</h2>
-                                        <p>%s</p>
+                                    <h2>Liste des musées sélectionés :</h2>
+                                        <ul id="liste-musees">%s</ul>
                             </body>
                         </html>
                                     """,
@@ -150,7 +150,7 @@ public class GenerateurRapport {
     }
 
     private String afficherNbMusees() {
-        return donnees.getMuseesSelectionnes().size() + "<br>";
+        return donnees.getMuseesSelectionnes().size() + " musées sélectionés sur 1227 musées disponibles.";
     }
 
     private String afficherAgesMusees() {
@@ -178,7 +178,7 @@ public class GenerateurRapport {
             }
         }
         for (String s : nbMusees) {
-            str += s + "<br>";
+            str += "<li>" + s + "</li>";
         }
 
         return str;
@@ -196,7 +196,7 @@ public class GenerateurRapport {
             }
         }
         for (String s : nbMusees) {
-            str += s + "<br>";
+            str += "<li>" + s + "</li>";
         }
 
         return str;
@@ -214,7 +214,7 @@ public class GenerateurRapport {
             }
         }
         for (String s : nbMusees) {
-            str += s + "<br>";
+            str += "<li>" + s + "</li>";
         }
 
         return str;
@@ -252,7 +252,7 @@ public class GenerateurRapport {
                         + x.getUrl() + "</a>")
                 .toList();
         for (String s : listMusees) {
-            str += s + "<br>";
+            str += "<li>" + s + "</li>";
         }
         return str;
     }
