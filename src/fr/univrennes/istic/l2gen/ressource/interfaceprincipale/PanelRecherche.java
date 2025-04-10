@@ -95,7 +95,7 @@ public class PanelRecherche extends JPanel {
         // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
         // avec un espacement de 0 pixels entre les cellules
         // et un espacement de 0 pixels entre les lignes
-        setLayout(new GridLayout(6, 2, 0, 5));
+        setLayout(new GridLayout(5, 2, 0, 5));
         setPreferredSize(new Dimension(360, 180));
         setBackground(InterfaceUtilisateur.couleurBackground2);
 
