@@ -222,7 +222,7 @@ public class CustomToggleButton extends JPanel {
 
         // Dessin du cercle
         bouton.setColor(Color.WHITE); // Couleur du cercle
-        bouton.fillOval(rondX, 3, 20, 20); // Dessin du cercle
+        bouton.fillOval(rondX, 6, 20, 20); // Dessin du cercle
 
         // Texte du bouton en arriere-plan
         bouton.setColor(Color.WHITE); // Couleur du texte
