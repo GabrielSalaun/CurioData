@@ -1,5 +1,7 @@
 package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale;
 
+// Classe inutilisée dans le projet pour le moment
+// mais qui peut être utile pour la suite
 public class Tupple<K extends Comparable<K>, V extends Comparable<V>> implements Comparable<Tupple<K, V>> {
     private K x;
     private V y;
