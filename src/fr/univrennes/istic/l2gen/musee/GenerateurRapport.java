@@ -5,12 +5,16 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter; // Importation de FileWriter pour écrire dans un fichier
 import java.io.IOException;
-
+import java.sql.Time;
+import java.time.temporal.TemporalUnit;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.time.temporal.ChronoUnit;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -106,7 +110,7 @@ public class GenerateurRapport {
                             <body>
                                 <h1>%s</h1>
                                     <p>%s</p>
-                                    <h2>Informations sélectionées :</h2>
+                                    <h2>Informations :</h2>
                                         <p>%s</p>
                                     <h2>Nombres total de musées sélectionés :</h2>
                                         <p>%s</p>
@@ -138,9 +142,12 @@ public class GenerateurRapport {
     }
 
     private String afficherInfos() {
-        return (PanelDescription.getDomainesSelectionnees().size() > 0
-                ? ("Domaines thématiques sélectionés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
-                : "")
+        return ("Date : "
+                + new Date().toInstant().toString().substring(0, 16).replace("T", " ")
+                + "<br>")
+                + (PanelDescription.getDomainesSelectionnees().size() > 0
+                        ? ("Domaines thématiques sélectionés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
+                        : "")
                 + (PanelDescription.getRegionsSelectionnees().size() > 0
                         ? ("Régions sélectionées - " + PanelDescription.getRegionsSelectionnees() + "<br>")
                         : "")
