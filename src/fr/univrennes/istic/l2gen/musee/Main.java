@@ -22,6 +22,7 @@ public class Main {
             interfaceUtilisateur.initialisation();
         } catch (ErreurFatale | ErreurCritique | ErreurFonctionnelle e) {
             // Rien à faire ici, les exceptions sont gérées dans les classes respectives
+            // le catch est là pour éviter que l'application montre une erreur de compilation
         }
     }
 }

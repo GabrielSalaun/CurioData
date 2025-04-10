@@ -53,7 +53,12 @@ public class TraitementsExceptions {
      */
     public static void ecritureException(String message, Class<?> nomClass, Exception erreur) {
         // Mode append = ne pas écraser le fichier existant
-        try (PrintWriter writer = new PrintWriter(new FileWriter(getNomFichierErreur(), true))) {
+        try (PrintWriter writer = new PrintWriter( // Création d'un writer pour écrire dans le fichier de log
+            new java.io.OutputStreamWriter(
+                new java.io.FileOutputStream(getNomFichierErreur(), true), 
+                // Utilisation de l'encodage UTF-8 pour le fichier de log
+                java.nio.charset.StandardCharsets.UTF_8), true)) {
+
             writer.println("--------------------------------------------------");
 
             // Ecriture du message d'erreur qui résument l'erreur

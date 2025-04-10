@@ -96,7 +96,7 @@ public class PanelFinition extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 GenerateurRapport generateur = new GenerateurRapport();
-                String rapportHTML = generateur.générerRapportHTML("Mon Rapport",
+                String rapportHTML = generateur.genererRapportHTML("Mon Rapport",
                         "Ceci est le contenu de mon rapport.");
                 rafraichir.doClick();
                 generateur.enregistrerRapport(rapportHTML);

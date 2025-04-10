@@ -89,7 +89,7 @@ public class GenerateurRapport {
      * @param contenu Le contenu du rapport.
      * @return Une chaîne de caractères représentant le document HTML généré.
      */
-    public String générerRapportHTML(String titre, String contenu) {
+    public String genererRapportHTML(String titre, String contenu) {
         donnees = PanelDescription.getDonnees();
         donnees.museesCorrespondants();
 
@@ -290,7 +290,11 @@ public class GenerateurRapport {
      * @param contenu    Le contenu HTML à enregistrer.
      */
     public void enregistrerRapport(String contenu) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(Propriete.getCheminFichierRapportHtml()))) {
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter(Propriete.getCheminFichierRapportHtml(),
+            // Utilisation de l'encodage UTF-8 pour le fichier 
+            java.nio.charset.StandardCharsets.UTF_8))) {
+                
             // Crée un BufferedWriter pour écrire dans le fichier
             writer.write(contenu); // Écrit le contenu dans le fichier
 
