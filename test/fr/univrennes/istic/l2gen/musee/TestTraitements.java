@@ -9,8 +9,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import static org.junit.Assert.*;
-import src.fr.univrennes.istic.l2gen.musee.Propriete;
-import src.fr.univrennes.istic.l2gen.musee.Traitements;
+
+import src.fr.univrennes.istic.l2gen.constants.Propriete;
+import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 
 /**
  * Classe de test pour les fonctions de la classe Traitements

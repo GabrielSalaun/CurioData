@@ -4,9 +4,9 @@ import java.io.File;
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
-import src.fr.univrennes.istic.l2gen.musee.Importation;
-import src.fr.univrennes.istic.l2gen.musee.Propriete;
-import src.fr.univrennes.istic.l2gen.musee.Traitements;
+import src.fr.univrennes.istic.l2gen.constants.Propriete;
+import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
+import src.fr.univrennes.istic.l2gen.service.importation.Importation;
 
 /**
  * Test de la classe Importation
