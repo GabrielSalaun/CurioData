@@ -95,7 +95,7 @@ public class Propriete {
                                                         + "coordonnees;"
                                                         + "\n";
 
-    private static final String CHEMIN_FICHIER_RAPPORT_HTML = "data/rapport/rapport.html";
+    private static final String CHEMIN_FICHIER_RAPPORT_HTML = "data//rapport//rapport.html";
 
     private static final String CHEMIN_FICHIER_RAPPORT_PDF = "data/rapport/rapport.pdf";
 

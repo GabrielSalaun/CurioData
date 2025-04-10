@@ -108,10 +108,7 @@ public class PanelFinition extends JPanel {
 
                 File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
                 try {
-                    Desktop.getDesktop().browse(new URI("file://" + htmlFile.getAbsolutePath()));
-
-                } catch (URISyntaxException e1) {
-                    GestionErreur.logException("Erreur lors de l'ouverture du fichier HTML", PanelFinition.class, e1);
+                    Desktop.getDesktop().browse(htmlFile.toURI());
 
                 } catch (IOException e1) {
                     GestionErreur.logException("Une erreur est survenue lors de l'ouverture du fichier HTML",
