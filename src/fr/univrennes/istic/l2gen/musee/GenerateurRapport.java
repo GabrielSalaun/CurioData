@@ -103,10 +103,13 @@ public class GenerateurRapport {
         html.append("<body>"); // Corps du document
         html.append("<h1>").append(titre).append("</h1>"); // Titre du rapport
         html.append("<p>").append(contenu).append("</p>"); // Contenu du rapport
-        html.append(afficherAgesMusees ? afficherAgesMusees() : "");
+        html.append(afficherInfos());
+        html.append(afficherAgesMusees || afficherNbMuseesDepartements || afficherNbMuseesRegions ? afficherNbMusees()
+                : "");
         html.append(afficherNbMuseesDomaines ? afficherNbMuseesDomaines() : "");
         html.append(afficherNbMuseesRegions ? afficherNbMuseesRegions() : "");
         html.append(afficherNbMuseesDepartements ? afficherNbMuseesDepartements() : "");
+        html.append(afficherAgesMusees ? afficherAgesMusees() : "");
         html.append(afficherGraphs ? afficherGraphs() : "");
         html.append(afficherListeMusees ? afficherListeMusees() : "");
         html.append("</body>"); // Fin du corps
@@ -114,10 +117,35 @@ public class GenerateurRapport {
         return html.toString(); // Retourne le document HTML sous forme de chaîne
     }
 
+    private String afficherInfos() {
+        return "<p><ins>Informations sélectionées :</p>"
+                + (PanelDescription.getDomainesSelectionnees().size() > 0
+                        ? ("Domaines thématiques sélectionés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
+                        : "")
+                + (PanelDescription.getRegionsSelectionnees().size() > 0
+                        ? ("Régions sélectionées - " + PanelDescription.getRegionsSelectionnees() + "<br>")
+                        : "")
+                + (PanelDescription.getDepartementsSelectionnees().size() > 0
+                        ? ("Départements sélectionés - " + PanelDescription.getDepartementsSelectionnees() + "<br>")
+                        : "");
+    }
+
+    private String afficherNbMusees() {
+        return "<p><ins>Nombres total de musées sélectionés :</p>"
+                + donnees.getMuseesSelectionnes().size() + "<br>";
+    }
+
     private String afficherAgesMusees() {
         Set<String> ages = donnees.getMuseesSelectionnes().stream()
                 .map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet());
-        return "<p><ins>Ages des musées sélectionés :</p>" + ages.toString() + "<br>";
+        int ageMoyen = 0;
+        for (String age : ages) {
+            if (!age.equals("N/A"))
+                ageMoyen += Integer.valueOf(age);
+        }
+        ageMoyen /= ages.size();
+        return "<p><ins>Ages des musées sélectionés :</p>" + ages.toString() + "<br>Age moyen des musées : " + ageMoyen
+                + "<br>";
     }
 
     private String afficherNbMuseesDomaines() {
@@ -201,7 +229,8 @@ public class GenerateurRapport {
     private String afficherListeMusees() {
         String str = "<p><ins>Liste des musées sélectionés :</p>";
         List<String> listMusees = donnees.getMuseesSelectionnes().stream()
-                .map(x -> "Nom : " + x.getNomOfficiel() + ", Url : <a href=\"https://" + x.getUrl() + "\">"
+                .map(x -> "Nom : " + x.getNomOfficiel() + " - Ville : " + x.getVille() + " - Url : <a href=\"https://"
+                        + x.getUrl() + "\">"
                         + x.getUrl() + "</a>")
                 .toList();
         for (String s : listMusees) {
@@ -221,12 +250,13 @@ public class GenerateurRapport {
      * @param contenu    Le contenu HTML à enregistrer.
      */
     public void enregistrerRapport(String contenu) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(Propriete.getCheminFichierRapportHtml()))) { 
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(Propriete.getCheminFichierRapportHtml()))) {
             // Crée un BufferedWriter pour écrire dans le fichier
             writer.write(contenu); // Écrit le contenu dans le fichier
 
         } catch (IOException e) {
-            GestionErreur.logException("Une erreur s'est produite lors de l'enregistrement du rapport", GenerateurRapport.class, e);
+            GestionErreur.logException("Une erreur s'est produite lors de l'enregistrement du rapport",
+                    GenerateurRapport.class, e);
         }
     }
 }
