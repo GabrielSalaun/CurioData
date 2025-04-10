@@ -7,6 +7,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
 
 /**
  * Classe {@code Importation}.
@@ -27,11 +28,7 @@ public class Importation {
      * </p>
      */
     private Importation() {
-        try {
-            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
-        } catch (UnsupportedOperationException e) {
-            GestionErreur.logException("Classe utilitaire instanciée", getClass(), e);
-        }
+        throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
     }
 
     /**
@@ -72,18 +69,19 @@ public class Importation {
             System.out.println("Fichier JSON téléchargé !");
 
         } catch (IOException e) { // Gère les exceptions d'entrée/sortie.
-            GestionErreur.logException("Erreur lors du téléchargement du JSON.", Importation.class, e);
+            throw new ErreurCritique("Erreur lors du téléchargement du JSON.", Importation.class, e);
 
         } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             // Ordonne l'interruption du thread car l'exception est levée par un thread.
             Thread.currentThread().interrupt();
-            GestionErreur.logException("Le téléchargement du JSON a été interrompu.", Importation.class, e);
+            throw new ErreurCritique("Le téléchargement du JSON a été interrompu.", Importation.class, e);
 
         } catch (IllegalArgumentException e) { // Gère les exceptions d'argument illégal.
-            GestionErreur.logException("L'URL du JSON est incorrecte.", Importation.class, e);
+            throw new ErreurCritique("L'URL du JSON est incorrecte.", Importation.class, e);
 
         } catch (Exception e) { // Gère les exceptions inattendues.
-            GestionErreur.logException("Une erreur inattendue est survenue.", Importation.class, e);
+            throw new ErreurCritique("Une erreur inattendue est survenue",
+                    Importation.class, e);
         }
     }
 }

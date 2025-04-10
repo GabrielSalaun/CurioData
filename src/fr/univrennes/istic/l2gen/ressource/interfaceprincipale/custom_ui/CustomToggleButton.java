@@ -9,7 +9,9 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import src.fr.univrennes.istic.l2gen.musee.GestionErreur;
+
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
+import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 
 /**
@@ -95,7 +97,7 @@ public class CustomToggleButton extends JPanel {
                 try {
                     Thread.sleep(5); // Attente de 5 ms pour l'animation
                 } catch (InterruptedException e) {
-                    GestionErreur.logException("Erreur lors de l'animation du ToogleBouton.", getClass(), e);
+                    // TraitementsExceptions.afficheException("Erreur lors de l'animation du ToogleBouton.", getClass(), e);
                 }
             }
         }).start(); // Démarre le thread
@@ -194,8 +196,7 @@ public class CustomToggleButton extends JPanel {
                 try {
                     Thread.sleep(20); // Attente de 20 ms pour l'animation
                 } catch (InterruptedException e) {
-                    GestionErreur.logException("Erreur lors de l'animation du changement de couleur du ToogleBouton.",
-                            getClass(), e);
+                    throw new ErreurCritique("Erreur lors de l'animation du changement de couleur du ToogleBouton.", getClass(), e);
                 }
             }
         }).start(); // Démarre le thread

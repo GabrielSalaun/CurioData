@@ -1,5 +1,8 @@
 package src.fr.univrennes.istic.l2gen.musee;
 
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
+import src.fr.univrennes.istic.l2gen.exception.ErreurFatale;
+import src.fr.univrennes.istic.l2gen.exception.ErreurFonctionnelle;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
 
 /**
@@ -12,9 +15,24 @@ import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtil
  */
 public class Main {
 
+    public static void main(String[] args) {
+        Main main = new Main();
+        main.run();
+    }
+
     public void run() {
-        // Création d'une instance de l'interface utilisateur
-        InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur();
-        interfaceUtilisateur.initialisation();
+        try {
+            // Création d'une instance de l'interface utilisateur
+            Traitements donnees = new Traitements();
+            donnees.initialisation();
+
+            InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur();
+            interfaceUtilisateur.setTraitement(donnees);
+            interfaceUtilisateur.initialisation();
+
+        } catch (ErreurFatale | ErreurCritique | ErreurFonctionnelle e) {
+            // Rien à faire ici, les exceptions sont gérées dans les classes respectives
+            // le catch est là pour éviter que l'application montre une erreur de compilation
+        }
     }
 }

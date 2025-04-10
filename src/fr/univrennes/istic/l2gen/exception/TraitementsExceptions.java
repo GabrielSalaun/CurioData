@@ -1,10 +1,12 @@
-package src.fr.univrennes.istic.l2gen.musee;
+package src.fr.univrennes.istic.l2gen.exception;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
+
+import src.fr.univrennes.istic.l2gen.musee.Propriete;
 
 /**
  * La classe {@code GestionErreur} est une classe utilitaire qui gère les
@@ -16,7 +18,7 @@ import javax.swing.JOptionPane;
  * 
  * @author Groupe A
  */
-public class GestionErreur {
+public class TraitementsExceptions {
 
     /**
      * Constructeur privé pour empêcher l'instanciation de la classe.
@@ -28,33 +30,15 @@ public class GestionErreur {
      * 
      * @throws UnsupportedOperationException si la classe est instanciée
      */
-    private GestionErreur() {
-        try {
+    private TraitementsExceptions() {
             throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
-        } catch (UnsupportedOperationException e) {
-            logException("Classe utilitaire instanciée", getClass(), e);
-        }
     }
 
-    /**
-     * Affiche un message d'erreur et écrit l'erreur dans un fichier de log.
-     * <p>
-     * Cette méthode est utilisée pour les erreurs non fatales. Elle affiche un
-     * message d'erreur à l'utilisateur et écrit l'erreur dans un fichier de log.
-     * </p>
-     * 
-     * @param message  {@code String} le message d'erreur à afficher
-     * @param nomClass {@code Class<?>} le nom de la classe où l'erreur est survenue
-     * @param erreur   {@code Exception} l'exception à logguer
-     * 
-     */
-    public static void logException(String message, Class<?> nomClass, Exception erreur) {
-        ecritureException(message, nomClass, erreur); // Ecriture de l'erreur dans le fichier de log
-        // Affichage du message d'erreur
+    public static void afficheException(String message, Class<?> nomClass, Exception erreur, String typeException) {
         JOptionPane.showMessageDialog(null,
                 message + " dans " + nomClass + ", \nplus d'information : " + getNomFichierErreur(),
-                "Erreur",
-                JOptionPane.ERROR_MESSAGE);
+                typeException, // titre de la fenêtre
+                JOptionPane.ERROR_MESSAGE); // type de message de la fenêtre
     }
 
     /**
@@ -67,18 +51,27 @@ public class GestionErreur {
      * @param nomClass {@code Class<?>} le nom de la classe où l'erreur est survenue
      * @param erreur   {@code Exception} l'exception à logguer
      */
-    private static void ecritureException(String message, Class<?> nomClass, Exception erreur) {
+    public static void ecritureException(String message, Class<?> nomClass, Exception erreur) {
         // Mode append = ne pas écraser le fichier existant
-        try (PrintWriter writer = new PrintWriter(new FileWriter(getNomFichierErreur(), true))) {
+        try (PrintWriter writer = new PrintWriter( // Création d'un writer pour écrire dans le fichier de log
+            new java.io.OutputStreamWriter(
+                new java.io.FileOutputStream(getNomFichierErreur(), true), 
+                // Utilisation de l'encodage UTF-8 pour le fichier de log
+                java.nio.charset.StandardCharsets.UTF_8), true)) {
+
             writer.println("--------------------------------------------------");
-            writer.println("Type d'erreur : " + message + " dans " + nomClass); // Ecriture du message d'erreur qui
-                                                                                // résument l'erreur
+
+            // Ecriture du message d'erreur qui résument l'erreur
+            writer.println("Type d'erreur : " + message + " dans " + nomClass); 
             writer.println("[" + LocalDateTime.now() + "] " + erreur.toString()); // Ecriture de l'erreur avec la date
+
             for (StackTraceElement element : erreur.getStackTrace()) { // Ecriture de la pile d'exécution
                 writer.println("\tat " + element); // Ecriture de la ligne de la pile d'exécution
             }
+
             writer.println("--------------------------------------------------");
         } catch (IOException e) {
+
             JOptionPane.showMessageDialog(null, "Erreur lors de l'écriture de l'erreur dans le fichier de log",
                     "Erreur Critique",
                     JOptionPane.ERROR_MESSAGE);

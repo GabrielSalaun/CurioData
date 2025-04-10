@@ -19,6 +19,8 @@ import java.util.stream.Collectors;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
+import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
 
@@ -99,8 +101,6 @@ public class Traitements {
      * 
      * @see #convertiseurJSONenCSV()
      * @see #recuperationDonnees()
-     * @see #suppressionDoublons(List)
-     * @see #harmonisationDesCaracteres(List)
      */
     public void initialisation() {
         // Convertir le fichier JSON en fichier CSV
@@ -178,21 +178,17 @@ public class Traitements {
             }
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
-            return null;
+            throw new ErreurCritique("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
 
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
-            GestionErreur.logException("Fichier introuvable : " + cheminFichier, Traitements.class, e);
-            return null;
+            throw new ErreurCritique("Fichier introuvable : " + cheminFichier, Traitements.class, e);
 
         } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
-            GestionErreur.logException("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
-            return null;
+            throw new ErreurCritique("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
                     Traitements.class, e);
-            return null;
 
         }
         return contenu.toString();
@@ -231,19 +227,18 @@ public class Traitements {
             return cheminFile.getAbsolutePath(); // Récupérer le chemin absolu du fichier
 
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
-            GestionErreur.logException("Fichier introuvable : " + cheminFichier, Traitements.class, e);
+            throw new ErreurCritique("Fichier introuvable : " + cheminFichier, Traitements.class, e);
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            GestionErreur.logException("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
+            throw new ErreurCritique("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
 
         } catch (IOException e) { // Si une erreur est survenue dans le chemin absolu du fichier
-            GestionErreur.logException("Erreur dans le chemin absolu du fichier.", Traitements.class, e);
+            throw new ErreurCritique("Erreur dans le chemin absolu du fichier.", Traitements.class, e);
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
                     Traitements.class, e);
         }
-        return null;
     }
 
     /**
@@ -347,17 +342,18 @@ public class Traitements {
                         coordonnes));
             }
         } catch (IllegalArgumentException e) {
-            GestionErreur.logException("Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
+            throw new ErreurCritique(
+                    "Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
                     Traitements.class, e);
 
         } catch (JSONException e) {
-            GestionErreur.logException("Erreur lors de la lecture du tableau JSON.", Traitements.class, e);
+            throw new ErreurCritique("Erreur lors de la lecture du tableau JSON.", Traitements.class, e);
 
         } catch (IOException e) {
-            GestionErreur.logException("Erreur lors de l'écriture du fichier CSV.", Traitements.class, e);
+            throw new ErreurCritique("Erreur lors de l'écriture du fichier CSV.", Traitements.class, e);
 
         } catch (Exception e) {
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
                     Traitements.class, e);
         }
     }
@@ -446,8 +442,9 @@ public class Traitements {
 
         // Vérifier si le fichier CSV existe
         if (!fichier.exists() || !fichier.isFile()) {
-            throw new IllegalArgumentException(
-                    "Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv());
+            throw new ErreurCritique(
+                    "Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(), Traitements.class,
+                    new FileNotFoundException());
         }
 
         // Lire le fichier CSV
@@ -465,8 +462,11 @@ public class Traitements {
 
                 if (elements.length < 11) { // TODO : test à vérifier
                     // Passer la ligne incomplète mais continuer le programme
-                    GestionErreur.logException("Ligne ignorée car incomplète : " + ligne, Traitements.class,
-                            new IllegalArgumentException());
+                    TraitementsExceptions.afficheException(
+                            "La ligne du fichier CSV est incomplète : " + ligne, Traitements.class,
+                            new IllegalArgumentException(), "Erreur FONCTIONNELLE");
+                    // TODO : à revoir
+                    
                     continue;
                 }
 
@@ -511,14 +511,14 @@ public class Traitements {
                 listMusees.add(musee); // Ajoute le musée à la liste de tout les musées
             }
         } catch (IllegalArgumentException e) { // Si le fichier CSV est introuvable
-            GestionErreur.logException("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(),
+            throw new ErreurCritique("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(),
                     Traitements.class, e);
 
-        } catch (IOException e) {
-            GestionErreur.logException("Erreur lors de la lecture du fichier CSV.", Traitements.class, e);
+        } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
+            throw new ErreurCritique("Erreur lors de la lecture du fichier CSV.", Traitements.class, e);
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            GestionErreur.logException("Une erreur inattendue est survenue lors de la lecture du fichier.",
+            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
                     Traitements.class, e);
         }
     }

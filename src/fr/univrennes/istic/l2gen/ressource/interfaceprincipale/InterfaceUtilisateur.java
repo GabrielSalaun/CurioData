@@ -110,12 +110,10 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public InterfaceUtilisateur() {
-        donnees = new Traitements();
+
     }
 
     public void initialisation() {
-        donnees.initialisation();
-
         lancerPanels();
         lancerFrame();
         panelDroit.setJFrame(frame);
@@ -245,5 +243,9 @@ public class InterfaceUtilisateur extends JPanel {
         frame.setSize(1180, 720);
         frame.setResizable(true);
         frame.setVisible(true);
+    }
+
+    public void setTraitement(Traitements traitement) {
+        this.donnees = traitement;
     }
 }

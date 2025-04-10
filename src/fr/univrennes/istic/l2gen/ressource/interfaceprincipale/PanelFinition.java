@@ -8,12 +8,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
-
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
-import src.fr.univrennes.istic.l2gen.musee.GestionErreur;
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.musee.GenerateurRapport;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
@@ -98,7 +96,7 @@ public class PanelFinition extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 GenerateurRapport generateur = new GenerateurRapport();
-                String rapportHTML = generateur.générerRapportHTML("Mon Rapport",
+                String rapportHTML = generateur.genererRapportHTML("Mon Rapport",
                         "Ceci est le contenu de mon rapport.");
                 rafraichir.doClick();
                 generateur.enregistrerRapport(rapportHTML);
@@ -108,7 +106,7 @@ public class PanelFinition extends JPanel {
                     Desktop.getDesktop().browse(htmlFile.toURI());
 
                 } catch (IOException e1) {
-                    GestionErreur.logException("Une erreur est survenue lors de l'ouverture du fichier HTML",
+                    throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du fichier HTML",
                             PanelFinition.class, e1);
                 }
             }
