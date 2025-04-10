@@ -5,11 +5,16 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter; // Importation de FileWriter pour écrire dans un fichier
 import java.io.IOException;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
 
 public class GenerateurRapport {
@@ -89,37 +94,53 @@ public class GenerateurRapport {
         donnees = PanelDescription.getDonnees();
         donnees.museesCorrespondants();
 
-        StringBuilder html = new StringBuilder();
-        html.append("<!DOCTYPE html>"); // Déclaration du type de document
-        html.append("<html lang=\"fr\">"); // Début du document HTML
-        html.append("<head>"); // En-tête du document
-        html.append(
-                "<meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />");
-        html.append("<link rel=\"stylesheet\" href=\"style.css\" />"); // Styles CSS
-        html.append("<title>").append(titre).append("</title>"); // Titre de la page
-        html.append("</head>"); // Fin de l'en-tête
-        html.append("<body>"); // Corps du document
-        html.append("<h1>").append(titre).append("</h1>"); // Titre du rapport
-        html.append("<p>").append(contenu).append("</p>"); // Contenu du rapport
-        html.append(afficherInfos());
-        html.append(afficherAgesMusees || afficherNbMuseesDepartements || afficherNbMuseesRegions ? afficherNbMusees()
-                : "");
-        html.append(afficherNbMuseesDomaines ? afficherNbMuseesDomaines() : "");
-        html.append(afficherNbMuseesRegions ? afficherNbMuseesRegions() : "");
-        html.append(afficherNbMuseesDepartements ? afficherNbMuseesDepartements() : "");
-        html.append(afficherAgesMusees ? afficherAgesMusees() : "");
-        html.append(afficherGraphs ? afficherGraphs() : "");
-        html.append(afficherListeMusees ? afficherListeMusees() : "");
-        html.append("</body>"); // Fin du corps
-        html.append("</html>"); // Fin du document HTML
-        return html.toString(); // Retourne le document HTML sous forme de chaîne
+        String html = String.format(
+                """
+                        <!DOCTYPE html>
+                        <html lang=\"fr\">
+                            <head>
+                                <meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />
+                                <link rel=\"stylesheet\" href=\"style.css\" />
+                                <title>%s</title>
+                            </head>
+                            <body>
+                                <h1>%s</h1>
+                                    <p>%s</p>
+                                    <h2><ins>Informations sélectionées :</h2>
+                                        <p>%s</p>
+                                    <h2><ins>Nombres total de musées sélectionés :</h2>
+                                        <p>%s</p>
+                                    <h2><ins>Nombres de musées par domaine thématique :</h2>
+                                        <p>%s</p>
+                                    <h2><ins>Nombres de musées par région :</h2>
+                                        <p>%s</p>
+                                    <h2><ins>Nombres de musées par département :</h2>
+                                        <p>%s</p>
+                                    <h2><ins>Ages des musées sélectionés :</h2>
+                                        <p>%s</p>
+                                    <h2><ins>Diagrammes :</h2>
+                                        <p>%s</p>
+                                    <h2><ins>Liste des musées sélectionées :</h2>
+                                        <p>%s</p>
+                            </body>
+                        </html>
+                                    """,
+                titre, titre, contenu, afficherInfos(), afficherNbMusees(),
+                (afficherNbMuseesDomaines ? afficherNbMuseesDomaines() : ""),
+                (afficherNbMuseesRegions ? afficherNbMuseesRegions() : ""),
+                (afficherNbMuseesDepartements ? afficherNbMuseesDepartements() : ""),
+                (afficherAgesMusees ? afficherAgesMusees() : ""),
+                (afficherGraphs ? afficherGraphs() : ""),
+                (afficherListeMusees ? afficherListeMusees() : ""));
+
+        Document doc = Jsoup.parse(html);
+        return doc.toString();
     }
 
     private String afficherInfos() {
-        return "<p><ins>Informations sélectionées :</p>"
-                + (PanelDescription.getDomainesSelectionnees().size() > 0
-                        ? ("Domaines thématiques sélectionés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
-                        : "")
+        return (PanelDescription.getDomainesSelectionnees().size() > 0
+                ? ("Domaines thématiques sélectionés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
+                : "")
                 + (PanelDescription.getRegionsSelectionnees().size() > 0
                         ? ("Régions sélectionées - " + PanelDescription.getRegionsSelectionnees() + "<br>")
                         : "")
@@ -129,8 +150,7 @@ public class GenerateurRapport {
     }
 
     private String afficherNbMusees() {
-        return "<p><ins>Nombres total de musées sélectionés :</p>"
-                + donnees.getMuseesSelectionnes().size() + "<br>";
+        return donnees.getMuseesSelectionnes().size() + "<br>";
     }
 
     private String afficherAgesMusees() {
@@ -141,13 +161,13 @@ public class GenerateurRapport {
             if (!age.equals("N/A"))
                 ageMoyen += Integer.valueOf(age);
         }
-        ageMoyen /= ages.size();
-        return "<p><ins>Ages des musées sélectionés :</p>" + ages.toString() + "<br>Age moyen des musées : " + ageMoyen
+        ageMoyen = (ages.size() > 0 ? ageMoyen / ages.size() : 0);
+        return ages.toString() + "<br>Age moyen des musées : " + ageMoyen
                 + "<br>";
     }
 
     private String afficherNbMuseesDomaines() {
-        String str = "<p><ins>Nombre de musées par domaines thématiques :</p>";
+        String str = "";
         List<String> nbMusees = new ArrayList<>();
 
         for (String domaine : donnees.getDomaineThematique()) {
@@ -161,11 +181,11 @@ public class GenerateurRapport {
             str += s + "<br>";
         }
 
-        return str + "<br>";
+        return str;
     }
 
     private String afficherNbMuseesRegions() {
-        String str = "<p><ins>Nombre de musées par régions :</p>";
+        String str = "";
         List<String> nbMusees = new ArrayList<>();
 
         for (String region : donnees.getRegions()) {
@@ -179,11 +199,11 @@ public class GenerateurRapport {
             str += s + "<br>";
         }
 
-        return str + "<br>";
+        return str;
     }
 
     private String afficherNbMuseesDepartements() {
-        String str = "<p><ins>Nombre de musées par départements :</p>";
+        String str = "";
         List<String> nbMusees = new ArrayList<>();
 
         for (String departement : donnees.getDepartements()) {
@@ -197,11 +217,11 @@ public class GenerateurRapport {
             str += s + "<br>";
         }
 
-        return str + "<br>";
+        return str;
     }
 
     private String afficherGraphs() {
-        String str = "<p><ins>Diagrames :</p>";
+        String str = "";
         List<String> diagrammes = new ArrayList<>();
         diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique());
         diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere());
@@ -225,7 +245,7 @@ public class GenerateurRapport {
     }
 
     private String afficherListeMusees() {
-        String str = "<p><ins>Liste des musées sélectionés :</p>";
+        String str = "";
         List<String> listMusees = donnees.getMuseesSelectionnes().stream()
                 .map(x -> "Nom : " + x.getNomOfficiel() + " - Ville : " + x.getVille() + " - Url : <a href=\"https://"
                         + x.getUrl() + "\">"
