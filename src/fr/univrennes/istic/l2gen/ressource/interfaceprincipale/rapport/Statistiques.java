@@ -2,7 +2,7 @@ package src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.rapport;
 
 public class Statistiques {
 
-    public String statiques(){
+    public Statistiques() {
         nbMusees();
         nbMuseesParDomaine();
         museesParRegion();

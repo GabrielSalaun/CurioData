@@ -203,9 +203,9 @@ public class GenerateurRapport {
     private String afficherGraphs() {
         String str = "<p><ins>Diagrames :</p>";
         List<String> diagrammes = new ArrayList<>();
-        diagrammes.add("temporaire/DiagrammeDomainesThematiques.svg");
-        diagrammes.add("temporaire/DiagrammeCriteres.svg");
-        diagrammes.add("temporaire/DiagrammeAnneesCreation.svg");
+        diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique());
+        diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere());
+        diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation());
 
         for (String diagramme : diagrammes) {
             try {
