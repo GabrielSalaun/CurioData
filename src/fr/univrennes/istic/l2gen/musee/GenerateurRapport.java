@@ -110,18 +110,12 @@ public class GenerateurRapport {
                                         <p>%s</p>
                                     <h2>Nombres total de musées sélectionés :</h2>
                                         <p>%s</p>
-                                    <h2>Nombres de musées par domaine thématique :</h2>
-                                        <ul>%s</ul>
-                                    <h2>Nombres de musées par région :</h2>
-                                        <ul>%s</ul>
-                                    <h2>Nombres de musées par département :</h2>
-                                        <ul>%s</ul>
-                                    <h2>Ages des musées sélectionés :</h2>
-                                        <p>%s</p>
-                                    <h2>Diagrammes :</h2>
-                                        <p>%s</p>
-                                    <h2>Liste des musées sélectionés :</h2>
-                                        <ul id="liste-musees">%s</ul>
+                                    %s
+                                    %s
+                                    %s
+                                    %s
+                                    %s
+                                    %s
                             </body>
                         </html>
                                     """,
@@ -156,108 +150,134 @@ public class GenerateurRapport {
         return donnees.getMuseesSelectionnes().size() + " musées sélectionés sur 1227 musées disponibles.";
     }
 
-    private String afficherAgesMusees() {
-        Set<String> ages = donnees.getMuseesSelectionnes().stream()
-                .map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet());
-        int ageMoyen = 0;
-        for (String age : ages) {
-            if (!age.equals("N/A"))
-                ageMoyen += Integer.valueOf(age);
-        }
-        ageMoyen = (ages.size() > 0 ? ageMoyen / ages.size() : 0);
-        return ages.toString() + "<br>Age moyen des musées : " + ageMoyen
-                + "<br>";
-    }
-
     private String afficherNbMuseesDomaines() {
-        String str = "";
-        List<String> nbMusees = new ArrayList<>();
+        if (donnees.getMuseesSelectionnes().size() > 0 && afficherNbMuseesDomaines) {
+            String str = "<h2>Nombres de musées par domaine thématique :</h2><ul>";
+            List<String> nbMusees = new ArrayList<>();
 
-        for (String domaine : donnees.getDomaineThematique()) {
-            long i = donnees.getMuseesSelectionnes().stream()
-                    .filter(x -> x.getDomainesThematiques().contains(domaine)).count();
-            if (i > 0) {
-                nbMusees.add(domaine + " : " + i);
+            for (String domaine : donnees.getDomaineThematique()) {
+                long i = donnees.getMuseesSelectionnes().stream()
+                        .filter(x -> x.getDomainesThematiques().contains(domaine)).count();
+                if (i > 0) {
+                    nbMusees.add(domaine + " : " + i);
+                }
             }
-        }
-        for (String s : nbMusees) {
-            str += "<li>" + s + "</li>";
-        }
+            for (String s : nbMusees) {
+                str += "<li>" + s + "</li>";
+            }
 
-        return str;
+            return str + "</ul>";
+        } else {
+            return "";
+        }
     }
 
     private String afficherNbMuseesRegions() {
-        String str = "";
-        List<String> nbMusees = new ArrayList<>();
+        if (donnees.getMuseesSelectionnes().size() > 0 && afficherNbMuseesRegions) {
+            String str = "<h2>Nombres de musées par région :</h2><ul>";
+            List<String> nbMusees = new ArrayList<>();
 
-        for (String region : donnees.getRegions()) {
-            long i = donnees.getMuseesSelectionnes().stream()
-                    .filter(x -> x.getRegion().equals(region)).count();
-            if (i > 0) {
-                nbMusees.add(region + " : " + i);
+            for (String region : donnees.getRegions()) {
+                long i = donnees.getMuseesSelectionnes().stream()
+                        .filter(x -> x.getRegion().equals(region)).count();
+                if (i > 0) {
+                    nbMusees.add(region + " : " + i);
+                }
             }
-        }
-        for (String s : nbMusees) {
-            str += "<li>" + s + "</li>";
-        }
+            for (String s : nbMusees) {
+                str += "<li>" + s + "</li>";
+            }
 
-        return str;
+            return str + "</ul>";
+        } else {
+            return "";
+        }
     }
 
     private String afficherNbMuseesDepartements() {
-        String str = "";
-        List<String> nbMusees = new ArrayList<>();
+        if (donnees.getMuseesSelectionnes().size() > 0 && afficherNbMuseesDepartements) {
+            String str = "<h2>Nombres de musées par département :</h2><ul>";
+            List<String> nbMusees = new ArrayList<>();
 
-        for (String departement : donnees.getDepartements()) {
-            long i = donnees.getMuseesSelectionnes().stream()
-                    .filter(x -> x.getDepartement().equals(departement)).count();
-            if (i > 0) {
-                nbMusees.add(departement + " : " + i);
+            for (String departement : donnees.getDepartements()) {
+                long i = donnees.getMuseesSelectionnes().stream()
+                        .filter(x -> x.getDepartement().equals(departement)).count();
+                if (i > 0) {
+                    nbMusees.add(departement + " : " + i);
+                }
             }
-        }
-        for (String s : nbMusees) {
-            str += "<li>" + s + "</li>";
-        }
+            for (String s : nbMusees) {
+                str += "<li>" + s + "</li>";
+            }
 
-        return str;
+            return str + "</ul>";
+        } else {
+            return "";
+        }
+    }
+
+    private String afficherAgesMusees() {
+        if (afficherAgesMusees) {
+            String str = "<h2>Ages des musées sélectionés :</h2><p>";
+            Set<String> ages = donnees.getMuseesSelectionnes().stream()
+                    .map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet());
+            int ageMoyen = 0;
+            for (String age : ages) {
+                if (!age.equals("N/A"))
+                    ageMoyen += Integer.valueOf(age);
+            }
+            ageMoyen = (ages.size() > 0 ? ageMoyen / ages.size() : 0);
+            return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen
+                    + "</p>";
+        } else {
+            return "";
+        }
     }
 
     private String afficherGraphs() {
-        String str = "";
-        List<String> diagrammes = new ArrayList<>();
-        diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique());
-        diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere());
-        diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation());
+        if (afficherGraphs) {
+            String str = "<h2>Diagrammes :</h2><p>";
+            List<String> diagrammes = new ArrayList<>();
+            diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique());
+            diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere());
+            diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation());
 
-        for (String diagramme : diagrammes) {
-            try {
-                File file = new File(diagramme);
-                Scanner myReader = new Scanner(file);
-                while (myReader.hasNextLine()) {
-                    str += myReader.nextLine();
+            for (String diagramme : diagrammes) {
+                try {
+                    File file = new File(diagramme);
+                    Scanner myReader = new Scanner(file);
+                    while (myReader.hasNextLine()) {
+                        str += myReader.nextLine();
+                    }
+                    str += "<br>";
+                    myReader.close();
+                } catch (FileNotFoundException e) {
+                    System.out.println("An error occurred.");
+                    e.printStackTrace();
                 }
-                str += "<br>";
-                myReader.close();
-            } catch (FileNotFoundException e) {
-                System.out.println("An error occurred.");
-                e.printStackTrace();
             }
+            return str + "</p>";
+        } else {
+            return "";
         }
-        return str;
     }
 
     private String afficherListeMusees() {
-        String str = "";
-        List<String> listMusees = donnees.getMuseesSelectionnes().stream()
-                .map(x -> "Nom : " + x.getNomOfficiel() + " - Ville : " + x.getVille() + " - Url : <a href=\"https://"
-                        + x.getUrl() + "\">"
-                        + x.getUrl() + "</a>")
-                .toList();
-        for (String s : listMusees) {
-            str += "<li>" + s + "</li>";
+        if (donnees.getMuseesSelectionnes().size() > 0 && afficherListeMusees) {
+            String str = "<h2>Liste des musées sélectionés :</h2><ul id=\"liste-musees\">";
+            List<String> listMusees = donnees.getMuseesSelectionnes().stream()
+                    .map(x -> "Nom : " + x.getNomOfficiel() + " - Ville : " + x.getVille()
+                            + " - Url : <a href=\"https://"
+                            + x.getUrl() + "\">"
+                            + x.getUrl() + "</a>")
+                    .toList();
+            for (String s : listMusees) {
+                str += "<li>" + s + "</li>";
+            }
+            return str + "</ul>";
+        } else {
+            return "";
         }
-        return str;
     }
 
     /**
