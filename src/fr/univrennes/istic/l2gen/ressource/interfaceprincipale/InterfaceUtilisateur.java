@@ -188,7 +188,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Spécifier la position et la taille du JPanel
         panelGauche.setBounds(0, 0, 360, 720);
-        panelDroit.setBounds(360, 0, 720, 720);
+        panelDroit.setBounds(360, 0, 820, 720);
 
         // Définir la couleur de fond du JPanel
         panelGauche.setBackground(couleurBackground2);
@@ -242,7 +242,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Configurer et afficher la fenêtre
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(1080, 720);
+        frame.setSize(1180, 720);
         frame.setResizable(true);
         frame.setVisible(true);
     }
