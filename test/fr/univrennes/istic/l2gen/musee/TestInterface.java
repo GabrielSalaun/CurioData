@@ -5,10 +5,11 @@ import java.awt.Color;
 import org.junit.Before;
 import javax.swing.JPanel;
 import static org.junit.Assert.*;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.InterfaceUtilisateur;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelResultat;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelTypeGraphique;
+
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphique;
+import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 
 /**
  * Test de l'interface

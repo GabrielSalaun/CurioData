@@ -9,8 +9,8 @@ import org.junit.Before;
 import org.junit.Test;
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelFinition;
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelResultat;
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 
 /**
  * Test de la classe Rapport
