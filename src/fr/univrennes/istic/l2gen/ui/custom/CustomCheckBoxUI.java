@@ -5,6 +5,11 @@ import java.awt.Component;
 import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.plaf.basic.BasicCheckBoxUI;
 import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
@@ -89,14 +94,15 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                 g.setColor(InterfaceUtilisateur.couleurElements);
                 g.drawRect(x, y, checkSize, checkSize);
 
-                g.drawLine(x, y, x + checkSize, y + checkSize);
-                g.drawLine(x, y + checkSize, x + checkSize, y);
+                BufferedImage img = null;
+                try {
+                    img = ImageIO.read(new File("data/graphisms/checkmark.png"));
+                } catch (IOException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
 
-                g.drawLine(x + 1, y, x + checkSize, y + (checkSize - 1));
-                g.drawLine(x, y + 1, x + (checkSize - 1), y + checkSize);
-
-                g.drawLine(x + (checkSize - 1), y, x, y + (checkSize - 1));
-                g.drawLine(x + checkSize, y + 1, x + 1, y + checkSize);
+                g.drawImage(img, x, y, checkSize, checkSize, null);
             }
 
             @Override
