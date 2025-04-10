@@ -1,5 +1,11 @@
 package src.fr.univrennes.istic.l2gen.exception;
 
+/**
+ * Classe d'exception pour les erreurs fonctionnelles.
+ * <p>
+ * L'utilisateur a fait une erreur de manipulation.
+ * </p>
+ */
 public class ErreurFonctionnelle extends RuntimeException {
 
     public ErreurFonctionnelle(String message, Class<?> origine, Exception cause) {

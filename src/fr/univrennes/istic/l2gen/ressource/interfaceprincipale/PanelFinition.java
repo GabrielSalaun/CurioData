@@ -8,15 +8,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.util.Properties;
-
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
-import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.musee.GenerateurRapport;
 import src.fr.univrennes.istic.l2gen.musee.Propriete;
 import src.fr.univrennes.istic.l2gen.musee.Traitements;
@@ -111,8 +106,8 @@ public class PanelFinition extends JPanel {
                     Desktop.getDesktop().browse(htmlFile.toURI());
 
                 } catch (IOException e1) {
-                    // TraitementsExceptions.afficheException("Une erreur est survenue lors de l'ouverture du fichier HTML",
-                            // PanelFinition.class, e1);
+                    throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du fichier HTML",
+                            PanelFinition.class, e1);
                 }
             }
         });

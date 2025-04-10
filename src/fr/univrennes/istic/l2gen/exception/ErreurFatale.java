@@ -1,5 +1,13 @@
 package src.fr.univrennes.istic.l2gen.exception;
 
+/**
+ * Classe d'exception pour les erreurs fatales.
+ * <p>
+ * Problème de corruption de données ou de perte de données.
+ * Classes manquantes, fichiers manquants, etc.
+ * Initialisation de l'application impossible.
+ * </p>
+ */
 public class ErreurFatale extends RuntimeException {
 
     public ErreurFatale(String message, Class<?> origine, Exception cause) {

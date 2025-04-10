@@ -1,5 +1,11 @@
 package src.fr.univrennes.istic.l2gen.exception;
 
+/**
+ * Classe d'exception pour les erreurs critiques.
+ * <p>
+ * Problème de fonctionnement de l'application.
+ * </p>
+ */
 public class ErreurCritique extends RuntimeException {
 
     public ErreurCritique(String message, Class<?> origine, Exception cause) {

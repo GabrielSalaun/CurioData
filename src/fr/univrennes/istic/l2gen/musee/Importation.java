@@ -7,8 +7,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-
-import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
 
 /**
  * Classe {@code Importation}.
@@ -70,18 +69,19 @@ public class Importation {
             System.out.println("Fichier JSON téléchargé !");
 
         } catch (IOException e) { // Gère les exceptions d'entrée/sortie.
-            // TraitementsExceptions.afficheException("Erreur lors du téléchargement du JSON.", Importation.class, e);
+            throw new ErreurCritique("Erreur lors du téléchargement du JSON.", Importation.class, e);
 
         } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             // Ordonne l'interruption du thread car l'exception est levée par un thread.
             Thread.currentThread().interrupt();
-            // TraitementsExceptions.afficheException("Le téléchargement du JSON a été interrompu.", Importation.class, e);
+            throw new ErreurCritique("Le téléchargement du JSON a été interrompu.", Importation.class, e);
 
         } catch (IllegalArgumentException e) { // Gère les exceptions d'argument illégal.
-            // TraitementsExceptions.afficheException("L'URL du JSON est incorrecte.", Importation.class, e);
+            throw new ErreurCritique("L'URL du JSON est incorrecte.", Importation.class, e);
 
         } catch (Exception e) { // Gère les exceptions inattendues.
-            // TraitementsExceptions.afficheException("Une erreur inattendue est survenue.", Importation.class, e);
+            throw new ErreurCritique("Une erreur inattendue est survenue",
+                    Importation.class, e);
         }
     }
 }

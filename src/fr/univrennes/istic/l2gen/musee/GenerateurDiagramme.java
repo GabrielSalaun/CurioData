@@ -16,6 +16,7 @@ import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelRecherche;
@@ -387,7 +388,7 @@ public class GenerateurDiagramme {
                     "<g transform=\"matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)\">"));
             ecriture.write("\n</svg>");
         } catch (IOException e) {
-            // TraitementsExceptions.afficheException("Erreur d'écriture dans le fichier", GenerateurDiagramme.class, e);
+            throw new ErreurCritique("Erreur d'écriture dans le fichier", GenerateurDiagramme.class, e);
         }
     }
 }

@@ -11,11 +11,9 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-
-import src.fr.univrennes.istic.l2gen.exception.TraitementsExceptions;
+import src.fr.univrennes.istic.l2gen.exception.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
 
 public class GenerateurRapport {
@@ -297,8 +295,8 @@ public class GenerateurRapport {
             writer.write(contenu); // Écrit le contenu dans le fichier
 
         } catch (IOException e) {
-            // TraitementsExceptions.afficheException("Une erreur s'est produite lors de l'enregistrement du rapport",
-            //         GenerateurRapport.class, e);
+            throw new ErreurCritique("Une erreur s'est produite lors de l'enregistrement du rapport",
+                    GenerateurRapport.class, e);
         }
     }
 }
