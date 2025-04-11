@@ -1,7 +1,6 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_rapport;
 
-import src.fr.univrennes.istic.l2gen.ressource.interfaceprincipale.PanelDescription;
-
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 
 public class Information{
 
@@ -23,6 +22,15 @@ public class Information{
     }
 
     public static String granularitée(){
+        if(PanelDescription.getDepartementsSelectionnees() == null && PanelDescription.getRegionsSelectionnees()== null){
+            return "aucune granularitée choisie";
+        }
+        else if(PanelDescription.getDepartementsSelectionnees() != null){
+            return " departement";
+        }
+        else{
+            return "region ";
+        }
         
     }
 
