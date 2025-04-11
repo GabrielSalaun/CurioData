@@ -1,20 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg">
 <g transform="matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)">
-  <text x=" 162.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
+  <text x=" 186.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
   <g>
-  <g>
-  <g>
-  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 1 1 136 ,86 Z" transform="rotate(0.0,138,214)" fill="red" stroke="black"/>
-</g>
-  <text x=" 138.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
-</g>
 </g>
   <g>
-  <g>
-  <rect x="128.5" y="443.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 177.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">N/A</text>
 </g>
+  <g>
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <polyline points ="34.0 NaN 34.0 NaN " fill="white" stroke="black" />
+  <polyline points ="9.0 -25.0 34.0 -25.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>

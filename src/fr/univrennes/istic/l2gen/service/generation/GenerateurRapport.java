@@ -5,11 +5,9 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter; // Importation de FileWriter pour écrire dans un fichier
 import java.io.IOException;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
@@ -106,9 +104,10 @@ public class GenerateurRapport {
                             <head>
                                 <meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />
                                 <link rel=\"stylesheet\" href=\"style.css\" />
+                                <script src="pdfExport.js"></script>
                                 <title>%s</title>
                             </head>
-                            <body>
+                            <body id="element-to-print">
                                 <h1>%s</h1>
                                     <p>%s</p>
                                     <h2>Informations :</h2>
@@ -121,9 +120,7 @@ public class GenerateurRapport {
                                     %s
                                     %s
                                     %s
-                                    <a href="https://pdf-ace.com/pdfme/" target="_blank">
-                                        <button type="button">Export to PDF</button>
-                                    </a>
+                                    <button id="exportButton">Export to PDF</button>
                             </body>
                         </html>
                                     """,
@@ -254,7 +251,7 @@ public class GenerateurRapport {
 
     private String afficherGraphs() {
         if (afficherGraphs) {
-            String str = "<h2>Diagrammes :</h2><p>";
+            String str = "<h2 id='ignorePDF'>Diagrammes :</h2><p id='ignorePDF'>";
             List<String> diagrammes = new ArrayList<>();
             diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique());
             diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere());
