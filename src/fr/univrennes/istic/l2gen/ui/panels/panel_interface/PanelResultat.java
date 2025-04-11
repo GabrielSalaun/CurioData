@@ -5,7 +5,6 @@ import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -15,7 +14,6 @@ import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
-import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 
@@ -43,7 +41,7 @@ public class PanelResultat extends Scrollpane {
     /**
      * Panneau interne pour afficher les diagrammes et les informations.
      */
-    private JPanel panelDiags;
+    private JPanel panelFinal;
 
     private JFrame frame;
 
@@ -72,7 +70,7 @@ public class PanelResultat extends Scrollpane {
     private class TexteBouton extends JLabel {
 
         public TexteBouton(Musee musee) {
-            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement() + "\n");
+            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement());
             setFont(InterfaceUtilisateur.corpsFonts);
 
             addMouseListener(new MouseAdapter() {
@@ -122,15 +120,15 @@ public class PanelResultat extends Scrollpane {
         setDoubleBuffered(true);
         setFocusable(true);
 
-        panelDiags = new JPanel();
-        panelDiags.setBackground(backgroundColor);
-        panelDiags.setSize(1000, 720);
-        // panelDiags.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK,
+        panelFinal = new JPanel();
+        panelFinal.setBackground(backgroundColor);
+        panelFinal.setSize(1000, 720);
+        // panelFinal.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK,
         // 3));
 
-        add(panelDiags);
+        add(panelFinal);
 
-        setViewportView(panelDiags);
+        setViewportView(panelFinal);
 
         setAlignmentY(LEFT_ALIGNMENT);
     }
@@ -151,7 +149,7 @@ public class PanelResultat extends Scrollpane {
          * Suppression temporaire des diagrammes pour la presentation
          */ GenerateurDiagramme.genererDiagrammes();
 
-        panelDiags.setLayout(new GridLayout(0, 1, 0, 1));
+        panelFinal.setLayout(new GridLayout(2, 1));
 
         List<JLabel> labels = new ArrayList<>();
 
@@ -168,31 +166,16 @@ public class PanelResultat extends Scrollpane {
         JLabel texte = new JLabel("Liens des musées correspondants à la sélection :");
         texte.setFont(InterfaceUtilisateur.titresFonts);
 
-        panelDiags.removeAll();
-
-        JCheckBox check1 = new CheckBox();
-        JCheckBox check2 = new CheckBox(100);
-        JCheckBox check3 = new CheckBox(50, Color.GRAY, Color.LIGHT_GRAY, Color.PINK);
-
-        // TEST DES CHECKBOX CUSTOM
-
-        JPanel paneltest = new JPanel();
-        paneltest.setBounds(0, 0, 360, 200);
-        paneltest.setLayout(new GridLayout(3, 1, 0, 5));
-        paneltest.setBackground(InterfaceUtilisateur.couleurBackground1);
-
-        paneltest.add(check1);
-        paneltest.add(check2);
-        paneltest.add(check3);
-
-        panelDiags.add(paneltest);
-
-        // FIN DU TEST
+        panelFinal.removeAll();
 
         double time = System.currentTimeMillis();
 
         while (System.currentTimeMillis() - time < 500) {
         }
+
+        JPanel panelDiags = new JPanel();
+        panelDiags.setBackground(getBackground());
+        panelDiags.setLayout(new GridLayout(3, 1));
 
         for (int i = 0; i < diags.size(); i++) {
 
@@ -230,9 +213,10 @@ public class PanelResultat extends Scrollpane {
             panelText.add(label);
         }
 
-        panelDiags.add(panelText);
+        panelFinal.add(panelDiags);
+        panelFinal.add(panelText);
 
-        setViewportView(panelDiags);
+        setViewportView(panelFinal);
     }
 
     public void setJFrame(JFrame f) {
