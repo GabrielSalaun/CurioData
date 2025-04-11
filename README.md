@@ -108,9 +108,18 @@ En cours de Rédaction !!!
             - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
 ### Compatibilité
-- **Windows 11** : Compatibilité étendue grâce au forçage des fichiers (base de données CSV, Diagramme) grâce à l'encodage en UTF-8.
-- **Linux** : Compatible avec certaines distributions, qui ont été testées pendant le développement.
-- **MacOS** : Non testé officiellement, mais des ajustements mineurs peuvent être nécessaires pour une compatibilité complète.
+
+| **Système d'exploitation** | **Très bonne** | **Moyenne** | **Faible** |
+|----------------------------|----------------|-------------|------------|
+| **Windows 11**             | X              | ☐          | ☐          |
+| **Arch Linux Plasma 11**   | ☐             | X           | ☐         |
+| **Ubuntu**                 | ☐             | X           | ☐         |
+| **Hyprland on Arch Linux** | ☐             | X           | ☐         |
+| **MacOS**                  | ☐             | ☐           | X          |
+
+**Note**
+
+ * Compatibilité étendue pour Windows utilisation forcer de l'encodage en UTF-8 pour les fichiers (base de données CSV, Diagramme, Rapport, log).
  * Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
 
 ---
