@@ -15,6 +15,7 @@ import java.util.TreeMap;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
+import fr.univrennes.istic.l2gen.visustats.Diagramme;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
@@ -179,7 +180,7 @@ public class GenerateurDiagramme {
         diag.colorier(genererCouleurs(granulites.size()));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
-        sauvegarderSVG(Propriete.getNomDiagrammeDomaineThematique(), diag.agencer().enSVG());
+        sauvegarderSVG(Propriete.getNomDiagrammeDomaineThematique(), diag.agencer());
         PanelResultat.diags.add(diag);
     }
 
@@ -261,7 +262,7 @@ public class GenerateurDiagramme {
         diag.colorier(genererCouleurs(granulitesArray.length));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
-        sauvegarderSVG(Propriete.getNomDiagrammeCritere(), diag.agencer().enSVG());
+        sauvegarderSVG(Propriete.getNomDiagrammeCritere(), diag.agencer());
         PanelResultat.diags.add(diag);
     }
 
@@ -333,7 +334,7 @@ public class GenerateurDiagramme {
         diag.colorier(genererCouleurs(anneesArray.length));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
-        sauvegarderSVG(Propriete.getNomDiagrammeAnneeCreation(), diag.agencer().enSVG());
+        sauvegarderSVG(Propriete.getNomDiagrammeAnneeCreation(), diag.agencer());
         PanelResultat.diags.add(diag);
     }
 
@@ -367,7 +368,7 @@ public class GenerateurDiagramme {
      * @param contenu    forme géométrique en {@code SVG}
      * @param chemin     chemin du fichier en {@code String}
      */
-    private static void sauvegarderSVG(String nomFichier, String contenu) {
+    private static void sauvegarderSVG(String nomFichier, IDataVisualiseur diag) {
         File repertoire = new File(Propriete.getCheminDossierDiagramme()); // Crée un objet File pour le répertoire
         if (!repertoire.exists()) { // Vérifie si le répertoire existe
             // Crée le répertoire s'il n'existe pas
@@ -385,9 +386,9 @@ public class GenerateurDiagramme {
 
             // Écrit le contenu SVG dans le fichier
             ecriture.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-            ecriture.write("<svg xmlns=\"http://www.w3.org/2000/svg\">\n");
-            ecriture.write(contenu.replaceFirst("<g>",
-                    "<g transform=\"matrix(0.20177865,0,0,0.20608515,14.038874,3.0691519)\">"));
+            ecriture.write("<svg width=\"" + diag.largeur() + "px\" height=\"" + diag.hauteur()
+                    + "px\" xmlns=\"http://www.w3.org/2000/svg\">\n");
+            ecriture.write(diag.enSVG());
             ecriture.write("\n</svg>");
         } catch (IOException e) {
             throw new ErreurCritique("Erreur d'écriture dans le fichier", GenerateurDiagramme.class, e);

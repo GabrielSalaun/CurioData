@@ -65,7 +65,6 @@ public class PanelResultat extends Scrollpane {
          */
         public ImagePanel(String filename, int width, int height) {
             FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
-            img = img.derive((float) 0.15);
             setIcon(img);
         }
     }
@@ -200,13 +199,20 @@ public class PanelResultat extends Scrollpane {
             IDataVisualiseur diag = diags.get(i);
             JLabel image = new JLabel();
 
+            int width = (int) (diag.largeur() * (800 / diag.largeur()));
+            int height = (int) (diag.hauteur() * (800 / diag.largeur()));
+
             if (i == 0) {
-                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique(), (int) diag.largeur(),
-                        (int) (diag.hauteur() * 0.5 * (diag.largeur() / diag.hauteur())));
+                image = new ImagePanel(
+                        Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique(),
+                        width,
+                        height);
             } else if (i == 1) {
-                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(), 480 * 11, 216 * 11);
+                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(),
+                        width, height);
             } else if (i == 2) {
-                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(), 480 * 11, 216 * 11);
+                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(),
+                        width, height);
             }
 
             // DIAGRAMME DÉSACTIVER POUR TESTER DES TRUCS.
