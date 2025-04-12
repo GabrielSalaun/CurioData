@@ -8,9 +8,16 @@ package src.fr.univrennes.istic.l2gen.exceptions;
  */
 public class ErreurFonctionnelle extends RuntimeException {
 
+    /**
+     * Constructeur de l'exception {@code ErreurFonctionnelle}.
+     *
+     * @param message le message d'erreur
+     * @param origine la classe d'origine de l'erreur
+     * @param cause   l'exception d'origine
+     */
     public ErreurFonctionnelle(String message, Class<?> origine, Exception cause) {
         super(message, cause);
 
-        TraitementsExceptions.afficheException(message, origine, cause, "ERREUR FONCTIONNELLE");
+        TraitementsExceptions.afficheException(message, origine, "ERREUR FONCTIONNELLE");
     }
 }

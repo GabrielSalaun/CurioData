@@ -465,7 +465,7 @@ public class Traitements {
                     // Passer la ligne incomplète mais continuer le programme
                     TraitementsExceptions.afficheException(
                             "La ligne du fichier CSV est incomplète : " + ligne, Traitements.class,
-                            new IllegalArgumentException(), "Erreur FONCTIONNELLE");
+                            "Erreur FONCTIONNELLE");
                     // TODO : à revoir
                     
                     continue;

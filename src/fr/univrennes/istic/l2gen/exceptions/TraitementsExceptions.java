@@ -1,11 +1,9 @@
 package src.fr.univrennes.istic.l2gen.exceptions;
 
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
-
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 
 /**
@@ -34,7 +32,20 @@ public class TraitementsExceptions {
             throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
     }
 
-    public static void afficheException(String message, Class<?> nomClass, Exception erreur, String typeException) {
+    /**
+     * Affiche une exception dans une boîte de dialogue.
+     * <p>
+     * Cette méthode affiche une exception dans une boîte de dialogue avec le
+     * message d'erreur, le nom de la classe et le type d'exception.
+     * </p>
+     * 
+     * @param message      {@code String} le message d'erreur à afficher
+     * @param nomClass     {@code Class<?>} le nom de la classe où l'erreur est
+     *                     survenue
+     * @param erreur       {@code Exception} l'exception à afficher
+     * @param typeException {@code String} le type d'exception à afficher
+     */
+    public static void afficheException(String message, Class<?> nomClass, String typeException) {
         JOptionPane.showMessageDialog(null,
                 message + " dans " + nomClass + ", \nplus d'information : " + getNomFichierErreur(),
                 typeException, // titre de la fenêtre

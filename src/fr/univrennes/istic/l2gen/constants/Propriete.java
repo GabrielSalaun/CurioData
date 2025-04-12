@@ -2,8 +2,6 @@ package src.fr.univrennes.istic.l2gen.constants;
 
 import java.awt.Color;
 
-import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
-
 /**
  * Classe contenant les propriétés du package.
 
