@@ -5,6 +5,9 @@ import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -36,7 +39,11 @@ public class PanelResultat extends Scrollpane {
      * Cette liste est initialisée dans la méthode {@code afficherPanelResultat()}.
      * </p>
      */
-    public static List<IDataVisualiseur> diags;
+    public static Map<String, IDataVisualiseur> diags;
+
+    public static IDataVisualiseur diagCriteres;
+    public static IDataVisualiseur diagDomaines;
+    public static IDataVisualiseur diagAgesMusees;
 
     /**
      * Panneau interne pour afficher les diagrammes et les informations.
@@ -115,7 +122,7 @@ public class PanelResultat extends Scrollpane {
      * @param backgroundColor La couleur de fond du panneau.
      */
     public PanelResultat(Color backgroundColor) {
-        PanelResultat.diags = new ArrayList<>();
+        PanelResultat.diags = new TreeMap<>();
 
         setDoubleBuffered(true);
         setFocusable(true);
@@ -145,9 +152,11 @@ public class PanelResultat extends Scrollpane {
     public void afficherPanelResultat() {
         diags.clear();
 
-        /*
-         * Suppression temporaire des diagrammes pour la presentation
-         */ GenerateurDiagramme.genererDiagrammes();
+        GenerateurDiagramme.genererDiagrammes();
+
+        diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique(), diagDomaines);
+        diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(), diagCriteres);
+        diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(), diagAgesMusees);
 
         panelFinal.setLayout(new GridLayout(2, 1));
 
@@ -177,9 +186,9 @@ public class PanelResultat extends Scrollpane {
         panelDiags.setBackground(getBackground());
         panelDiags.setLayout(new GridLayout(3, 1));
 
-        for (int i = 0; i < diags.size(); i++) {
+        for (int i = 0; i < diags.values().size(); i++) {
 
-            IDataVisualiseur diag = diags.get(i);
+            IDataVisualiseur diag = diags.values().stream().toList().get(i);
             JLabel image = new JLabel();
 
             int width = (int) (diag.largeur() * (800 / diag.largeur()));

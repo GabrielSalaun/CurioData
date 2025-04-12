@@ -15,7 +15,6 @@ import java.util.TreeMap;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
-import fr.univrennes.istic.l2gen.visustats.Diagramme;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
@@ -181,7 +180,7 @@ public class GenerateurDiagramme {
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
         sauvegarderSVG(Propriete.getNomDiagrammeDomaineThematique(), diag.agencer());
-        PanelResultat.diags.add(diag);
+        PanelResultat.diagDomaines = diag;
     }
 
     private static void creationDiagrammeCriteres() {
@@ -263,7 +262,7 @@ public class GenerateurDiagramme {
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
         sauvegarderSVG(Propriete.getNomDiagrammeCritere(), diag.agencer());
-        PanelResultat.diags.add(diag);
+        PanelResultat.diagCriteres = diag;
     }
 
     private static void creationDiagrammeAgeMusees(Traitements data) {
@@ -335,7 +334,7 @@ public class GenerateurDiagramme {
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
         sauvegarderSVG(Propriete.getNomDiagrammeAnneeCreation(), diag.agencer());
-        PanelResultat.diags.add(diag);
+        PanelResultat.diagAgesMusees = diag;
     }
 
     /**

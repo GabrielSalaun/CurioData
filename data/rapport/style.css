@@ -1,14 +1,26 @@
+:root {
+    --fontColor: #3E4E51;
+    --background: #b8d8d8;
+    --elementsFontColor: #8eb7b8;
+    --elementsBackground: #4F6367;
+}
+
 body {
-    background-color: #b8d8d8;
+    background-color: var(--background);
 }
 
 body * {
     font-family: Arial, Helvetica, sans-serif;
-    color: #3E4E51;
+    color: var(--fontColor);
 }
 
 p {
     margin-left: 20px;
+}
+
+div#diagrammes {
+    display: flex;
+    flex-direction: column;
 }
 
 ul#liste-musees {
@@ -21,8 +33,8 @@ ul#liste-musees {
 }
 
 h1 {
-    background-color: #4F6367;
-    color: #8eb7b8;
+    background-color: var(--elementsBackground);
+    color: var(--elementsFontColor);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -30,15 +42,15 @@ h1 {
 }
 
 h2 {
-    background-color: #4F6367;
+    background-color: var(--elementsBackground);
     border-radius: 10px;
     padding-left: 20px;
-    color: #8eb7b8;
+    color: var(--elementsFontColor);
 }
 
 button {
-    background-color: #4F6367;
-    color: #8eb7b8;
+    background-color: var(--elementsBackground);
+    color: var(--elementsFontColor);
     border-radius: 10px;
     display: block;
     cursor: pointer;
@@ -46,5 +58,8 @@ button {
 
 a {
     text-decoration-line: none;
-    display: contents;
+}
+
+svg {
+    transform-origin: left center;
 }
