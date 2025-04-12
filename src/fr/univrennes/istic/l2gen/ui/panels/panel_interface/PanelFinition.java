@@ -1,6 +1,5 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
-import java.awt.Color;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -17,6 +16,7 @@ import src.fr.univrennes.istic.l2gen.service.generation.GenerateurRapport;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
  * La classe {@code PanelFinition}.
@@ -70,8 +70,7 @@ public class PanelFinition extends JPanel {
         JLabel titre = new JLabel("Finition :", JLabel.CENTER);
 
         // Coloration du label en blanc
-        titre.setForeground(Color.BLACK);
-        titre.setFont(InterfaceUtilisateur.titresFonts);
+        titre.setFont(UIManagerConfigurateur.getTitreFont());
 
         // Ajout du label et du bouton au panneau
         add(titre);

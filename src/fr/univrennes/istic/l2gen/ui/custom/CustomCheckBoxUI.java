@@ -8,12 +8,12 @@ import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-
 import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.plaf.basic.BasicCheckBoxUI;
 import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CustomCheckBoxUI extends BasicCheckBoxUI {
     private int checkSize;
@@ -27,7 +27,7 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         this.checkSize = 20;
         this.bgColor = InterfaceUtilisateur.couleurBackground3;
         this.focusColor = InterfaceUtilisateur.couleurBackground2;
-        this.checkColor = InterfaceUtilisateur.couleurBackground1;
+        this.checkColor = UIManagerConfigurateur.getCouleurBackground1();
         this.checkBox = c;
 
         initialize();

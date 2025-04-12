@@ -1,6 +1,5 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -10,7 +9,6 @@ import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Combobox;
@@ -158,30 +156,22 @@ public class PanelRecherche extends JPanel {
         aleatoireButton = new Boutons("Aléatoire");
 
         JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
-        activerProtectionMusee.setForeground(Color.BLACK);
-        activerProtectionMusee.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Initialisation du bouton de protection du musée
         protectionMusee = new CustomToggleButton();
 
         // Initialisation du panneau de recherche de musée
         JLabel rechercheMusee = new JLabel("  Domaine Thématique");
-        rechercheMusee.setForeground(Color.BLACK);
-        rechercheMusee.setFont(InterfaceUtilisateur.corpsFonts);
         add(rechercheMusee); // Ajout du label de recherche de musée
         add(comboDomaineThematique); // Ajout de la JComboBox de domaine thématique
 
         // Initialisation du panneau de département
         JLabel rechercheDepartement = new JLabel("  Département");
-        rechercheDepartement.setForeground(Color.BLACK);
-        rechercheDepartement.setFont(InterfaceUtilisateur.corpsFonts);
         add(rechercheDepartement); // Ajout du label de recherche de département
         add(comboDepartements); // Ajout de la JComboBox de département
 
         // Initialisation du panneau de région
         JLabel rechercheRegion = new JLabel("  Région");
-        rechercheRegion.setForeground(Color.BLACK);
-        rechercheRegion.setFont(InterfaceUtilisateur.corpsFonts);
         add(rechercheRegion); // Ajout du label de recherche de région
         add(comboRegions); // Ajout de la JComboBox de région
 

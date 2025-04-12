@@ -7,6 +7,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.JButton;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class Boutons extends JButton {
 
@@ -14,7 +15,7 @@ public class Boutons extends JButton {
 
     public Boutons(String name) {
         super(name);
-        setForeground(InterfaceUtilisateur.couleurBackground1);
+        setForeground(UIManagerConfigurateur.getCouleurBackground1());
         setBackground(InterfaceUtilisateur.couleurElements);
 
         baseColor = InterfaceUtilisateur.couleurElements; // Initialiser la couleur de base de l'objet

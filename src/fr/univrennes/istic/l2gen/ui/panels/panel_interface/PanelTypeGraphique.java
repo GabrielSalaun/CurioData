@@ -14,6 +14,7 @@ import javax.swing.JPanel;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
  * La classe {@code PanelTypeGraphique}.
@@ -220,8 +221,7 @@ public class PanelTypeGraphique extends JPanel {
 
         // Ajout du titre
         JLabel titre = new JLabel("Type de graphique :", JLabel.CENTER);
-        titre.setForeground(Color.BLACK);
-        titre.setFont(InterfaceUtilisateur.titresFonts);
+        titre.setFont(UIManagerConfigurateur.getTitreFont());
         add(titre);
 
         // Ajout d'un panneau contenant les boutons

@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -19,6 +18,7 @@ import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
  * La classe {@code PanelResultat}.
@@ -78,7 +78,6 @@ public class PanelResultat extends Scrollpane {
 
         public TexteBouton(Musee musee) {
             setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement());
-            setFont(InterfaceUtilisateur.corpsFonts);
 
             addMouseListener(new MouseAdapter() {
                 @Override
@@ -173,7 +172,7 @@ public class PanelResultat extends Scrollpane {
         }
 
         JLabel texte = new JLabel("Liens des musées correspondants à la sélection :");
-        texte.setFont(InterfaceUtilisateur.titresFonts);
+        texte.setFont(UIManagerConfigurateur.getTitreFont());
 
         panelFinal.removeAll();
 
@@ -207,14 +206,13 @@ public class PanelResultat extends Scrollpane {
                         width, height);
             }
 
-            // DIAGRAMME DÉSACTIVER POUR TESTER DES TRUCS.
             panelDiags.add(image);
         }
 
         JPanel panelText = new JPanel();
         panelText.setBounds(0, 200, 360, 520);
         panelText.setLayout(new GridLayout(0, 1, 0, 5));
-        panelText.setBackground(InterfaceUtilisateur.couleurBackground1);
+        panelText.setBackground(UIManagerConfigurateur.getCouleurBackground1());
 
         panelText.add(texte);
 

@@ -12,6 +12,7 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphique;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
  * La classe {@code InterfaceUtilisateur}.
@@ -58,11 +59,6 @@ public class InterfaceUtilisateur extends JPanel {
     private PanelResultat panelDroit;
 
     /**
-     * Couleur de fond 1 pour le panneau de droite.
-     */
-    public static Color couleurBackground1 = new Color(184, 216, 216);
-
-    /**
      * Couleur de fond 2 pour le panneau de gauche.
      */
     public static Color couleurBackground2 = new Color(122, 158, 159);
@@ -82,15 +78,6 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public static Color couleurRouge = new Color(254, 95, 85);
 
-    /**
-     * Font pour les titres
-     */
-    public static Font titresFonts = new Font("Arial", Font.PLAIN, 20);
-
-    /**
-     * Font pour le corps de texte
-     */
-    public static Font corpsFonts = new Font("Arial", Font.PLAIN, 12);
     /**
      * Fenêtre principale de l'application.
      */
@@ -119,6 +106,9 @@ public class InterfaceUtilisateur extends JPanel {
     }
 
     public void initialisation() {
+        // Configurer l'interface utilisateur
+        UIManagerConfigurateur.configurerUI();
+
         lancerPanels();
         lancerFrame();
         panelDroit.setJFrame(frame);
@@ -187,7 +177,7 @@ public class InterfaceUtilisateur extends JPanel {
     public void lancerPanels() {
         // Créer les panneaux
         panelGauche = new JPanel();
-        panelDroit = new PanelResultat(couleurBackground1);
+        panelDroit = new PanelResultat(UIManagerConfigurateur.getCouleurBackground1());
 
         // Spécifier la position et la taille du JPanel
         panelGauche.setBounds(0, 0, 360, 720);
@@ -195,11 +185,10 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Définir la couleur de fond du JPanel
         panelGauche.setBackground(couleurBackground2);
-        panelDroit.setBackground(couleurBackground1);
+        panelDroit.setBackground(UIManagerConfigurateur.getCouleurBackground1());
 
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
-        titre.setForeground(Color.BLACK);
-        titre.setFont(titresFonts);
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Définir la police du titre
         panelGauche.add(titre); // Ajout du titre à la ligne supérieure du panneau
 
         // Composants du panneau de recherche
@@ -236,7 +225,7 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public void lancerFrame() {
-        frame = new JFrame("Application Musée");
+        frame = new JFrame(UIManagerConfigurateur.getNomApplication());
         frame.setLayout(null);
 
         // Ajouter les panneaux à la fenêtre

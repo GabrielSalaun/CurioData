@@ -9,6 +9,7 @@ import javax.swing.JList;
 import javax.swing.ListCellRenderer;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomComboBoxUI;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class Combobox<T> extends JComboBox<T> {
     private int scrollWidth;
@@ -23,7 +24,6 @@ public class Combobox<T> extends JComboBox<T> {
 
         setUI(new CustomComboBoxUI(scrollWidth));
 
-        setFont(InterfaceUtilisateur.corpsFonts);
         setBackground(InterfaceUtilisateur.couleurBackground3);
 
         setBorder(BorderFactory.createLineBorder(InterfaceUtilisateur.couleurElements, 1));
@@ -40,11 +40,10 @@ public class Combobox<T> extends JComboBox<T> {
         public Component getListCellRendererComponent(JList list, Object value,
                 int index, boolean isSelected, boolean cellHasFocus) {
             setText(value.toString());
-            setFont(InterfaceUtilisateur.corpsFonts);
             setBackground(InterfaceUtilisateur.couleurBackground2);
 
             if (isSelected) {
-                setBackground(InterfaceUtilisateur.couleurBackground1);
+                setBackground(UIManagerConfigurateur.getCouleurBackground1());
                 setBorder(BorderFactory.createLineBorder(InterfaceUtilisateur.couleurBackground3));
             } else {
                 setBackground(InterfaceUtilisateur.couleurBackground2);
@@ -53,7 +52,5 @@ public class Combobox<T> extends JComboBox<T> {
 
             return this;
         }
-
     }
-
 }

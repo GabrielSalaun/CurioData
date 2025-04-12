@@ -19,6 +19,7 @@ import javax.swing.JScrollPane;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class PanelCarteIdentite {
 
@@ -103,18 +104,18 @@ public class PanelCarteIdentite {
         gbc.weighty = 1.0; // s'agrandir sur y
 
         JLabel titre = new JLabel(nom.toUpperCase(), JLabel.CENTER); // JLabel qui représente le titre du Jpanel avec le nom du musée en majuscule
-        titre.setFont(InterfaceUtilisateur.titresFonts); // Ajout options de formatage du texte
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
 
         JLabel informationDeBaseJLabel = new JLabel("Information de base :", JLabel.CENTER); // JLabel qui représente le sous-titre 1 (Informations de base :)
-        informationDeBaseJLabel.setFont(InterfaceUtilisateur.titresFonts); // Ajout options de formatage du texte
+        informationDeBaseJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
         initPanelInfosDeBase(); // initialisation des éléments du sous-titre 1 
 
         JLabel autreInfosJLabel = new JLabel("Autres informations :", JLabel.CENTER); // JLabel qui représente le sous-titre 2 (Autres Informations :)
-        autreInfosJLabel.setFont(InterfaceUtilisateur.titresFonts); // Ajout options de formatage du texte
+        autreInfosJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
         initPanelAutreinfos(); // Initialisation des éléments du sous-titre 2
 
         JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", JLabel.CENTER); // JLabel qui représente le sous-titre 3 (A decouvrir : )
-        aDecouvrirJLabel.setFont(InterfaceUtilisateur.titresFonts); // Ajout options de formatage du texte
+        aDecouvrirJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
 
         // Initialisation des éléments du sous-titre 3
         initHistoire();
@@ -122,7 +123,7 @@ public class PanelCarteIdentite {
         jTextLabelSiteWeb();
 
         JLabel aVisiterJLabel = new JLabel("Visiter : ", JLabel.CENTER); // JLabel qui représente le sous-titre 4 (A visiter :)
-        aVisiterJLabel.setFont(InterfaceUtilisateur.titresFonts); // Ajout options de formatage du texte
+        aVisiterJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
         initPanelVisite(); // Initialisation des éléments du sous-titre 4
 
         quit = new Boutons("Quitter", InterfaceUtilisateur.couleurRouge, Color.white); // Création du Bouton Quitter
@@ -194,7 +195,6 @@ public class PanelCarteIdentite {
         // JLabel qui contient l'histoire du musée, ajout d'un retour a la ligne lorsque la ligne fait plus de 300px
         JLabel historieJLabel = new JLabel("<html><div style ='width:300px'> &nbsp; Histoire : " + histoire + "</div></html>");
         //historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
-        historieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Ajout d'une scroll bar pour l'affichage de l'histoire
         scrollBarHistoire = new Scrollpane(historieJLabel,
@@ -289,14 +289,6 @@ public class PanelCarteIdentite {
         // Mise en forme de l'adresse du musée dans un Jlabel : titre : adresse
         JLabel adressJLabel = new JLabel("  Adresse : " + adresse);
 
-        // Mise en place des options de formatage du texte des elements 
-        nomJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-        regionJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-        departementJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-        domaineThematiqueJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-        villeJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-        adressJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-
         // Ajout des éléments crées dans le Jpanel panelinfosDeBase
         panelinfosDeBase.add(nomJLabel);
         panelinfosDeBase.add(regionJLabel);
@@ -316,10 +308,6 @@ public class PanelCarteIdentite {
         // Mise en place de la catégorie du musée dans un Jlabel : titre + catégorie
         JLabel categorieJLabel = new JLabel("  Catégorie : " + categorie);
 
-        // Mise en place des options de formatage du texte
-        anneesDeCreationJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-        categorieJLabel.setFont(InterfaceUtilisateur.corpsFonts);
-
         // Ajout des éléments au Jpanel panelAutreinfos
         panelAutreinfos.add(anneesDeCreationJLabel);
         panelAutreinfos.add(categorieJLabel);
@@ -332,7 +320,6 @@ public class PanelCarteIdentite {
         // Mise place des thématiques dans un Jlabel avec titre + élément, ainsi qu'un retour a la ligne lorsque celle-ci fait plus de 150px
         JLabel themJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp; Thème : " + theme + "</div></html>"); 
         // Options de formatage du texte
-        themJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Ajout d'une scroll bar pour l'affichage des themes
         scrollBarthem = new Scrollpane(themJLabel,
@@ -348,9 +335,6 @@ public class PanelCarteIdentite {
 
         // Mise en place de la protection du batiment, titre + booléen
         JLabel protectionJLabel = new JLabel("  Protection Batiment : " + protectionBatiment);
-
-        // Mise en place des options de formatage du texte 
-        protectionJLabel.setFont(InterfaceUtilisateur.corpsFonts);
 
         // Ajouter les éléments au JPanel panelADecouvrir
         panelADecouvrir.add(scrollBarthem);
