@@ -5,24 +5,23 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter; // Importation de FileWriter pour écrire dans un fichier
 import java.io.IOException;
+import java.time.Year;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.TimeZone;
-import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-
-import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
-import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 
 public class GenerateurRapport {
     private boolean afficherAgesMusees = true;
@@ -108,7 +107,6 @@ public class GenerateurRapport {
                             <head>
                                 <meta charset=\"UTF-8\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />
                                 <link rel=\"stylesheet\" href=\"style.css\" />
-                                <script src="pdfExport.js"></script>
                                 <title>%s</title>
                             </head>
                             <body>
@@ -124,7 +122,9 @@ public class GenerateurRapport {
                                     %s
                                     %s
                                     %s
-                                    <button id="exportButton">Export to PDF</button>
+                                    <a href="https://pdf-ace.com/pdfme/" target="_blank">
+                                        <button type="button">Export to PDF</button>
+                                    </a>
                             </body>
                         </html>
                                     """,
@@ -240,10 +240,11 @@ public class GenerateurRapport {
             String str = "<h2>Ages des musées sélectionés :</h2><p>";
             Set<String> ages = donnees.getMuseesSelectionnes().stream()
                     .map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet());
+            int anneActuelle = Year.now().getValue();
             int ageMoyen = 0;
             for (String age : ages) {
                 if (!age.equals("N/A"))
-                    ageMoyen += Integer.valueOf(age);
+                    ageMoyen += (anneActuelle - Integer.valueOf(age));
             }
             ageMoyen = (ages.size() > 0 ? ageMoyen / ages.size() : 0);
             return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen
@@ -255,38 +256,27 @@ public class GenerateurRapport {
 
     private String afficherGraphs() {
         if (afficherGraphs) {
-            String str = "<h2>Diagrammes :</h2><div id=\"diagrammes\">";
+            String str = "<h2>Diagrammes :</h2><p>";
+            List<String> diagrammes = new ArrayList<>();
+            diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique());
+            diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere());
+            diagrammes.add(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation());
 
-            for (Entry<String, IDataVisualiseur> diagramme : PanelResultat.diags.entrySet()) {
-                IDataVisualiseur diag = diagramme.getValue();
-                double scaleFactor = (1850 / diag.largeur());
-
-                String strDiag = "";
-
+            for (String diagramme : diagrammes) {
                 try {
-                    File file = new File(diagramme.getKey());
+                    File file = new File(diagramme);
                     Scanner myReader = new Scanner(file);
                     while (myReader.hasNextLine()) {
-                        strDiag += myReader.nextLine();
+                        str += myReader.nextLine();
                     }
-
-                    if (scaleFactor < 1) {
-                        strDiag = strDiag.replaceFirst("svg w",
-                                "svg transform=\"scale(" + scaleFactor + ")\" w");
-
-                    } else {
-                        strDiag = strDiag.replaceFirst("svg w",
-                                "svg transform=\"scale(" + 1 + ")\" w");
-                    }
-
-                    str += strDiag + "<br>";
+                    str += "<br>";
                     myReader.close();
                 } catch (FileNotFoundException e) {
                     System.out.println("An error occurred.");
                     e.printStackTrace();
                 }
             }
-            return str + "</div>";
+            return str + "</p>";
         } else {
             return "";
         }

@@ -1,164 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="6989.0px" height="653.0px" xmlns="http://www.w3.org/2000/svg">
+<svg width="6707.0px" height="653.0px" xmlns="http://www.w3.org/2000/svg">
 <g>
-  <text x=" 3522.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée pour chaque domaine thématique par granulitées</text>
+  <text x=" 3381.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée pour chaque domaine thématique par granulitées</text>
   <g>
   <g>
-  <rect x="43.0" y="563.7777777777778" width="200.0" height="22.22222222222222" fill="red" stroke="black" />
-  <rect x="43.0" y="508.22222222222223" width="200.0" height="55.55555555555556" fill="orange" stroke="black" />
+  <rect x="43.0" y="536.7042253521126" width="200.0" height="49.29577464788733" fill="red" stroke="black" />
+  <rect x="43.0" y="501.49295774647885" width="200.0" height="35.21126760563381" fill="orange" stroke="black" />
+  <rect x="43.0" y="501.49295774647885" width="200.0" height="0.0" fill="yellow" stroke="black" />
   <text x=" 143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Afrique</text>
 </g>
   <g>
-  <rect x="293.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="293.0" y="558.2222222222222" width="200.0" height="27.77777777777778" fill="orange" stroke="black" />
+  <rect x="293.0" y="564.8732394366198" width="200.0" height="21.126760563380284" fill="red" stroke="black" />
+  <rect x="293.0" y="543.7464788732394" width="200.0" height="21.126760563380284" fill="orange" stroke="black" />
+  <rect x="293.0" y="543.7464788732394" width="200.0" height="0.0" fill="yellow" stroke="black" />
   <text x=" 393.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Amérique</text>
 </g>
   <g>
-  <rect x="543.0" y="497.1111111111111" width="200.0" height="88.88888888888889" fill="red" stroke="black" />
-  <rect x="543.0" y="213.7777777777778" width="200.0" height="283.3333333333333" fill="orange" stroke="black" />
+  <rect x="543.0" y="297.26760563380276" width="200.0" height="288.7323943661972" fill="red" stroke="black" />
+  <rect x="543.0" y="156.42253521126756" width="200.0" height="140.84507042253523" fill="orange" stroke="black" />
+  <rect x="543.0" y="135.29577464788733" width="200.0" height="21.126760563380284" fill="yellow" stroke="black" />
   <text x=" 643.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Archéologie</text>
 </g>
   <g>
-  <rect x="793.0" y="552.6666666666667" width="200.0" height="33.33333333333333" fill="red" stroke="black" />
-  <rect x="793.0" y="436.00000000000006" width="200.0" height="116.66666666666666" fill="orange" stroke="black" />
+  <rect x="793.0" y="487.4084507042253" width="200.0" height="98.59154929577466" fill="red" stroke="black" />
+  <rect x="793.0" y="452.19718309859155" width="200.0" height="35.21126760563381" fill="orange" stroke="black" />
+  <rect x="793.0" y="452.19718309859155" width="200.0" height="0.0" fill="yellow" stroke="black" />
   <text x=" 893.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Art moderne et contemporain</text>
 </g>
   <g>
   <rect x="1159.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1159.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="orange" stroke="black" />
+  <rect x="1159.0" y="564.8732394366198" width="200.0" height="21.126760563380284" fill="orange" stroke="black" />
+  <rect x="1159.0" y="564.8732394366198" width="200.0" height="0.0" fill="yellow" stroke="black" />
   <text x=" 1259.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Arts de l'Islam</text>
 </g>
   <g>
-  <rect x="1429.0" y="530.4444444444443" width="200.0" height="55.55555555555556" fill="red" stroke="black" />
-  <rect x="1429.0" y="213.77777777777783" width="200.0" height="316.66666666666663" fill="orange" stroke="black" />
+  <rect x="1429.0" y="431.07042253521126" width="200.0" height="154.92957746478874" fill="red" stroke="black" />
+  <rect x="1429.0" y="360.6478873239437" width="200.0" height="70.42253521126761" fill="orange" stroke="black" />
+  <rect x="1429.0" y="346.5633802816901" width="200.0" height="14.084507042253522" fill="yellow" stroke="black" />
   <text x=" 1529.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Arts décoratifs</text>
 </g>
   <g>
-  <rect x="1699.0" y="569.3333333333333" width="200.0" height="16.666666666666664" fill="red" stroke="black" />
-  <rect x="1699.0" y="536.0" width="200.0" height="33.33333333333333" fill="orange" stroke="black" />
+  <rect x="1699.0" y="557.8309859154929" width="200.0" height="28.169014084507044" fill="red" stroke="black" />
+  <rect x="1699.0" y="529.6619718309859" width="200.0" height="28.169014084507044" fill="orange" stroke="black" />
+  <rect x="1699.0" y="529.661971830986" width="200.0" height="0.0" fill="yellow" stroke="black" />
   <text x=" 1799.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Asie</text>
 </g>
   <g>
-  <rect x="1949.0" y="563.7777777777778" width="200.0" height="22.22222222222222" fill="red" stroke="black" />
-  <rect x="1949.0" y="513.7777777777778" width="200.0" height="50.0" fill="orange" stroke="black" />
+  <rect x="1949.0" y="557.8309859154929" width="200.0" height="28.169014084507044" fill="red" stroke="black" />
+  <rect x="1949.0" y="529.6619718309859" width="200.0" height="28.169014084507044" fill="orange" stroke="black" />
+  <rect x="1949.0" y="529.661971830986" width="200.0" height="0.0" fill="yellow" stroke="black" />
   <text x=" 2049.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-Arts</text>
 </g>
   <g>
-  <rect x="2199.0" y="524.8888888888889" width="200.0" height="61.11111111111111" fill="red" stroke="black" />
-  <rect x="2199.0" y="313.7777777777778" width="200.0" height="211.11111111111111" fill="orange" stroke="black" />
+  <rect x="2199.0" y="431.07042253521126" width="200.0" height="154.92957746478874" fill="red" stroke="black" />
+  <rect x="2199.0" y="325.4366197183099" width="200.0" height="105.63380281690141" fill="orange" stroke="black" />
+  <rect x="2199.0" y="304.30985915492965" width="200.0" height="21.126760563380284" fill="yellow" stroke="black" />
   <text x=" 2299.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Beaux-arts</text>
 </g>
   <g>
-  <rect x="2449.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="red" stroke="black" />
-  <rect x="2449.0" y="574.8888888888888" width="200.0" height="5.555555555555555" fill="orange" stroke="black" />
+  <rect x="2449.0" y="564.8732394366198" width="200.0" height="21.126760563380284" fill="red" stroke="black" />
+  <rect x="2449.0" y="564.8732394366198" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <rect x="2449.0" y="564.8732394366198" width="200.0" height="0.0" fill="yellow" stroke="black" />
   <text x=" 2549.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Egyptien</text>
 </g>
   <g>
-  <rect x="2699.0" y="463.7777777777778" width="200.0" height="122.22222222222221" fill="red" stroke="black" />
-  <rect x="2699.0" y="202.66666666666669" width="200.0" height="261.1111111111111" fill="orange" stroke="black" />
+  <rect x="2699.0" y="262.05633802816897" width="200.0" height="323.943661971831" fill="red" stroke="black" />
+  <rect x="2699.0" y="114.16901408450705" width="200.0" height="147.88732394366198" fill="orange" stroke="black" />
+  <rect x="2699.0" y="86.00000000000004" width="200.0" height="28.169014084507044" fill="yellow" stroke="black" />
   <text x=" 2799.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Ethnologie</text>
 </g>
   <g>
-  <rect x="2949.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="red" stroke="black" />
-  <rect x="2949.0" y="580.4444444444445" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <text x=" 3049.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Ethnonolgie</text>
+  <rect x="2949.0" y="578.9577464788733" width="200.0" height="7.042253521126761" fill="red" stroke="black" />
+  <rect x="2949.0" y="578.9577464788732" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <rect x="2949.0" y="578.9577464788732" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 3049.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Gallo-romain</text>
 </g>
   <g>
-  <rect x="3199.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="red" stroke="black" />
-  <rect x="3199.0" y="580.4444444444445" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <text x=" 3299.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Gallo-romain</text>
+  <rect x="3199.0" y="578.9577464788733" width="200.0" height="7.042253521126761" fill="red" stroke="black" />
+  <rect x="3199.0" y="578.9577464788732" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <rect x="3199.0" y="578.9577464788732" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 3299.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Grec</text>
 </g>
   <g>
-  <rect x="3449.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="red" stroke="black" />
-  <rect x="3449.0" y="580.4444444444445" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <text x=" 3549.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Grec</text>
+  <rect x="3449.0" y="304.30985915492954" width="200.0" height="281.69014084507046" fill="red" stroke="black" />
+  <rect x="3449.0" y="170.50704225352106" width="200.0" height="133.80281690140845" fill="orange" stroke="black" />
+  <rect x="3449.0" y="142.33802816901405" width="200.0" height="28.169014084507044" fill="yellow" stroke="black" />
+  <text x=" 3549.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Histoire</text>
 </g>
   <g>
-  <rect x="3699.0" y="458.2222222222222" width="200.0" height="127.77777777777777" fill="red" stroke="black" />
-  <rect x="3699.0" y="85.99999999999997" width="200.0" height="372.22222222222223" fill="orange" stroke="black" />
-  <text x=" 3799.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Histoire</text>
+  <rect x="3699.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
+  <rect x="3699.0" y="578.9577464788733" width="200.0" height="7.042253521126761" fill="orange" stroke="black" />
+  <rect x="3699.0" y="578.9577464788732" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 3799.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Littérature</text>
 </g>
   <g>
-  <rect x="3949.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="red" stroke="black" />
-  <rect x="3949.0" y="563.7777777777777" width="200.0" height="16.666666666666664" fill="orange" stroke="black" />
-  <text x=" 4049.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Littérature</text>
+  <rect x="3949.0" y="578.9577464788733" width="200.0" height="7.042253521126761" fill="red" stroke="black" />
+  <rect x="3949.0" y="571.9154929577466" width="200.0" height="7.042253521126761" fill="orange" stroke="black" />
+  <rect x="3949.0" y="571.9154929577464" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 4049.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Militaria</text>
 </g>
   <g>
-  <rect x="4199.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="4199.0" y="569.3333333333333" width="200.0" height="16.666666666666664" fill="orange" stroke="black" />
-  <text x=" 4299.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Militaria</text>
+  <rect x="4199.0" y="578.9577464788733" width="200.0" height="7.042253521126761" fill="red" stroke="black" />
+  <rect x="4199.0" y="578.9577464788732" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <rect x="4199.0" y="578.9577464788732" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 4299.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Mode et textile</text>
 </g>
   <g>
-  <rect x="4449.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="4449.0" y="569.3333333333333" width="200.0" height="16.666666666666664" fill="orange" stroke="black" />
-  <text x=" 4549.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
+  <rect x="4469.0" y="571.9154929577464" width="200.0" height="14.084507042253522" fill="red" stroke="black" />
+  <rect x="4469.0" y="550.7887323943662" width="200.0" height="21.126760563380284" fill="orange" stroke="black" />
+  <rect x="4469.0" y="550.7887323943662" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 4569.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
 </g>
   <g>
-  <rect x="4699.0" y="558.2222222222222" width="200.0" height="27.77777777777778" fill="red" stroke="black" />
-  <rect x="4699.0" y="530.4444444444443" width="200.0" height="27.77777777777778" fill="orange" stroke="black" />
-  <text x=" 4799.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Océanie</text>
+  <rect x="4719.0" y="571.9154929577464" width="200.0" height="14.084507042253522" fill="red" stroke="black" />
+  <rect x="4719.0" y="550.7887323943662" width="200.0" height="21.126760563380284" fill="orange" stroke="black" />
+  <rect x="4719.0" y="550.7887323943662" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 4819.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Océanie</text>
 </g>
   <g>
-  <rect x="4949.0" y="541.5555555555557" width="200.0" height="44.44444444444444" fill="red" stroke="black" />
-  <rect x="4949.0" y="452.66666666666663" width="200.0" height="88.88888888888889" fill="orange" stroke="black" />
-  <text x=" 5049.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Photographie</text>
+  <rect x="4969.0" y="473.3239436619719" width="200.0" height="112.67605633802818" fill="red" stroke="black" />
+  <rect x="4969.0" y="445.15492957746477" width="200.0" height="28.169014084507044" fill="orange" stroke="black" />
+  <rect x="4969.0" y="424.0281690140845" width="200.0" height="21.126760563380284" fill="yellow" stroke="black" />
+  <text x=" 5069.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Photographie</text>
 </g>
   <g>
-  <rect x="5199.0" y="552.6666666666667" width="200.0" height="33.33333333333333" fill="red" stroke="black" />
-  <rect x="5199.0" y="430.44444444444446" width="200.0" height="122.22222222222221" fill="orange" stroke="black" />
-  <text x=" 5299.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences de la nature</text>
+  <rect x="5219.0" y="578.9577464788733" width="200.0" height="7.042253521126761" fill="red" stroke="black" />
+  <rect x="5219.0" y="578.9577464788732" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <rect x="5219.0" y="578.9577464788732" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 5319.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Protohistoire</text>
 </g>
   <g>
-  <rect x="5517.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="red" stroke="black" />
-  <rect x="5517.0" y="563.7777777777777" width="200.0" height="16.666666666666664" fill="orange" stroke="black" />
-  <text x=" 5617.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences fondamentales</text>
+  <rect x="5473.0" y="438.112676056338" width="200.0" height="147.88732394366198" fill="red" stroke="black" />
+  <rect x="5473.0" y="374.7323943661972" width="200.0" height="63.38028169014085" fill="orange" stroke="black" />
+  <rect x="5473.0" y="353.6056338028169" width="200.0" height="21.126760563380284" fill="yellow" stroke="black" />
+  <text x=" 5573.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences de la nature</text>
 </g>
   <g>
-  <rect x="5843.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="5843.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="orange" stroke="black" />
-  <text x=" 5943.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences naturelles</text>
+  <rect x="5791.0" y="578.9577464788733" width="200.0" height="7.042253521126761" fill="red" stroke="black" />
+  <rect x="5791.0" y="578.9577464788732" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <rect x="5791.0" y="578.9577464788732" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 5891.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences et techniques</text>
 </g>
   <g>
-  <rect x="6145.0" y="536.0" width="200.0" height="50.0" fill="red" stroke="black" />
-  <rect x="6145.0" y="313.7777777777778" width="200.0" height="222.22222222222223" fill="orange" stroke="black" />
-  <text x=" 6245.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Technique et industrie</text>
+  <rect x="6117.0" y="564.8732394366198" width="200.0" height="21.126760563380284" fill="red" stroke="black" />
+  <rect x="6117.0" y="564.8732394366198" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <rect x="6117.0" y="564.8732394366198" width="200.0" height="0.0" fill="yellow" stroke="black" />
+  <text x=" 6217.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Sciences fondamentales</text>
 </g>
   <g>
-  <rect x="6471.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="6471.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="orange" stroke="black" />
-  <text x=" 6571.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">archéologie du bâti</text>
-</g>
-  <g>
-  <rect x="6773.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="6773.0" y="580.4444444444443" width="200.0" height="5.555555555555555" fill="orange" stroke="black" />
-  <text x=" 6873.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">musée de société</text>
-</g>
-</g>
-  <g>
-  <g>
-  <rect x="3395.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 3459.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Bretagne</text>
-</g>
-  <g>
-  <rect x="3527.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
-  <text x=" 3594.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Grand Est</text>
+  <rect x="6443.0" y="374.73239436619724" width="200.0" height="211.26760563380282" fill="red" stroke="black" />
+  <rect x="6443.0" y="283.18309859154925" width="200.0" height="91.54929577464789" fill="orange" stroke="black" />
+  <rect x="6443.0" y="269.09859154929575" width="200.0" height="14.084507042253522" fill="yellow" stroke="black" />
+  <text x=" 6543.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Technique et industrie</text>
 </g>
 </g>
   <g>
-  <polyline points ="43.0 286.0 23.0 286.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 386.0 23.0 386.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 186.0 23.0 186.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 486.0 23.0 486.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 86.0 23.0 86.0 " fill="white" stroke="black" />
+  <g>
+  <rect x="3053.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 3153.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Auvergne-Rhône-Alpes</text>
+</g>
+  <g>
+  <rect x="3293.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 3402.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Bourgogne-Franche-Comté</text>
+</g>
+  <g>
+  <rect x="3560.5" y="662.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
+  <text x=" 3636.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">Haute-Savoie</text>
+</g>
+</g>
+  <g>
+  <polyline points ="43.0 286.00000000000006 23.0 286.00000000000006 " fill="white" stroke="black" />
+  <polyline points ="43.0 386.00000000000006 23.0 386.00000000000006 " fill="white" stroke="black" />
+  <polyline points ="43.0 186.00000000000006 23.0 186.00000000000006 " fill="white" stroke="black" />
+  <polyline points ="43.0 486.00000000000006 23.0 486.00000000000006 " fill="white" stroke="black" />
+  <polyline points ="43.0 86.00000000000006 23.0 86.00000000000006 " fill="white" stroke="black" />
   <polyline points ="43.0 586.0 23.0 586.0 " fill="white" stroke="black" />
   <text x=" 15.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 12.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">18</text>
-  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">36</text>
-  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">54</text>
-  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">72</text>
-  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">90</text>
-  <polyline points ="43.0 586.0 43.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="18.0 586.0 7001.0 586.0 " fill="white" stroke="black" />
+  <text x=" 12.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">14</text>
+  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">28</text>
+  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">42</text>
+  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">56</text>
+  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">71</text>
+  <polyline points ="43.0 586.0 43.0 86.00000000000006 " fill="white" stroke="black" />
+  <polyline points ="18.0 586.0 6719.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>
