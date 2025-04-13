@@ -1,8 +1,28 @@
-# Projet Musée : Manuel d'Utilisation
+<div style="text-align: center;">
+    <img src="doc\img\Icone.png" alt="Image description" style="display: block; margin: 0 auto;">
+</div>
+
+## Sommaire
+
+- [Installation](#i---installation)
+- [Utilisation de l'application](#ii---utilisation-de-lapplication)
+    - [Interface Utilisateur](#a---interface-utilisateur)
+        - [Section gauche : Configuration des paramètres](#1---section-gauche--configuration-des-paramètres)
+        - [Section droite : Résultats](#2---section-droite--résultats)
+    - [Rapport](#b---rapport)
+- [Fonctionnalités supplémentaires](#iii---fonctionnalités-supplémentaires)
+    - [Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
+    - [Critères de filtrage avancés](#b---critères-de-filtrage-avancés)
+    - [Gestion des erreurs](#c---gestion-des-erreurs)
+    - [Carte d'identité des musées](#d---carte-didentité-des-musées)
+    - [Compatibilité](#e---compatibilité)
+- [Bibliothèques utilisées](#iv---bibliothèques-utilisées)
+- [Contributions](#v---contribution)
+- [Remarques](#vi---remarques)
 
 ---
 
-## I - Installation ##
+## I - Installation
 
 Pour installer et exécuter l'application, suivez ces étapes :
 
@@ -12,13 +32,13 @@ Pour installer et exécuter l'application, suivez ces étapes :
 
 ---
 
-## II - Utilisation de l'application ##
+## II - Utilisation de l'application
 
-## Interface Utilisateur
+## A - Interface Utilisateur
 
 L'interface graphique est divisée en deux sections principales :
 
-### **Section gauche : Configuration des paramètres**
+### 1 - Section gauche : Configuration des paramètres
 
 ![Section de gauche](doc/img/Section_gauche.png)
 
@@ -38,7 +58,7 @@ L'interface graphique est divisée en deux sections principales :
 - **Résumé des critères sélectionnés** :
     - Affiche un récapitulatif clair des critères choisis.
 
-### **Section droite : Résultats**
+### 2 - Section droite : Résultats
 
 ![Section de droite](doc/img/Section_droite.png)
 
@@ -51,7 +71,7 @@ L'interface graphique est divisée en deux sections principales :
     - Chaque musée est accompagné de son URL cliquable.
     - Cliquez sur un musée pour afficher sa "carte d'identité" détaillée.
 
-## Rapport
+## B - Rapport
 
 ![Rapport](doc/img/Rapport.png)
 
@@ -59,10 +79,12 @@ En cours de Rédaction !!!
 
 ---
 
-## III - Fonctionnalités supplémentaires ##
+## III - Fonctionnalités supplémentaires
 
-- **Personnalisation de l'interface graphique** :
-    - Ajout de couleurs variées pour l'arrière-plan.
+### A - Personnalisation de l'interface graphique :
+
+- Ajout de couleurs variées pour l'arrière-plan.
+
     - **Boutons personnalisés** :
 
         ![Boutons personnaliser](doc/img/Bouton_personnaliser.png)
@@ -71,6 +93,7 @@ En cours de Rédaction !!!
         - Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.
         - Changement de couleur en rouge lors d'un clic sur un bouton.
         - Animation pour les trois boutons de sélection du "type de graphique" : lorsqu'un bouton est cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.
+        - Animation du bouton `JToggleButton` "Musées protégés", avec un changement de couleur dynamique (vert à rouge) et inversement.
 
     - **Composants personnalisés** :
 
@@ -78,36 +101,67 @@ En cours de Rédaction !!!
 
         - Remplacement des `JComboBox` standards par des versions personnalisées avec des formes et couleurs adaptées.
         - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
-    - Animation du bouton `JToggleButton` "Musées protégés", avec un changement de couleur dynamique (vert à rouge) et inversement.
+        - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
 
-- **Critères de filtrage avancés** :
-    - Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
+### B - Critères de filtrage avancés :
 
-- **Gestion des erreurs** :
-    - Journaux détaillés pour faciliter le débogage.
-    - Affichage des erreurs dans une fenêtre graphique `JOptionPane` pour une meilleure expérience utilisateur.
+- Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
 
-- **Carte d'identité des musées** :
+### C - Gestion des erreurs :
 
-    ![Carte Identité](doc/img/Carte_identite.png)
+#### 1 - Journaux et Fenêtres d'Alerte
+- **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage.
+- **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` pour une meilleure expérience utilisateur.
 
-    - Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :
-        1. **Informations de base** :
-            - Nom officiel du musée.
-            - Région, département, ville, et adresse.
-            - Domaine thématique.
-        2. **Autres informations** :
-            - Année de création.
-            - Catégorie du musée.
-        3. **À découvrir** :
-            - Histoire autour du musée.
-            - Thème principal du musée.
-            - Statut de protection du bâtiment (pour les musées historiques).
-            - Lien cliquable vers le site officiel du musée.
-        4. **À visiter** :
-            - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
+#### 2 - Classification des Erreurs et Actions Associées
 
-### Compatibilité
+Les erreurs sont classées en trois catégories principales, chacune avec des actions spécifiques en fonction de leur gravité :
+
+1. **_Erreur Fonctionnelle_** :
+    - **Description** : Erreurs dues à une mauvaise saisie ou une action incorrecte de l'utilisateur.
+    - **Exemple** : 
+    > Saisie d'un critère de recherche invalide.
+    - **Action** : Affichage d'un message d'erreur clair et informatif.
+
+2. **_Erreur Critique_** :
+    - **Description** : Erreurs liées au traitement des données, comme une incohérence dans les fichiers ou une opération non valide.
+    - **Exemple** : 
+    > Échec de la conversion d'un fichier JSON en CSV.
+    - **Actions** :
+        - Enregistrement de l'erreur dans un journal détaillé.
+        - Affichage d'un message d'erreur critique pour informer l'utilisateur.
+
+3. **_Erreur Fatale_** :
+    - **Description** : Erreurs graves empêchant l'application de fonctionner correctement.
+    - **Exemple** : 
+    > Fichier de configuration manquant ou corrompu.
+    - **Actions** :
+        - Enregistrement de l'erreur dans un journal détaillé.
+        - Affichage d'un message d'erreur fatal pour l'utilisateur.
+        - Arrêt immédiat de l'application pour éviter des comportements imprévisibles.
+
+### D - Carte d'identité des musées :
+
+![Carte Identité](doc/img/Carte_identite.png)
+
+Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :
+
+1. **_Informations de base_** :
+    - Nom officiel du musée.
+    - Région, département, ville, et adresse.
+    - Domaine thématique.
+2. **_Autres informations_** :
+    - Année de création.
+    - Catégorie du musée.
+3. **_À découvrir_** :
+    - Histoire autour du musée.
+    - Thème principal du musée.
+    - Statut de protection du bâtiment (pour les musées historiques).
+    - Lien cliquable vers le site officiel du musée.
+4. **_À visiter_** :
+    - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
+
+### E - Compatibilité
 
 | **Système d'exploitation** | **Très bonne** | **Moyenne** | **Faible** |
 |----------------------------|----------------|-------------|------------|
@@ -124,26 +178,77 @@ En cours de Rédaction !!!
 
 ---
 
-## IV - Bibliothèques utilisées ##
+## IV - Bibliothèques utilisées
 
-### Conversion JSON vers CSV
-- **json-20210307.jar** : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
+### A - Conversion JSON vers CSV
+- [json-20210307.jar](https://jar-download.com/artifacts/org.json/json/20210307/source-code) : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
 
-### Génération de diagrammes au format SVG
-- **jsvg-1.7.0.jar** : Permet la création de diagrammes au format SVG.
-- **flatlaf-3.5.4.jar** : Fournit un thème moderne pour l'interface graphique.
-- **flatlaf-extras-3.5.4.jar** : Extensions supplémentaires pour FlatLaf.
+### B - Génération de diagrammes au format SVG
+- [jsvg-1.7.0.jar](https://github.com/weisJ/jsvg) : Permet la création de diagrammes au format SVG.
+- [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne pour l'interface graphique.
+- [flatlaf-extras-3.5.4.jar](https://github.com/JFormDesigner/FlatLaf) : Extensions supplémentaires pour FlatLaf.
 
-### Tests unitaires
-- **junit-4.13.2.jar** : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
-- **hamcrest-core-1.3.jar** : Permet de formuler des assertions de manière claire et expressive
+### C - Tests unitaires
+- [junit-4.13.2.jar](https://mvnrepository.com/artifact/junit/junit/4.13.2) : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
+- [hamcrest-core-1.3.jar](https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3) : Permet de formuler des assertions de manière claire et expressive
 
-### Génération des diagrammes
-- **L2GEN.jar** : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
+### D - Génération des diagrammes
+- [L2GEN.jar](https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND) : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
 
 ---
 
-## V - Remarques ##
+## V - Contribution
+
+<div align="center">
+  <table> 
+      <td align="center">
+        <a href="CONTRIBUTING.md">
+          <img src="https://avatars.githubusercontent.com/u/00000001?v=4" width="100px;" alt="Avatar"/><br />
+          <sub><b>Ewen Quiniou</b></sub>
+        </a>
+        <br />
+      </td>
+      <td align="center">
+        <a href="CONTRIBUTING.md">
+          <img src="https://avatars.githubusercontent.com/u/00000002?v=4" width="100px;" alt="Avatar"/><br />
+          <sub><b>Gabriel Salaün</b></sub>
+        </a>
+        <br />
+      </td>
+      <td align="center">
+        <a href="CONTRIBUTING.md">
+          <img src="doc/img/avatar_Jolan.png" width="100px;" alt="Avatar"/><br />
+          <sub><b>Jolan Vautrain</b></sub>
+        </a>
+        <br />
+      </td>
+      <td align="center">
+        <a href="CONTRIBUTING.md">
+          <img src="https://avatars.githubusercontent.com/u/00000006?v=4" width="100px;" alt="Avatar"/><br />
+          <sub><b>Lalo Lucas</b></sub>
+        </a>
+        <br />
+      </td>
+      <td align="center">
+        <a href="CONTRIBUTING.md">
+          <img src="https://avatars.githubusercontent.com/u/00000007?v=4" width="100px;" alt="Avatar"/><br />
+          <sub><b>Valentin Mariette</b></sub>
+        </a>
+        <br />
+      </td>
+      <td align="center">
+        <a href="CONTRIBUTING.md">
+          <img src="https://avatars.githubusercontent.com/u/00000003?v=4" width="100px;" alt="Avatar"/><br />
+          <sub><b>Pierre Lecoz</b></sub>
+        </a>
+        <br />
+      </td>
+  </table>
+</div>
+
+Nous rappelons que les images proviennent d'internet et ne correspondent pas à notre aspect.
+
+## VI - Remarques
 
 - Assurez-vous d'utiliser les versions exactes des bibliothèques mentionnées pour éviter tout problème de compatibilité.
 - Si vous rencontrez des problèmes, consultez les journaux d'erreurs ou la documentation incluse pour plus d'informations.
