@@ -1,12 +1,13 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Color;
-import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+
+import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -59,7 +60,7 @@ public class PanelResultat extends Scrollpane {
      * Cette classe permet d'afficher une image SVG avec des dimensions spécifiques.
      * </p>
      */
-    public class ImagePanel extends JLabel {
+    private class ImagePanel extends JLabel {
         /**
          * Constructeur de la classe {@code ImagePanel}.
          *
@@ -106,6 +107,14 @@ public class PanelResultat extends Scrollpane {
                     panelCI = new PanelCarteIdentite(frame, l);
                 }
             });
+        }
+    }
+
+    private class Placeholder extends JLabel {
+        public Placeholder() {
+            setText("PlaceHolder");
+            setFont(UIManagerConfigurateur.getTitreFont());
+            setForeground(UIManagerConfigurateur.getCouleurBackground1());
         }
     }
 
@@ -156,7 +165,7 @@ public class PanelResultat extends Scrollpane {
         diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(), diagCriteres);
         diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(), diagAgesMusees);
 
-        panelFinal.setLayout(new GridLayout(2, 1));
+        panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.PAGE_AXIS));
 
         List<JLabel> labels = new ArrayList<>();
 
@@ -170,7 +179,7 @@ public class PanelResultat extends Scrollpane {
             labels.add(bouton);
         }
 
-        JLabel texte = new JLabel("Liens des musées correspondants à la sélection :");
+        JLabel texte = new JLabel("Liens des musées correspondants à la sélection :\n");
         texte.setFont(UIManagerConfigurateur.getTitreFont());
 
         panelFinal.removeAll();
@@ -180,9 +189,11 @@ public class PanelResultat extends Scrollpane {
         while (System.currentTimeMillis() - time < 500) {
         }
 
-        JPanel panelDiags = new JPanel();
-        panelDiags.setBackground(getBackground());
-        panelDiags.setLayout(new GridLayout(3, 1));
+        JLabel titre = new JLabel("Résultat de la recherche :");
+        titre.setFont(UIManagerConfigurateur.getTitreFont());
+
+        panelFinal.add(titre);
+        panelFinal.add(new Placeholder());
 
         for (int i = 0; i < diags.values().size(); i++) {
 
@@ -205,22 +216,16 @@ public class PanelResultat extends Scrollpane {
                         width, height);
             }
 
-            panelDiags.add(image);
+            panelFinal.add(image);
+            panelFinal.add(new Placeholder());
+
         }
 
-        JPanel panelText = new JPanel();
-        panelText.setBounds(0, 200, 360, 520);
-        panelText.setLayout(new GridLayout(0, 1, 0, 5));
-        panelText.setBackground(UIManagerConfigurateur.getCouleurBackground1());
-
-        panelText.add(texte);
+        panelFinal.add(texte);
 
         for (JLabel label : labels) {
-            panelText.add(label);
+            panelFinal.add(label);
         }
-
-        panelFinal.add(panelDiags);
-        panelFinal.add(panelText);
 
         setViewportView(panelFinal);
     }

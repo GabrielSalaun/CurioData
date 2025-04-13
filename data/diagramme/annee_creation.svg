@@ -1,124 +1,296 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1731.0px" height="653.0px" xmlns="http://www.w3.org/2000/svg">
+<svg width="3928.0px" height="434.0px" xmlns="http://www.w3.org/2000/svg">
 <g>
-  <text x=" 893.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
+  <text x=" 1974.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
   <g>
   <g>
-  <rect x="43.0" y="566.7692307692307" width="200.0" height="19.23076923076923" fill="red" stroke="black" />
-  <rect x="43.0" y="566.7692307692307" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="43.0" y="566.7692307692307" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="43.0" y="566.7692307692307" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="43.0" y="566.7692307692307" width="200.0" height="0.0" fill="green" stroke="black" />
-  <rect x="43.0" y="566.7692307692307" width="200.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="43.0" y="566.7692307692307" width="200.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1798</text>
+  <g>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 1 1 136 ,86 Z" transform="rotate(0.0,138,214)" fill="red" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="orange" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="yellow" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="lime" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="green" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="cyan" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="blue" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="magenta" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="red" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="orange" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="yellow" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="lime" stroke="black"/>
+  <path d="M138 214 l0 ,-128 A 128.0 128.0 0 0 1 138 ,86 Z" transform="rotate(0.0,138,214)" fill="green" stroke="black"/>
 </g>
-  <g>
-  <rect x="293.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="293.0" y="566.7692307692307" width="200.0" height="19.23076923076923" fill="orange" stroke="black" />
-  <rect x="293.0" y="566.7692307692307" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="293.0" y="566.7692307692307" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="293.0" y="566.7692307692307" width="200.0" height="0.0" fill="green" stroke="black" />
-  <rect x="293.0" y="566.7692307692307" width="200.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="293.0" y="566.7692307692307" width="200.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 393.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1820</text>
-</g>
-  <g>
-  <rect x="543.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="543.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="543.0" y="566.7692307692307" width="200.0" height="19.23076923076923" fill="yellow" stroke="black" />
-  <rect x="543.0" y="566.7692307692307" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="543.0" y="566.7692307692307" width="200.0" height="0.0" fill="green" stroke="black" />
-  <rect x="543.0" y="566.7692307692307" width="200.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="543.0" y="566.7692307692307" width="200.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 643.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1850</text>
-</g>
-  <g>
-  <rect x="793.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="793.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="793.0" y="586.0" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="793.0" y="566.7692307692307" width="200.0" height="19.23076923076923" fill="lime" stroke="black" />
-  <rect x="793.0" y="566.7692307692307" width="200.0" height="0.0" fill="green" stroke="black" />
-  <rect x="793.0" y="566.7692307692307" width="200.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="793.0" y="566.7692307692307" width="200.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 893.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1895</text>
-</g>
-  <g>
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="1043.0" y="586.0" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="1043.0" y="566.7692307692307" width="200.0" height="19.23076923076923" fill="green" stroke="black" />
-  <rect x="1043.0" y="566.7692307692307" width="200.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="1043.0" y="566.7692307692307" width="200.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 1143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1949</text>
-</g>
-  <g>
-  <rect x="1293.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1293.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="1293.0" y="586.0" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="1293.0" y="586.0" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="1293.0" y="586.0" width="200.0" height="0.0" fill="green" stroke="black" />
-  <rect x="1293.0" y="566.7692307692307" width="200.0" height="19.23076923076923" fill="cyan" stroke="black" />
-  <rect x="1293.0" y="566.7692307692307" width="200.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 1393.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1977</text>
-</g>
-  <g>
-  <rect x="1543.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1543.0" y="586.0" width="200.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="1543.0" y="586.0" width="200.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="1543.0" y="586.0" width="200.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="1543.0" y="586.0" width="200.0" height="0.0" fill="green" stroke="black" />
-  <rect x="1543.0" y="586.0" width="200.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="1543.0" y="86.0" width="200.0" height="500.0" fill="blue" stroke="black" />
-  <text x=" 1643.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
-</g>
+  <text x=" 138.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1801</text>
 </g>
   <g>
   <g>
-  <rect x="571.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 623.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">1798</text>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="red" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 1 1 442 ,86 Z" transform="rotate(0.0,444,214)" fill="orange" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="yellow" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="lime" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="green" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="cyan" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="blue" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="magenta" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="red" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="orange" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="yellow" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="lime" stroke="black"/>
+  <path d="M444 214 l0 ,-128 A 128.0 128.0 0 0 1 444 ,86 Z" transform="rotate(0.0,444,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 444.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1839</text>
 </g>
   <g>
-  <rect x="667.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
-  <text x=" 719.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">1820</text>
+  <g>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="red" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="orange" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 1 1 748 ,86 Z" transform="rotate(0.0,750,214)" fill="yellow" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="lime" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="green" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="cyan" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="blue" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="magenta" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="red" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="orange" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="yellow" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="lime" stroke="black"/>
+  <path d="M750 214 l0 ,-128 A 128.0 128.0 0 0 1 750 ,86 Z" transform="rotate(0.0,750,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 750.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1855</text>
 </g>
   <g>
-  <rect x="763.5" y="662.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
-  <text x=" 815.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">1850</text>
+  <g>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="red" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="orange" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="yellow" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 1 1 1054 ,86 Z" transform="rotate(0.0,1056,214)" fill="lime" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="green" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="cyan" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="blue" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="magenta" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="red" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="orange" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="yellow" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="lime" stroke="black"/>
+  <path d="M1056 214 l0 ,-128 A 128.0 128.0 0 0 1 1056 ,86 Z" transform="rotate(0.0,1056,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 1056.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1858</text>
 </g>
   <g>
-  <rect x="859.5" y="662.0" width="30.0" height="10.0" fill="lime" stroke="black" />
-  <text x=" 911.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="lime" stroke="black">1895</text>
+  <g>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="red" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="orange" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="yellow" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="lime" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 1 1 1360 ,86 Z" transform="rotate(0.0,1362,214)" fill="green" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="cyan" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="blue" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="magenta" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="red" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="orange" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="yellow" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="lime" stroke="black"/>
+  <path d="M1362 214 l0 ,-128 A 128.0 128.0 0 0 1 1362 ,86 Z" transform="rotate(0.0,1362,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 1362.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1860</text>
 </g>
   <g>
-  <rect x="955.5" y="662.0" width="30.0" height="10.0" fill="green" stroke="black" />
-  <text x=" 1007.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="green" stroke="black">1949</text>
+  <g>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="red" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="orange" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="yellow" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="lime" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="green" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 1 1 1666 ,86 Z" transform="rotate(0.0,1668,214)" fill="cyan" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="blue" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="magenta" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="red" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="orange" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="yellow" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="lime" stroke="black"/>
+  <path d="M1668 214 l0 ,-128 A 128.0 128.0 0 0 1 1668 ,86 Z" transform="rotate(0.0,1668,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 1668.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1872</text>
 </g>
   <g>
-  <rect x="1051.5" y="662.0" width="30.0" height="10.0" fill="cyan" stroke="black" />
-  <text x=" 1103.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="cyan" stroke="black">1977</text>
+  <g>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="red" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="orange" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="yellow" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="lime" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="green" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="cyan" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 1 1 1972 ,86 Z" transform="rotate(0.0,1974,214)" fill="blue" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="magenta" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="red" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="orange" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="yellow" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="lime" stroke="black"/>
+  <path d="M1974 214 l0 ,-128 A 128.0 128.0 0 0 1 1974 ,86 Z" transform="rotate(0.0,1974,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 1974.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1907</text>
 </g>
   <g>
-  <rect x="1147.5" y="662.0" width="30.0" height="10.0" fill="blue" stroke="black" />
-  <text x=" 1196.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="blue" stroke="black">N/A</text>
+  <g>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2281 ,86 Z" transform="rotate(0.0,2280,214)" fill="red" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="orange" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="yellow" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="lime" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="green" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="cyan" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="blue" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 1 1 2278 ,86 Z" transform="rotate(0.0,2280,214)" fill="magenta" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="red" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="orange" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="yellow" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="lime" stroke="black"/>
+  <path d="M2280 214 l0 ,-128 A 128.0 128.0 0 0 1 2280 ,86 Z" transform="rotate(0.0,2280,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 2280.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1960</text>
+</g>
+  <g>
+  <g>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2587 ,86 Z" transform="rotate(0.0,2586,214)" fill="red" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="orange" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="yellow" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="lime" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="green" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="cyan" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="blue" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="magenta" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 1 1 2584 ,86 Z" transform="rotate(0.0,2586,214)" fill="red" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="orange" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="yellow" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="lime" stroke="black"/>
+  <path d="M2586 214 l0 ,-128 A 128.0 128.0 0 0 1 2586 ,86 Z" transform="rotate(0.0,2586,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 2586.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1967</text>
+</g>
+  <g>
+  <g>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2893 ,86 Z" transform="rotate(0.0,2892,214)" fill="red" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="orange" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="yellow" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="lime" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="green" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="cyan" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="blue" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="magenta" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="red" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 1 1 2890 ,86 Z" transform="rotate(0.0,2892,214)" fill="orange" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="yellow" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="lime" stroke="black"/>
+  <path d="M2892 214 l0 ,-128 A 128.0 128.0 0 0 1 2892 ,86 Z" transform="rotate(0.0,2892,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 2892.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1971</text>
+</g>
+  <g>
+  <g>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3199 ,86 Z" transform="rotate(0.0,3198,214)" fill="red" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="orange" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="yellow" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="lime" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="green" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="cyan" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="blue" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="magenta" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="red" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="orange" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 1 1 3196 ,86 Z" transform="rotate(0.0,3198,214)" fill="yellow" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="lime" stroke="black"/>
+  <path d="M3198 214 l0 ,-128 A 128.0 128.0 0 0 1 3198 ,86 Z" transform="rotate(0.0,3198,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 3198.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1980</text>
+</g>
+  <g>
+  <g>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3505 ,86 Z" transform="rotate(0.0,3504,214)" fill="red" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="orange" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="yellow" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="lime" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="green" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="cyan" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="blue" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="magenta" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="red" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="orange" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="yellow" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 1 1 3502 ,86 Z" transform="rotate(0.0,3504,214)" fill="lime" stroke="black"/>
+  <path d="M3504 214 l0 ,-128 A 128.0 128.0 0 0 1 3504 ,86 Z" transform="rotate(0.0,3504,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 3504.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1983</text>
+</g>
+  <g>
+  <g>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3811 ,86 Z" transform="rotate(0.0,3810,214)" fill="red" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="orange" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="yellow" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="lime" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="green" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="cyan" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="blue" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="magenta" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="red" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="orange" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="yellow" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 0 1 3810 ,86 Z" transform="rotate(0.0,3810,214)" fill="lime" stroke="black"/>
+  <path d="M3810 214 l0 ,-128 A 128.0 128.0 0 1 1 3808 ,86 Z" transform="rotate(0.0,3810,214)" fill="green" stroke="black"/>
+</g>
+  <text x=" 3810.0 " y=" 392.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
 </g>
 </g>
   <g>
-  <polyline points ="43.0 286.0 23.0 286.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 386.0 23.0 386.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 186.0 23.0 186.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 486.0 23.0 486.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 86.0 23.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 586.0 23.0 586.0 " fill="white" stroke="black" />
-  <text x=" 15.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 15.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">5</text>
-  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">10</text>
-  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">15</text>
-  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">20</text>
-  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">26</text>
-  <polyline points ="43.0 586.0 43.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="18.0 586.0 1743.0 586.0 " fill="white" stroke="black" />
+  <g>
+  <rect x="1364.5" y="443.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 1416.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">1801</text>
+</g>
+  <g>
+  <rect x="1460.5" y="443.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 1512.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">1839</text>
+</g>
+  <g>
+  <rect x="1556.5" y="443.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
+  <text x=" 1608.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">1855</text>
+</g>
+  <g>
+  <rect x="1652.5" y="443.0" width="30.0" height="10.0" fill="lime" stroke="black" />
+  <text x=" 1704.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="lime" stroke="black">1858</text>
+</g>
+  <g>
+  <rect x="1748.5" y="443.0" width="30.0" height="10.0" fill="green" stroke="black" />
+  <text x=" 1800.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="green" stroke="black">1860</text>
+</g>
+  <g>
+  <rect x="1844.5" y="443.0" width="30.0" height="10.0" fill="cyan" stroke="black" />
+  <text x=" 1896.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="cyan" stroke="black">1872</text>
+</g>
+  <g>
+  <rect x="1940.5" y="443.0" width="30.0" height="10.0" fill="blue" stroke="black" />
+  <text x=" 1992.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="blue" stroke="black">1907</text>
+</g>
+  <g>
+  <rect x="2036.5" y="443.0" width="30.0" height="10.0" fill="magenta" stroke="black" />
+  <text x=" 2088.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="magenta" stroke="black">1960</text>
+</g>
+  <g>
+  <rect x="2132.5" y="443.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 2184.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">1967</text>
+</g>
+  <g>
+  <rect x="2228.5" y="443.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 2280.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">1971</text>
+</g>
+  <g>
+  <rect x="2324.5" y="443.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
+  <text x=" 2376.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">1980</text>
+</g>
+  <g>
+  <rect x="2420.5" y="443.0" width="30.0" height="10.0" fill="lime" stroke="black" />
+  <text x=" 2472.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="lime" stroke="black">1983</text>
+</g>
+  <g>
+  <rect x="2516.5" y="443.0" width="30.0" height="10.0" fill="green" stroke="black" />
+  <text x=" 2565.5 " y=" 454.0 " font-size="12" text-anchor="middle" fill="green" stroke="black">N/A</text>
+</g>
 </g>
 </g>
 </svg>

@@ -279,7 +279,7 @@ public class GenerateurDiagramme {
 
         // Initialisation d'une variable pour garder le compte du nombre d'itération de
         // la bouble ci-dessous.
-        int i = 0;
+        int x = 0;
 
         // Pour chaque entrées de la Map nbMuseesPresents.
         for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
@@ -289,13 +289,13 @@ public class GenerateurDiagramme {
 
             // Met la valeur qui correspond au compte dans données au nombre de musée de la
             // granularité.
-            donnees[i] = e.getValue();
+            donnees[x] = e.getValue();
 
             // Ajoute les données initialisées au diagramme avec leurs granularité.
             diag.ajouterDonnees(e.getKey(), donnees);
 
             // Actualise le compte.
-            i++;
+            x++;
         }
 
         /*
@@ -329,12 +329,6 @@ public class GenerateurDiagramme {
 
         // Initialise le diagramme qui représente les données avec le titre.
         IDataVisualiseur diag = new DiagCamemberts(title);
-
-        // Convertit la liste des années en Array.
-        String[] anneesArray = new String[nbMuseesParAnnees.size()];
-        for (int i = 0; i < nbMuseesParAnnees.size(); i++) {
-            anneesArray[i] = nbMuseesParAnnees.keySet().stream().sorted().toList().get(i);
-        }
 
         // Creation du diagramme en fonction du type de diagramme voulus.
         switch (PanelTypeGraphique.typeDiagramme) {
@@ -375,7 +369,7 @@ public class GenerateurDiagramme {
 
         // Initialisation d'une variable pour garder le compte du nombre d'itération de
         // la bouble ci-dessous.
-        int i = 0;
+        int x = 0;
 
         // Pour chaque entrées de la Map nbMuseesParAnnees.
         for (Entry<String, Integer> e : nbMuseesParAnnees.entrySet()) {
@@ -385,13 +379,13 @@ public class GenerateurDiagramme {
 
             // Met la valeur qui correspond au compte dans données au nombre de musée de la
             // granularité.
-            donnees[i] = e.getValue();
+            donnees[x] = e.getValue();
 
             // Ajoute les données initialisées au diagramme avec leur année.
             diag.ajouterDonnees(e.getKey(), donnees);
 
             // Actualise le compte.
-            i++;
+            x++;
         }
 
         /*
@@ -399,6 +393,12 @@ public class GenerateurDiagramme {
          * Fin de l'ajout des données.
          * #########################################################################
          */
+
+        // Convertit la liste des années en Array.
+        String[] anneesArray = new String[nbMuseesParAnnees.size()];
+        for (int i = 0; i < nbMuseesParAnnees.size(); i++) {
+            anneesArray[i] = nbMuseesParAnnees.keySet().stream().sorted().toList().get(i);
+        }
 
         // Initialisation du diagramme avec les valeurs.
         diag.legender(anneesArray);
