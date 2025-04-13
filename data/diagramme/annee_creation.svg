@@ -1,124 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1731.0px" height="653.0px" xmlns="http://www.w3.org/2000/svg">
+<svg width="490.0px" height="Infinitypx" xmlns="http://www.w3.org/2000/svg">
 <g>
-  <text x=" 893.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
+  <text x=" 186.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
   <g>
-  <g>
-  <rect x="43.0" y="577.9354838709678" width="20.0" height="8.064516129032258" fill="red" stroke="black" />
-  <rect x="73.0" y="586.0" width="20.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="103.0" y="586.0" width="20.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="133.0" y="586.0" width="20.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="163.0" y="586.0" width="20.0" height="0.0" fill="green" stroke="black" />
-  <rect x="193.0" y="586.0" width="20.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="223.0" y="586.0" width="20.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1860</text>
 </g>
   <g>
-  <rect x="293.0" y="586.0" width="20.0" height="0.0" fill="red" stroke="black" />
-  <rect x="323.0" y="577.9354838709678" width="20.0" height="8.064516129032258" fill="orange" stroke="black" />
-  <rect x="353.0" y="586.0" width="20.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="383.0" y="586.0" width="20.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="413.0" y="586.0" width="20.0" height="0.0" fill="green" stroke="black" />
-  <rect x="443.0" y="586.0" width="20.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="473.0" y="586.0" width="20.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 393.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1872</text>
 </g>
   <g>
-  <rect x="543.0" y="586.0" width="20.0" height="0.0" fill="red" stroke="black" />
-  <rect x="573.0" y="586.0" width="20.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="603.0" y="577.9354838709678" width="20.0" height="8.064516129032258" fill="yellow" stroke="black" />
-  <rect x="633.0" y="586.0" width="20.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="663.0" y="586.0" width="20.0" height="0.0" fill="green" stroke="black" />
-  <rect x="693.0" y="586.0" width="20.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="723.0" y="586.0" width="20.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 643.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1967</text>
-</g>
-  <g>
-  <rect x="793.0" y="586.0" width="20.0" height="0.0" fill="red" stroke="black" />
-  <rect x="823.0" y="586.0" width="20.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="853.0" y="586.0" width="20.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="883.0" y="577.9354838709678" width="20.0" height="8.064516129032258" fill="lime" stroke="black" />
-  <rect x="913.0" y="586.0" width="20.0" height="0.0" fill="green" stroke="black" />
-  <rect x="943.0" y="586.0" width="20.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="973.0" y="586.0" width="20.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 893.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1971</text>
-</g>
-  <g>
-  <rect x="1043.0" y="586.0" width="20.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1073.0" y="586.0" width="20.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="1103.0" y="586.0" width="20.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="1133.0" y="586.0" width="20.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="1163.0" y="577.9354838709678" width="20.0" height="8.064516129032258" fill="green" stroke="black" />
-  <rect x="1193.0" y="586.0" width="20.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="1223.0" y="586.0" width="20.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 1143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1980</text>
-</g>
-  <g>
-  <rect x="1293.0" y="586.0" width="20.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1323.0" y="586.0" width="20.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="1353.0" y="586.0" width="20.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="1383.0" y="586.0" width="20.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="1413.0" y="586.0" width="20.0" height="0.0" fill="green" stroke="black" />
-  <rect x="1443.0" y="577.9354838709678" width="20.0" height="8.064516129032258" fill="cyan" stroke="black" />
-  <rect x="1473.0" y="586.0" width="20.0" height="0.0" fill="blue" stroke="black" />
-  <text x=" 1393.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1983</text>
-</g>
-  <g>
-  <rect x="1543.0" y="586.0" width="20.0" height="0.0" fill="red" stroke="black" />
-  <rect x="1573.0" y="586.0" width="20.0" height="0.0" fill="orange" stroke="black" />
-  <rect x="1603.0" y="586.0" width="20.0" height="0.0" fill="yellow" stroke="black" />
-  <rect x="1633.0" y="586.0" width="20.0" height="0.0" fill="lime" stroke="black" />
-  <rect x="1663.0" y="586.0" width="20.0" height="0.0" fill="green" stroke="black" />
-  <rect x="1693.0" y="586.0" width="20.0" height="0.0" fill="cyan" stroke="black" />
-  <rect x="1723.0" y="86.0" width="20.0" height="500.0" fill="blue" stroke="black" />
-  <text x=" 1643.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
-</g>
-</g>
-  <g>
-  <g>
-  <rect x="571.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 623.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">1860</text>
-</g>
-  <g>
-  <rect x="667.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
-  <text x=" 719.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">1872</text>
-</g>
-  <g>
-  <rect x="763.5" y="662.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
-  <text x=" 815.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">1967</text>
-</g>
-  <g>
-  <rect x="859.5" y="662.0" width="30.0" height="10.0" fill="lime" stroke="black" />
-  <text x=" 911.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="lime" stroke="black">1971</text>
-</g>
-  <g>
-  <rect x="955.5" y="662.0" width="30.0" height="10.0" fill="green" stroke="black" />
-  <text x=" 1007.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="green" stroke="black">1980</text>
-</g>
-  <g>
-  <rect x="1051.5" y="662.0" width="30.0" height="10.0" fill="cyan" stroke="black" />
-  <text x=" 1103.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="cyan" stroke="black">1983</text>
-</g>
-  <g>
-  <rect x="1147.5" y="662.0" width="30.0" height="10.0" fill="blue" stroke="black" />
-  <text x=" 1196.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="blue" stroke="black">N/A</text>
-</g>
-</g>
-  <g>
-  <polyline points ="43.0 286.0 23.0 286.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 386.0 23.0 386.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 186.0 23.0 186.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 486.0 23.0 486.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 86.0 23.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 586.0 23.0 586.0 " fill="white" stroke="black" />
-  <text x=" 15.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 12.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">12</text>
-  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">24</text>
-  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">37</text>
-  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">49</text>
-  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">62</text>
-  <polyline points ="43.0 586.0 43.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="18.0 586.0 1743.0 586.0 " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <polyline points ="34.0 NaN 14.0 NaN " fill="white" stroke="black" />
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" NaN " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <polyline points ="34.0 NaN 34.0 NaN " fill="white" stroke="black" />
+  <polyline points ="9.0 -25.0 34.0 -25.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>

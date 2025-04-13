@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.TreeMap;
 
 import javax.swing.BoxLayout;
@@ -15,6 +16,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+
 import java.awt.event.MouseEvent;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
@@ -197,33 +199,42 @@ public class PanelResultat extends Scrollpane {
         panelFinal.add(titre);
         panelFinal.add(new Placeholder());
 
-        for (int i = 0; i < diags.values().size(); i++) {
+        for (Entry<String, IDataVisualiseur> entry : diags.entrySet()) {
 
-            IDataVisualiseur diag = diags.values().stream().toList().get(i);
+            IDataVisualiseur diag = entry.getValue();
+            String path = entry.getKey();
+
             JLabel image = new JLabel();
 
-            int width = (int) (diag.largeur() * (800 / diag.largeur()));
-            int height = (int) (diag.hauteur() * (800 / diag.largeur()));
+            double facteur = (800 / diag.largeur());
 
-            if (i == 0) {
-                image = new ImagePanel(
-                        Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique(),
-                        width,
-                        height);
-            } else if (i == 1) {
-                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(),
-                        width, height);
-            } else if (i == 2) {
-                image = new ImagePanel(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(),
-                        width, height);
+            int width = (int) (diag.largeur() * facteur);
+            int height = (int) (diag.hauteur() * facteur);
+
+            String pathDomaine = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique();
+            String pathCritere = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere();
+            String pathCreation = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation();
+
+            switch (path) {
+                case "data/diagramme/domaine_thematique.svg" -> {
+                    image = new ImagePanel(pathDomaine,
+                            width,
+                            height);
+                }
+                case "data/diagramme/critere.svg" -> {
+                    image = new ImagePanel(pathCritere,
+                            width, height);
+                }
+                case "data/diagramme/annee_creation.svg" -> {
+                    image = new ImagePanel(pathCreation,
+                            width, height);
+                }
+
             }
 
             panelFinal.add(image);
             panelFinal.add(new Placeholder());
-
         }
-
-        JPanel boutonsSorting = new JPanel();
 
         JButton sortButton1 = new Boutons("Trier par Noms");
         JButton sortButton2 = new Boutons("Trier par Régions");
@@ -259,12 +270,11 @@ public class PanelResultat extends Scrollpane {
 
         });
 
-        boutonsSorting.add(sortButton1);
-        boutonsSorting.add(sortButton2);
-        boutonsSorting.add(sortButton3);
-
         panelFinal.add(texte);
-        panelFinal.add(boutonsSorting);
+
+        panelFinal.add(sortButton1);
+        panelFinal.add(sortButton2);
+        panelFinal.add(sortButton3);
 
         switch (sortingMethod) {
             case "nom" -> {

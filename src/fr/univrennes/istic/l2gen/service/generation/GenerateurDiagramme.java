@@ -459,7 +459,7 @@ public class GenerateurDiagramme {
 
             // Écrit le contenu SVG dans le fichier
             ecriture.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-            ecriture.write("<svg width=\"" + diag.largeur() + "px\" height=\"" + diag.hauteur()
+            ecriture.write("<svg width=\"" + diag.largeur() + "px\" height=\"" + (diag.hauteur() + 100)
                     + "px\" xmlns=\"http://www.w3.org/2000/svg\">\n");
             ecriture.write(diag.enSVG());
             ecriture.write("\n</svg>");
