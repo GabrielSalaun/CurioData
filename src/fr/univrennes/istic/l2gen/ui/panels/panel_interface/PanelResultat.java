@@ -1,6 +1,9 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -9,6 +12,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -18,6 +22,7 @@ import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
+import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -52,6 +57,8 @@ public class PanelResultat extends Scrollpane {
     private JPanel panelFinal;
 
     private JFrame frame;
+
+    private String sortingMethod;
 
     private PanelCarteIdentite panelCI;
 
@@ -131,13 +138,13 @@ public class PanelResultat extends Scrollpane {
      */
     public PanelResultat(Color backgroundColor) {
         PanelResultat.diags = new TreeMap<>();
+        this.sortingMethod = "nom";
 
         setDoubleBuffered(true);
         setFocusable(true);
 
         panelFinal = new JPanel();
         panelFinal.setBackground(backgroundColor);
-        panelFinal.setSize(1000, 720);
         // panelFinal.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK,
         // 3));
 
@@ -166,9 +173,7 @@ public class PanelResultat extends Scrollpane {
         diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(), diagCriteres);
         diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(), diagAgesMusees);
 
-        panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.PAGE_AXIS));
-
-        List<JLabel> labels = new ArrayList<>();
+        panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.Y_AXIS));
 
         if (panelCI != null) {
             panelCI.quitter();
@@ -176,19 +181,6 @@ public class PanelResultat extends Scrollpane {
 
         List<Musee> musees = new ArrayList<>();
         musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes());
-
-        musees.sort(new Comparator<Musee>() {
-            @Override
-            public int compare(Musee o1, Musee o2) {
-                return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
-            }
-        });
-
-        // Crer les boutons pour afficher le panel de droite.
-        for (Musee m : musees) {
-            TexteBouton bouton = new TexteBouton(m);
-            labels.add(bouton);
-        }
 
         JLabel texte = new JLabel("Liens des musées correspondants à la sélection :\n");
         texte.setFont(UIManagerConfigurateur.getTitreFont());
@@ -232,10 +224,92 @@ public class PanelResultat extends Scrollpane {
 
         }
 
-        panelFinal.add(texte);
+        JPanel boutonsSorting = new JPanel();
 
-        for (JLabel label : labels) {
-            panelFinal.add(label);
+        JButton sortButton1 = new Boutons("Trier par Noms");
+        JButton sortButton2 = new Boutons("Trier par Régions");
+        JButton sortButton3 = new Boutons("Trier par Départements");
+
+        sortButton1.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sortingMethod = "nom";
+                afficherPanelResultat();
+            }
+
+        });
+
+        sortButton2.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sortingMethod = "région";
+                afficherPanelResultat();
+            }
+
+        });
+
+        sortButton3.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sortingMethod = "département";
+                afficherPanelResultat();
+            }
+
+        });
+
+        boutonsSorting.add(sortButton1);
+        boutonsSorting.add(sortButton2);
+        boutonsSorting.add(sortButton3);
+
+        panelFinal.add(texte);
+        panelFinal.add(boutonsSorting);
+
+        switch (sortingMethod) {
+            case "nom" -> {
+                musees.sort(new Comparator<Musee>() {
+                    @Override
+                    public int compare(Musee o1, Musee o2) {
+                        return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                    }
+                });
+            }
+            case "région" -> {
+                musees.sort(new Comparator<Musee>() {
+                    @Override
+                    public int compare(Musee o1, Musee o2) {
+                        if (o1.getRegion().compareTo(o2.getRegion()) == 0) {
+                            if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
+                                return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                            } else {
+                                return o1.getDepartement().compareTo(o2.getDepartement());
+                            }
+                        } else {
+                            return o1.getRegion().compareTo(o2.getRegion());
+                        }
+                    }
+                });
+            }
+            case "département" -> {
+                musees.sort(new Comparator<Musee>() {
+                    @Override
+                    public int compare(Musee o1, Musee o2) {
+                        if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
+                            return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                        } else {
+                            return o1.getDepartement().compareTo(o2.getDepartement());
+                        }
+                    }
+                });
+            }
+        }
+
+        // Crer les boutons pour afficher le panel de droite.
+        for (Musee m : musees) {
+            TexteBouton bouton = new TexteBouton(m);
+            panelFinal.add(bouton);
         }
 
         setViewportView(panelFinal);
