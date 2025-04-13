@@ -292,10 +292,13 @@ public class PanelRecherche extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 resetButton.doClick();
-
-                String theme = getRandomElement(listTheme);
-                String departement = getRandomElement(listDepartements);
-                String region = getRandomElement(listRegions);
+                
+                String theme, departement, region;
+                do {
+                    theme = getRandomElement(listTheme);
+                    departement = getRandomElement(listDepartements);
+                    region = getRandomElement(listRegions);
+                } while (!museeExiste(theme, departement, region));
 
                 panelDescription.ajoutDomaineThematique(theme); // Ajoute un domaine thématique
                                                                 // aléatoire
@@ -308,6 +311,26 @@ public class PanelRecherche extends JPanel {
                 comboRegions.removeItem(region);
             }
         });
+    }
+
+    /**
+     * Vérifie si un musée existe avec les critères donnés.
+     * <p>
+     * Vérifie si un musée existe avec le domaine thématique, le département et la
+     * région spécifiés.
+     * </p>
+     *
+     * @param theme       le domaine thématique
+     * @param departement le département
+     * @param region      la région
+     * @return {@code true} si un musée existe avec les critères donnés,
+     *         {@code false} sinon
+     */
+    private boolean museeExiste(String theme, String departement, String region) {
+        // Vérifie si un musée existe avec le domaine thématique, le département et la
+        // région spécifiés
+        return listTheme.contains(theme) && listDepartements.contains(departement)
+                && listRegions.contains(region);
     }
 
     /**
