@@ -3,6 +3,7 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -173,8 +174,18 @@ public class PanelResultat extends Scrollpane {
             panelCI.quitter();
         }
 
+        List<Musee> musees = new ArrayList<>();
+        musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes());
+
+        musees.sort(new Comparator<Musee>() {
+            @Override
+            public int compare(Musee o1, Musee o2) {
+                return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+            }
+        });
+
         // Crer les boutons pour afficher le panel de droite.
-        for (Musee m : PanelDescription.getDonnees().getMuseesSelectionnes()) {
+        for (Musee m : musees) {
             TexteBouton bouton = new TexteBouton(m);
             labels.add(bouton);
         }
