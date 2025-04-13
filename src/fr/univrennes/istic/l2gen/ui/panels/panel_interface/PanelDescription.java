@@ -40,9 +40,9 @@ public class PanelDescription extends JPanel {
     private static List<String> departements;
 
     /**
-     * Liste contenant le type de graphique sélectionné par l'utilisateur.
+     * Le type de graphique sélectionné par l'utilisateur.
      */
-    private List<String> typeGraphique;
+    private String typeGraphique;
 
     /**
      * JLabel affichant la liste des domaines thématiques.
@@ -79,6 +79,7 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public PanelDescription() {
+        this.typeGraphique = "Diagramme Vertical";
         setLayout(new GridLayout(5, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
         setPreferredSize(new Dimension(360, 250)); // Dimensions du panneau
 
@@ -103,7 +104,6 @@ public class PanelDescription extends JPanel {
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
-        typeGraphique = new ArrayList<>();
 
         // Initialisation des JLabels
         descriptionDT = new JLabel();
@@ -141,8 +141,7 @@ public class PanelDescription extends JPanel {
         domaineThematiques.clear(); // Vider la liste
         departements.clear(); // Vider la liste
         regions.clear(); // Vider la liste
-        typeGraphique.clear(); // Vider la liste
-        typeGraphique.add("Diagramme Vertical");
+        typeGraphique = "Diagramme Vertical";
         InterfaceUtilisateur.getPanelTypeGraphique().initialisationPanelGraphique();
 
         // Ajout des titres
@@ -159,8 +158,7 @@ public class PanelDescription extends JPanel {
      *                         graphique sélectionné.
      */
     public void changeTypeGraphique(String nouveauGraphique) {
-        typeGraphique.clear(); // Vider la liste
-        typeGraphique.add(nouveauGraphique); // Ajout du nouveau choix utilisateur
+        typeGraphique = nouveauGraphique; // Ajout du nouveau choix utilisateur
         actualiseTypeGraphique(); // Actualiser le type de graphique
     }
 
@@ -233,13 +231,7 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseTypeGraphique() {
-        StringBuilder line = new StringBuilder();
-        line.append("  Type graphique : ");
-        // parcours de la liste des types de graphiques et le rajoute à la liste line
-        for (int i = 0; i < typeGraphique.size(); i++) {
-            line.append(typeGraphique.get(i));
-        }
-        descriptionTypeGraphique.setText(line.toString());
+        descriptionTypeGraphique.setText("Type de graphique : " + typeGraphique);
     }
 
     /**
