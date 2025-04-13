@@ -300,15 +300,15 @@ public class PanelRecherche extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 resetButton.doClick();
                 
-                Traitements donnees = new Traitements();
-                donnees.recuperationDonnees();
-                List<Musee> listeMusee = donnees.getMusees();
+                Traitements donnees = new Traitements(); // Récupération des données
+                donnees.recuperationDonnees(); // Récupération des données
+                List<Musee> listeMusee = donnees.getMusees(); // Récupération de la liste des musées
                 String theme, departement, region;
                 do {
-                    theme = getRandomElement(listTheme);
-                    departement = getRandomElement(listDepartements);
-                    region = getRandomElement(listRegions);
-                } while (!museeExiste(theme, departement, region, listeMusee));
+                    theme = getRandomElement(listTheme);  // Récupération d'un thème aléatoire
+                    departement = getRandomElement(listDepartements); // Récupération d'un département aléatoire
+                    region = getRandomElement(listRegions); // Récupération d'une région aléatoire
+                } while (!museeExiste(theme, departement, region, listeMusee)); // Vérification de l'existence d'un musée avec les critères donnés
 
                 panelDescription.ajoutDomaineThematique(theme); // Ajoute un domaine thématique
                                                                 // aléatoire
@@ -337,17 +337,12 @@ public class PanelRecherche extends JPanel {
      *         {@code false} sinon
      */
     private boolean museeExiste(String theme, String departement, String region, List<Musee> listeMusee) {
-      
-        System.out.println("Recherche de musée avec les critères : " + theme + ", " + departement + ", " + region);
-        System.out.println("Liste des musées : " + listeMusee.size());
-        for(Musee musee : listeMusee) {
-            System.out.println("Recherche de musée avec les critères : " + theme + ", " + departement + ", " + region);
-            if (musee.getDomainesThematiques().contains(theme) && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region))) {
-                System.out.println("Un musée a été trouvé avec les critères donnés : ");
+        for(Musee musee : listeMusee) { // Parcourt la liste des musées
+            // Vérifie si le musée a le domaine thématiqueet( le département ou la région)
+            if (musee.getDomainesThematiques().contains(theme) && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region))) { 
                 return true; // Un musée a été trouvé avec les critères donnés
             }
         }
-        System.out.println("Aucun musée trouvé avec les critères donnés : ");
         return false; // Aucun musée trouvé avec les critères donnés
     }
 
