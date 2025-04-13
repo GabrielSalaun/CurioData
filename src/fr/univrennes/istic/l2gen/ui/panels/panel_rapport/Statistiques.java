@@ -1,48 +1,88 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_rapport;
 
+import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
+import java.util.List;
+import java.util.ArrayList;
+import java.time.Year;
+import java.util.stream.Collectors;
+
 public class Statistiques {
 
+    private Traitements donnees ;
+
+    public Statistiques(Traitements donnees) {
+        this.donnees = donnees;
+    }
+
     public Statistiques() {
-        nbMusees();
-        nbMuseesParDomaine();
-        museesParRegion();
-        museesParDepartement();
-        ageMoyenMusees();
+        System.out.println(
+            "Statistiques" + "\n" +
+            "Nombre de musées : " + nbMusees() + "\n" +
+            "Nombre de musées par domaine : " + nbMuseesParDomaine() + "\n" +
+            "Musées par région : " + museesParRegion() + "\n" +
+            "Musées par département : " + museesParDepartement() + "\n" +
+            "Age moyen des musées : " + ageMoyenMusees()
+        );
     }
 
-    public String nbMusees(){
-        // TODO - implement PanelStatistiques.nbMusees
-        throw new UnsupportedOperationException("Not yet implemented");
-        
+    public int nbMusees(){
+        return donnees.getMuseesSelectionnes().size();
     }
 
-    public String nbMuseesParDomaine(){
-        // TODO - implement PanelStatistiques.nbMuseesParDomaine
-        throw new UnsupportedOperationException("Not yet implemented");
+    public int nbMuseesParDomaine(){
+        if(donnees.getMuseesSelectionnes().size() < 0 ) {
+            return 0;
+        }
+        List<String> nbMusees = new ArrayList<>();
+        for (String domaine : donnees.getDomaineThematique()) {
+            long i = donnees.getMuseesSelectionnes().stream().filter(x -> x.getDomainesThematiques().contains(domaine)).count();
+            if (i > 0) {
+                nbMusees.add(domaine + " : " + i);
+            }
+        }
+        return nbMusees.size();
     }
 
-    public String museesParRegion(){
-        // TODO - implement PanelStatistiques.nbMuseesParRegion
-        throw new UnsupportedOperationException("Not yet implemented");
+    public String  museesParRegion(){
+        if(donnees.getMuseesSelectionnes().size() < 0 ) {
+            return "Aucun musée sélectionné";
+        }
+        List<String> nbMusees = new ArrayList<>();
+        for (String region : donnees.getRegions()) {
+            long i = donnees.getMuseesSelectionnes().stream().filter(x -> x.getRegion().equals(region)).count();
+            if (i > 0) {
+                nbMusees.add(region + " : " + i);
+            }
+        }
+        return nbMusees.toString();
     }
 
     public String museesParDepartement(){
-        // TODO - implement PanelStatistiques.nbMuseesParDepartement
-        throw new UnsupportedOperationException("Not yet implemented");
+        if(donnees.getMuseesSelectionnes().size() < 0 ) {
+            return "Aucun musée sélectionné";
+        }
+        List<String> nbMusees = new ArrayList<>();
+        for (String departement : donnees.getDepartements()) {
+            long i = donnees.getMuseesSelectionnes().stream().filter(x -> x.getDepartement().equals(departement)).count();
+            if (i > 0) {
+                nbMusees.add(departement + " : " + i);
+            }
+        }
+        return nbMusees.toString();
     }
 
-    public String ageMoyenMusees(){
-        // TODO - implement PanelStatistiques.ageMoyenMusees
-        throw new UnsupportedOperationException("Not yet implemented");
+    public int ageMoyenMusees(){
+        int ageMoyen = 0;
+        int anneActuelle = Year.now().getValue();
+        for (String age : donnees.getMuseesSelectionnes().stream().map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet())) {
+            if (!age.equals("N/A"))
+                ageMoyen += (anneActuelle - Integer.valueOf(age));
+        }
+        return (donnees.getMuseesSelectionnes().size() > 0 ? ageMoyen / donnees.getMuseesSelectionnes().size() : 0);
     }
 
-
-
-
-    // nombre total de musées
-    // nombre de musée par domaine thematique 
-    // repartition des musées par région
-    // repartition des musées par departement
-    // age moyen des musées getRegionsSelectionnees
-    
 }
+
+
+
+
