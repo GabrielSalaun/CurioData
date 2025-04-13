@@ -247,7 +247,7 @@ public class GenerateurRapport {
                     ageMoyen += (anneActuelle - Integer.valueOf(age));
             }
             ageMoyen = (ages.size() > 0 ? ageMoyen / ages.size() : 0);
-            return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen
+            return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen + " ans<br>"
                     + "</p>";
         } else {
             return "";
