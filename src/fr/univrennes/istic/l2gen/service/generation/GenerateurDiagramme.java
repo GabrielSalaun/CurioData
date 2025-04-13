@@ -29,7 +29,7 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphiqu
  * Classe {@code DiagrammeGenerator}.
  * <p>
  * Cette classe génère des diagrammes des données choisies en fonctions des
- * granulites, des domaines thematiques et de la forme de diagramme voulu.
+ * granularites, des domaines thematiques et de la forme de diagramme voulu.
  * Le contenu SVG est sauvegardé sur un fichier pour être affiché.
  * </p>
  * 
@@ -38,9 +38,9 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphiqu
 public class GenerateurDiagramme {
 
     /**
-     * Liste des granulites sélectionnées.
+     * Liste des granularites sélectionnées.
      */
-    private static List<String> granulites;
+    private static List<String> granularites;
 
     /**
      * Liste des musées sélectionnées.
@@ -55,17 +55,17 @@ public class GenerateurDiagramme {
     }
 
     /**
-     * Genere le diagramme qui représente les domaines thematiques des granulites
+     * Genere les diagrammes du PanelResultat et du rapport.
      */
     public static void genererDiagrammes() {
         // Initilaisation des listes pour la generation.
-        granulites = new ArrayList<>();
+        granularites = new ArrayList<>();
 
         Traitements donnees = PanelDescription.getDonnees();
 
-        // Ajoute toutes les regions et départements à granulités.
-        granulites.addAll(PanelDescription.getRegionsSelectionnees());
-        granulites.addAll(PanelDescription.getDepartementsSelectionnees());
+        // Ajoute toutes les regions et départements à granularités.
+        granularites.addAll(PanelDescription.getRegionsSelectionnees());
+        granularites.addAll(PanelDescription.getDepartementsSelectionnees());
 
         // Récupère les musées de la sélection.
         museesSelectionnees = donnees.getMuseesSelectionnes();
@@ -78,21 +78,25 @@ public class GenerateurDiagramme {
 
     /**
      * Génère le diagramme "Nombres de musée pour chaque domaine thématique par
-     * granulitées".
+     * granularités".
+     * 
+     * @param data une instance de {@code Traitements}
      */
     private static void creationDiagrammeDomainesThematiques(Traitements data) {
-
+        // Initialisation du titre du diagramme.
         String title = "Nombres de musée pour chaque domaine thématique par granulitées";
 
-        // Initialise le set des thématiques présentes dans la sélection.
+        // Initialise la map du nombre d'instance des thématiques présentes dans la
+        // sélection par granularité.
         Map<String, Map<String, Integer>> thematiquePresentes = new TreeMap<>();
 
+        // Initialise le diagramme qui représente les données avec le titre.
         IDataVisualiseur diag = new DiagCamemberts(title);
 
-        // Convertit la liste des granulites en Array.
-        String[] granulitesArray = new String[granulites.size()];
-        for (int i = 0; i < granulites.size(); i++) {
-            granulitesArray[i] = granulites.stream().sorted().toList().get(i);
+        // Convertit la liste des granularités en Array.
+        String[] granulitesArray = new String[granularites.size()];
+        for (int i = 0; i < granularites.size(); i++) {
+            granulitesArray[i] = granularites.stream().sorted().toList().get(i);
         }
 
         // Creation du diagramme en fonction du type de diagramme voulus.
@@ -111,9 +115,6 @@ public class GenerateurDiagramme {
             }
         }
 
-        // Initialisation du diagramme avec les valeurs.
-        diag.legender(granulitesArray);
-
         /*
          * #########################################################################
          * Ajouts des données au diagramme.
@@ -121,27 +122,29 @@ public class GenerateurDiagramme {
          */
 
         for (Musee musee : data.getMusees()) {
-            // Pour toute les granulites on actualise museesParThematiques.
-            for (String granulite : granulites) {
-                // Si la region ou le departement d'une ligne est l'une des granulites choisis.
+            // Pour toute les granularités on actualise museesParThematiques.
+            for (String granulite : granularites) {
+                // Si la region ou le departement d'un musée est l'une des granularités
+                // choisis. et que le musée fait partit des musées protégés si l'option de
+                // filtrage des musées protégés est active.
                 if ((musee.getRegion().equals(granulite) || musee.getDepartement().equals(granulite))
                         && (musee.isProtected() && PanelRecherche.getProtectionMusee().isActive()
                                 || !musee.isProtected())) {
 
-                    // Pour tout les themes de la ligne.
+                    // Pour tout les themes du musée.
                     for (String theme : musee.getDomainesThematiques()) {
                         // Si la Map ne contient pas le theme on l'ajoute.
                         if (thematiquePresentes.get(theme) == null) {
-                            // Ajoute un nouveau theme dans la Map et ajoute la granulite dans celui-ci.
+                            // Ajoute un nouveau theme dans la Map et ajoute la granularité dans celui-ci.
                             Map<String, Integer> map = new TreeMap<>();
                             map.put(granulite, 1);
                             thematiquePresentes.put(theme, map);
                         } else {
-                            // Si un domaine ne contient pas la granulite on l'ajoute.
+                            // Si un domaine ne contient pas la granularité on l'ajoute.
                             if (thematiquePresentes.get(theme).get(granulite) == null) {
                                 thematiquePresentes.get(theme).put(granulite, 1);
                             } else {
-                                // Incremente le nombre de musees de la granulite.
+                                // Incremente le nombre de musees de la granularité.
                                 thematiquePresentes.get(theme).put(granulite,
                                         thematiquePresentes.get(theme).get(granulite) + 1);
                             }
@@ -151,50 +154,76 @@ public class GenerateurDiagramme {
             }
         }
 
+        // Pour toutes les entrées de la map du nombres de domaines thématiques par
+        // granularités.
         for (Entry<String, Map<String, Integer>> entry : thematiquePresentes.entrySet()) {
 
+            // Initialisation du theme et du nombres de musées par granularités qui lui sont
+            // associés.
             String theme = entry.getKey();
             Map<String, Integer> nbGranulitesDuTheme = entry.getValue();
 
-            List<String> sortedgranulites = granulites.stream().sorted().toList();
+            // Trie la liste des granularités.
+            List<String> sortedgranulites = granularites.stream().sorted().toList();
 
-            double[] donnees = new double[granulites.size()];
+            // Initialise les donées à rentrer dans le diagramme.
+            double[] donnees = new double[granularites.size()];
             Arrays.fill(donnees, 0);
 
+            // Pour chaque granularité par ordre trié.
             for (int i = 0; i < sortedgranulites.size(); i++) {
+                // pour chaque granularité du theme.
                 for (String granulite : nbGranulitesDuTheme.keySet()) {
+                    // Si les deux granularité sont égales.
                     if (granulite.equals(sortedgranulites.get(i))) {
+                        // On met la position correspondante dans données à la valeur associée à la
+                        // granularité dans la Map nbGranularitesDuTheme.
                         donnees[i] = nbGranulitesDuTheme.get(granulite);
                     }
                 }
 
             }
 
+            // Une fois les données completement initialisées on les ajoutent au diagrammes
+            // avec le theme qui leurs corresponds.
             diag.ajouterDonnees(theme, donnees);
         }
 
-        // #########################################################################
+        /*
+         * #########################################################################
+         * Fin de l'ajout des données.
+         * #########################################################################
+         */
+
+        // Légendage du diagramme avec les granularités.
+        diag.legender(granulitesArray);
 
         // Colorie le diagramme.
-        diag.colorier(genererCouleurs(granulites.size()));
+        diag.colorier(genererCouleurs(granularites.size()));
 
         // Sauvegarde du diagramme en svg et export à PanelResultat.
         sauvegarderSVG(Propriete.getNomDiagrammeDomaineThematique(), diag.agencer());
         PanelResultat.diagDomaines = diag;
     }
 
+    /**
+     * Génère le diagramme "Nombres de musée de chaque granularites correspondants
+     * aux critères de sélection".
+     */
     private static void creationDiagrammeCriteres() {
-        String title = "Nombres de musée de chaque granulites correspondants aux critères de sélection";
+        // Initialisation du titre du diagramme.
+        String title = "Nombres de musée de chaque granularites correspondants aux critères de sélection";
 
-        // Initialise la map des musées présents par granulités.
+        // Initialise la map des musées présents par granularités.
         Map<String, Integer> nbMuseesPresents = new TreeMap<>();
 
+        // Initialise le diagramme qui représente les données avec le titre.
         IDataVisualiseur diag = new DiagCamemberts(title);
 
-        // Convertit la liste des granulites en Array.
-        String[] granulitesArray = new String[granulites.size()];
-        for (int i = 0; i < granulites.size(); i++) {
-            granulitesArray[i] = granulites.stream().sorted().toList().get(i);
+        // Convertit la liste des granularites en Array.
+        String[] granulitesArray = new String[granularites.size()];
+        for (int i = 0; i < granularites.size(); i++) {
+            granulitesArray[i] = granularites.stream().sorted().toList().get(i);
         }
 
         // Creation du diagramme en fonction du type de diagramme voulus.
@@ -213,49 +242,70 @@ public class GenerateurDiagramme {
             }
         }
 
-        // Initialisation du diagramme avec les valeurs.
-        diag.legender(granulitesArray);
-
         /*
          * #########################################################################
          * Ajouts des données au diagramme.
          * #########################################################################
          */
 
-        // Cherche toutes le nombre de musées sélectionnées par granulités.
+        // Cherche le nombre de musées sélectionnées par granularités.
         museesSelectionnees.stream().forEach(x -> {
+            // Cherche la région et le département du musée.
             String r = x.getRegion();
             String d = x.getDepartement();
 
-            if (granulites.contains(r)) {
+            // Si la listes des granularités contient la région du musée.
+            if (granularites.contains(r)) {
+                // Si la région n'existe dans la map.
                 if (nbMuseesPresents.get(r) == null) {
+                    // On ajoute la région à la map.
                     nbMuseesPresents.put(r, 1);
                 } else {
+                    // On ajoute 1 au nombre de musées de la région dans la map.
                     nbMuseesPresents.put(r, nbMuseesPresents.get(r) + 1);
                 }
-            } else if (granulites.contains(d)) {
+            } // Si la listes des granularités ne contient pas la région du musée.
+            else if (granularites.contains(d)) {
+                // Si le département n'existe dans la map.
                 if (nbMuseesPresents.get(d) == null) {
+                    // On ajoute le département à la map.
                     nbMuseesPresents.put(d, 1);
                 } else {
+                    // On ajoute 1 au nombre de musées de la région dans la map.
                     nbMuseesPresents.put(d, nbMuseesPresents.get(d) + 1);
                 }
             }
         });
 
-        int i = 0;
+        // Initialisation d'une variable pour garder le compte du nombre d'itération de
+        // la bouble ci-dessous.
+        int x = 0;
 
+        // Pour chaque entrées de la Map nbMuseesPresents.
         for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
+            // initialisation des donéées à ajoutées au diagramme.
             double[] donnees = new double[nbMuseesPresents.size()];
             Arrays.fill(donnees, 0);
 
-            donnees[i] = e.getValue();
+            // Met la valeur qui correspond au compte dans données au nombre de musée de la
+            // granularité.
+            donnees[x] = e.getValue();
 
+            // Ajoute les données initialisées au diagramme avec leurs granularité.
             diag.ajouterDonnees(e.getKey(), donnees);
 
-            i++;
+            // Actualise le compte.
+            x++;
         }
 
-        // #########################################################################
+        /*
+         * #########################################################################
+         * Fin de l'ajout des données au diagramme.
+         * #########################################################################
+         */
+
+        // Légendage du diagramme avec les granularités.
+        diag.legender(granulitesArray);
 
         // Colorie le diagramme.
         diag.colorier(genererCouleurs(granulitesArray.length));
@@ -265,12 +315,19 @@ public class GenerateurDiagramme {
         PanelResultat.diagCriteres = diag;
     }
 
+    /**
+     * Génère le diagramme "Nombres de musée par année de création".
+     * 
+     * @param data une instance de {@code Traitements}
+     */
     private static void creationDiagrammeAgeMusees(Traitements data) {
+        // Initialisation du titre du diagramme.
         String title = "Nombres de musée par année de création";
 
         // Initialise la map du nombre de musées par années.
         Map<String, Integer> nbMuseesParAnnees = new TreeMap<>();
 
+        // Initialise le diagramme qui représente les données avec le titre.
         IDataVisualiseur diag = new DiagCamemberts(title);
 
         // Creation du diagramme en fonction du type de diagramme voulus.
@@ -295,30 +352,47 @@ public class GenerateurDiagramme {
          * #########################################################################
          */
 
+        // Cherche le nombre de musées par années de création.
         museesSelectionnees.stream().forEach(x -> {
+            // Cherche l'anné de création du musée.
             String a = x.getAnneeDeCreation();
 
+            // SI l'année de création n'est pas dans la map nbMuseesParAnnees.
             if (nbMuseesParAnnees.get(a) == null) {
+                // On ajoute l'année à la map.
                 nbMuseesParAnnees.put(a, 1);
             } else {
+                // On ajoute 1 au nombre de musées de l'année dans la map.
                 nbMuseesParAnnees.put(a, nbMuseesParAnnees.get(a) + 1);
             }
         });
 
+        // Initialisation d'une variable pour garder le compte du nombre d'itération de
+        // la bouble ci-dessous.
         int x = 0;
 
+        // Pour chaque entrées de la Map nbMuseesParAnnees.
         for (Entry<String, Integer> e : nbMuseesParAnnees.entrySet()) {
+            // initialisation des donéées à ajoutées au diagramme.
             double[] donnees = new double[nbMuseesParAnnees.size()];
             Arrays.fill(donnees, 0);
 
+            // Met la valeur qui correspond au compte dans données au nombre de musée de la
+            // granularité.
             donnees[x] = e.getValue();
 
+            // Ajoute les données initialisées au diagramme avec leur année.
             diag.ajouterDonnees(e.getKey(), donnees);
 
+            // Actualise le compte.
             x++;
         }
 
-        // #########################################################################
+        /*
+         * #########################################################################
+         * Fin de l'ajout des données.
+         * #########################################################################
+         */
 
         // Convertit la liste des années en Array.
         String[] anneesArray = new String[nbMuseesParAnnees.size()];

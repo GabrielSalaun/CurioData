@@ -1,12 +1,18 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Color;
-import java.awt.GridLayout;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -16,6 +22,7 @@ import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
+import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -51,6 +58,8 @@ public class PanelResultat extends Scrollpane {
 
     private JFrame frame;
 
+    private String sortingMethod;
+
     private PanelCarteIdentite panelCI;
 
     /**
@@ -59,7 +68,7 @@ public class PanelResultat extends Scrollpane {
      * Cette classe permet d'afficher une image SVG avec des dimensions spécifiques.
      * </p>
      */
-    public class ImagePanel extends JLabel {
+    private class ImagePanel extends JLabel {
         /**
          * Constructeur de la classe {@code ImagePanel}.
          *
@@ -109,6 +118,14 @@ public class PanelResultat extends Scrollpane {
         }
     }
 
+    private class Placeholder extends JLabel {
+        public Placeholder() {
+            setText("PlaceHolder");
+            setFont(UIManagerConfigurateur.getTitreFont());
+            setForeground(UIManagerConfigurateur.getCouleurBackground1());
+        }
+    }
+
     /**
      * Constructeur du panneau de résultats.
      * <p>
@@ -121,13 +138,13 @@ public class PanelResultat extends Scrollpane {
      */
     public PanelResultat(Color backgroundColor) {
         PanelResultat.diags = new TreeMap<>();
+        this.sortingMethod = "nom";
 
         setDoubleBuffered(true);
         setFocusable(true);
 
         panelFinal = new JPanel();
         panelFinal.setBackground(backgroundColor);
-        panelFinal.setSize(1000, 720);
         // panelFinal.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK,
         // 3));
 
@@ -156,21 +173,16 @@ public class PanelResultat extends Scrollpane {
         diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(), diagCriteres);
         diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(), diagAgesMusees);
 
-        panelFinal.setLayout(new GridLayout(2, 1));
-
-        List<JLabel> labels = new ArrayList<>();
+        panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.Y_AXIS));
 
         if (panelCI != null) {
             panelCI.quitter();
         }
 
-        // Crer les boutons pour afficher le panel de droite.
-        for (Musee m : PanelDescription.getDonnees().getMuseesSelectionnes()) {
-            TexteBouton bouton = new TexteBouton(m);
-            labels.add(bouton);
-        }
+        List<Musee> musees = new ArrayList<>();
+        musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes());
 
-        JLabel texte = new JLabel("Liens des musées correspondants à la sélection :");
+        JLabel texte = new JLabel("Liens des musées correspondants à la sélection :\n");
         texte.setFont(UIManagerConfigurateur.getTitreFont());
 
         panelFinal.removeAll();
@@ -180,9 +192,11 @@ public class PanelResultat extends Scrollpane {
         while (System.currentTimeMillis() - time < 500) {
         }
 
-        JPanel panelDiags = new JPanel();
-        panelDiags.setBackground(getBackground());
-        panelDiags.setLayout(new GridLayout(3, 1));
+        JLabel titre = new JLabel("Résultat de la recherche :");
+        titre.setFont(UIManagerConfigurateur.getTitreFont());
+
+        panelFinal.add(titre);
+        panelFinal.add(new Placeholder());
 
         for (int i = 0; i < diags.values().size(); i++) {
 
@@ -205,22 +219,98 @@ public class PanelResultat extends Scrollpane {
                         width, height);
             }
 
-            panelDiags.add(image);
+            panelFinal.add(image);
+            panelFinal.add(new Placeholder());
+
         }
 
-        JPanel panelText = new JPanel();
-        panelText.setBounds(0, 200, 360, 520);
-        panelText.setLayout(new GridLayout(0, 1, 0, 5));
-        panelText.setBackground(UIManagerConfigurateur.getCouleurBackground1());
+        JPanel boutonsSorting = new JPanel();
 
-        panelText.add(texte);
+        JButton sortButton1 = new Boutons("Trier par Noms");
+        JButton sortButton2 = new Boutons("Trier par Régions");
+        JButton sortButton3 = new Boutons("Trier par Départements");
 
-        for (JLabel label : labels) {
-            panelText.add(label);
+        sortButton1.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sortingMethod = "nom";
+                afficherPanelResultat();
+            }
+
+        });
+
+        sortButton2.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sortingMethod = "région";
+                afficherPanelResultat();
+            }
+
+        });
+
+        sortButton3.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                sortingMethod = "département";
+                afficherPanelResultat();
+            }
+
+        });
+
+        boutonsSorting.add(sortButton1);
+        boutonsSorting.add(sortButton2);
+        boutonsSorting.add(sortButton3);
+
+        panelFinal.add(texte);
+        panelFinal.add(boutonsSorting);
+
+        switch (sortingMethod) {
+            case "nom" -> {
+                musees.sort(new Comparator<Musee>() {
+                    @Override
+                    public int compare(Musee o1, Musee o2) {
+                        return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                    }
+                });
+            }
+            case "région" -> {
+                musees.sort(new Comparator<Musee>() {
+                    @Override
+                    public int compare(Musee o1, Musee o2) {
+                        if (o1.getRegion().compareTo(o2.getRegion()) == 0) {
+                            if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
+                                return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                            } else {
+                                return o1.getDepartement().compareTo(o2.getDepartement());
+                            }
+                        } else {
+                            return o1.getRegion().compareTo(o2.getRegion());
+                        }
+                    }
+                });
+            }
+            case "département" -> {
+                musees.sort(new Comparator<Musee>() {
+                    @Override
+                    public int compare(Musee o1, Musee o2) {
+                        if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
+                            return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                        } else {
+                            return o1.getDepartement().compareTo(o2.getDepartement());
+                        }
+                    }
+                });
+            }
         }
 
-        panelFinal.add(panelDiags);
-        panelFinal.add(panelText);
+        // Crer les boutons pour afficher le panel de droite.
+        for (Musee m : musees) {
+            TexteBouton bouton = new TexteBouton(m);
+            panelFinal.add(bouton);
+        }
 
         setViewportView(panelFinal);
     }
