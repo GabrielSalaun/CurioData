@@ -20,8 +20,6 @@
 - [Contributions](#v---contribution)
 - [Remarques](#vi---remarques)
 
----
-
 ## I - Installation
 
 Pour installer et exécuter l'application, suivez ces étapes :
@@ -30,17 +28,19 @@ Pour installer et exécuter l'application, suivez ces étapes :
 2. Ouvrez le fichier `src\fr\univrennes\istic\l2gen\Main.java` dans votre environnement de développement préféré.
 3. Compilez et exécutez le fichier pour lancer l'application.
 
----
-
 ## II - Utilisation de l'application
 
-## A - Interface Utilisateur
+### A - Interface Utilisateur
+
+---
 
 L'interface graphique est divisée en deux sections principales :
 
-### 1 - Section gauche : Configuration des paramètres
+#### 1 - Section gauche : Configuration des paramètres
 
-![Section de gauche](doc/img/Section_gauche.png)
+<div align="center">
+    <img src="doc/img/Section_gauche.png" alt="Section de gauche" />
+</div>
 
 - **Critères de filtrage des musées** :
     - Sélectionnez parmi une liste de domaines thématiques.
@@ -58,9 +58,11 @@ L'interface graphique est divisée en deux sections principales :
 - **Résumé des critères sélectionnés** :
     - Affiche un récapitulatif clair des critères choisis.
 
-### 2 - Section droite : Résultats
+#### 2 - Section droite : Résultats
 
-![Section de droite](doc/img/Section_droite.png)
+<div align="center">
+    <img src="doc/img/Section_droite.png" alt="Section de droite" />
+</div>
 
 - **Visualisation des données** :
     - Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.
@@ -71,7 +73,9 @@ L'interface graphique est divisée en deux sections principales :
     - Chaque musée est accompagné de son URL cliquable.
     - Cliquez sur un musée pour afficher sa "carte d'identité" détaillée.
 
-## B - Rapport
+### B - Rapport
+
+---
 
 ![Rapport_1](doc/img/Rapport_1.png)
 
@@ -81,11 +85,11 @@ En cours de Rédaction !!!
 
 En cours de Rédaction !!!
 
----
-
 ## III - Fonctionnalités supplémentaires
 
 ### A - Personnalisation de l'interface graphique :
+
+---
 
 - Ajout de couleurs variées pour l'arrière-plan.
 
@@ -112,9 +116,13 @@ En cours de Rédaction !!!
 
 ### B - Critères de filtrage avancés :
 
+---
+
 - Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
 
 ### C - Gestion des erreurs :
+
+---
 
 #### 1 - Journaux et Fenêtres d'Alerte
 - **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage.
@@ -149,7 +157,11 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
 
 ### D - Carte d'identité des musées :
 
-![Carte Identité](doc/img/Carte_identite.png)
+---
+
+<div align="center">
+    <img src="doc/img/Carte_identite.png" alt="Carte Identité" />
+</div>
 
 Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :
 
@@ -170,6 +182,8 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ### E - Compatibilité
 
+---
+
 | **Système d'exploitation** | **Très bonne** | **Moyenne** | **Faible** |
 |----------------------------|----------------|-------------|------------|
 | **Windows 11**             | X              | ☐          | ☐          |
@@ -183,26 +197,34 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
  * Compatibilité étendue pour Windows utilisation forcer de l'encodage en UTF-8 pour les fichiers (base de données CSV, Diagramme, Rapport, log).
  * Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
 
----
-
 ## IV - Bibliothèques utilisées
 
 ### A - Conversion JSON vers CSV
+
+---
+
 - [json-20210307.jar](https://jar-download.com/artifacts/org.json/json/20210307/source-code) : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
 
 ### B - Génération de diagrammes au format SVG
+
+---
+
 - [jsvg-1.7.0.jar](https://github.com/weisJ/jsvg) : Permet la création de diagrammes au format SVG.
 - [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne pour l'interface graphique.
 - [flatlaf-extras-3.5.4.jar](https://github.com/JFormDesigner/FlatLaf) : Extensions supplémentaires pour FlatLaf.
 
 ### C - Tests unitaires
+
+---
+
 - [junit-4.13.2.jar](https://mvnrepository.com/artifact/junit/junit/4.13.2) : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
 - [hamcrest-core-1.3.jar](https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3) : Permet de formuler des assertions de manière claire et expressive
 
 ### D - Génération des diagrammes
-- [L2GEN.jar](https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND) : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
 
 ---
+
+- [L2GEN.jar](https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND) : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
 
 ## V - Contribution
 
