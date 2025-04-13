@@ -1,5 +1,5 @@
-<div style="text-align: center;">
-    <img src="doc\img\Icone.png" alt="Image description" style="display: block; margin: 0 auto;">
+<div align="center">
+    <img src="doc/img/Icone.png" alt="CurioData" />
 </div>
 
 ## Sommaire
@@ -73,7 +73,11 @@ L'interface graphique est divisée en deux sections principales :
 
 ## B - Rapport
 
-![Rapport](doc/img/Rapport.png)
+![Rapport_1](doc/img/Rapport_1.png)
+
+En cours de Rédaction !!!
+
+![Rapport_2](doc/img/Rapport_2.png)
 
 En cours de Rédaction !!!
 
@@ -87,12 +91,15 @@ En cours de Rédaction !!!
 
     - **Boutons personnalisés** :
 
-        ![Boutons personnaliser](doc/img/Bouton_personnaliser.png)
+        ![Bouton](doc/img/Bouton.png)
 
         - Remplacement des `JButton` standards par des versions personnalisées avec des formes et couleurs spécifiques, ainsi qu'un espacement ajusté entre les boutons.
         - Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.
         - Changement de couleur en rouge lors d'un clic sur un bouton.
         - Animation pour les trois boutons de sélection du "type de graphique" : lorsqu'un bouton est cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.
+
+        ![ToggleButton](doc/img/ToggleButton.png)
+    
         - Animation du bouton `JToggleButton` "Musées protégés", avec un changement de couleur dynamique (vert à rouge) et inversement.
 
     - **Composants personnalisés** :
