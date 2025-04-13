@@ -10,9 +10,11 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
+import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Combobox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
+
 
 /**
  * La classe {@code PanelRecherche}.
@@ -41,6 +43,8 @@ public class PanelRecherche extends JPanel {
      * Liste des régions.
      */
     private List<String> listRegions;
+
+    
 
     /**
      * Liste des domaines thématiques à afficher dans le JComboBox.
@@ -78,6 +82,8 @@ public class PanelRecherche extends JPanel {
     private PanelDescription panelDescription;
 
     private boolean resetting;
+
+
 
     /**
      * Constructeur du panneau de recherche.
@@ -287,18 +293,22 @@ public class PanelRecherche extends JPanel {
                 resetting = false;
             }
         });
+
         // Ajout d'écouteurs d'actions pour le boutons aléatoires
         aleatoireButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 resetButton.doClick();
                 
+                Traitements donnees = new Traitements();
+                donnees.recuperationDonnees();
+                List<Musee> listeMusee = donnees.getMusees();
                 String theme, departement, region;
                 do {
                     theme = getRandomElement(listTheme);
                     departement = getRandomElement(listDepartements);
                     region = getRandomElement(listRegions);
-                } while (!museeExiste(theme, departement, region));
+                } while (!museeExiste(theme, departement, region, listeMusee));
 
                 panelDescription.ajoutDomaineThematique(theme); // Ajoute un domaine thématique
                                                                 // aléatoire
@@ -326,11 +336,19 @@ public class PanelRecherche extends JPanel {
      * @return {@code true} si un musée existe avec les critères donnés,
      *         {@code false} sinon
      */
-    private boolean museeExiste(String theme, String departement, String region) {
-        // Vérifie si un musée existe avec le domaine thématique, le département et la
-        // région spécifiés
-        return listTheme.contains(theme) && listDepartements.contains(departement)
-                && listRegions.contains(region);
+    private boolean museeExiste(String theme, String departement, String region, List<Musee> listeMusee) {
+      
+        System.out.println("Recherche de musée avec les critères : " + theme + ", " + departement + ", " + region);
+        System.out.println("Liste des musées : " + listeMusee.size());
+        for(Musee musee : listeMusee) {
+            System.out.println("Recherche de musée avec les critères : " + theme + ", " + departement + ", " + region);
+            if (musee.getDomainesThematiques().contains(theme) && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region))) {
+                System.out.println("Un musée a été trouvé avec les critères donnés : ");
+                return true; // Un musée a été trouvé avec les critères donnés
+            }
+        }
+        System.out.println("Aucun musée trouvé avec les critères donnés : ");
+        return false; // Aucun musée trouvé avec les critères donnés
     }
 
     /**
