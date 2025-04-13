@@ -208,8 +208,13 @@ public class PanelResultat extends Scrollpane {
 
             double facteur = (800 / diag.largeur());
 
-            int width = (int) (diag.largeur() * facteur);
-            int height = (int) (diag.hauteur() * facteur);
+            int width = (int) diag.largeur();
+            int height = (int) diag.hauteur();
+
+            if (facteur < 1) {
+                width *= facteur;
+                height *= facteur;
+            }
 
             String pathDomaine = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique();
             String pathCritere = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere();
