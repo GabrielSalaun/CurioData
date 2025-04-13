@@ -13,7 +13,6 @@ import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Combobox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 
 /**
  * La classe {@code PanelRecherche}.
@@ -97,7 +96,6 @@ public class PanelRecherche extends JPanel {
         // et un espacement de 0 pixels entre les lignes
         setLayout(new GridLayout(5, 2, 0, 5));
         setPreferredSize(new Dimension(360, 180));
-        setBackground(InterfaceUtilisateur.couleurBackground2);
 
         // JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au
         // centre

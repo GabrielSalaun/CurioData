@@ -1,7 +1,5 @@
 package src.fr.univrennes.istic.l2gen.ui.windows;
 
-import java.awt.Color;
-import java.awt.Font;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -59,26 +57,6 @@ public class InterfaceUtilisateur extends JPanel {
     private PanelResultat panelDroit;
 
     /**
-     * Couleur de fond 2 pour le panneau de gauche.
-     */
-    public static Color couleurBackground2 = new Color(122, 158, 159);
-
-    /**
-     * Couleur de fond 3 pour le panneau de gauche.
-     */
-    public static Color couleurBackground3 = new Color(106, 133, 138);
-
-    /**
-     * Couleur des éléments de l'interface utilisateur.
-     */
-    public static Color couleurElements = new Color(79, 99, 103);
-
-    /**
-     * Couleur rouge allant avec la palette de couleur
-     */
-    public static Color couleurRouge = new Color(254, 95, 85);
-
-    /**
      * Fenêtre principale de l'application.
      */
     private JFrame frame;
@@ -102,12 +80,11 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public InterfaceUtilisateur() {
-
+        UIManagerConfigurateur.configurerUI();
     }
 
     public void initialisation() {
         // Configurer l'interface utilisateur
-        UIManagerConfigurateur.configurerUI();
 
         lancerPanels();
         lancerFrame();
@@ -184,7 +161,6 @@ public class InterfaceUtilisateur extends JPanel {
         panelDroit.setBounds(360, 0, 820, 720);
 
         // Définir la couleur de fond du JPanel
-        panelGauche.setBackground(couleurBackground2);
         panelDroit.setBackground(UIManagerConfigurateur.getCouleurBackground1());
 
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
@@ -234,7 +210,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Configurer et afficher la fenêtre
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(1180, 720);
+        frame.setSize(UIManagerConfigurateur.getWidth(), UIManagerConfigurateur.getHeight());
         frame.setResizable(true);
         frame.setVisible(true);
     }

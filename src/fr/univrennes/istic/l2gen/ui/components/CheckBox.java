@@ -3,7 +3,6 @@ package src.fr.univrennes.istic.l2gen.ui.components;
 import java.awt.Color;
 import javax.swing.JCheckBox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomCheckBoxUI;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CheckBox extends JCheckBox {
@@ -17,8 +16,8 @@ public class CheckBox extends JCheckBox {
     // Crer un checkBox avec les couleurs de l'interface utilisateur et
     // un check de "checkSize" px.
     public CheckBox(int checkSize) {
-        setUI(new CustomCheckBoxUI(this, checkSize, InterfaceUtilisateur.couleurBackground3,
-                InterfaceUtilisateur.couleurBackground2,
+        setUI(new CustomCheckBoxUI(this, checkSize, UIManagerConfigurateur.getCouleurBackground3(),
+                UIManagerConfigurateur.getCouleurBackground2(),
                 UIManagerConfigurateur.getCouleurBackground1()));
     }
 

@@ -11,7 +11,6 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JScrollBar;
 import javax.swing.plaf.basic.BasicScrollBarUI;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CustomScrollBarUI extends BasicScrollBarUI {
@@ -21,7 +20,7 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
     private JScrollBar bar;
 
     public CustomScrollBarUI(JScrollBar bar, int width) {
-        this.thumbColor = InterfaceUtilisateur.couleurElements;
+        this.thumbColor = UIManagerConfigurateur.getCouleurElements();
         this.trackColor = UIManagerConfigurateur.getCouleurBackground1();
         this.width = width;
         this.bar = bar;
@@ -65,7 +64,7 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
 
         g2.fillRoundRect(0, 0, tw - 1, th - 1, 10, 10);
 
-        g2.setColor(InterfaceUtilisateur.couleurElements);
+        g2.setColor(UIManagerConfigurateur.getCouleurElements());
 
         g2.drawRoundRect(0, 0, tw - 1, th - 1, 10, 10);
     }

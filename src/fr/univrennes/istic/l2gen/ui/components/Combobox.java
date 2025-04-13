@@ -8,7 +8,6 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomComboBoxUI;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class Combobox<T> extends JComboBox<T> {
@@ -24,9 +23,9 @@ public class Combobox<T> extends JComboBox<T> {
 
         setUI(new CustomComboBoxUI(scrollWidth));
 
-        setBackground(InterfaceUtilisateur.couleurBackground3);
+        setBackground(UIManagerConfigurateur.getCouleurBackground3());
 
-        setBorder(BorderFactory.createLineBorder(InterfaceUtilisateur.couleurElements, 1));
+        setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurElements()));
     }
 
     @SuppressWarnings("rawtypes")
@@ -40,13 +39,13 @@ public class Combobox<T> extends JComboBox<T> {
         public Component getListCellRendererComponent(JList list, Object value,
                 int index, boolean isSelected, boolean cellHasFocus) {
             setText(value.toString());
-            setBackground(InterfaceUtilisateur.couleurBackground2);
+            setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
             if (isSelected) {
                 setBackground(UIManagerConfigurateur.getCouleurBackground1());
-                setBorder(BorderFactory.createLineBorder(InterfaceUtilisateur.couleurBackground3));
+                setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground3()));
             } else {
-                setBackground(InterfaceUtilisateur.couleurBackground2);
+                setBackground(UIManagerConfigurateur.getCouleurBackground2());
                 setBorder(BorderFactory.createEmptyBorder());
             }
 

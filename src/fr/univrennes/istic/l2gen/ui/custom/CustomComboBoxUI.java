@@ -9,7 +9,7 @@ import javax.swing.plaf.basic.BasicArrowButton;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CustomComboBoxUI extends BasicComboBoxUI {
     private int scrollWidth;
@@ -38,8 +38,8 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
 
     @Override
     protected JButton createArrowButton() {
-        JButton arrowButton = new BasicArrowButton(BasicArrowButton.SOUTH, InterfaceUtilisateur.couleurElements,
-                Color.red, InterfaceUtilisateur.couleurBackground2, Color.green);
+        JButton arrowButton = new BasicArrowButton(BasicArrowButton.SOUTH, UIManagerConfigurateur.getCouleurElements(),
+                Color.red, UIManagerConfigurateur.getCouleurBackground2(), Color.green);
         arrowButton.setBorder(BorderFactory.createEmptyBorder());
         return arrowButton;
     }

@@ -15,7 +15,6 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurRapport;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
@@ -59,7 +58,6 @@ public class PanelFinition extends JPanel {
         // Définition de la taille du panneau
         setPreferredSize(new Dimension(360, 100));
         // Couleur de l'arrière-plan du panneau
-        setBackground(InterfaceUtilisateur.couleurBackground2);
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat

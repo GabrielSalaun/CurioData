@@ -17,11 +17,22 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
  */
 public class UIManagerConfigurateur {
 
+    /**
+     * Constructeur privé pour empêcher l'instanciation de la classe.
+     * <p>
+     * Cette classe ne doit pas être instanciée car elle ne contient que des
+     * méthodes statiques.
+     * </p>
+     */
     private UIManagerConfigurateur() {
         throw new UnsupportedOperationException("Cette classe ne peut pas être instanciée.");
     }
 
     private static final String NOM_APPLICATION = "Application Musée";
+
+    private static final int WIDTH = 1180;
+
+    private static final int HEIGHT = 720;
 
     /**
      * Font pour les titres
@@ -34,22 +45,26 @@ public class UIManagerConfigurateur {
     private static final Font CORPS_FONT = new Font("Arial", Font.PLAIN, 12);
 
     /**
-     * Couleur de fond 1 pour le panneau de droite.
+     * Couleur de fond 1 pour le panneau de droite (couleur bleue clair).
      */
     private static final Color COULEUR_BACKGROUND_1 = new Color(184, 216, 216);
 
     /**
-     * Couleur de fond 2 pour le panneau de gauche.
+     * Couleur de fond 2 pour le panneau de gauche et la carte d'identité (couleur
+     * bleue foncé).
      */
     private static final Color COULEUR_BACKGROUND_2 = new Color(122, 158, 159);
 
     /**
-     * Couleur de fond 3 pour le panneau de gauche.
+     * Couleur de fond 3 pour le panneau de gauche (couleur bleue très foncé) pour
+     * l'animation des boutons lors de la sélection d'un critère de recherche ou
+     * d'un survolage de la souris.
      */
     private static final Color COULEUR_BACKGROUND_3 = new Color(106, 133, 138);
 
     /**
-     * Couleur des éléments de l'interface utilisateur.
+     * Couleur des éléments de l'interface utilisateur (couleur gris foncé) par defaut
+     * pour les boutons de JCombobox, de JButton.
      */
     private static final Color COULEUR_ELEMENTS = new Color(79, 99, 103);
 
@@ -90,6 +105,14 @@ public class UIManagerConfigurateur {
         return COULEUR_ROUGE;
     }
 
+    public static int getWidth() {
+        return WIDTH;
+    }
+
+    public static int getHeight() {
+        return HEIGHT;
+    }
+
     /**
      * Méthode statique pour configurer l'interface utilisateur.
      * <p>
@@ -99,7 +122,8 @@ public class UIManagerConfigurateur {
      */
     public static void configurerUI() {
         try {
-            // Configuration de l'interface utilisateur
+            // Configuration de l'interface utilisateur avec le look and feel du
+            // système d'exploitation
             javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getSystemLookAndFeelClassName());
             gestionFonts();
             gestionCouleur();
@@ -110,16 +134,27 @@ public class UIManagerConfigurateur {
         }
     }
 
+    /**
+     * Méthode statique pour gérer les polices de l'interface utilisateur.
+     * <p>
+     * Cette méthode est utilisée pour configurer les polices des composants de
+     * l'interface utilisateur.
+     * </p>
+     */
     public static void gestionFonts() {
-        // Configuration des polices de l'interface utilisateur
         UIManager.put("Label.font", getCorpsFont());
         UIManager.put("Button.font", getCorpsFont());
     }
 
+    /**
+     * Méthode statique pour gérer les couleurs de l'interface utilisateur.
+     * <p>
+     * Cette méthode est utilisée pour configurer les couleurs de fond et de texte
+     * des composants de l'interface utilisateur.
+     * </p>
+     */
     public static void gestionCouleur() {
-        // Configuration des couleurs de l'interface utilisateur
-        // UIManager.put("Panel.background", new java.awt.Color(255, 255, 255));
-        // UIManager.put("Button.background", new java.awt.Color(240, 240, 240));
+        UIManager.put("Panel.background", getCouleurBackground2());
         UIManager.put("Label.foreground", Color.black);
     }
 }

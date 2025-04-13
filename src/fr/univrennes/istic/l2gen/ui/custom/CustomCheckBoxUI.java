@@ -12,7 +12,6 @@ import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.plaf.basic.BasicCheckBoxUI;
 import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CustomCheckBoxUI extends BasicCheckBoxUI {
@@ -25,8 +24,8 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
     public CustomCheckBoxUI(CheckBox c) {
         super();
         this.checkSize = 20;
-        this.bgColor = InterfaceUtilisateur.couleurBackground3;
-        this.focusColor = InterfaceUtilisateur.couleurBackground2;
+        this.bgColor = UIManagerConfigurateur.getCouleurBackground3();
+        this.focusColor = UIManagerConfigurateur.getCouleurBackground2();
         this.checkColor = UIManagerConfigurateur.getCouleurBackground1();
         this.checkBox = c;
 
@@ -91,14 +90,13 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                 g.setColor(checkColor);
                 g.fillRect(x, y, checkSize, checkSize);
 
-                g.setColor(InterfaceUtilisateur.couleurElements);
+                g.setColor(UIManagerConfigurateur.getCouleurElements());
                 g.drawRect(x, y, checkSize, checkSize);
 
                 BufferedImage img = null;
                 try {
                     img = ImageIO.read(new File("data/graphisms/checkmark.png"));
                 } catch (IOException e) {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
 
@@ -128,7 +126,7 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                 g.setColor(checkColor);
                 g.fillRect(x, y, checkSize, checkSize);
 
-                g.setColor(InterfaceUtilisateur.couleurElements);
+                g.setColor(UIManagerConfigurateur.getCouleurElements());
                 g.drawRect(x, y, checkSize, checkSize);
             }
 

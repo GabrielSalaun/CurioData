@@ -13,7 +13,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
@@ -84,7 +83,6 @@ public class PanelTypeGraphique extends JPanel {
 
         setLayout(new GridLayout(2, 1));
         setPreferredSize(new Dimension(360, 100));
-        setBackground(InterfaceUtilisateur.couleurBackground2);
 
         camembert = new Boutons("Camembert");
         fHorizontal = new Boutons("<html><div style='text-align: center'>Faisceau<br>Horizontal</div></html>");
@@ -124,7 +122,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mouseEntered(MouseEvent e) {
                 if (typeDiagramme != DiagType.DIAGCAMEMBERTS) {
-                    camembert.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    camembert.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 }
             }
@@ -132,23 +130,23 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mouseExited(MouseEvent e) {
                 if (typeDiagramme != DiagType.DIAGCAMEMBERTS) {
-                    camembert.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    camembert.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 } else {
-                    camembert.setBackground(InterfaceUtilisateur.couleurElements);
+                    camembert.setBackground(UIManagerConfigurateur.getCouleurElements());
                     repaint();
                 }
             }
 
             @Override
             public void mousePressed(MouseEvent e) {
-                camembert.setBackground(InterfaceUtilisateur.couleurRouge);
+                camembert.setBackground(UIManagerConfigurateur.getCouleurRouge());
                 repaint();
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
-                camembert.setBackground(InterfaceUtilisateur.couleurElements);
+                camembert.setBackground(UIManagerConfigurateur.getCouleurElements());
                 repaint();
             }
         });
@@ -157,7 +155,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mouseEntered(MouseEvent e) {
                 if (typeDiagramme != DiagType.DIAGBARRES) {
-                    fHorizontal.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 }
             }
@@ -165,23 +163,23 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mouseExited(MouseEvent e) {
                 if (typeDiagramme != DiagType.DIAGBARRES) {
-                    fHorizontal.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 } else {
-                    fHorizontal.setBackground(InterfaceUtilisateur.couleurElements);
+                    fHorizontal.setBackground(UIManagerConfigurateur.getCouleurElements());
                     repaint();
                 }
             }
 
             @Override
             public void mousePressed(MouseEvent e) {
-                fHorizontal.setBackground(InterfaceUtilisateur.couleurRouge);
+                fHorizontal.setBackground(UIManagerConfigurateur.getCouleurRouge());
                 repaint();
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
-                fHorizontal.setBackground(InterfaceUtilisateur.couleurElements);
+                fHorizontal.setBackground(UIManagerConfigurateur.getCouleurElements());
                 repaint();
             }
         });
@@ -190,7 +188,7 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mouseEntered(MouseEvent e) {
                 if (typeDiagramme != DiagType.DIAGCOLONNES) {
-                    fVertical.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 }
             }
@@ -198,23 +196,23 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mouseExited(MouseEvent e) {
                 if (typeDiagramme != DiagType.DIAGCOLONNES) {
-                    fVertical.setBackground(InterfaceUtilisateur.couleurBackground3);
+                    fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 } else {
-                    fVertical.setBackground(InterfaceUtilisateur.couleurElements);
+                    fVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
                     repaint();
                 }
             }
 
             @Override
             public void mousePressed(MouseEvent e) {
-                fVertical.setBackground(InterfaceUtilisateur.couleurRouge);
+                fVertical.setBackground(UIManagerConfigurateur.getCouleurRouge());
                 repaint();
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
-                fVertical.setBackground(InterfaceUtilisateur.couleurElements);
+                fVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
                 repaint();
             }
         });
@@ -226,7 +224,6 @@ public class PanelTypeGraphique extends JPanel {
 
         // Ajout d'un panneau contenant les boutons
         JPanel boutons = new JPanel();
-        boutons.setBackground(InterfaceUtilisateur.couleurBackground2);
         boutons.setLayout(new GridLayout(1, 3));
         boutons.add(camembert);
         boutons.add(fHorizontal);
@@ -245,10 +242,10 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 JButton source = (JButton) e.getSource(); // Récupère le bouton cliqué
-                camembert.setBackground(InterfaceUtilisateur.couleurBackground3); // Réinitialise la couleur des boutons
-                fHorizontal.setBackground(InterfaceUtilisateur.couleurBackground3); // Réinitialise la couleur des
+                camembert.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des boutons
+                fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des
                                                                                     // boutons
-                fVertical.setBackground(InterfaceUtilisateur.couleurBackground3); // Réinitialise la couleur des boutons
+                fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des boutons
                 source.setBackground(Color.lightGray); // Change la couleur du bouton cliqué
             }
         };
@@ -259,7 +256,7 @@ public class PanelTypeGraphique extends JPanel {
         fVertical.addActionListener(boutonListener); // Ajout de l'écouteur d'action pour le bouton "Faisceau Vertical"
 
         fVertical.doClick();
-        fVertical.setBackground(InterfaceUtilisateur.couleurElements);
+        fVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
     }
 
     /**

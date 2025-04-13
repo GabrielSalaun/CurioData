@@ -18,7 +18,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
-import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class PanelCarteIdentite {
@@ -96,7 +95,6 @@ public class PanelCarteIdentite {
 
         elementsCI = new JPanel(); // Création du Jpanel elementsCI qui rassemble tous les elements de la carte d'identité
         elementsCI.setBounds(1180, 0, 400, 720); // Position + dimensions du Jpanel
-        elementsCI.setBackground(InterfaceUtilisateur.couleurBackground2); // Couleur de fond
         elementsCI.setLayout(new GridBagLayout()); // Création d'un GridBagLayout (Une grille personnalisable)
 
         gbc.fill = GridBagConstraints.HORIZONTAL; // Les éléments prenent le plus d'espace horizontal
@@ -126,7 +124,7 @@ public class PanelCarteIdentite {
         aVisiterJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
         initPanelVisite(); // Initialisation des éléments du sous-titre 4
 
-        quit = new Boutons("Quitter", InterfaceUtilisateur.couleurRouge, Color.white); // Création du Bouton Quitter
+        quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.white); // Création du Bouton Quitter
 
         // Ajout elements au JPanel en précisant leur position dans la grille ainsi que l'espace qu'ils prenent 
         gbc.gridx = 0;
@@ -201,7 +199,7 @@ public class PanelCarteIdentite {
             JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,  // Afficher la barre verticale seulement si nécessaire
             JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
 
-        scrollBarHistoire.getViewport().setBackground(InterfaceUtilisateur.couleurBackground2); // Changer la couleur de fond
+        scrollBarHistoire.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2()); // Changer la couleur de fond
 
         // Définir une taille minimale et maximale pour le JScrollPane
         scrollBarHistoire.setMinimumSize(new Dimension(400, 50)); // Taille minimale
@@ -222,7 +220,6 @@ public class PanelCarteIdentite {
      */
     public void initPanelInfosDeBase() {
         panelinfosDeBase = new JPanel(); // Création du Jpanel
-        panelinfosDeBase.setBackground(InterfaceUtilisateur.couleurBackground2); // Couleur de fond
         panelinfosDeBase.setLayout(new GridLayout(3, 2)); // Création d'une grille de 3 lignes et 2 colonnes
 
         // Définir tailles du JPanel
@@ -239,7 +236,6 @@ public class PanelCarteIdentite {
      */
     public void initPanelAutreinfos() {
         panelAutreinfos = new JPanel(); // création du JPanel
-        panelAutreinfos.setBackground(InterfaceUtilisateur.couleurBackground2); // couleur de fond
         panelAutreinfos.setLayout(new GridLayout(1, 2)); // créer une grille de 1 ligne et 2 colonnes
         elementspanelAutresInfos(); // Appeler la méthode pour remplir le Jpanel
     }
@@ -249,7 +245,6 @@ public class PanelCarteIdentite {
      */
     public void initPanelADecouvrir() {
         panelADecouvrir = new JPanel(); // Création du Jpanel
-        panelADecouvrir.setBackground(InterfaceUtilisateur.couleurBackground2); // Couleur de fond
         panelADecouvrir.setLayout(new GridLayout(1, 2)); // Créer une grille de 1 ligne et 2 colonnes
         elementsPanelADecouvrir(); // Appeler la méthode pour remplir le Jpanel
 
@@ -260,7 +255,6 @@ public class PanelCarteIdentite {
      */
     public void initPanelVisite() {
         panelVisite = new JPanel(); // Créer Le Jpanel
-        panelVisite.setBackground(InterfaceUtilisateur.couleurBackground2); // Couleur de fond
         panelVisite.setLayout(new GridLayout(2, 1)); // Créer une grille de 2 lignes et 1 colonne
         elementsPanelAvisiter(); // Lancer la méthode pour remplir le Jpanel
     }
@@ -326,7 +320,7 @@ public class PanelCarteIdentite {
             JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,  // Afficher la barre verticale seulement si nécessaire
             JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
 
-        scrollBarthem.getViewport().setBackground(InterfaceUtilisateur.couleurBackground2); // Changer la couleur de fond
+        scrollBarthem.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2()); // Changer la couleur de fond
 
         // Définir une taille minimale et maximale pour le JScrollPane
         scrollBarthem.setMinimumSize(new Dimension(150, 50)); // Taille minimale
