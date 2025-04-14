@@ -191,7 +191,7 @@ public class PanelCarteIdentite {
      */
     public void initHistoire(){
         // JLabel qui contient l'histoire du musée, ajout d'un retour a la ligne lorsque la ligne fait plus de 300px
-        JLabel historieJLabel = new JLabel("<html><div style ='width:300px'> &nbsp; Histoire : " + histoire + "</div></html>");
+        JLabel historieJLabel = new JLabel("<html><div style ='width:300px'> &nbsp; <strong>Histoire </strong>: " + histoire + "</div></html>");
         //historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
 
         // Ajout d'une scroll bar pour l'affichage de l'histoire
@@ -265,23 +265,23 @@ public class PanelCarteIdentite {
     public void elementspanelInfosDeBase() {
         // Mise en forme du nom du musée dans un Jlabel : titre + nom
         //Retour a la ligne si la longueur d'une ligne est supérieur a 150px
-        JLabel nomJLabel = new JLabel("<html><div style='width:150px'> &nbsp;&nbsp; Nom Officiel : " + nom + "</div></html>");
+        JLabel nomJLabel = new JLabel("<html><div style='width:150px'> &nbsp; <strong>Nom Officiel </strong>: " + nom + "</div></html>");
 
         // Mise en forme de la région du musée dans un JLabel : titre + région
-        JLabel regionJLabel = new JLabel("  Région : " + region);
+        JLabel regionJLabel = new JLabel("<html>  &nbsp;<strong> Région </strong>: " + region + "</html>");
         
         //Mise en forme du département du musée dans un Jlabel : titre + département
-        JLabel departementJLabel = new JLabel("  Département : " + departement);
+        JLabel departementJLabel = new JLabel("<html> &nbsp; <strong>Département </strong>: " + departement + "</html>");
 
         // Mise en forme du domaine thématique du musée dans un JLabel : titre + domaines thématiques
         // Retour a la ligne si longueur d'une ligne > 150px
-        JLabel domaineThematiqueJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp;&nbsp; Domaine Thématique : " + domainethematique + "</div></html>");
+        JLabel domaineThematiqueJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp; <strong> Domaine Thématique </strong>: " + domainethematique + "</div></html>");
 
         // Mise en forme ville du musée dans un Jlabel : titre + ville
-        JLabel villeJLabel = new JLabel("  Ville : " + ville);
+        JLabel villeJLabel = new JLabel("<html>  &nbsp;<strong>Ville </strong>: " + ville + "</html>");
 
         // Mise en forme de l'adresse du musée dans un Jlabel : titre : adresse
-        JLabel adressJLabel = new JLabel("  Adresse : " + adresse);
+        JLabel adressJLabel = new JLabel("<html>  &nbsp;<strong>Adresse</strong> : " + adresse + "</html>");
 
         // Ajout des éléments crées dans le Jpanel panelinfosDeBase
         panelinfosDeBase.add(nomJLabel);
@@ -297,10 +297,10 @@ public class PanelCarteIdentite {
      */
     public void elementspanelAutresInfos() {
         // Mise en place de l'année de création dans un Jlabel : titre + date
-        JLabel anneesDeCreationJLabel = new JLabel("  Année de Création : " + dateCreation);
+        JLabel anneesDeCreationJLabel = new JLabel("<html> &nbsp; <strong>Année de Création</strong> : " + dateCreation + "</html>");
 
         // Mise en place de la catégorie du musée dans un Jlabel : titre + catégorie
-        JLabel categorieJLabel = new JLabel("  Catégorie : " + categorie);
+        JLabel categorieJLabel = new JLabel("<html>  &nbsp; <strong>Catégorie</strong> : " + categorie + "</html>");
 
         // Ajout des éléments au Jpanel panelAutreinfos
         panelAutreinfos.add(anneesDeCreationJLabel);
@@ -312,7 +312,7 @@ public class PanelCarteIdentite {
      */
     public void elementsPanelADecouvrir() {
         // Mise place des thématiques dans un Jlabel avec titre + élément, ainsi qu'un retour a la ligne lorsque celle-ci fait plus de 150px
-        JLabel themJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp; Thème : " + theme + "</div></html>"); 
+        JLabel themJLabel = new JLabel("<html><div style = 'width:150px'> &nbsp; <strong> Thème </strong>: " + theme + "</div></html>"); 
         // Options de formatage du texte
 
         // Ajout d'une scroll bar pour l'affichage des themes
@@ -328,7 +328,7 @@ public class PanelCarteIdentite {
         scrollBarthem.setMaximumSize(new Dimension(150, 150)); // Taille maximale
 
         // Mise en place de la protection du batiment, titre + booléen
-        JLabel protectionJLabel = new JLabel("  Protection Batiment : " + protectionBatiment);
+        JLabel protectionJLabel = new JLabel("<html> &nbsp; <strong> Protection Batiment</strong> : " + protectionBatiment+ "</html>");
 
         // Ajouter les éléments au JPanel panelADecouvrir
         panelADecouvrir.add(scrollBarthem);
