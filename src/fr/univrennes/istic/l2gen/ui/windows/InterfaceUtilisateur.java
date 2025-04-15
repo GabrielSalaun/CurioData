@@ -189,7 +189,6 @@ public class InterfaceUtilisateur extends JPanel {
         panelRapport = new PanelFinition(panelDroit);
         panelGauche.add(panelRapport);
 
-        donnees.setPanelDescription(panelDescription);
 
         panelRapport.setDonnees(donnees);
     }

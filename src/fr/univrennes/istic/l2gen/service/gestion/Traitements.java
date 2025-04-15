@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.URI;
-import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -67,10 +66,7 @@ public class Traitements {
      */
     private List<String> listNomsMusees;
 
-    /**
-     * Objet description, pour recuperer les éléments selectionnés par l'utilisateur
-     */
-    private PanelDescription donneesSelectionnees;
+
 
     /**
      * Liste de tout les musées
@@ -620,15 +616,6 @@ public class Traitements {
     // ###########################################################################################################//
     // Méthode de filtrage par critère sélectionner //
     // ###########################################################################################################//
-
-    /**
-     * Setter Objet Description qui recupere les données demandée par l'utilisateur
-     * 
-     * @param p Le PanelDescription Selectionné
-     */
-    public void setPanelDescription(PanelDescription p) {
-        donneesSelectionnees = p;
-    }
 
     /**
      * Filtrer les musées correspondant aux critères de sélection.
