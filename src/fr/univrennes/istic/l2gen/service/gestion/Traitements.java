@@ -664,7 +664,7 @@ public class Traitements {
      * Verification si le site web est accessible 
      * 
      * @param s {@code String} représentant l'url du site web
-     * @return {@code boolean}
+     * @return {@code boolean} Vrai si le site web est accessible, sinon faux
      */
     public static boolean checkWebSite(String s){
         int status;
@@ -683,15 +683,21 @@ public class Traitements {
 
             return status == 200; // Si le code de status du site est 200, alors il est accessible 
 
-        }catch(IOException | InterruptedException e){
+        }catch(IOException | InterruptedException e){ // Recuperer les exceptions si une erreur a lieu
             System.out.println(e);
             return false;
         }
         
     }
 
+    /**
+     *  Verifier si la construction de l'URL est correcte
+     * 
+     * @param s {@code String} correspondant a l'url a analyser
+     * @return {@code boolean} vrai si l'url est bien construit, sinon faux
+     */
     public static boolean URLisValide(String s){
-        String[] stringSplit = s.split("//");
-        return stringSplit[0] == "https:" || stringSplit[0] == "http";
+        String[] stringSplit = s.split("//"); // séparer l'url
+        return stringSplit[0] == "https:" || stringSplit[0] == "http:"; // Verifier si la première partie de l'url est correcte
     }
 }

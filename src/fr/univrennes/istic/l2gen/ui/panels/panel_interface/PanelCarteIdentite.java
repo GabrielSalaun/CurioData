@@ -216,12 +216,14 @@ public class PanelCarteIdentite {
      */
     public void jTextLabelSiteWeb() {
 
+        // Verifier si l'url est bien construit, sinon le modifier
         if(!Traitements.URLisValide(siteWeb)){
             siteWeb = "https://" + siteWeb;
         }
 
-        siteAccessible = Traitements.checkWebSite(siteWeb);
+        siteAccessible = Traitements.checkWebSite(siteWeb); // Regarder si le site web est accessible 
 
+        // Si l'url est accessible, alors créer son bouton d'acces, sinon créer un bouton qui montre que le musée n'a pas de site 
         if(siteAccessible){
             siteWebBoutons = new Boutons("SiteWeb");
         }else{
