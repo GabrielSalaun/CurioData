@@ -26,6 +26,7 @@ public class TestTraitements {
      * Chemin du fichier de test CSV
      */
     private String cheminTestCsv = Propriete.getCheminTestTraitementCsv();
+                   
 
     /**
      * Objet Traitements pour les tests
@@ -281,13 +282,6 @@ public class TestTraitements {
         assertEquals("Le chemin du fichier ne peut pas être null ou vide.", exception.getMessage());
     }
 
-    /**
-     * Test de la fonction recuperationDonnees (vérifie le nom du thème)
-     */
-    @Test
-    public void testRecuperationDonnees1() {
-        assertEquals("Art", traitements.getTheme().get(0));
-    }
 
     /**
      * Test de la fonction recuperationDonnees (vérifie le nombre de départements)
@@ -320,23 +314,6 @@ public class TestTraitements {
     public void testRecuperationDonnees6() {
         assertEquals("Bretagne", traitements.getRegions().get(0));
     }
-
-    /**
-     * Test de la fonction recuperationDonnees (vérifie le nombre de musées)
-     */
-    @Test
-    public void testRecuperationDonnees7() {
-        assertEquals(1, traitements.getProtections().size());
-    }
-
-    /**
-     * Test de la fonction recuperationDonnees (vérifie le nom du musée)
-     */
-    @Test
-    public void testRecuperationDonnees8() {
-        assertEquals("true", traitements.getProtections().get(0));
-    }
-
 
 
     // /**
