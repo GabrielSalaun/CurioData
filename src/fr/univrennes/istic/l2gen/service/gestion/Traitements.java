@@ -8,6 +8,11 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.net.URI;
+import java.net.URL;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.nio.charset.StandardCharsets;
@@ -648,5 +653,45 @@ public class Traitements {
                         && x.getDomainesThematiques().containsAll(themesSelec)
                         && (!x.isProtected() || x.isProtected() && rechercheMuseeProteges))
                 .toList();
+    }
+
+    // ###########################################################################################################//
+    // Méthode de verifications d'éléments //
+    // ###########################################################################################################//
+
+    /**
+     * Verification si le site web est accessible 
+     * 
+     * @param s {@code String} représentant l'url du site web
+     * @return {@code boolean} qui renvoit vrai si le site est accessible sinon faux 
+     */
+    public static boolean checkWebSite(String s){
+        int status;
+        HttpClient client = HttpClient.newHttpClient(); // Créer un nouvelle objet HttpClient pour effectuer des requettes 
+        
+        // Création de la requete sur le site demandé par l'utilisateur
+        HttpRequest requete = HttpRequest.newBuilder()
+            .uri(URI.create(s))
+            .GET()
+            .build();
+
+        try{
+            HttpResponse<String> reponse = client.send(requete, HttpResponse.BodyHandlers.ofString()); // Essayer d'envoyer la requete 
+            status = reponse.statusCode(); // Recuperer le status du site dans la reponse 
+
+            if(status == 200){ // Si le code de status du site est 200, alors il est accessible 
+                return true;
+            }else{
+                return false;
+            }
+        }catch(IOException e){
+            System.out.println(e);
+            return false;
+        }catch(InterruptedException ie){
+            System.out.println(ie);
+            return false;
+        }
+
+        
     }
 }
