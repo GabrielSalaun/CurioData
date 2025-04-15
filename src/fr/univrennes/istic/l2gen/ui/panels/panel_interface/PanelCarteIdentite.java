@@ -16,6 +16,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+
+import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
@@ -54,9 +56,11 @@ public class PanelCarteIdentite {
 
     // Quitter la fenetre
     private JButton quit;
+    
     private Boutons siteWebBoutons;
     private Boutons carteBouton;
-    //private JLabel carteLabel;
+    
+    private boolean siteAccessible;
 
     GridBagConstraints gbc = new GridBagConstraints(); // Règles de présentation du GridBagLayout
 
@@ -211,7 +215,18 @@ public class PanelCarteIdentite {
      * Méthode de création du Bouton siteWeb 
      */
     public void jTextLabelSiteWeb() {
-        siteWebBoutons = new Boutons("SiteWeb");
+
+        if(!Traitements.URLisValide(siteWeb)){
+            siteWeb = "https://" + siteWeb;
+        }
+
+        siteAccessible = Traitements.checkWebSite(siteWeb);
+
+        if(siteAccessible){
+            siteWebBoutons = new Boutons("SiteWeb");
+        }else{
+            siteWebBoutons = new Boutons("SiteWeb non disponible");
+        }
         
     }
 
@@ -374,10 +389,10 @@ public class PanelCarteIdentite {
             @Override
             public void actionPerformed(ActionEvent e) {
                 Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
-                if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
+                if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE) && siteAccessible) {
                     try {
                         desktop.browse(
-                                new URI("https://" + siteWeb));
+                                new URI(siteWeb));
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }

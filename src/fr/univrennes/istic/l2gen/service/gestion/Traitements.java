@@ -9,12 +9,14 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.URI;
+import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -66,7 +68,10 @@ public class Traitements {
      */
     private List<String> listNomsMusees;
 
-
+    /**
+     * Objet description, pour recuperer les éléments selectionnés par l'utilisateur
+     */
+    private PanelDescription donneesSelectionnees;
 
     /**
      * Liste de tout les musées
@@ -618,6 +623,15 @@ public class Traitements {
     // ###########################################################################################################//
 
     /**
+     * Setter Objet Description qui recupere les données demandée par l'utilisateur
+     * 
+     * @param p Le PanelDescription Selectionné
+     */
+    public void setPanelDescription(PanelDescription p) {
+        donneesSelectionnees = p;
+    }
+
+    /**
      * Filtrer les musées correspondant aux critères de sélection.
      * <p>
      * Parcourt les musées et vérifie s'ils correspondent aux critères de sélection
@@ -650,7 +664,7 @@ public class Traitements {
      * Verification si le site web est accessible 
      * 
      * @param s {@code String} représentant l'url du site web
-     * @return {@code boolean} qui renvoit vrai si le site est accessible sinon faux 
+     * @return {@code boolean}
      */
     public static boolean checkWebSite(String s){
         int status;
@@ -659,6 +673,7 @@ public class Traitements {
         // Création de la requete sur le site demandé par l'utilisateur
         HttpRequest requete = HttpRequest.newBuilder()
             .uri(URI.create(s))
+            .timeout(Duration.ofSeconds(2))
             .GET()
             .build();
 
@@ -666,19 +681,17 @@ public class Traitements {
             HttpResponse<String> reponse = client.send(requete, HttpResponse.BodyHandlers.ofString()); // Essayer d'envoyer la requete 
             status = reponse.statusCode(); // Recuperer le status du site dans la reponse 
 
-            if(status == 200){ // Si le code de status du site est 200, alors il est accessible 
-                return true;
-            }else{
-                return false;
-            }
-        }catch(IOException e){
+            return status == 200; // Si le code de status du site est 200, alors il est accessible 
+
+        }catch(IOException | InterruptedException e){
             System.out.println(e);
             return false;
-        }catch(InterruptedException ie){
-            System.out.println(ie);
-            return false;
         }
-
         
+    }
+
+    public static boolean URLisValide(String s){
+        String[] stringSplit = s.split("//");
+        return stringSplit[0] == "https:" || stringSplit[0] == "http";
     }
 }
