@@ -11,6 +11,7 @@ import java.nio.file.Paths;
 import static org.junit.Assert.*;
 
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 
 /**
@@ -123,10 +124,10 @@ public class TestTraitements {
     /**
      * Test de la fonction lireFichier (avec un chemin inexistant) 
      */
-    @Test
+    @Test(expected = ErreurCritique.class)
     public void testLireFichier7() {
         String result = Traitements.lireFichier(Paths.get(cheminTestJson).resolve("fichier.json").toString());
-        assertNull(result);
+        assertTrue(result.isEmpty());
     }      
 
     /**
