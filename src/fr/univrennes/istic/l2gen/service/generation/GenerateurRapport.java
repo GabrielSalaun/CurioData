@@ -243,11 +243,14 @@ public class GenerateurRapport {
                     .map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet());
             int anneActuelle = Year.now().getValue();
             int ageMoyen = 0;
+            int nbMuseesAges = 0; // Nombre de musées ayant un âge valide
             for (String age : ages) {
-                if (!age.equals("N/A"))
+                if (!age.equals("N/A")){
                     ageMoyen += (anneActuelle - Integer.valueOf(age));
+                    nbMuseesAges++;
+                }
             }
-            ageMoyen = (ages.size() > 0 ? ageMoyen / ages.size() : 0);
+            ageMoyen = (nbMuseesAges> 0 ? ageMoyen / nbMuseesAges : 0);
             return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen + " ans"
                     + "</p>";
         } else {
