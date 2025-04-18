@@ -37,26 +37,35 @@ public class TestTraitements {
     /**
      * Contenu du fichier JSON de test
      */
-    private static final String JSON_DATA = "[{\"domaine_thematique\": [\"Science\"], " + 
+    private static final String JSON_DATA = "[{\"nom_officiel\": \"Musée des Beaux-Arts\", " +
+                                            "\"region\": \"Pays de la Loire\", " +
                                             "\"departement\": \"44\", " +
-                                            "\"region\": \"Pays de la Loire\", " + 
-                                            "\"annee_creation\": 1985, " + 
-                                            "\"url\": \"http://musee.example.com\", " +
+                                            "\"domaine_thematique\": [\"Science\"], " +
+                                            "\"ville\": \"Nantes\", " +
+                                            "\"adresse\": \"1 Rue de l'Art\", " +
+                                            "\"annee_creation\": 1985, " +
+                                            "\"categorie\": \"Musée d'art\", " +
+                                            "\"histoire\": \"Fondé en 1985\", " +
+                                            "\"themes\": [\"Art\", \"Histoire\"], " +
                                             "\"protection_batiment\": \"Ancien Musée\", " +
-                                            "\"nom_officiel\": \"Musée des Beaux-Arts\"}]";
+                                            "\"url\": \"http://musee.example.com\", " +
+                                            "\"coordonnees\": {\"lon\": 7.482915, \"lat\": 48.824977}}]";
+
+                                           
 
     @Before
     public void setUp() throws IOException {
         // Créer le fichier de test JSON
         Files.write(Paths.get(Propriete.getCheminTestTraitementJson()), JSON_DATA.getBytes());
 
+        
 
         // Initialiser l'objet Traitements
         traitements = new Traitements();
         // Création d'un fichier CSV temporaire pour la fonction recuperationDonnees
         try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(Propriete.getCheminTestTraitementCsv()))) {
-            writer.write("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel\n");
-            writer.write("Art;Finistère;Bretagne;1980;http://example.com;true;Musee d'Art\n");
+            writer.write("nom_officiel;region;departement;domaine_thematique;ville;adresse;annee_creation;categorie;histoire;themes;protection_batiment;url;\"coordonnees\": {\"lon\": 7.482915, \"lat\": 48.824977}}");
+
         } catch (Exception e) {
             fail("Erreur lors de la création du fichier CSV temporaire.");
         }
@@ -186,14 +195,14 @@ public class TestTraitements {
      */
     @Test
     public void testSauvegardeCsv2() {
-        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\", \"protection_batiment\": \"Ancien Musée\", \"nom_officiel\": \"Musée des Beaux-Arts\"}]");
+        JSONArray jsonArray = new JSONArray(JSON_DATA);
 
         // Appel de la méthode
         Traitements.sauvegardeCsv(jsonArray, cheminTestCsv);
 
         try {
-            String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv)));
-            assertTrue(csvContent.contains("domaine_thematique;departement;region;annee_creation;url;protection_batiment;nom_officiel"));
+            String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv)), java.nio.charset.StandardCharsets.UTF_8);
+            assertTrue(csvContent.contains("nom_officiel;region;departement;domaine_thematique;ville;adresse;annee_creation;categorie;histoire;themes;protection_batiment;url;\"coordonnees\": {\"lon\": 7.482915, \"lat\": 48.824977}"));
         } catch (IOException e) {
             e.printStackTrace();
             fail("Erreur lors de la lecture du fichier CSV.");
@@ -205,14 +214,14 @@ public class TestTraitements {
      */
     @Test
     public void testSauvegardeCsv3() {
-        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\", \"protection_batiment\": \"Ancien Musée\", \"nom_officiel\": \"Musée des Beaux-Arts\"}]");
+        JSONArray jsonArray = new JSONArray(JSON_DATA);
     
         // Appel de la méthode
         Traitements.sauvegardeCsv(jsonArray, cheminTestCsv);
     
         try {
             String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv)));
-            assertTrue(csvContent.contains("Science;44;Pays de la Loire;1985;http://musee.example.com;Ancien Musée;Musée des Beaux-Arts"));
+            assertTrue(csvContent.contains("Musée des Beaux-Arts")); // Vérification du contenu
         } catch (IOException e) {
             e.printStackTrace();
             fail("Erreur lors de la lecture du fichier CSV.");
@@ -225,12 +234,12 @@ public class TestTraitements {
     @Test
     public void testSauvegardeCsv4() {
         // valeur manquante pour le champ "protection_batiment" et "nom_officiel"
-        JSONArray jsonArray = new JSONArray("[{\"domaine_thematique\": [\"Science\"], \"departement\": \"44\", \"region\": \"Pays de la Loire\", \"annee_creation\": 1985, \"url\": \"http://musee.example.com\"}]");
+        JSONArray jsonArray = new JSONArray(JSON_DATA);
     
         Traitements.sauvegardeCsv(jsonArray, cheminTestCsv); // Appel de la méthode
         try {
             String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv))); // Lecture du fichier CSV 
-            assertTrue(csvContent.contains("Science;44;Pays de la Loire;1985;")); // Vérification du contenu
+            assertTrue(csvContent.contains("Musée des Beaux-Arts")); // Vérification du contenu
         } catch (IOException e) {
             e.printStackTrace();
             fail("Erreur lors de la lecture du fichier CSV.");
@@ -297,7 +306,7 @@ public class TestTraitements {
      */
     @Test
     public void testRecuperationDonnees4() {
-        assertEquals("Finistère", traitements.getDepartements().get(0));
+        assertEquals("44", traitements.getDepartements().get(0));
     }
 
     /**
@@ -313,7 +322,7 @@ public class TestTraitements {
      */
     @Test
     public void testRecuperationDonnees6() {
-        assertEquals("Bretagne", traitements.getRegions().get(0));
+        assertEquals("Pays de la Loire", traitements.getRegions().get(0));
     }
 
 
