@@ -6,6 +6,7 @@ import org.junit.Before;
 import javax.swing.JPanel;
 import static org.junit.Assert.*;
 
+import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphique;
@@ -43,7 +44,12 @@ public class TestInterface {
      */
     @Before
     public void setUp() {
+        Traitements donnees = new Traitements();
+        donnees.initialisation();
+
         frame = new InterfaceUtilisateur(); // creation de la fenetre
+        frame.setTraitement(donnees); // initialisation de la fenetre
+        frame.initialisation(); // initialisation de la fenetre
         frame.lancerPanels(); // creation des panneaux
 
         panelGauche = frame.getPanelGauche(); // recuperation du panneau de gauche
