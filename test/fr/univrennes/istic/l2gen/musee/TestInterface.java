@@ -125,7 +125,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelGauche6() {
-        assertEquals(new Color(122, 158, 159), panelGauche.getBackground());
+        assertEquals(new Color(250, 250, 250), panelGauche.getBackground());
     }
 
     /**
@@ -157,7 +157,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelDroite3() {
-        assertTrue(panelDroite.getBounds().getWidth() == 720);
+        assertTrue(panelDroite.getBounds().getWidth() == 820);
     }
 
     /**
