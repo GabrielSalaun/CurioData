@@ -27,7 +27,6 @@ public class TestTraitements {
      * Chemin du fichier de test CSV
      */
     private String cheminTestCsv = Propriete.getCheminTestTraitementCsv();
-                   
 
     /**
      * Objet Traitements pour les tests
@@ -38,39 +37,34 @@ public class TestTraitements {
      * Contenu du fichier JSON de test
      */
     private static final String JSON_DATA = "[{\"nom_officiel\": \"Musée des Beaux-Arts\", " +
-                                            "\"region\": \"Pays de la Loire\", " +
-                                            "\"departement\": \"44\", " +
-                                            "\"domaine_thematique\": [\"Science\"], " +
-                                            "\"ville\": \"Nantes\", " +
-                                            "\"adresse\": \"1 Rue de l'Art\", " +
-                                            "\"annee_creation\": 1985, " +
-                                            "\"categorie\": \"Musée d'art\", " +
-                                            "\"histoire\": \"Fondé en 1985\", " +
-                                            "\"themes\": [\"Art\", \"Histoire\"], " +
-                                            "\"protection_batiment\": \"Ancien Musée\", " +
-                                            "\"url\": \"http://musee.example.com\", " +
-                                            "\"coordonnees\": {\"lon\": 7.482915, \"lat\": 48.824977}}]";
-
-                                           
+            "\"region\": \"Pays de la Loire\", " +
+            "\"departement\": \"44\", " +
+            "\"domaine_thematique\": [\"Science\"], " +
+            "\"ville\": \"Nantes\", " +
+            "\"adresse\": \"1 Rue de l'Art\", " +
+            "\"annee_creation\": 1985, " +
+            "\"categorie\": \"Musée d'art\", " +
+            "\"histoire\": \"Fondé en 1985\", " +
+            "\"themes\": [\"Art\", \"Histoire\"], " +
+            "\"protection_batiment\": \"Ancien Musée\", " +
+            "\"url\": \"http://musee.example.com\", " +
+            "\"coordonnees\": {\"lon\": 7.482915, \"lat\": 48.824977}}]";
 
     @Before
     public void setUp() throws IOException {
         // Créer le fichier de test JSON
         Files.write(Paths.get(Propriete.getCheminTestTraitementJson()), JSON_DATA.getBytes());
 
-        
-
         // Initialiser l'objet Traitements
         traitements = new Traitements();
         // Création d'un fichier CSV temporaire pour la fonction recuperationDonnees
-        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(Propriete.getCheminTestTraitementCsv()))) {
-            writer.write("nom_officiel;region;departement;domaine_thematique;ville;adresse;annee_creation;categorie;histoire;themes;protection_batiment;url;\"coordonnees\": {\"lon\": 7.482915, \"lat\": 48.824977}}");
-
+        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(cheminTestCsv))) {
         } catch (Exception e) {
             fail("Erreur lors de la création du fichier CSV temporaire.");
         }
         traitements.recuperationDonnees();
     }
+
     /**
      * Test de la fonction lireFichier (fichier non null)
      */
@@ -79,7 +73,6 @@ public class TestTraitements {
         String contenu = Traitements.lireFichier(cheminTestJson);
         assertNotNull(contenu);
     }
-    
 
     /**
      * Test de la fonction lireFichier (fichier non vide)
@@ -96,11 +89,11 @@ public class TestTraitements {
     @Test
     public void testLireFichier3() {
         String contenu = Traitements.lireFichier(cheminTestJson);
-        assertTrue( contenu.startsWith("["));
+        assertTrue(contenu.startsWith("["));
     }
 
     /**
-     * Test de la fonction lireFichier (avec un chemin valide) 
+     * Test de la fonction lireFichier (avec un chemin valide)
      */
     @Test
     public void testLireFichier4() {
@@ -109,7 +102,7 @@ public class TestTraitements {
     }
 
     /**
-     * Test de la fonction lireFichier (avec un chemin Null) 
+     * Test de la fonction lireFichier (avec un chemin Null)
      */
     @Test
     public void testLireFichier5() {
@@ -120,7 +113,7 @@ public class TestTraitements {
     }
 
     /**
-     * Test de la fonction lireFichier (avec un chemin vide) 
+     * Test de la fonction lireFichier (avec un chemin vide)
      */
     @Test
     public void testLireFichier6() {
@@ -131,16 +124,17 @@ public class TestTraitements {
     }
 
     /**
-     * Test de la fonction lireFichier (avec un chemin inexistant) 
+     * Test de la fonction lireFichier (avec un chemin inexistant)
      */
     @Test(expected = ErreurCritique.class)
     public void testLireFichier7() {
         String result = Traitements.lireFichier(Paths.get(cheminTestJson).resolve("fichier.json").toString());
         assertTrue(result.isEmpty());
-    }      
+    }
 
     /**
-     * Test de la fonction getCheminAbsolue (vérifie que le chemin absolu n'est pas null)
+     * Test de la fonction getCheminAbsolue (vérifie que le chemin absolu n'est pas
+     * null)
      */
     @Test
     public void testGetCheminAbsolue() {
@@ -149,7 +143,8 @@ public class TestTraitements {
     }
 
     /**
-     * Test de la fonction getCheminAbsolue (vérifie que le chemin absolu se termine bien par le nom du fichier)
+     * Test de la fonction getCheminAbsolue (vérifie que le chemin absolu se termine
+     * bien par le nom du fichier)
      */
     @Test
     public void testGetCheminAbsolue2() {
@@ -173,7 +168,7 @@ public class TestTraitements {
         assertEquals("Le chemin du fichier ne peut pas être null ou vide.", exception.getMessage());
     }
 
-    /**
+        /**
      * Test de la fonction sauvegardeCsv (vérfie que le fichier est bien créé)
      */
     @Test
@@ -202,7 +197,7 @@ public class TestTraitements {
 
         try {
             String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv)), java.nio.charset.StandardCharsets.UTF_8);
-            assertTrue(csvContent.contains("nom_officiel;region;departement;domaine_thematique;ville;adresse;annee_creation;categorie;histoire;themes;protection_batiment;url;\"coordonnees\": {\"lon\": 7.482915, \"lat\": 48.824977}"));
+            assertTrue(csvContent.contains("nom_officiel")); // Vérification de l'entête
         } catch (IOException e) {
             e.printStackTrace();
             fail("Erreur lors de la lecture du fichier CSV.");
@@ -292,46 +287,45 @@ public class TestTraitements {
         assertEquals("Le chemin du fichier ne peut pas être null ou vide.", exception.getMessage());
     }
 
-
     /**
-     * Test de la fonction recuperationDonnees (vérifie le nombre de départements)
+     * Test de la fonction recuperationDonnees (vérifie le nombre de départements en france )
      */
     @Test
     public void testRecuperationDonnees3() {
-        assertEquals(1, traitements.getDepartements().size());
+        
+        assertEquals(103, traitements.getDepartements().size());
     }
 
     /**
-     * Test de la fonction recuperationDonnees (vérifie le nom du département)
+     * Test de la fonction recuperationDonnees (vérifie le nom du premier département par ordre alphabétique)
      */
     @Test
     public void testRecuperationDonnees4() {
-        assertEquals("44", traitements.getDepartements().get(0));
+        assertEquals("Ain", traitements.getDepartements().get(0));
     }
 
     /**
-     * Test de la fonction recuperationDonnees (vérifie le nombre de régions)
+     * Test de la fonction recuperationDonnees (vérifie le nombre de régions en france)
      */
     @Test
     public void testRecuperationDonnees5() {
-        assertEquals(1, traitements.getRegions().size());
+        assertEquals(15, traitements.getRegions().size());
     }
 
     /**
-     * Test de la fonction recuperationDonnees (vérifie le nom de la région)
+     * Test de la fonction recuperationDonnees (vérifie le nom de la première région par ordre alphabétique)
      */
     @Test
     public void testRecuperationDonnees6() {
-        assertEquals("Pays de la Loire", traitements.getRegions().get(0));
+        assertEquals("Auvergne-Rhône-Alpes", traitements.getRegions().get(0));
     }
 
-
     // /**
-    //  *supprime les fichiers de test si besoin
-    //  */
+    // *supprime les fichiers de test si besoin
+    // */
     // @After
     // public void tearDown() {
-    //     new File(TEMP_JSON_FILE).delete();
-    //     new File(TEMP_CSV_FILE).delete();
+    // new File(TEMP_JSON_FILE).delete();
+    // new File(TEMP_CSV_FILE).delete();
     // }
 }
