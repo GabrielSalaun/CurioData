@@ -280,7 +280,7 @@ public class Traitements {
         try (BufferedWriter fichierCSV = new BufferedWriter(
                 new OutputStreamWriter( // Écrire dans le fichier CSV
                         // Créer un FileOutputStream pour écrire dans le fichier CSV
-                        new FileOutputStream(Propriete.getCheminFichierCsv()), StandardCharsets.UTF_8))) {
+                        new FileOutputStream(cheminFichier), StandardCharsets.UTF_8))) {
             // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
             // Écrire les en-têtes du fichier CSV
             fichierCSV.write(Propriete.getEnteteFichierCsv());
