@@ -1,45 +1,81 @@
+<!-- LOGO DU PROJET-->
 <div align="center">
-    <img src="doc/img/Icone.png" alt="CurioData" />
+  <img src="doc/img/Icone.png" alt="Logo"/>
 </div>
 
+<!-- 
+*** format d'un badge avec img.shields
+*** https://img.shields.io/badge/ partie_gris - partie_colorier - couleur ? ajout d'élément
+-->
+<div align="center">
+  <tr>
+    <td><img src="https://img.shields.io/badge/Platform-windows_%7C_linux-a?style=flat-square&logo=linux&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Last_commit-april-a?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/All_contributors-6-red?style=rectangle-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Made_with-Java-a?style=flat-square&logo=python&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Documentation-en_cours-orange?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Latest-v04.19-black?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Build-passing-a?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+</div>
+
+<p align="center">
+  <em>CurioData est une application Java permettant de découvrir des musées adaptés aux critères de l'utilisateur. Grâce à une interface intuitive et des fonctionnalités avancées, explorez des lieux culturels uniques selon vos critères personnalisés.</em>
+</p>
+
+<!-- TABLE DES MATIERES-->
 ## Sommaire
 
-- [Installation](#i---installation)
-- [Utilisation de l'application](#ii---utilisation-de-lapplication)
-    - [Interface Utilisateur](#a---interface-utilisateur)
-        - [Section gauche : Configuration des paramètres](#1---section-gauche--configuration-des-paramètres)
-        - [Section droite : Résultats](#2---section-droite--résultats)
-    - [Rapport](#b---rapport)
-- [Fonctionnalités supplémentaires](#iii---fonctionnalités-supplémentaires)
-    - [Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
-    - [Critères de filtrage avancés](#b---critères-de-filtrage-avancés)
-    - [Gestion des erreurs](#c---gestion-des-erreurs)
-    - [Carte d'identité des musées](#d---carte-didentité-des-musées)
-    - [Compatibilité](#e---compatibilité)
-- [Bibliothèques utilisées](#iv---bibliothèques-utilisées)
-- [Contributions](#v---contribution)
-- [Remarques](#vi---remarques)
+- [➤ Installation](#i---installation)
+- [➤ Utilisation de l'application](#ii---utilisation-de-lapplication)
+    - [➤ Interface Utilisateur](#a---interface-utilisateur)
+        - [➤ Section gauche : Configuration des paramètres](#1---section-gauche--configuration-des-paramètres)
+        - [➤ Section droite : Résultats](#2---section-droite--résultats)
+    - [➤ Rapport](#b---rapport)
+- [➤ Fonctionnalités supplémentaires](#iii---fonctionnalités-supplémentaires)
+    - [➤ Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
+    - [➤ Critères de filtrage avancés](#b---critères-de-filtrage-avancés)
+    - [➤ Gestion des erreurs](#c---gestion-des-erreurs)
+    - [➤ Carte d'identité des musées](#d---carte-didentité-des-musées)
+    - [➤ Compatibilité](#e---compatibilité)
+- [➤ Bibliothèques utilisées](#iv---bibliothèques-utilisées)
+- [➤ Contributions](#v---contribution)
+- [➤ Remarques](#vi---remarques)
 
-## I - Installation
+<!-- INSTALLATION ET DEMARRAGE -->
+## I - Installation et Démarrage
 
 Pour installer et exécuter l'application, suivez ces étapes :
 
-1. Clonez le dépôt ou téléchargez les fichiers sources.
+1. Clonez le dépôt ou téléchargez le [fichiers JAR]().<!-- REDIRECTION A FAIRE-->
 2. Ouvrez le fichier `src\fr\univrennes\istic\l2gen\Main.java` dans votre environnement de développement préféré.
 3. Compilez et exécutez le fichier pour lancer l'application.
 
+<!-- UTILISATION -->
 ## II - Utilisation de l'application
 
 ### A - Interface Utilisateur
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 L'interface graphique est divisée en deux sections principales :
 
 #### 1 - Section gauche : Configuration des paramètres
 
 <div align="center">
-    <img src="doc/img/Section_gauche.png" alt="Section de gauche" />
+  <img src="doc/img/Section_gauche.png" alt="Section de gauche"/>
 </div>
 
 - **Critères de filtrage des musées** :
@@ -61,7 +97,7 @@ L'interface graphique est divisée en deux sections principales :
 #### 2 - Section droite : Résultats
 
 <div align="center">
-    <img src="doc/img/Section_droite.png" alt="Section de droite" />
+  <img src="doc/img/Section_droite.png" alt="Section de droite"/>
 </div>
 
 - **Visualisation des données** :
@@ -75,21 +111,24 @@ L'interface graphique est divisée en deux sections principales :
 
 ### B - Rapport
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
+<!-- PREMIERE PAGE DU RAPPORT -->
 ![Rapport_1](doc/img/Rapport_1.png)
 
 En cours de Rédaction !!!
 
+<!-- DEUXIEME PAGE DU RAPPORT -->
 ![Rapport_2](doc/img/Rapport_2.png)
 
 En cours de Rédaction !!!
 
+<!-- FONCTIONNALITES SUPPLEMENTAIRES -->
 ## III - Fonctionnalités supplémentaires
 
 ### A - Personnalisation de l'interface graphique :
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - Ajout de couleurs variées pour l'arrière-plan.
 
@@ -116,21 +155,22 @@ En cours de Rédaction !!!
 
 ### B - Critères de filtrage avancés :
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
 
 ### C - Gestion des erreurs :
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 #### 1 - Journaux et Fenêtres d'Alerte
+
 - **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage.
 - **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` pour une meilleure expérience utilisateur.
 
 #### 2 - Classification des Erreurs et Actions Associées
 
-Les erreurs sont classées en trois catégories principales, chacune avec des actions spécifiques en fonction de leur gravité :
+Les erreurs sont classées en trois catégories principales, chacune avec des actions spécifiques en fonction  de leur gravité :
 
 1. **_Erreur Fonctionnelle_** :
     - **Description** : Erreurs dues à une mauvaise saisie ou une action incorrecte de l'utilisateur.
@@ -157,10 +197,10 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
 
 ### D - Carte d'identité des musées :
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 <div align="center">
-    <img src="doc/img/Carte_identite.png" alt="Carte Identité" />
+  <img src="doc/img/Carte_identite.png" alt="Carte Identité"/>
 </div>
 
 Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :
@@ -180,34 +220,37 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 4. **_À visiter_** :
     - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
+<!-- COMPATIBILITE -->
 ### E - Compatibilité
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 | **Système d'exploitation** | **Très bonne** | **Moyenne** | **Faible** |
 |----------------------------|----------------|-------------|------------|
-| **Windows 11**             | X              | ☐          | ☐          |
-| **Arch Linux Plasma 11**   | ☐             | X           | ☐         |
-| **Ubuntu**                 | ☐             | X           | ☐         |
-| **Hyprland on Arch Linux** | ☐             | X           | ☐         |
-| **MacOS**                  | ☐             | ☐           | X          |
+| **Windows 11**             | ✔️            | ☐           | ☐         |
+| **Arch Linux Plasma 11**   | ☐             | ✔️          | ☐         |
+| **Ubuntu**                 | ☐             | ✔️          | ☐         |
+| **Hyprland on Arch Linux** | ☐             | ✔️          | ☐         |
+| **MacOS**                  | ☐             | ☐           | ✔️        |
 
-**Note**
+> [!NOTE]
+> Compatibilité étendue pour Windows utilisation forcer de l'encodage en UTF-8 pour les fichiers (base de données CSV, Diagramme, Rapport, log).
 
- * Compatibilité étendue pour Windows utilisation forcer de l'encodage en UTF-8 pour les fichiers (base de données CSV, Diagramme, Rapport, log).
- * Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
+> [!WARNING]
+> Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
 
+<!-- BIBLIOTHEQUES UTILISEES -->
 ## IV - Bibliothèques utilisées
 
 ### A - Conversion JSON vers CSV
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - [json-20210307.jar](https://jar-download.com/artifacts/org.json/json/20210307/source-code) : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
 
 ### B - Génération de diagrammes au format SVG
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - [jsvg-1.7.0.jar](https://github.com/weisJ/jsvg) : Permet la création de diagrammes au format SVG.
 - [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne pour l'interface graphique.
@@ -215,71 +258,107 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ### C - Tests unitaires
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - [junit-4.13.2.jar](https://mvnrepository.com/artifact/junit/junit/4.13.2) : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
 - [hamcrest-core-1.3.jar](https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3) : Permet de formuler des assertions de manière claire et expressive
 
 ### D - Génération des diagrammes
 
----
+![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - [L2GEN.jar](https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND) : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
 
+<!-- CONTRIBUTION -->
 ## V - Contribution
 
+<!-- TABLEAU DES CONTRIBUTEURS-->
 <div align="center">
-  <table> 
-      <td align="center">
-        <a href="CONTRIBUTING.md">
-          <img src="https://avatars.githubusercontent.com/u/00000001?v=4" width="100px;" alt="Avatar"/><br />
-          <sub><b>Ewen Quiniou</b></sub>
-        </a>
-        <br />
-      </td>
-      <td align="center">
-        <a href="CONTRIBUTING.md">
-          <img src="https://avatars.githubusercontent.com/u/00000002?v=4" width="100px;" alt="Avatar"/><br />
-          <sub><b>Gabriel Salaün</b></sub>
-        </a>
-        <br />
-      </td>
-      <td align="center">
-        <a href="CONTRIBUTING.md">
-          <img src="doc/img/avatar_Jolan.png" width="100px;" alt="Avatar"/><br />
-          <sub><b>Jolan Vautrain</b></sub>
-        </a>
-        <br />
-      </td>
-      <td align="center">
-        <a href="CONTRIBUTING.md">
-          <img src="https://avatars.githubusercontent.com/u/00000006?v=4" width="100px;" alt="Avatar"/><br />
-          <sub><b>Lalo Lucas</b></sub>
-        </a>
-        <br />
-      </td>
-      <td align="center">
-        <a href="CONTRIBUTING.md">
-          <img src="https://avatars.githubusercontent.com/u/00000007?v=4" width="100px;" alt="Avatar"/><br />
-          <sub><b>Valentin Mariette</b></sub>
-        </a>
-        <br />
-      </td>
-      <td align="center">
-        <a href="CONTRIBUTING.md">
-          <img src="https://avatars.githubusercontent.com/u/00000003?v=4" width="100px;" alt="Avatar"/><br />
-          <sub><b>Pierre Lecoz</b></sub>
-        </a>
-        <br />
-      </td>
+  <table>
+  <!-- Création d'un tableau avec 6 images -->
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/equiniou">
+      <!-- Redirection vers le fichier CONTRIBUTIONG lors d'un clique sur les composant compris dans l'encapsulation -->
+        <img src="https://avatars.githubusercontent.com/u/00000001?v=4" width="100px;" alt="Ewen Quiniou"/><br/>
+        <sub><b>Ewen Quiniou</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/gabsalaun">
+        <!-- Image défini à 100 pixel sur 100 pixel -->
+        <img src="https://avatars.githubusercontent.com/u/00000002?v=4" width="100px;" alt="Gabriel Salaün"/><br/>
+        <sub><b>Gabriel Salaün</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/jvautrain">
+        <img src="doc/img/avatar_Jolan.png" width="100px;" alt="Jolan Vautrain"/><br/>
+        <sub><b>Jolan Vautrain</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/lalucas">
+        <img src="https://avatars.githubusercontent.com/u/00000006?v=4" width="100px;" alt="Lalo Lucas"/><br/>
+        <sub><b>Lalo Lucas</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/vmariette">
+        <img src="https://avatars.githubusercontent.com/u/00000007?v=4" width="100px;" alt="Valentin Mariette"/><br/>
+        <sub><b>Valentin Mariette</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/pielecoz">
+        <img src="https://avatars.githubusercontent.com/u/00000003?v=4" width="100px;" alt="Pierre Lecoz"/><br/>
+        <sub><b>Pierre Lecoz</b></sub>
+      </a>
+    </td>
   </table>
 </div>
 
-Nous rappelons que les images proviennent d'internet et ne correspondent pas à notre aspect.
+<br>
+<!-- Saut de Ligne avec br -->
 
+Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des membres de l'équipe dans le fichier. [CONTRIBUTING.md →](CONTRIBUTING.md)
+
+<br>
+
+> [!NOTE]
+> Nous rappelons que les images proviennent d'internet et ne correspondent pas à notre aspect.
+
+<!-- A PROPOS -->
 ## VI - Remarques
 
-- Assurez-vous d'utiliser les versions exactes des bibliothèques mentionnées pour éviter tout problème de compatibilité.
-- Si vous rencontrez des problèmes, consultez les journaux d'erreurs ou la documentation incluse pour plus d'informations.
+Si vous rencontrez des difficultés lors de l'utilisation de l'application, voici quelques étapes pour vous aider à résoudre les problèmes :
 
-Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet, pour respecter le RTFM (Read The Fine Manual).
+<details>
+<!-- Menu déroulant -->
+<summary> Les étapes à suivre </summary>
+<!-- Résumer de se menu déroulant -->
+
+1. **Consultez les journaux d'erreurs** :  
+  Les journaux d'erreurs sont disponibles dans le dossier `data/erreur`. Ils contiennent des informations détaillées sur les erreurs rencontrées, ce qui peut vous aider à identifier et résoudre les problèmes.
+
+2. **Vérifiez la configuration de votre environnement** :  
+  Assurez-vous que votre environnement est correctement configuré, notamment :
+  - **Version de Java** : Utilisez une version compatible avec l'application.
+  - **Encodage UTF-8** : Vérifiez que l'encodage des fichiers est bien en UTF-8.
+  - **Dépendances** : Assurez-vous que toutes les bibliothèques nécessaires sont correctement installées.
+
+3. **Référez-vous à la documentation** :  
+  Une documentation complète est incluse dans le projet. Vous pouvez la trouver dans le dossier `doc/javadoc`. Elle contient des explications détaillées sur les fonctionnalités et l'utilisation de l'application.
+
+Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet. 
+
+</details>
+<br>
+
+> [!IMPORTANT]
+> N'oubliez pas de consulter la documentation pour une meilleure compréhension des fonctionnalités et une résolution efficace des problèmes, pensez et appliquez le RTFM ("Read The Fine Manual").
+
+<div align="center">
+  <a href="#sommaire">
+    <sub>↑ Retour en haut ↑</sub>
+  </a>
+</div>
