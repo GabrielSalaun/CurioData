@@ -47,9 +47,11 @@
 - [➤ Fonctionnalités supplémentaires](#iii---fonctionnalités-supplémentaires)
     - [➤ Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
     - [➤ Critères de filtrage avancés](#b---critères-de-filtrage-avancés)
-    - [➤ Gestion des erreurs](#c---gestion-des-erreurs)
-    - [➤ Carte d'identité des musées](#d---carte-didentité-des-musées)
-    - [➤ Compatibilité](#e---compatibilité)
+    - [➤ Triage de la listes musées](#c---triage-de-la-listes)
+    - [➤ Gestion des erreurs](#d---gestion-des-erreurs-)
+    - [➤ Carte d'identité des musées](#e---carte-didentité-des-musées)
+    - [➤ Compatibilité](#f---compatibilité)
+    - [➤ Autres Fonctionnalités](#g---autres-fonctionnalités)
 - [➤ Bibliothèques utilisées](#iv---bibliothèques-utilisées)
 - [➤ Contributions](#v---contribution)
 - [➤ Remarques](#vi---remarques)
@@ -68,7 +70,7 @@ Pour installer et exécuter l'application, suivez ces étapes :
 
 ### A - Interface Utilisateur
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
 L'interface graphique est divisée en deux sections principales :
 
@@ -96,76 +98,185 @@ L'interface graphique est divisée en deux sections principales :
 
 #### 2 - Section droite : Résultats
 
-<div align="center">
-  <img src="doc/img/Section_droite.png" alt="Section de droite"/>
-</div>
 
 - **Visualisation des données** :
     - Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.
+        
+  <details>
+    <summary>Nombres de musée par année de création</summary>
+    <div align="center">
+      <img src="doc/img/Diagramme_1.png" alt="Diagramme par rapport années"/>
+    </div>
+  </details>
+  <details>
+    <summary>Nombres de musée par critères de sélection</summary>
+    <div align="center">
+      <img src="doc/img/Diagramme_2.png" alt="Diagramme par rapport critères"/>
+    </div>
+  </details>
+  <details>
+    <summary>Nombres de musée par domaines thématiques</summary>
+    <div align="center">
+      <img src="doc/img/Diagramme_3.png" alt="Diagramme par rapport domaines thématiques"/>
+    </div>
+  </details>    
+  <!-- Saut de Ligne avec br -->
+  <br>
+    
     - Une légende explicative pour chaque diagramme.
 
 - **Liste des musées** :
     - Affiche les musées correspondant aux critères sélectionnés.
-    - Chaque musée est accompagné de son URL cliquable.
     - Cliquez sur un musée pour afficher sa "carte d'identité" détaillée.
+    - Chaque musée est accompagné de son URL cliquable dans la "carte d'identité"
 
 ### B - Rapport
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
 <!-- PREMIERE PAGE DU RAPPORT -->
-![Rapport_1](doc/img/Rapport_1.png)
+<details>
+  <summary>Première page du rapport</summary>
+  <div align="center">
+    <img src="doc/img/Rapport_1.png" alt="Page 1 du rapport"/>
+  </div>
+</details> 
+<br>
 
-En cours de Rédaction !!!
+- **Date de génération du rapport** :  
+  La date à laquelle le rapport a été généré est automatiquement incluse pour référence.
+
+- **Critères de sélection appliqués** :  
+  - **Domaines thématiques sélectionnés** : Liste des thèmes choisis pour filtrer les musées.  
+  - **Régions sélectionnées** : Régions géographiques incluses dans la recherche.  
+  - **Départements sélectionnés** : Départements spécifiques pris en compte.
+
+- **Nombre total de musées sélectionnés** :  
+  Le total des musées correspondant aux critères appliqués.
+
+- **Répartition des musées par domaine thématique** :  
+  Une vue d'ensemble du nombre de musées pour chaque domaine thématique.
+
+- **Répartition des musées par région** :  
+  Une analyse du nombre de musées regroupés par région géographique.
+
+- **Répartition des musées par département** :  
+  Une ventilation des musées selon les départements sélectionnés.
+
+- **Âge moyen des musées sélectionnés** :  
+  Calcul de l'âge moyen des musées inclus dans la sélection, basé sur leur année de création.
+
+<br>
 
 <!-- DEUXIEME PAGE DU RAPPORT -->
-![Rapport_2](doc/img/Rapport_2.png)
+<details>
+  <summary>Deuxième page du rapport</summary>
+  <div align="center">
+    <img src="doc/img/Rapport_2.png" alt="Page 2 du rapport"/>
+  </div>
+</details>
+<br>
 
-En cours de Rédaction !!!
+Les trois diagrammes permettent une visualisation claire :
+
+1. **Répartition des musées par année de création** :  
+  Ce diagramme montre le nombre de musées créés au fil des années, offrant une perspective historique.
+
+2. **Répartition des musées par domaine thématique** :  
+  Visualisez la diversité des musées selon leurs domaines thématiques.
+
+3. **Répartition des musées par critères de sélection** :  
+  Analysez les musées correspondant aux critères personnalisés définis par l'utilisateur.
+
+La liste des musées regroupe les résultats correspondant aux critères de recherche. Pour chaque musée, les informations suivantes sont affichées :
+
+- **Nom officiel** : Le nom complet du musée.
+- **Ville** : La localisation géographique du musée.
+- **URL du site web** : Un lien cliquable vers le site officiel du musée, si disponible.
+
+> [!NOTE]
+> Si certaines informations, comme l'URL, sont manquantes dans la base de données, l'application affichera "N/A" à la place.
 
 <!-- FONCTIONNALITES SUPPLEMENTAIRES -->
 ## III - Fonctionnalités supplémentaires
 
 ### A - Personnalisation de l'interface graphique :
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
-- Ajout de couleurs variées pour l'arrière-plan.
+- **Ajout de couleurs variées pour l'arrière-plan** :
 
-    - **Boutons personnalisés** :
+- **Boutons personnalisés** :
 
-        ![Bouton](doc/img/Bouton.png)
+  ![Bouton](doc/img/JBouton.gif)
 
-        - Remplacement des `JButton` standards par des versions personnalisées avec des formes et couleurs spécifiques, ainsi qu'un espacement ajusté entre les boutons.
-        - Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.
-        - Changement de couleur en rouge lors d'un clic sur un bouton.
-        - Animation pour les trois boutons de sélection du "type de graphique" : lorsqu'un bouton est cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.
+  - Remplacement des `JButton` standards par des versions personnalisées avec des formes et couleurs spécifiques, ainsi qu'un espacement ajusté entre les boutons.
+  - Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.
+  - Changement de couleur en rouge lors d'un clic sur un bouton.
+  - Animation pour les trois boutons de sélection du "type de graphique" : lorsqu'un bouton est cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.
 
-        ![ToggleButton](doc/img/ToggleButton.png)
+  ![ToggleButton](doc/img/ToggleButton.gif)
     
-        - Animation du bouton `JToggleButton` "Musées protégés", avec un changement de couleur dynamique (vert à rouge) et inversement.
+  - Animation du bouton `JToggleButton` "Musées protégés", avec un changement de couleur dynamique (vert à rouge) et inversement.
 
-    - **Composants personnalisés** :
+  <br>
 
-        ![JComboBox](doc/img/JComboBox.png)
+- **Composants personnalisés** :
 
-        - Remplacement des `JComboBox` standards par des versions personnalisées avec des formes et couleurs adaptées.
-        - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
-        - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
+  ![JComboBox](doc/img/JComboBox.gif)
 
-### B - Critères de filtrage avancés :
+  - Remplacement des `JComboBox` standards par des versions personnalisées avec des formes et couleurs adaptées.
+  - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
+  - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+### B - Critères de filtrage avancés
+
+![---](ressources/image/rainbow.png)
 
 - Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
 
-### C - Gestion des erreurs :
+### C - Triage de la listes musées
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
+
+![Liste_musee](doc/img/Liste_musee.gif)
+
+La liste des musées peut être triée selon trois critères principaux :
+
+1. **Tri par le nom officiel du musée** :  
+  Les musées sont classés par ordre alphabétique en fonction de leur nom officiel.
+
+2. **Tri par région** :  
+  Les musées sont regroupés et triés par région géographique, facilitant la recherche par zone.
+
+3. **Tri par département** :  
+  Les musées sont organisés par département, permettant une exploration plus locale.
+
+Ces options de tri offrent un éventail de choix pour naviguer dans la liste des musées et trouver rapidement les informations souhaitées.
+
+### D - Gestion des erreurs
+
+![---](ressources/image/rainbow.png)
 
 #### 1 - Journaux et Fenêtres d'Alerte
 
 - **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage.
+
+<details>
+<summary>Exemple de message d'erreurs dans le journal :</summary>
+<pre>
+--------------------------------------------------
+Type d'erreur : Fichier introuvable : data\musees-de-france-base-musee.json\fichier.json dans class src.fr.univrennes.istic.l2gen.musee.Traitements
+[2025-03-25T14:05:00.039996700] java.io.FileNotFoundException: Le fichier spécifié n'existe pas : data\musees-de-france-base-musee.json\fichier.json
+    at src.fr.univrennes.istic.l2gen.musee.Traitements.getCheminAbsolue(Traitements. java:228)
+    at src.fr.univrennes.istic.l2gen.musee.Traitements.lireFichier(Traitements.java:178)
+    at test.fr.univrennes.istic.l2gen.musee.TestTraitements.testLireFichierFileNotFound(TestTraitements.java:81)
+--------------------------------------------------
+</pre>
+</details>
+<br>
+<br>
+
 - **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` pour une meilleure expérience utilisateur.
 
 #### 2 - Classification des Erreurs et Actions Associées
@@ -183,7 +294,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
     - **Exemple** : 
     > Échec de la conversion d'un fichier JSON en CSV.
     - **Actions** :
-        - Enregistrement de l'erreur dans un journal détaillé.
+        - Enregistrement de l'erreur dans le journal.
         - Affichage d'un message d'erreur critique pour informer l'utilisateur.
 
 3. **_Erreur Fatale_** :
@@ -191,13 +302,13 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
     - **Exemple** : 
     > Fichier de configuration manquant ou corrompu.
     - **Actions** :
-        - Enregistrement de l'erreur dans un journal détaillé.
+        - Enregistrement de l'erreur dans le journal.
         - Affichage d'un message d'erreur fatal pour l'utilisateur.
         - Arrêt immédiat de l'application pour éviter des comportements imprévisibles.
 
-### D - Carte d'identité des musées :
+### E - Carte d'identité des musées
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
 <div align="center">
   <img src="doc/img/Carte_identite.png" alt="Carte Identité"/>
@@ -220,10 +331,9 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 4. **_À visiter_** :
     - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
-<!-- COMPATIBILITE -->
-### E - Compatibilité
+### F - Compatibilité
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
 | **Système d'exploitation** | **Très bonne** | **Moyenne** | **Faible** |
 |----------------------------|----------------|-------------|------------|
@@ -239,18 +349,34 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 > [!WARNING]
 > Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
 
+### G - Autres Fonctionnalités
+
+![---](ressources/image/rainbow.png)
+
+- **Ajout d'une icône pour l'application** :  
+  Une icône personnalisée a été ajoutée pour représenter l'application.
+
+- **Centrage de l'application** :  
+  L'application s'ouvre désormais automatiquement au centre de l'écran.
+
+- **Régénération automatique de la base de données** :  
+  En cas de suppression du fichier `musees.csv`, celui-ci est automatiquement régénéré à partir `musee-de-france-base-musee.json`.
+
+- **Génération du rapport en PDF** :  
+  À la fin du rapport, une option "Export to PDF" est disponible. En cliquant sur ce bouton, vous pouvez générer une version PDF du rapport.
+
 <!-- BIBLIOTHEQUES UTILISEES -->
 ## IV - Bibliothèques utilisées
 
 ### A - Conversion JSON vers CSV
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - [json-20210307.jar](https://jar-download.com/artifacts/org.json/json/20210307/source-code) : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
 
 ### B - Génération de diagrammes au format SVG
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - [jsvg-1.7.0.jar](https://github.com/weisJ/jsvg) : Permet la création de diagrammes au format SVG.
 - [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne pour l'interface graphique.
@@ -258,13 +384,14 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ### C - Tests unitaires
 
-![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - [junit-4.13.2.jar](https://mvnrepository.com/artifact/junit/junit/4.13.2) : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
 - [hamcrest-core-1.3.jar](https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3) : Permet de formuler des assertions de manière claire et expressive
 
 ### D - Génération des diagrammes
 
+<!-- l'image d'origine de l'arc-en-ciel vient de cette personne -->
 ![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - [L2GEN.jar](https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND) : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
@@ -275,7 +402,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 <!-- TABLEAU DES CONTRIBUTEURS-->
 <div align="center">
   <table>
-  <!-- Création d'un tableau avec 6 images -->
+  <!-- Création d'un tableau avec 6 cases -->
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/equiniou">
       <!-- Redirection vers le fichier CONTRIBUTIONG lors d'un clique sur les composant compris dans l'encapsulation -->
@@ -318,7 +445,6 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 </div>
 
 <br>
-<!-- Saut de Ligne avec br -->
 
 Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des membres de l'équipe dans le fichier. [CONTRIBUTING.md →](CONTRIBUTING.md)
 

@@ -28,7 +28,7 @@ public class UIManagerConfigurateur {
         throw new UnsupportedOperationException("Cette classe ne peut pas être instanciée.");
     }
 
-    private static final String NOM_APPLICATION = "Application Musée";
+    private static final String NOM_APPLICATION = "CurioData";
 
     private static final int WIDTH = 1180;
 
@@ -73,6 +73,8 @@ public class UIManagerConfigurateur {
      */
     private static final Color COULEUR_ROUGE = new Color(254, 95, 85);
 
+    private static final String CHEMIN_ICONE = "ressources\\image\\icone.png";
+
     public static String getNomApplication() {
         return NOM_APPLICATION;
     }
@@ -111,6 +113,10 @@ public class UIManagerConfigurateur {
 
     public static int getHeight() {
         return HEIGHT;
+    }
+
+    public static String getCheminIcone() {
+        return CHEMIN_ICONE;
     }
 
     /**

@@ -4,6 +4,8 @@ import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import java.awt.Image;
+import java.awt.Toolkit;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
@@ -210,6 +212,12 @@ public class InterfaceUtilisateur extends JPanel {
         // Configurer et afficher la fenêtre
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(UIManagerConfigurateur.getWidth(), UIManagerConfigurateur.getHeight());
+        frame.setLocationRelativeTo(null); // Centrer la fenêtre sur l'écran
+
+        // Chargement de l’icône
+        Image icone = Toolkit.getDefaultToolkit().getImage(UIManagerConfigurateur.getCheminIcone());
+        frame.setIconImage(icone); // Définir l'icône de la fenêtre
+
         frame.setResizable(true);
         frame.setVisible(true);
     }
