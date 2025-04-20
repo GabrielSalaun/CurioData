@@ -17,7 +17,6 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
@@ -117,7 +116,7 @@ public class GenerateurRapport {
                                     <p>%s</p>
                                     <h2>Informations :</h2>
                                         <p>%s</p>
-                                    <h2>Nombres total de musées sélectionés :</h2>
+                                    <h2>Nombres total de musées sélectionnés :</h2>
                                         <p>%s</p>
                                     %s
                                     %s
@@ -156,18 +155,18 @@ public class GenerateurRapport {
                 + date.toInstant().toString().substring(0, 16).replace("T", " ")
                 + "<br>")
                 + (PanelDescription.getDomainesSelectionnees().size() > 0
-                        ? ("Domaines thématiques sélectionés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
+                        ? ("Domaines thématiques sélectionnés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
                         : "")
                 + (PanelDescription.getRegionsSelectionnees().size() > 0
                         ? ("Régions sélectionées - " + PanelDescription.getRegionsSelectionnees() + "<br>")
                         : "")
                 + (PanelDescription.getDepartementsSelectionnees().size() > 0
-                        ? ("Départements sélectionés - " + PanelDescription.getDepartementsSelectionnees() + "<br>")
+                        ? ("Départements sélectionnés - " + PanelDescription.getDepartementsSelectionnees() + "<br>")
                         : "");
     }
 
     private String afficherNbMusees() {
-        return donnees.getMuseesSelectionnes().size() + " musées sélectionés sur 1227 musées disponibles.";
+        return donnees.getMuseesSelectionnes().size() + " musées sélectionnés sur 1227 musées disponibles.";
     }
 
     private String afficherNbMuseesDomaines() {
@@ -238,7 +237,7 @@ public class GenerateurRapport {
 
     private String afficherAgesMusees() {
         if (afficherAgesMusees) {
-            String str = "<h2>Ages des musées sélectionés :</h2><p>";
+            String str = "<h2>Ages des musées sélectionnés :</h2><p>";
             Set<String> ages = donnees.getMuseesSelectionnes().stream()
                     .map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet());
             int anneActuelle = Year.now().getValue();
@@ -299,7 +298,7 @@ public class GenerateurRapport {
 
     private String afficherListeMusees() {
         if (donnees.getMuseesSelectionnes().size() > 0 && afficherListeMusees) {
-            String str = "<h2>Liste des musées sélectionés :</h2><ul id=\"liste-musees\">";
+            String str = "<h2>Liste des musées sélectionnés :</h2><ul id=\"liste-musees\">";
             List<String> listMusees = donnees.getMuseesSelectionnes().stream()
                     .map(x -> "Nom : " + x.getNomOfficiel() + " - Ville : " + x.getVille()
                             + " - Url : <a href=\"https://"

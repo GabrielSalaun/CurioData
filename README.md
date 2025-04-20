@@ -101,8 +101,10 @@ L'interface graphique est divisée en deux sections principales :
 
 - **Visualisation des données** :
     - Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.
-        
+    
+  <!-- Menu déroulant -->    
   <details>
+    <!-- Résumer de se menu déroulant -->
     <summary>Nombres de musée par année de création</summary>
     <div align="center">
       <img src="doc/img/Diagramme_1.png" alt="Diagramme par rapport années"/>
@@ -135,6 +137,7 @@ L'interface graphique est divisée en deux sections principales :
 ![---](ressources/image/rainbow.png)
 
 <!-- PREMIERE PAGE DU RAPPORT -->
+<br>
 <details>
   <summary>Première page du rapport</summary>
   <div align="center">
@@ -262,6 +265,7 @@ Ces options de tri offrent un éventail de choix pour naviguer dans la liste des
 
 - **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage.
 
+<br>
 <details>
 <summary>Exemple de message d'erreurs dans le journal :</summary>
 <pre>
@@ -458,10 +462,9 @@ Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des
 
 Si vous rencontrez des difficultés lors de l'utilisation de l'application, voici quelques étapes pour vous aider à résoudre les problèmes :
 
+<br>
 <details>
-<!-- Menu déroulant -->
 <summary> Les étapes à suivre </summary>
-<!-- Résumer de se menu déroulant -->
 
 1. **Consultez les journaux d'erreurs** :  
   Les journaux d'erreurs sont disponibles dans le dossier `data/erreur`. Ils contiennent des informations détaillées sur les erreurs rencontrées, ce qui peut vous aider à identifier et résoudre les problèmes.
@@ -476,7 +479,6 @@ Si vous rencontrez des difficultés lors de l'utilisation de l'application, voic
   Une documentation complète est incluse dans le projet. Vous pouvez la trouver dans le dossier `doc/javadoc`. Elle contient des explications détaillées sur les fonctionnalités et l'utilisation de l'application.
 
 Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet. 
-
 </details>
 <br>
 

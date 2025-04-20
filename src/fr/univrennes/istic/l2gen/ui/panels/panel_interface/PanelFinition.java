@@ -94,8 +94,8 @@ public class PanelFinition extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 GenerateurRapport generateur = new GenerateurRapport();
-                String rapportHTML = generateur.genererRapportHTML("Mon Rapport",
-                        "Ceci est le contenu de mon rapport.");
+                String rapportHTML = generateur.genererRapportHTML("Rapport",
+                        "Rapport de l'application CurioData, d'après vos critères.");
                 donnees.museesCorrespondants();
                 panelDroit.afficherPanelResultat();
                 generateur.enregistrerRapport(rapportHTML);
