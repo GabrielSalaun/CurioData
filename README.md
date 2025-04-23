@@ -52,6 +52,8 @@
         - [➤ Section gauche : Configuration des paramètres](#1---section-gauche--configuration-des-paramètres)
         - [➤ Section droite : Résultats](#2---section-droite--résultats)
     - [➤ Rapport](#b---rapport)
+        - [➤ Menu de configuration](#1---menu-de-configuration)
+        - [➤ Visualisation du rapport](#2---visualisation-du-rapport)
 - [➤ Fonctionnalités supplémentaires](#iii---fonctionnalités-supplémentaires)
     - [➤ Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
     - [➤ Critères de filtrage avancés](#b---critères-de-filtrage-avancés)
@@ -67,7 +69,7 @@
 <!-- INSTALLATION ET DEMARRAGE -->
 ## I - Installation et Démarrage
 
-Pour installer et exécuter l'application, suivez ces étapes :
+Avant de commencer à utiliser l'application, vous devez l'installer et l'exécuter. Suivez ces étapes simples :
 
 1. Clonez le dépôt ou téléchargez le [fichiers JAR]().<!-- REDIRECTION A FAIRE-->
 2. Ouvrez le fichier `src\fr\univrennes\istic\l2gen\Main.java` dans votre environnement de développement préféré.
@@ -80,7 +82,7 @@ Pour installer et exécuter l'application, suivez ces étapes :
 
 ![---](ressources/image/rainbow.png)
 
-L'interface graphique est divisée en deux sections principales :
+L'interface graphique est divisée en deux sections principales, nous allons commencer par la partie de gauche :
 
 #### 1 - Section gauche : Configuration des paramètres
 
@@ -88,24 +90,24 @@ L'interface graphique est divisée en deux sections principales :
   <img src="doc/img/Section_gauche.png" alt="Section de gauche"/>
 </div>
 
-- **Critères de filtrage des musées** :
+- **Critères de filtrage des musées** : Nous pouvons, par exemple, dans cette partie, sélectionner des critères spécifiques pour affiner la recherche des musées.
     - Sélectionnez parmi une liste de domaines thématiques.
     - Filtrez par département et/ou région.
     - Activez l'option pour inclure uniquement les musées historiques.
     - Deux boutons sont disponibles :
-        - **Réinitialiser** : Réinitialise tous les critères sélectionnés.
-        - **Aléatoire** : Génère des critères de manière aléatoire.
+        - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.  
+        - **Générer aléatoirement** : Propose des critères aléatoires garantissant au moins un musée correspondant.
 
-- **Type de graphique à afficher** :
+- **Type de graphique à afficher** : Ensuite, nous pouvons modifier le type de graphique qu'on va afficher dans la partie Résultat à droite et le rapport.
     - Diagramme en camembert.
     - Diagramme en barres horizontales.
     - Diagramme en barres verticales.
-
-- **Résumé des critères sélectionnés** :
+    - **Résumé des critères sélectionnés** : Cette section affiche un récapitulatif clair et concis des critères choisis, permettant à l'utilisateur de vérifier rapidement les paramètres appliqués avant de générer les résultats.
     - Affiche un récapitulatif clair des critères choisis.
 
 #### 2 - Section droite : Résultats
 
+Cette section affiche les musées correspondant aux critères sélectionnés, offrant une vue détaillée et interactive. Vous pouvez explorer les résultats sous forme de liste ou de diagrammes.
 
 - **Visualisation des données** :
     - Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.
@@ -135,14 +137,24 @@ L'interface graphique est divisée en deux sections principales :
     
     - Une légende explicative pour chaque diagramme.
 
-- **Liste des musées** :
-    - Affiche les musées correspondant aux critères sélectionnés.
-    - Cliquez sur un musée pour afficher sa "carte d'identité" détaillée.
+- **Liste des musées** : Cette liste affiche directement les musées correspondant aux critères sélectionnés.
+    - Cliquez sur un musée pour avoir plus d'information sur le musée en ouvrant sa "carte d'identité"
     - Chaque musée est accompagné de son URL cliquable dans la "carte d'identité"
 
 ### B - Rapport
 
 ![---](ressources/image/rainbow.png)
+
+#### 1 - Menu de configuration
+
+Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, un menu de personnalisation avancé est inclus. Ce menu permet de configurer divers paramètres, tels que les critères de sélection, le format des données, et les types de visualisations souhaités. Grâce à cette flexibilité, chaque utilisateur peut générer un rapport adapté à ses préférences spécifiques.
+
+<!-- En cours de codage, la feature n'est pas encore disponible -->
+<div align="center">
+    <img src="doc/img/" alt="Menu de configuration"/>
+</div>
+
+#### 2 - Visualisation du rapport
 
 <!-- PREMIERE PAGE DU RAPPORT -->
 <br>
@@ -153,6 +165,8 @@ L'interface graphique est divisée en deux sections principales :
   </div>
 </details> 
 <br>
+
+Le rapport récapitule tous les musées avec leurs données détaillées, offrant une vue complète et organisée des informations pertinentes.
 
 - **Date de génération du rapport** :  
   La date à laquelle le rapport a été généré est automatiquement incluse pour référence.
@@ -271,11 +285,11 @@ Ces options de tri offrent un éventail de choix pour naviguer dans la liste des
 
 #### 1 - Journaux et Fenêtres d'Alerte
 
-- **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage.
+- **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier `data\erreur` et suivent une convention de nommage claire : `log_erreur_<Mois>_<Jour>.log`. Par exemple, un fichier généré le 25 mars sera nommé `log_erreur_03_25.log`.
 
 <br>
 <details>
-<summary>Exemple de message d'erreurs dans le journal :</summary>
+<summary>Exemple de message d'erreurs dans le fichier "log_erreur_03_25" :</summary>
 <pre>
 --------------------------------------------------
 Type d'erreur : Fichier introuvable : data\musees-de-france-base-musee.json\fichier.json dans class src.fr.univrennes.istic.l2gen.musee.Traitements
@@ -288,6 +302,10 @@ Type d'erreur : Fichier introuvable : data\musees-de-france-base-musee.json\fich
 </details>
 <br>
 <br>
+
+<div align="center">
+    <img src="doc/img/" alt="Message d'erreur"/>
+  </div>
 
 - **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` pour une meilleure expérience utilisateur.
 
@@ -357,16 +375,10 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 | **Arch Linux Plasma 11**   | ☐             | ✔️          | ☐         |
 | **Ubuntu**                 | ☐             | ✔️          | ☐         |
 | **Hyprland on Arch Linux** | ☐             | ✔️          | ☐         |
-| **MacOS**                  | ☐             | ☐           | ✔️        |
-
-> [!NOTE]
-> Compatibilité étendue pour Windows 11 utilisation forcer de l'encodage en UTF-8 pour les fichiers (base de données CSV, Diagramme, Rapport, log), pour éviter les problèmes de caractères spéciaux.
+| **MacOS**                  | ✔️             | ☐          |  ☐        |
 
 > [!WARNING]
-> Actuellement, la meilleure version d'OS pour une expérience sans bug est Windows 11. Les autres systèmes d'exploitation, comme Linux et macOS, présentent des problèmes mineurs, notamment des bugs sur l'interface graphique (arrière-plan du panneau de gauche et boutons affichés en blanc).
-
-> [!NOTE]
-> La compatibilité n'est pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour garantir une expérience utilisateur optimale sur tous les systèmes d'exploitation.
+> Actuellement, la meilleure version d'OS pour une expérience sans bug est Windows 11. La compatibilité n'est pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour garantir une expérience utilisateur optimale sur tous les systèmes d'exploitation.
 
 ### G - Autres Fonctionnalités
 
@@ -425,7 +437,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/equiniou">
       <!-- Redirection vers le fichier CONTRIBUTIONG lors d'un clique sur les composant compris dans l'encapsulation -->
-        <img src="https://avatars.githubusercontent.com/u/00000001?v=4" width="100px;" alt="Ewen Quiniou"/><br/>
+        <img src="doc/img/profil/Ewen.jpg" width="100px;" alt="Ewen Quiniou"/><br/>
         <sub><b>Ewen Quiniou</b></sub>
       </a>
     </td>
@@ -438,7 +450,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
     </td>
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/jvautrain">
-        <img src="doc/img/avatar_Jolan.png" width="100px;" alt="Jolan Vautrain"/><br/>
+        <img src="doc/img/profil/Jolan.png" width="100px;" alt="Jolan Vautrain"/><br/>
         <sub><b>Jolan Vautrain</b></sub>
       </a>
     </td>
