@@ -71,9 +71,15 @@ public class GenerateurDiagramme {
         museesSelectionnees = donnees.getMuseesSelectionnes();
 
         // Appel les méthodes de creation de diagramme.
-        creationDiagrammeDomainesThematiques(donnees);
-        creationDiagrammeCriteres();
-        creationDiagrammeAgeMusees(donnees);
+        if (museesSelectionnees.size() > 0) {
+            creationDiagrammeDomainesThematiques(donnees);
+            creationDiagrammeCriteres();
+            creationDiagrammeAgeMusees(donnees);
+        } else {
+            PanelResultat.diagDomaines = null;
+            PanelResultat.diagAgesMusees = null;
+            PanelResultat.diagCriteres = null;
+        }
     }
 
     /**

@@ -30,9 +30,9 @@ public class UIManagerConfigurateur {
 
     private static final String NOM_APPLICATION = "CurioData";
 
-    private static final int WIDTH = 1180;
+    private static final int WIDTH = 1189;
 
-    private static final int HEIGHT = 745;
+    private static final int HEIGHT = 760;
 
     /**
      * Font pour les titres
@@ -63,7 +63,8 @@ public class UIManagerConfigurateur {
     private static final Color COULEUR_BACKGROUND_3 = new Color(106, 133, 138);
 
     /**
-     * Couleur des éléments de l'interface utilisateur (couleur gris foncé) par defaut
+     * Couleur des éléments de l'interface utilisateur (couleur gris foncé) par
+     * defaut
      * pour les boutons de JCombobox, de JButton.
      */
     private static final Color COULEUR_ELEMENTS = new Color(79, 99, 103);
