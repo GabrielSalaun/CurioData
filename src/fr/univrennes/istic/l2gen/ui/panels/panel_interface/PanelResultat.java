@@ -210,35 +210,38 @@ public class PanelResultat extends Scrollpane {
 
             JLabel image = new JLabel();
 
-            double facteur = (800 / diag.largeur());
+            if (diag != null) {
 
-            int width = (int) diag.largeur();
-            int height = (int) diag.hauteur();
+                double facteur = (800 / diag.largeur());
 
-            if (facteur < 1) {
-                width *= facteur;
-                height *= facteur;
+                int width = (int) diag.largeur();
+                int height = (int) diag.hauteur();
+
+                if (facteur < 1) {
+                    width *= facteur;
+                    height *= facteur;
+                }
+
+                switch (path) {
+                    case "data/diagramme/domaine_thematique.svg" -> {
+                        image = new ImagePanel(pathDomaine,
+                                width,
+                                height);
+                    }
+                    case "data/diagramme/critere.svg" -> {
+                        image = new ImagePanel(pathCritere,
+                                width, height);
+                    }
+                    case "data/diagramme/annee_creation.svg" -> {
+                        image = new ImagePanel(pathCreation,
+                                width, height);
+                    }
+
+                }
+
+                panelFinal.add(image);
+                panelFinal.add(new Placeholder());
             }
-
-            switch (path) {
-                case "data/diagramme/domaine_thematique.svg" -> {
-                    image = new ImagePanel(pathDomaine,
-                            width,
-                            height);
-                }
-                case "data/diagramme/critere.svg" -> {
-                    image = new ImagePanel(pathCritere,
-                            width, height);
-                }
-                case "data/diagramme/annee_creation.svg" -> {
-                    image = new ImagePanel(pathCreation,
-                            width, height);
-                }
-
-            }
-
-            panelFinal.add(image);
-            panelFinal.add(new Placeholder());
         }
 
         JButton sortButton1 = new Boutons("Trier par Noms");
