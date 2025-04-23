@@ -87,7 +87,7 @@ public class PanelCarteIdentite {
         siteWeb = l.get(11);
         coordonnees = l.get(12);
 
-        frame.setSize(1580, 720); // Redimensionner l'application
+        frame.setSize(1580, UIManagerConfigurateur.getHeight()); // Redimensionner l'application
         initialisation(); // intialiser les composants du panelCarteIdentité
     }
 
@@ -128,7 +128,7 @@ public class PanelCarteIdentite {
         aVisiterJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
         initPanelVisite(); // Initialisation des éléments du sous-titre 4
 
-        quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.white); // Création du Bouton Quitter
+        quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE); // Création du Bouton Quitter
 
         // Ajout elements au JPanel en précisant leur position dans la grille ainsi que l'espace qu'ils prenent 
         gbc.gridx = 0;
@@ -430,7 +430,7 @@ public class PanelCarteIdentite {
      */
     public void quitter() {
         frame.remove(elementsCI); // Enlever la carte d'identité de l'affichage global
-        frame.setSize(1180, 720); // Redimensionner la fenêtre 
+        frame.setSize(1180, UIManagerConfigurateur.getHeight()); // Redimensionner la fenêtre 
     }
 
     /**

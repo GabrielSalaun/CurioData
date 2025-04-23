@@ -250,6 +250,10 @@ public class GenerateurRapport {
                 }
             }
             ageMoyen = (nbMuseesAges> 0 ? ageMoyen / nbMuseesAges : 0);
+            if (ageMoyen <= 0) {
+                return str += ages.toString() + "<br>Age moyen des musées : [N/A]"
+                    + "</p>";
+            }
             return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen + " ans"
                     + "</p>";
         } else {

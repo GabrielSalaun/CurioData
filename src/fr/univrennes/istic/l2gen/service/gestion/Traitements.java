@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.URI;
-import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -629,6 +628,10 @@ public class Traitements {
      */
     public void setPanelDescription(PanelDescription p) {
         donneesSelectionnees = p;
+    }
+
+    public PanelDescription getDonneSelectionées() {
+        return donneesSelectionnees;
     }
 
     /**

@@ -25,7 +25,7 @@ import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
  * interactions utilisateur.
  * </p>
  *
- * @author Groupe A
+ * @author CurioData
  */
 public class PanelRecherche extends JPanel {
 
@@ -241,16 +241,16 @@ public class PanelRecherche extends JPanel {
     }
 
     /**
-     * Met en place les écouteurs d'actions pour récupérer les sélections de
+     * Met en place les actions listeners pour récupérer les sélections de
      * l'utilisateur.
      * <p>
-     * Ajoute des écouteurs d'actions aux JComboBox et aux boutons pour mettre à
+     * Ajoute des actions listeners aux JComboBox et aux boutons pour mettre à
      * jour
      * les informations en fonction des sélections de l'utilisateur.
      * </p>
      */
     public void setActionListener() {
-        // Ajout d'écouteurs d'actions pour le JComboBox de thématiques
+        // Ajout d'actions listeners pour le JComboBox de thématiques
         comboDomaineThematique.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -261,7 +261,7 @@ public class PanelRecherche extends JPanel {
                 }
             }
         });
-        // Ajout d'écouteurs d'actions pour le JComboBox de départements
+        // Ajout d'actions listeners pour le JComboBox de départements
         comboDepartements.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -272,7 +272,7 @@ public class PanelRecherche extends JPanel {
                 }
             }
         });
-        // Ajout d'écouteurs d'actions pour le JComboBox de régions
+        // Ajout d'actions listeners pour le JComboBox de régions
         comboRegions.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -283,7 +283,7 @@ public class PanelRecherche extends JPanel {
                 }
             }
         });
-        // Ajout d'écouteurs d'actions pour le boutons de réinitialisation
+        // Ajout d'actions listeners pour le boutons de réinitialisation
         resetButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -294,7 +294,7 @@ public class PanelRecherche extends JPanel {
             }
         });
 
-        // Ajout d'écouteurs d'actions pour le boutons aléatoires
+        // Ajout d'actions listeners pour le boutons aléatoires
         aleatoireButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -338,7 +338,7 @@ public class PanelRecherche extends JPanel {
      */
     private boolean museeExiste(String theme, String departement, String region, List<Musee> listeMusee) {
         for(Musee musee : listeMusee) { // Parcourt la liste des musées
-            // Vérifie si le musée a le domaine thématiqueet( le département ou la région)
+            // Vérifie si le musée a le domaine thématique et le département/la région)
             if (musee.getDomainesThematiques().contains(theme) && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region))) { 
                 return true; // Un musée a été trouvé avec les critères donnés
             }
@@ -347,13 +347,13 @@ public class PanelRecherche extends JPanel {
     }
 
     /**
-     * recupere une liste de string et retourne un element aleatoire de cette liste
+     * récupère une liste de string et retourne un élément aléatoire de cette liste
      * <p>
-     * retourne un element aleatoire de la liste
+     * retourne un élément aléatoire de la liste
      * </p>
      *
      * @param list la liste de string
-     * @return un element aleatoire de la liste
+     * @return un élément aléatoire de la liste
      */
     private String getRandomElement(List<String> list) {
         if (list == null || list.isEmpty()) {

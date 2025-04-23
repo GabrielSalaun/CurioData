@@ -10,7 +10,7 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class Boutons extends JButton {
 
-    Color baseColor;
+    private Color baseColor;
 
     public Boutons(String name) {
         super(name);
@@ -32,9 +32,11 @@ public class Boutons extends JButton {
     public Boutons(String name, Color background, Color foreground) {
         super(name);
         setForeground(foreground);
-        setBackground(background);
 
         baseColor = background; // initialiser la couleur de base de l'objet
+
+        setBackground(baseColor);
+
 
         // Rendre le fond transparent
         setContentAreaFilled(false);
