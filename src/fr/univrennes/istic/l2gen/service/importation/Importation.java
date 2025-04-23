@@ -45,6 +45,10 @@ public class Importation {
      * @param cheminFichierJson Le chemin du fichier JSON local où le contenu
      * 
      * @throws IllegalArgumentException Si l'URL du fichier JSON est invalide.
+     * @throws InterruptedException Si une interruption a été ordonnée
+     * @throws IOException Si il y a une erreure d'entrée/sortie
+     * @throws Exception Si il y a une erreure inattendue
+     * 
      */
     public static void telechargerJSON(String cheminFichierJson) {
         try {
