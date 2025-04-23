@@ -32,9 +32,11 @@ public class Boutons extends JButton {
     public Boutons(String name, Color background, Color foreground) {
         super(name);
         setForeground(foreground);
-        setBackground(background);
 
         baseColor = background; // initialiser la couleur de base de l'objet
+
+        setBackground(baseColor);
+
 
         // Rendre le fond transparent
         setContentAreaFilled(false);

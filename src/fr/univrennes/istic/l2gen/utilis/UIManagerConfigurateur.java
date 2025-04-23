@@ -130,7 +130,7 @@ public class UIManagerConfigurateur {
         try {
             // Configuration de l'interface utilisateur avec le look and feel du
             // système d'exploitation
-            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getSystemLookAndFeelClassName());
+            javax.swing.UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
             gestionFonts();
             gestionCouleur();
 
