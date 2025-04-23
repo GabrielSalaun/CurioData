@@ -1,17 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="484.0px" height="753.0px" xmlns="http://www.w3.org/2000/svg">
+<svg width="557.0px" height="753.0px" xmlns="http://www.w3.org/2000/svg">
 <g>
-  <text x=" 186.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
+  <text x=" 259.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musée par année de création</text>
   <g>
   <g>
-  <rect x="34.0" y="86.0" width="200.0" height="500.0" fill="red" stroke="black" />
-  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
+  <rect x="34.0" y="514.5714285714287" width="200.0" height="71.42857142857143" fill="red" stroke="black" />
+  <rect x="34.0" y="514.5714285714286" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">1860</text>
+</g>
+  <g>
+  <rect x="284.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
+  <rect x="284.0" y="86.0" width="200.0" height="500.0" fill="orange" stroke="black" />
+  <text x=" 384.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">N/A</text>
 </g>
 </g>
   <g>
   <g>
-  <rect x="152.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 201.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">N/A</text>
+  <rect x="177.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 229.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">1860</text>
+</g>
+  <g>
+  <rect x="273.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 322.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">N/A</text>
 </g>
 </g>
   <g>
@@ -22,13 +32,13 @@
   <polyline points ="34.0 86.0 14.0 86.0 " fill="white" stroke="black" />
   <polyline points ="34.0 586.0 14.0 586.0 " fill="white" stroke="black" />
   <text x=" 6.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">2</text>
+  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">4</text>
+  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">5</text>
+  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">7</text>
   <polyline points ="34.0 586.0 34.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="9.0 586.0 234.0 586.0 " fill="white" stroke="black" />
+  <polyline points ="9.0 586.0 484.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>

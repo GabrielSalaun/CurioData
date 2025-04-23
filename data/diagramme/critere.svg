@@ -5,17 +5,27 @@
   <g>
   <g>
   <rect x="34.0" y="86.0" width="200.0" height="500.0" fill="red" stroke="black" />
-  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">DROM</text>
+  <rect x="34.0" y="86.0" width="200.0" height="0.0" fill="orange" stroke="black" />
+  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Grand Est</text>
+</g>
+  <g>
+  <rect x="284.0" y="586.0" width="200.0" height="0.0" fill="red" stroke="black" />
+  <rect x="284.0" y="286.0" width="200.0" height="300.0" fill="orange" stroke="black" />
+  <text x=" 384.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Paris</text>
 </g>
 </g>
   <g>
   <g>
-  <rect x="236.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 288.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">DROM</text>
+  <rect x="175.0" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 239.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Bretagne</text>
 </g>
   <g>
-  <rect x="332.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
-  <text x=" 405.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Haute-Corse</text>
+  <rect x="307.0" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 374.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Grand Est</text>
+</g>
+  <g>
+  <rect x="448.0" y="662.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
+  <text x=" 503.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">Paris</text>
 </g>
 </g>
   <g>
@@ -26,13 +36,13 @@
   <polyline points ="34.0 86.0 14.0 86.0 " fill="white" stroke="black" />
   <polyline points ="34.0 586.0 14.0 586.0 " fill="white" stroke="black" />
   <text x=" 6.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">2</text>
+  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">3</text>
+  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">4</text>
+  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">5</text>
   <polyline points ="34.0 586.0 34.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="9.0 586.0 234.0 586.0 " fill="white" stroke="black" />
+  <polyline points ="9.0 586.0 484.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>
