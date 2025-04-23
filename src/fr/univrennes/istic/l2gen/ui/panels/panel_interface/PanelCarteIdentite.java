@@ -179,7 +179,7 @@ public class PanelCarteIdentite {
         elementsCI.add(panelVisite, gbc);
 
         gbc.gridx = 0;
-        gbc.gridy = 13;
+        gbc.gridy = 11;
         elementsCI.add(quit, gbc);
 
         // Ajout du Jpanel a l'application
