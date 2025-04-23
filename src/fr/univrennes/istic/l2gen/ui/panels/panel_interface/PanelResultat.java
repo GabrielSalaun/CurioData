@@ -166,13 +166,17 @@ public class PanelResultat extends Scrollpane {
      * </p>
      */
     public void afficherPanelResultat() {
+        String pathDomaine = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique();
+        String pathCritere = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere();
+        String pathCreation = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation();
+
         diags.clear();
 
         GenerateurDiagramme.genererDiagrammes();
 
-        diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique(), diagDomaines);
-        diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere(), diagCriteres);
-        diags.put(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation(), diagAgesMusees);
+        diags.put(pathDomaine, diagDomaines);
+        diags.put(pathCritere, diagCriteres);
+        diags.put(pathCreation, diagAgesMusees);
 
         panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.Y_AXIS));
 
@@ -215,10 +219,6 @@ public class PanelResultat extends Scrollpane {
                 width *= facteur;
                 height *= facteur;
             }
-
-            String pathDomaine = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique();
-            String pathCritere = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere();
-            String pathCreation = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation();
 
             switch (path) {
                 case "data/diagramme/domaine_thematique.svg" -> {

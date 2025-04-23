@@ -2,6 +2,9 @@
 <div align="center">
   <img src="doc/img/Icone.png" alt="Logo"/>
 </div>
+<p align="center" style="color:red; font-size:24px;">La curiosité d'explorer</p>
+
+<br>
 
 <!-- 
 *** format d'un badge avec img.shields
@@ -31,9 +34,14 @@
   </tr>
 </div>
 
+<br>
+
 <p align="center">
   <em>CurioData est une application Java permettant de découvrir des musées adaptés aux critères de l'utilisateur. Grâce à une interface intuitive et des fonctionnalités avancées, explorez des lieux culturels uniques selon vos critères personnalisés.</em>
 </p>
+
+<br>
+<br>
 
 <!-- TABLE DES MATIERES-->
 ## Sommaire
@@ -334,6 +342,10 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
     - Lien cliquable vers le site officiel du musée.
 4. **_À visiter_** :
     - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
+  
+- Le bouton "Siteweb" permet d'aller sur le site web du musée
+- Le bouton "voir sur la carte" permet d'aller sur google maps grâce aux coordonnées GPS donner
+- Le bouton "Quitter" permet de fermer la carte identité
 
 ### F - Compatibilité
 
@@ -348,10 +360,13 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 | **MacOS**                  | ☐             | ☐           | ✔️        |
 
 > [!NOTE]
-> Compatibilité étendue pour Windows utilisation forcer de l'encodage en UTF-8 pour les fichiers (base de données CSV, Diagramme, Rapport, log).
+> Compatibilité étendue pour Windows 11 utilisation forcer de l'encodage en UTF-8 pour les fichiers (base de données CSV, Diagramme, Rapport, log), pour éviter les problèmes de caractères spéciaux.
 
 > [!WARNING]
-> Bien sûr la compatibilité n'est pas parfaite, il faudrait des tests approfondis (en dehors de notre zone d'expertise) pour garantir une expérience optimale.
+> Actuellement, la meilleure version d'OS pour une expérience sans bug est Windows 11. Les autres systèmes d'exploitation, comme Linux et macOS, présentent des problèmes mineurs, notamment des bugs sur l'interface graphique (arrière-plan du panneau de gauche et boutons affichés en blanc).
+
+> [!NOTE]
+> La compatibilité n'est pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour garantir une expérience utilisateur optimale sur tous les systèmes d'exploitation.
 
 ### G - Autres Fonctionnalités
 
