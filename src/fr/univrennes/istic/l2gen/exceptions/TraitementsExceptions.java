@@ -7,7 +7,7 @@ import javax.swing.JOptionPane;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 
 /**
- * La classe {@code GestionErreur} est une classe utilitaire qui gère les
+ * La classe {@code TraitementsExceptions} est une classe utilitaire qui gère les
  * erreurs dans l'application.
  * <p>
  * Elle fournit des méthodes pour afficher des messages d'erreur et écrire des
@@ -22,14 +22,14 @@ public class TraitementsExceptions {
      * Constructeur privé pour empêcher l'instanciation de la classe.
      * <p>
      * Cette classe est une classe utilitaire et ne doit pas être instanciée. Dans
-     * le cas ou elle est instancier une Exception sera lever de la forme
+     * le cas où elle est instanciée, une Exception sera levée de la forme
      * {@code UnsupportedOperationException}.
      * </p>
      * 
      * @throws UnsupportedOperationException si la classe est instanciée
      */
     private TraitementsExceptions() {
-            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
+            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instanciée");
     }
 
     /**

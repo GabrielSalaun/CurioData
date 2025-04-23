@@ -11,12 +11,10 @@ import src.fr.univrennes.istic.l2gen.ui.custom.CustomComboBoxUI;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class Combobox<T> extends JComboBox<T> {
-    private int scrollWidth;
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public Combobox(int scrollWidth) {
         super();
-        this.scrollWidth = scrollWidth;
 
         setModel(new DefaultComboBoxModel());
         setRenderer(new CustomComboBoxRenderer());
@@ -38,7 +36,7 @@ public class Combobox<T> extends JComboBox<T> {
         @Override
         public Component getListCellRendererComponent(JList list, Object value,
                 int index, boolean isSelected, boolean cellHasFocus) {
-            setText(value.toString());
+            setText(value == null ? "" : value.toString());
             setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
             if (isSelected) {
