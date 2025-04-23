@@ -10,7 +10,7 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class Boutons extends JButton {
 
-    Color baseColor;
+    private Color baseColor;
 
     public Boutons(String name) {
         super(name);
