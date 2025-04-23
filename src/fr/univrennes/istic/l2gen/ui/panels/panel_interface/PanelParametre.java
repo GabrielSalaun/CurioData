@@ -9,21 +9,51 @@ import javax.swing.JPanel;
 //import java.awt.event.ActionEvent;
 //import java.awt.event.ActionListener;
 
+/**
+ * La classe {@code PanelParametre} représente un panneau d'interface utilisateur
+ * permettant de configurer et générer un rapport personnalisé.
+ * <p>
+ * Ce panneau inclut des options pour sélectionner les statistiques à afficher
+ * dans le rapport, telles que l'âge des musées, le nombre de musées par domaine,
+ * région, département, ainsi que des graphiques et une liste détaillée des musées.
+ * </p>
+ *
+ * @author CurioData
+ */
 public class PanelParametre extends JPanel {
+
+    /**
+     * Bouton permettant de générer le rapport avec les options sélectionnées.
+     */
     private JButton rapport;
+
+    /**
+     * Label indiquant la section des statistiques à afficher dans le rapport.
+     */
     private JLabel statistiques;
 
+    /**
+     * Constructeur de la classe {@code PanelParametre}.
+     * <p>
+     * Initialise le panneau avec une grille de 6 lignes et 2 colonnes,
+     * et appelle la méthode {@code contenuPanel()} pour ajouter les composants.
+     * </p>
+     */
     public PanelParametre() {
-        // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
-        // avec un espacement de 0 pixels entre les cellules
-        // et un espacement de 0 pixels entre les lignes
+        // Paramètres d'affichage du panneau avec une grille de 5 lignes et 2 colonnes
         setLayout(new GridLayout(5, 2, 0, 5));
-        setPreferredSize(new Dimension(360, 360)); //à changer en fonction
+        setPreferredSize(new Dimension(360, 360)); // Taille du panneau
         contenuPanel();
     }
 
+    /**
+     * Méthode permettant d'ajouter les composants au panneau.
+     * <p>
+     * Ajoute des labels et des cases à cocher pour chaque option de statistiques,
+     * ainsi qu'un bouton pour générer le rapport.
+     * </p>
+     */
     public void contenuPanel() {
-
         // Ajout du panneau des statistiques
         statistiques = new JLabel("  Statistiques :");
         add(statistiques);
