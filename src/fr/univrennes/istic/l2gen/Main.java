@@ -12,7 +12,7 @@ import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
  * Elle initialise l'interface utilisateur de l'application.
  * </p>
  *
- * @author Groupe A
+ * @author CurioData
  */
 public class Main {
 
