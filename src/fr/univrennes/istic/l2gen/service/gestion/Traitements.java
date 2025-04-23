@@ -111,7 +111,7 @@ public class Traitements {
      */
     public void initialisation() {
         // Convertir le fichier JSON en fichier CSV
-        convertiseurJSONenCSV(); // Convertir le fichier JSON en fichier CSV
+        convertiseurJSONenCSV(Propriete.getCheminFichierCsv()); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
         // Initialise la liste de tout les musées protégés.
@@ -138,9 +138,9 @@ public class Traitements {
      * @see #lireFichier(String)
      * @see #getCheminAbsolue(String)
      */
-    public void convertiseurJSONenCSV() {
+    public void convertiseurJSONenCSV(String cheminFichier) {
         // Créer un objet File avec le chemin du fichier CSV
-        File fichierCSV = new File(Propriete.getCheminFichierCsv());
+        File fichierCSV = new File(cheminFichier);
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
             String contenuJSON = lireFichier(Propriete.getCheminFichierJson()); // Lire le contenu du fichier JSON
             if (contenuJSON == null) { // Si le contenu du fichier JSON est null
