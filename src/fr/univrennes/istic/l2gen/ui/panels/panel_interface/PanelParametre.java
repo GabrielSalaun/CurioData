@@ -12,14 +12,19 @@ import java.awt.event.ActionListener;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurRapport;
+import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
+import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 
 /**
- * La classe {@code PanelParametre} représente un panneau d'interface utilisateur
+ * La classe {@code PanelParametre} représente un panneau d'interface
+ * utilisateur
  * permettant de configurer et générer un rapport personnalisé.
  * <p>
  * Ce panneau inclut des options pour sélectionner les statistiques à afficher
- * dans le rapport, telles que l'âge des musées, le nombre de musées par domaine,
- * région, département, ainsi que des graphiques et une liste détaillée des musées.
+ * dans le rapport, telles que l'âge des musées, le nombre de musées par
+ * domaine,
+ * région, département, ainsi que des graphiques et une liste détaillée des
+ * musées.
  * </p>
  *
  * @author CurioData
@@ -51,10 +56,6 @@ public class PanelParametre extends JPanel {
         setVisible(true);
     }
 
-    public static void main(String[] args) {
-        new PanelParametre();
-    }
-
     /**
      * Méthode permettant d'ajouter les composants au panneau.
      * <p>
@@ -70,62 +71,63 @@ public class PanelParametre extends JPanel {
         // Initialisation du panneau de recherche de l'âge des musées
         JLabel ageMusee = new JLabel("  Âge des musées :");
         add(ageMusee);
-        JCheckBox ageMuseeCheckBox = new JCheckBox();
+        CheckBox ageMuseeCheckBox = new CheckBox();
         add(ageMuseeCheckBox);
 
         // Initialisation du panneau de Nombre de musées par domaine
         JLabel nbMuseeDomaine = new JLabel("  Nombre de musées par domaine :");
         add(nbMuseeDomaine);
-        JCheckBox nbMuseeDomaineCheckBox = new JCheckBox();
+        CheckBox nbMuseeDomaineCheckBox = new CheckBox();
         add(nbMuseeDomaineCheckBox);
 
         // Initialisation du panneau de Nombre de musées par région
         JLabel nbMuseeRegion = new JLabel("  Nombre de musées par région :");
         add(nbMuseeRegion);
-        JCheckBox nbMuseeRegionCheckBox = new JCheckBox();
+        CheckBox nbMuseeRegionCheckBox = new CheckBox();
         add(nbMuseeRegionCheckBox);
 
         // Initialisation du panneau de Nombre de musées par département
         JLabel nbMuseeDepartement = new JLabel("  Nombre de musées par département :");
         add(nbMuseeDepartement);
-        JCheckBox nbMuseeDepartementCheckBox = new JCheckBox();
+        CheckBox nbMuseeDepartementCheckBox = new CheckBox();
         add(nbMuseeDepartementCheckBox);
 
         // Initialisation du panneau des Graphes
         JLabel graphiques = new JLabel("  Graphique :");
         add(graphiques);
-        JCheckBox graphiquesCheckBox = new JCheckBox();
+        CheckBox graphiquesCheckBox = new CheckBox();
         add(graphiquesCheckBox);
 
         // Initialisation du panneau de Liste Musées Détaillé
         JLabel listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
         add(listeMusee);
-        JCheckBox listeMuseeCheckBox = new JCheckBox();
+        CheckBox listeMuseeCheckBox = new CheckBox();
         add(listeMuseeCheckBox);
 
         // Initialisation du bouton pour générer le rapport
-        rapport = new JButton("  Générer le rapport");
+        rapport = new Boutons("  Générer le rapport");
         add(rapport);
 
         // rapport.addActionListener(new ActionListener() {
-        //     @Override
-        //     public void actionPerformed(ActionEvent e) {
-        //         GenerateurRapport generateur = new GenerateurRapport();
-        //         String rapportHTML = generateur.genererRapportHTML("Rapport",
-        //                 "Rapport de l'application CurioData, d'après vos critères.");
-        //         donnees.museesCorrespondants();
-        //         panelDroit.afficherPanelResultat();
-        //         generateur.enregistrerRapport(rapportHTML);
+        // @Override
+        // public void actionPerformed(ActionEvent e) {
+        // GenerateurRapport generateur = new GenerateurRapport();
+        // String rapportHTML = generateur.genererRapportHTML("Rapport",
+        // "Rapport de l'application CurioData, d'après vos critères.");
+        // donnees.museesCorrespondants();
+        // panelDroit.afficherPanelResultat();
+        // generateur.enregistrerRapport(rapportHTML);
 
-        //         File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
-        //         try {
-        //             Desktop.getDesktop().browse(htmlFile.toURI());
+        // File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
+        // try {
+        // Desktop.getDesktop().browse(htmlFile.toURI());
 
-        //         } catch (IOException e1) {
-        //             throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du fichier HTML",
-        //                     PanelFinition.class, e1);
-        //         }
-        //     }
+        // } catch (IOException e1) {
+        // throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du
+        // fichier HTML",
+        // PanelFinition.class, e1);
+        // }
+        // }
         // });
     }
 }
