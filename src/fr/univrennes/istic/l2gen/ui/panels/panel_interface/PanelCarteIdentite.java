@@ -87,7 +87,7 @@ public class PanelCarteIdentite {
         siteWeb = l.get(11);
         coordonnees = l.get(12);
 
-        frame.setSize(1580, 720); // Redimensionner l'application
+        frame.setSize(1580, UIManagerConfigurateur.getHeight()); // Redimensionner l'application
         initialisation(); // intialiser les composants du panelCarteIdentité
     }
 
@@ -430,7 +430,7 @@ public class PanelCarteIdentite {
      */
     public void quitter() {
         frame.remove(elementsCI); // Enlever la carte d'identité de l'affichage global
-        frame.setSize(1180, 720); // Redimensionner la fenêtre 
+        frame.setSize(1180, UIManagerConfigurateur.getHeight()); // Redimensionner la fenêtre 
     }
 
     /**
