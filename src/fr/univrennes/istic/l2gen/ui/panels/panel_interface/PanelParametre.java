@@ -6,8 +6,12 @@ import javax.swing.JCheckBox;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.JPanel;
-//import java.awt.event.ActionEvent;
-//import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import src.fr.univrennes.istic.l2gen.constants.Propriete;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
+import src.fr.univrennes.istic.l2gen.service.generation.GenerateurRapport;
 
 /**
  * La classe {@code PanelParametre} représente un panneau d'interface utilisateur
@@ -44,6 +48,11 @@ public class PanelParametre extends JPanel {
         setLayout(new GridLayout(5, 2, 0, 5));
         setPreferredSize(new Dimension(360, 360)); // Taille du panneau
         contenuPanel();
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new PanelParametre();
     }
 
     /**
@@ -97,5 +106,26 @@ public class PanelParametre extends JPanel {
         // Initialisation du bouton pour générer le rapport
         rapport = new JButton("  Générer le rapport");
         add(rapport);
+
+        // rapport.addActionListener(new ActionListener() {
+        //     @Override
+        //     public void actionPerformed(ActionEvent e) {
+        //         GenerateurRapport generateur = new GenerateurRapport();
+        //         String rapportHTML = generateur.genererRapportHTML("Rapport",
+        //                 "Rapport de l'application CurioData, d'après vos critères.");
+        //         donnees.museesCorrespondants();
+        //         panelDroit.afficherPanelResultat();
+        //         generateur.enregistrerRapport(rapportHTML);
+
+        //         File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
+        //         try {
+        //             Desktop.getDesktop().browse(htmlFile.toURI());
+
+        //         } catch (IOException e1) {
+        //             throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du fichier HTML",
+        //                     PanelFinition.class, e1);
+        //         }
+        //     }
+        // });
     }
 }
