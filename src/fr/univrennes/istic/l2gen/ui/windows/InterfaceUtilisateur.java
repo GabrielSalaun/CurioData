@@ -223,7 +223,14 @@ public class InterfaceUtilisateur extends JPanel {
         frame.setVisible(true);
     }
 
+    /**
+     * Setter pour l'objet {@code Traitements}.
+     * </p>
+     *
+     * @param traitement l'objet {@code Traitements} à associer à cette instance.
+     */
     public void setTraitement(Traitements traitement) {
         this.donnees = traitement;
-    }
+}
+
 }
