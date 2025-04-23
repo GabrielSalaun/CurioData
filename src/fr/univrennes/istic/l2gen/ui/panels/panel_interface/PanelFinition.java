@@ -2,14 +2,19 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Desktop;
 import java.awt.Dimension;
+import java.awt.Frame;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+
+import com.github.weisj.jsvg.nodes.Image;
+
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurRapport;
@@ -93,21 +98,16 @@ public class PanelFinition extends JPanel {
         rapport.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                GenerateurRapport generateur = new GenerateurRapport();
-                String rapportHTML = generateur.genererRapportHTML("Rapport",
-                        "Rapport de l'application CurioData, d'après vos critères.");
-                donnees.museesCorrespondants();
-                panelDroit.afficherPanelResultat();
-                generateur.enregistrerRapport(rapportHTML);
+                JFrame frame = new JFrame();
+                frame.add(new PanelParametre());
+                frame.setVisible(true);
 
-                File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
-                try {
-                    Desktop.getDesktop().browse(htmlFile.toURI());
-
-                } catch (IOException e1) {
-                    throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du fichier HTML",
-                            PanelFinition.class, e1);
-                }
+                frame.setLayout(new GridLayout());
+                frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                frame.setSize(400, 600);
+                frame.setLocationRelativeTo(null);
+                frame.setResizable(false);
+                frame.setVisible(true);
             }
         });
     }
