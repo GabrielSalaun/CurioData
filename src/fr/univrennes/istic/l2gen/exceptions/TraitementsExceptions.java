@@ -14,7 +14,7 @@ import src.fr.univrennes.istic.l2gen.constants.Propriete;
  * exceptions dans un fichier de log.
  * </p>
  * 
- * @author Groupe A
+ * @author CurioData
  */
 public class TraitementsExceptions {
 
