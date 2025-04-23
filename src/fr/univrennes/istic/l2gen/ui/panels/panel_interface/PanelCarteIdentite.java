@@ -128,7 +128,7 @@ public class PanelCarteIdentite {
         aVisiterJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
         initPanelVisite(); // Initialisation des éléments du sous-titre 4
 
-        quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.white); // Création du Bouton Quitter
+        quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE); // Création du Bouton Quitter
 
         // Ajout elements au JPanel en précisant leur position dans la grille ainsi que l'espace qu'ils prenent 
         gbc.gridx = 0;
