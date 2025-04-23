@@ -5,17 +5,17 @@
   <g>
   <g>
   <rect x="34.0" y="86.0" width="200.0" height="500.0" fill="red" stroke="black" />
-  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nouvelle-Aquitaine</text>
+  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Centre-Val de Loire</text>
 </g>
 </g>
   <g>
   <g>
-  <rect x="160.0" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 242.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Hauts-de-Seine</text>
+  <rect x="191.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 288.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Centre-Val de Loire</text>
 </g>
   <g>
-  <rect x="346.0" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
-  <text x=" 440.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Nouvelle-Aquitaine</text>
+  <rect x="422.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 480.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Vienne</text>
 </g>
 </g>
   <g>
@@ -28,11 +28,11 @@
   <text x=" 6.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
   <text x=" 6.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
   <text x=" 6.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">2</text>
   <polyline points ="34.0 586.0 34.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="9.0 586.0 278.0 586.0 " fill="white" stroke="black" />
+  <polyline points ="9.0 586.0 286.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>

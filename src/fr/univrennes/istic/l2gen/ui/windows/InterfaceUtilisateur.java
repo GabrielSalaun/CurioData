@@ -164,6 +164,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Définir la couleur de fond du JPanel
         panelDroit.setBackground(UIManagerConfigurateur.getCouleurBackground1());
+        panelGauche.setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Définir la police du titre

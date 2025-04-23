@@ -198,7 +198,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelTypeGraphique() {
-        PanelTypeGraphique panelTypeGraphique = frame.getPanelTypeGraphique();
+        PanelTypeGraphique panelTypeGraphique = InterfaceUtilisateur.getPanelTypeGraphique();
         assertNotNull(panelTypeGraphique);
     }
 
