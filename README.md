@@ -304,8 +304,8 @@ Type d'erreur : Fichier introuvable : data\musees-de-france-base-musee.json\fich
 <br>
 
 <div align="center">
-    <img src="doc/img/" alt="Message d'erreur"/>
-  </div>
+  <img src="doc/img/" alt="Message d'erreur"/>
+</div>
 
 - **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` pour une meilleure expérience utilisateur.
 
@@ -395,6 +395,15 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 - **Génération du rapport en PDF** :  
   À la fin du rapport, une option "Export to PDF" est disponible. En cliquant sur ce bouton, vous pouvez générer une version PDF du rapport.
+
+- **Correction de la base de données** :  
+  Nous avons constaté des erreurs de saisie dans le fichier `musee-de-france-base-musee.json`. Ces erreurs sont automatiquement corrigées dans le fichier `musees.csv` grâce à des traitements effectués dans la classe `Traitement.java`. Les corrections incluent :  
+  - **Harmonisation des mots** : Mise en majuscule des mots pour uniformiser les données.  
+  - **Suppression des doublons** : Élimination des incohérences telles que "Océanie/OCéanie" ou "Beaux-Arts/Beaux-arts".  
+
+- **Amélioration de la présentation dans les JComboBox** :
+  - **Ordre alphabétique** : Les éléments affichés dans les `JComboBox` sont désormais triés par ordre alphabétique, facilitant la recherche et la sélection des options.
+  - **Découpage des domaines thématiques multiples** :  Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
 
 <!-- BIBLIOTHEQUES UTILISEES -->
 ## IV - Bibliothèques utilisées

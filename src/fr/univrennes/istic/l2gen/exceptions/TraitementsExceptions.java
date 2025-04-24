@@ -1,14 +1,16 @@
 package src.fr.univrennes.istic.l2gen.exceptions;
 
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 
 /**
- * La classe {@code TraitementsExceptions} est une classe utilitaire qui gère les
- * erreurs dans l'application.
+ * La classe {@code TraitementsExceptions} est une classe utilitaire qui gère
+ * les erreurs dans l'application.
  * <p>
  * Elle fournit des méthodes pour afficher des messages d'erreur et écrire des
  * exceptions dans un fichier de log.
@@ -29,7 +31,9 @@ public class TraitementsExceptions {
      * @throws UnsupportedOperationException si la classe est instanciée
      */
     private TraitementsExceptions() {
-            throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instanciée");
+        // Constructeur privé pour empêcher l'instanciation de la classe
+        // Si la classe est instanciée, une exception sera levée
+        throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instanciée");
     }
 
     /**
@@ -39,10 +43,10 @@ public class TraitementsExceptions {
      * message d'erreur, le nom de la classe et le type d'exception.
      * </p>
      * 
-     * @param message      {@code String} le message d'erreur à afficher
-     * @param nomClass     {@code Class<?>} le nom de la classe où l'erreur est
-     *                     survenue
-     * @param erreur       {@code Exception} l'exception à afficher
+     * @param message       {@code String} le message d'erreur à afficher
+     * @param nomClass      {@code Class<?>} le nom de la classe où l'erreur est
+     *                      survenue
+     * @param erreur        {@code Exception} l'exception à afficher
      * @param typeException {@code String} le type d'exception à afficher
      */
     public static void afficheException(String message, Class<?> nomClass, String typeException) {
@@ -65,15 +69,16 @@ public class TraitementsExceptions {
     public static void ecritureException(String message, Class<?> nomClass, Exception erreur) {
         // Mode append = ne pas écraser le fichier existant
         try (PrintWriter writer = new PrintWriter( // Création d'un writer pour écrire dans le fichier de log
-            new java.io.OutputStreamWriter(
-                new java.io.FileOutputStream(getNomFichierErreur(), true), 
-                // Utilisation de l'encodage UTF-8 pour le fichier de log
-                java.nio.charset.StandardCharsets.UTF_8), true)) {
+                new OutputStreamWriter(
+                        new FileOutputStream(getNomFichierErreur(), true),
+                        // Utilisation de l'encodage UTF-8 pour le fichier de log
+                        java.nio.charset.StandardCharsets.UTF_8),
+                true)) {
 
             writer.println("--------------------------------------------------");
 
             // Ecriture du message d'erreur qui résument l'erreur
-            writer.println("Type d'erreur : " + message + " dans " + nomClass); 
+            writer.println("Type d'erreur : " + message + " dans " + nomClass);
             writer.println("[" + LocalDateTime.now() + "] " + erreur.toString()); // Ecriture de l'erreur avec la date
 
             for (StackTraceElement element : erreur.getStackTrace()) { // Ecriture de la pile d'exécution
@@ -84,14 +89,21 @@ public class TraitementsExceptions {
         } catch (IOException e) {
 
             JOptionPane.showMessageDialog(null, "Erreur lors de l'écriture de l'erreur dans le fichier de log",
-                    "Erreur Critique",
+                    "Erreur de log", // Erreur Exceptionnelle de log
                     JOptionPane.ERROR_MESSAGE);
+            // Affichage de l'erreur dans la console uniquement pour ce type d'erreur
+            // exceptionnelle car cela ne devrait pas arriver
             e.printStackTrace();
         }
     }
 
     /**
      * Retourne le nom du fichier de log d'erreur du jour.
+     * <p>
+     * Cette méthode utilise la classe {@code LocalDateTime} pour récupérer la date
+     * du jour et la formater sous la forme "mois_jour.log".
+     * Exemple : 10_12.log pour le 12 octobre
+     * </p>
      * 
      * @return {@code String} le nom du fichier de log d'erreur du jour
      */
@@ -101,10 +113,16 @@ public class TraitementsExceptions {
 
     /**
      * Retourne la date du jour sous la forme "mois_jour".
+     * <p>
+     * Cette méthode utilise la classe {@code LocalDateTime} pour récupérer la date
+     * du jour et la formater sous la forme "mois_jour".
+     * Exemple : 10_12 pour le 12 octobre
+     * </p>
      * 
      * @return {@code String} la date du jour sous la forme "mois_jour"
      */
     private static String getDateMoisJour() {
+        // Récupération de la date du jour au format "mois_jour"
         return LocalDateTime.now().getMonthValue() + "_" + LocalDateTime.now().getDayOfMonth();
     }
 }
