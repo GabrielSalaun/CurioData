@@ -443,7 +443,6 @@ public class Traitements {
      * @see #getCheminAbsolue(String)
      */
     public void recuperationDonnees() {
-
         File fichier = new File(Propriete.getCheminFichierCsv());
 
         // Vérifier si le fichier CSV existe

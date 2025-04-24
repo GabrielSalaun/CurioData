@@ -11,6 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JScrollBar;
 import javax.swing.plaf.basic.BasicScrollBarUI;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CustomScrollBarUI extends BasicScrollBarUI {
@@ -20,30 +21,60 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
     private JScrollBar bar;
 
     public CustomScrollBarUI(JScrollBar bar, int width) {
-        this.thumbColor = UIManagerConfigurateur.getCouleurElements();
-        this.trackColor = UIManagerConfigurateur.getCouleurBackground1();
-        this.width = width;
-        this.bar = bar;
+        try {
+            if (bar == null) {
+                throw new IllegalArgumentException("JScrollBar ne peut pas être null");
+            }
+            if (width <= 0) {
+                throw new IllegalArgumentException("La largeur doit être supérieure à 0");
+            }
 
-        bar.setBorder(BorderFactory.createEmptyBorder());
+            this.thumbColor = UIManagerConfigurateur.getCouleurElements();
+            this.trackColor = UIManagerConfigurateur.getCouleurBackground1();
+            this.width = width;
+            this.bar = bar;
 
-        if (bar.getOrientation() == VERTICAL) {
-            bar.setPreferredSize(new Dimension(width, Integer.MAX_VALUE));
-            bar.setUnitIncrement(20);
-        } else {
-            bar.setPreferredSize(new Dimension(Integer.MAX_VALUE, width));
-            bar.setUnitIncrement(20);
+            bar.setBorder(BorderFactory.createEmptyBorder());
+
+            if (bar.getOrientation() == VERTICAL) {
+                bar.setPreferredSize(new Dimension(width, Integer.MAX_VALUE));
+                bar.setUnitIncrement(20);
+            } else {
+                bar.setPreferredSize(new Dimension(Integer.MAX_VALUE, width));
+                bar.setUnitIncrement(20);
+            }
+        } catch (IllegalArgumentException e) {
+            throw new ErreurCritique("Erreur dans la création de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
+        } catch (Exception e) {
+            throw new ErreurCritique("Erreur inattendue dans la création de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
         }
     }
 
     public CustomScrollBarUI(JScrollBar bar, Color thumbColor, Color trackColor, int width) {
+        if (bar == null) {
+            throw new IllegalArgumentException("JScrollBar ne peut pas être null");
+        }
+        if (thumbColor == null || trackColor == null) {
+            throw new IllegalArgumentException("Couleurs ne peuvent pas être nulles");
+        }
+        if (width <= 0) {
+            throw new IllegalArgumentException("La largeur doit être supérieure à 0");
+        }
+
         this.thumbColor = thumbColor;
         this.trackColor = trackColor;
         this.width = width;
         this.bar = bar;
     }
 
+    @Override
     public void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
+        if (thumbBounds == null) {
+            throw new IllegalArgumentException("Le rectangle de la barre de défilement ne peut pas être null");
+        }
+
         if (bar.getOrientation() == VERTICAL) {
             setThumbBounds(thumbBounds.x, thumbBounds.y, width, (int) thumbBounds.getHeight());
         } else {
@@ -71,6 +102,10 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
 
     @Override
     protected void paintTrack(Graphics g, JComponent c, Rectangle trackBounds) {
+        if (trackBounds == null) {
+            throw new IllegalArgumentException("Le rectangle de la barre de défilement ne peut pas être null");
+        }
+
         super.paintTrack(g, c, trackBounds);
         int tw = trackBounds.width;
         int th = trackBounds.height;
@@ -80,7 +115,6 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
 
         g2.setColor(trackColor);
         g2.fillRect(0, 0, tw, th);
-
     }
 
     @Override

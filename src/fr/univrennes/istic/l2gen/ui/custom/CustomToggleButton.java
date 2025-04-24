@@ -17,8 +17,8 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
  * personnalisé.
  * <p>
  * Cette classe hérite de {@code JPanel} et permet de créer un bouton qui
- * change d'état (activé/désactivé) lorsqu'on clique dessus. Le bouton affiche un
- * texte et un cercle qui se déplace pour indiquer l'état actuel du bouton.
+ * change d'état (activé/désactivé) lorsqu'on clique dessus. Le bouton affiche
+ * un texte et un cercle qui se déplace pour indiquer l'état actuel du bouton.
  * </p>
  * 
  * @author Groupe A
@@ -66,8 +66,8 @@ public class CustomToggleButton extends JPanel {
                     texte = "DÉSACTIVÉ";
                 }
 
-                animationBascule();
-                animationChangementCouleur();
+                animationBascule(); // Animation du basculement
+                animationChangementCouleur(); // Animation du changement de couleur
                 repaint(); // Redessine le bouton
             }
         });
@@ -95,7 +95,9 @@ public class CustomToggleButton extends JPanel {
                 try {
                     Thread.sleep(5); // Attente de 5 ms pour l'animation
                 } catch (InterruptedException e) {
-                    // TraitementsExceptions.afficheException("Erreur lors de l'animation du ToogleBouton.", getClass(), e);
+                    Thread.currentThread().interrupt(); // Arrêt du thread en cas d'interruption
+                    throw new ErreurCritique("Erreur lors de l'animation du basculement du ToogleBouton.", getClass(),
+                            e);
                 }
             }
         }).start(); // Démarre le thread
@@ -114,6 +116,8 @@ public class CustomToggleButton extends JPanel {
         if (isActive) {
             return 0;
         } else {
+            // Si le bouton est désactivé, on le place à la fin du bouton
+            // getWidth() retourne la largeur du bouton
             return getWidth() - 30;
         }
     }
@@ -128,7 +132,9 @@ public class CustomToggleButton extends JPanel {
      * @return la position de fin du cercle.
      */
     private int getFin() {
-        if(isActive) {
+        if (isActive) {
+            // Si le bouton est activé, on le place au début du bouton
+            // getWidth() retourne la largeur du bouton
             return getWidth() - 25;
         } else {
             return 5;
@@ -147,7 +153,7 @@ public class CustomToggleButton extends JPanel {
      * @return l'étape du cercle.
      */
     private int getEtape(int depart, int fin) {
-        if(fin > depart) {
+        if (fin > depart) {
             return 2;
         } else {
             return -2;
@@ -194,7 +200,9 @@ public class CustomToggleButton extends JPanel {
                 try {
                     Thread.sleep(20); // Attente de 20 ms pour l'animation
                 } catch (InterruptedException e) {
-                    throw new ErreurCritique("Erreur lors de l'animation du changement de couleur du ToogleBouton.", getClass(), e);
+                    Thread.currentThread().interrupt(); // Arrêt du thread en cas d'interruption
+                    throw new ErreurCritique("Erreur lors de l'animation du changement de couleur du ToogleBouton.",
+                            getClass(), e);
                 }
             }
         }).start(); // Démarre le thread
@@ -217,7 +225,7 @@ public class CustomToggleButton extends JPanel {
         // Arrière-plan du bouton et position du cercle
         bouton.setColor(couleurActuelle);
         // Dessin du rectangle
-        bouton.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight()); 
+        bouton.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight());
 
         // Dessin du cercle
         bouton.setColor(Color.WHITE); // Couleur du cercle
