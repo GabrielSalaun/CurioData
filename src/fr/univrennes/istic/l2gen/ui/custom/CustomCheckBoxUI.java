@@ -11,6 +11,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.plaf.basic.BasicCheckBoxUI;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -39,44 +40,62 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         this.focusColor = focusColor;
         this.checkColor = checkColor;
         this.checkBox = c;
-
+        
         initialize();
     }
 
     public void initialize() {
-        checkBox.setBackground(bgColor);
-        checkBox.setIcon(unselectedIcon());
+        try {
+            checkBox.setBackground(bgColor);
+            checkBox.setIcon(unselectedIcon());
 
-        checkBox.addMouseListener(new MouseListener() {
+            checkBox.addMouseListener(new MouseListener() {
 
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (checkBox.isSelected()) {
-                    checkBox.setIcon(selectedIcon());
-                } else {
-                    checkBox.setIcon(unselectedIcon());
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    try {
+                        if (checkBox.isSelected()) {
+                            checkBox.setIcon(selectedIcon());
+                        } else {
+                            checkBox.setIcon(unselectedIcon());
+                        }
+                    } catch (RuntimeException ex) {
+                        throw new ErreurFatale("Erreur lors du clic sur la case à cocher", CustomCheckBoxUI.class, ex);
+                    }
                 }
-            }
 
-            @Override
-            public void mousePressed(MouseEvent e) {
-            }
+                @Override
+                public void mousePressed(MouseEvent e) {
+                    // Cette méthode est vide car nous ne voulons pas de comportement particulier lors du clic
+                }
 
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                checkBox.setBackground(focusColor);
-            }
+                @Override
+                public void mouseEntered(MouseEvent e) {
+                    try {
+                        checkBox.setBackground(focusColor);
+                    } catch (RuntimeException ex) {
+                        throw new ErreurFatale("Erreur lors de l'entrée de la souris", CustomCheckBoxUI.class, ex);
+                    }
+                }
 
-            @Override
-            public void mouseExited(MouseEvent e) {
-                checkBox.setBackground(bgColor);
-            }
+                @Override
+                public void mouseExited(MouseEvent e) {
+                    try {
+                        checkBox.setBackground(bgColor);
+                    } catch (RuntimeException ex) {
+                        throw new ErreurFatale("Erreur lors de la sortie de la souris", CustomCheckBoxUI.class, ex);
+                    }
+                }
 
-            @Override
-            public void mouseReleased(MouseEvent e) {
-            }
+                @Override
+                public void mouseReleased(MouseEvent e) {
+                    // Cette méthode est vide car nous ne voulons pas de comportement particulier lors du relâchement du clic
+                }
 
-        });
+            });
+        } catch (RuntimeException ex) {
+            throw new ErreurFatale("Erreur lors de l'initialisation de la case à cocher", CustomCheckBoxUI.class, ex);
+        }
     }
 
     private Icon selectedIcon() {
@@ -97,7 +116,7 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                 try {
                     img = ImageIO.read(new File("data/graphisms/checkmark.png"));
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    throw new ErreurFatale("Erreur lors du chargement de l'image de la case à cocher", CustomCheckBoxUI.class, e);
                 }
 
                 g.drawImage(img, x, y, checkSize, checkSize, null);
