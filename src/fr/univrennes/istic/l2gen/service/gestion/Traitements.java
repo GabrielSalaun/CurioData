@@ -257,17 +257,14 @@ public class Traitements {
      * @param tableauJson   {@JSONArray} Tableau JSON contenant les données
      * @param cheminFichier {@String} Chemin du fichier CSV
      * @throws IllegalArgumentException {@IllegalArgumentException} Le tableau JSON
-     *                                  ou
-     *                                  le chemin du fichier ne peuvent pas être
-     *                                  null ou
-     *                                  vides
+     *                                  ou le chemin du fichier ne peuvent pas être
+     *                                  null ou vides
      * @throws JSONException            {@JSONException} Erreur lors de la lecture
      *                                  du tableau JSON
      * @throws IOException              {@IOException} Erreur lors de l'écriture du
      *                                  fichier CSV
      * @throws Exception                {@Exception} Une erreur inattendue est
-     *                                  survenue lors de la
-     *                                  lecture du fichier
+     *                                  survenue lors de la lecture du fichier
      * 
      * @see #getCheminAbsolue(String)
      * @see #saisiValide(JSONArray, String)
@@ -434,8 +431,7 @@ public class Traitements {
      * </p>
      * 
      * @throws IllegalArgumentException {@exception} Le fichier CSV
-     *                                  est
-     *                                  introuvable
+     *                                  est introuvable
      * @throws IOException              {@exception} Erreur lors de la lecture du
      *                                  fichier CSV
      * @throws Exception                {@exception} Une erreur inattendue est
@@ -449,8 +445,10 @@ public class Traitements {
         // Vérifier si le fichier CSV existe
         if (!fichier.exists() || !fichier.isFile()) {
             throw new ErreurFatale(
-                    "Le fichier CSV spécifié est introuvable " + Propriete.getCheminFichierCsv(), Traitements.class,
-                    new FileNotFoundException());
+                    "Veuillez vérifier que le fichier existe et que le chemin est correct " 
+                    + Propriete.getCheminFichierCsv(), 
+                    Traitements.class,
+                    new FileNotFoundException("fichier CSV introuvable"));
         }
 
         // Lire le fichier CSV
@@ -466,14 +464,11 @@ public class Traitements {
                 Musee musee = new Musee();
                 String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
 
-                if (elements.length < 11) { // TODO : test à vérifier
+                if (elements.length < 11) { // TODO : test
                     // Passer la ligne incomplète mais continuer le programme
-                    TraitementsExceptions.afficheException(
-                            "La ligne du fichier CSV est incomplète " + ligne, Traitements.class,
-                            "Erreur FONCTIONNELLE");
-                    // TODO : à revoir
-                    
-                    continue;
+                    throw new ErreurFatale("Veuillez vérifier que le fichier CSV est correct", 
+                            Traitements.class,
+                            new IllegalArgumentException("ligne incomplète"));
                 }
 
                 boolean isProtected = false;
@@ -664,43 +659,47 @@ public class Traitements {
     // ###########################################################################################################//
 
     /**
-     * Verification si le site web est accessible 
+     * Verification si le site web est accessible
      * 
      * @param s {@code String} représentant l'url du site web
      * @return {@code boolean} Vrai si le site web est accessible, sinon faux
      */
-    public static boolean checkWebSite(String s){
+    public static boolean checkWebSite(String s) {
         int status;
-        HttpClient client = HttpClient.newHttpClient(); // Créer un nouvelle objet HttpClient pour effectuer des requettes 
-        
+        HttpClient client = HttpClient.newHttpClient(); // Créer un nouvelle objet HttpClient pour effectuer des
+                                                        // requettes
+
         // Création de la requete sur le site demandé par l'utilisateur
         HttpRequest requete = HttpRequest.newBuilder()
-            .uri(URI.create(s))
-            .timeout(Duration.ofSeconds(2))
-            .GET()
-            .build();
+                .uri(URI.create(s))
+                .timeout(Duration.ofSeconds(2))
+                .GET()
+                .build();
 
-        try{
-            HttpResponse<String> reponse = client.send(requete, HttpResponse.BodyHandlers.ofString()); // Essayer d'envoyer la requete 
-            status = reponse.statusCode(); // Recuperer le status du site dans la reponse 
+        try {
+            HttpResponse<String> reponse = client.send(requete, HttpResponse.BodyHandlers.ofString()); // Essayer
+                                                                                                       // d'envoyer la
+                                                                                                       // requete
+            status = reponse.statusCode(); // Recuperer le status du site dans la reponse
 
-            return status == 200; // Si le code de status du site est 200, alors il est accessible 
+            return status == 200; // Si le code de status du site est 200, alors il est accessible
 
-        }catch(IOException | InterruptedException e){ // Recuperer les exceptions si une erreur a lieu
+        } catch (IOException | InterruptedException e) { // Recuperer les exceptions si une erreur a lieu
             System.out.println(e);
             return false;
         }
-        
+
     }
 
     /**
-     *  Verifier si la construction de l'URL est correcte
+     * Verifier si la construction de l'URL est correcte
      * 
      * @param s {@code String} correspondant a l'url a analyser
      * @return {@code boolean} vrai si l'url est bien construit, sinon faux
      */
-    public static boolean URLisValide(String s){
+    public static boolean URLisValide(String s) {
         String[] stringSplit = s.split("//"); // séparer l'url
-        return stringSplit[0] == "https:" || stringSplit[0] == "http:"; // Verifier si la première partie de l'url est correcte
+        return stringSplit[0] == "https:" || stringSplit[0] == "http:"; // Verifier si la première partie de l'url est
+                                                                        // correcte
     }
 }

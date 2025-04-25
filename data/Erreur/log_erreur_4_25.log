@@ -56,3 +56,43 @@ FATALE : Le fichier CSV spécifié est introuvable data/base_donnee/musees.csv d
 	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
 	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
 --------------------------------------------------
+--------------------------------------------------
+FATALE : Le fichier CSV spécifié est introuvable data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T16:23:14.647275600] java.io.FileNotFoundException: erreur critique
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:450)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier CSV est correct dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T18:35:57.849972600] java.lang.IllegalArgumentException: ligne incomplète
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:471)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier CSV est correct dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T18:36:08.195269200] java.lang.IllegalArgumentException: ligne incomplète
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:471)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier CSV est correct dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T18:36:37.646896500] java.lang.IllegalArgumentException: ligne incomplète
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:471)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier CSV est correct dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T18:50:19.251868100] java.lang.IllegalArgumentException: ligne incomplète
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:471)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------

@@ -30,7 +30,7 @@ public class PanelFinition extends JPanel {
     /**
      * Bouton pour rafraîchir les diagrammes affichés dans PanelResultat.
      */
-    private JButton rafraichir;
+    private JButton visualiser;
 
     private JButton rapport;
 
@@ -60,7 +60,7 @@ public class PanelFinition extends JPanel {
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat
-        rafraichir = new Boutons("Rafraichir");
+        visualiser = new Boutons("Visualiser les résultats");
         rapport = new Boutons("Générer le rapport");
 
         // Création d'un label "Rapport" pour identifier le panneau
@@ -71,7 +71,7 @@ public class PanelFinition extends JPanel {
 
         // Ajout du label et du bouton au panneau
         add(titre);
-        add(rafraichir);
+        add(visualiser);
         add(rapport);
 
         actionListenerPanelFinition();
@@ -79,7 +79,7 @@ public class PanelFinition extends JPanel {
 
     public void actionListenerPanelFinition() {
         // Détection d'un clic sur le bouton
-        rafraichir.addActionListener(new ActionListener() {
+        visualiser.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
