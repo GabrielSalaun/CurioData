@@ -7,6 +7,7 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomComboBoxUI;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -15,13 +16,15 @@ public class Combobox<T> extends JComboBox<T> {
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public Combobox(int scrollWidth) {
         super();
-
         setModel(new DefaultComboBoxModel());
         setRenderer(new CustomComboBoxRenderer());
-
         setUI(new CustomComboBoxUI(scrollWidth));
 
+        try {
         setBackground(UIManagerConfigurateur.getCouleurBackground3());
+        } catch (Exception e) {
+            throw new ErreurCritique("Erreur lors de la création du combobox", Combobox.class, e);
+        }
 
         setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurElements()));
     }
@@ -37,14 +40,18 @@ public class Combobox<T> extends JComboBox<T> {
         public Component getListCellRendererComponent(JList list, Object value,
                 int index, boolean isSelected, boolean cellHasFocus) {
             setText(value == null ? "" : value.toString());
-            setBackground(UIManagerConfigurateur.getCouleurBackground2());
-
-            if (isSelected) {
-                setBackground(UIManagerConfigurateur.getCouleurBackground1());
-                setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground3()));
-            } else {
+            try {
                 setBackground(UIManagerConfigurateur.getCouleurBackground2());
-                setBorder(BorderFactory.createEmptyBorder());
+
+                if (isSelected) {
+                    setBackground(UIManagerConfigurateur.getCouleurBackground1());
+                    setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground3()));
+                } else {
+                    setBackground(UIManagerConfigurateur.getCouleurBackground2());
+                    setBorder(BorderFactory.createEmptyBorder());
+                }
+            } catch (Exception e) {
+                throw new ErreurCritique("Erreur lors de la création du combobox", Combobox.class, e);
             }
 
             return this;

@@ -4,6 +4,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
@@ -65,20 +66,21 @@ public class TraitementsExceptions {
      * @param message  {@code String} le message d'erreur à afficher
      * @param nomClass {@code Class<?>} le nom de la classe où l'erreur est survenue
      * @param erreur   {@code Exception} l'exception à logguer
+     * @param typeException {@code String} le type d'exception à afficher
      */
-    public static void ecritureException(String message, Class<?> nomClass, Exception erreur) {
+    public static void ecritureException(String message, Class<?> nomClass, Exception erreur, String typeException) {
         // Mode append = ne pas écraser le fichier existant
         try (PrintWriter writer = new PrintWriter( // Création d'un writer pour écrire dans le fichier de log
                 new OutputStreamWriter(
                         new FileOutputStream(getNomFichierErreur(), true),
                         // Utilisation de l'encodage UTF-8 pour le fichier de log
-                        java.nio.charset.StandardCharsets.UTF_8),
+                        StandardCharsets.UTF_8),
                 true)) {
 
             writer.println("--------------------------------------------------");
 
             // Ecriture du message d'erreur qui résument l'erreur
-            writer.println("Type d'erreur : " + message + " dans " + nomClass);
+            writer.println(typeException + " : " + message + " dans " + nomClass);
             writer.println("[" + LocalDateTime.now() + "] " + erreur.toString()); // Ecriture de l'erreur avec la date
 
             for (StackTraceElement element : erreur.getStackTrace()) { // Ecriture de la pile d'exécution

@@ -23,6 +23,6 @@ public class ErreurCritique extends RuntimeException {
         super(message, cause);
 
         TraitementsExceptions.afficheException(message, origine, "CRITIQUE");
-        TraitementsExceptions.ecritureException(message, origine, cause);
+        TraitementsExceptions.ecritureException(message, origine, cause, "CRITIQUE");
     }
 }

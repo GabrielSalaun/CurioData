@@ -3,7 +3,6 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JFrame;
-
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -12,7 +11,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
-
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurRapport;

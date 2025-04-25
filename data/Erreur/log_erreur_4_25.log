@@ -1,0 +1,50 @@
+--------------------------------------------------
+Type d'erreur : Erreur de test dans class src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions
+[2025-04-25T11:26:57.760187300] java.lang.Exception: Test d'exception
+	at src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions.main(TraitementsExceptions.java:44)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Erreur de test dans class src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions
+[2025-04-25T11:27:31.552126700] java.lang.Exception: Test d'exception
+	at src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions.main(TraitementsExceptions.java:44)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Le fichier CSV spécifié est introuvable : data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T11:29:35.725602200] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:452)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Le fichier CSV spécifié est introuvable : data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T11:29:40.766858500] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:452)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+Type d'erreur : Le fichier CSV spécifié est introuvable : data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T11:31:25.938649800] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:453)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Le fichier CSV spécifié est introuvable : data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T11:52:53.077006100] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:453)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Le fichier CSV spécifié est introuvable data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T11:53:55.092172700] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:453)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------

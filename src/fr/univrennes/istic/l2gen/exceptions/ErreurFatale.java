@@ -25,7 +25,7 @@ public class ErreurFatale extends RuntimeException {
         super(message, cause);
         
         TraitementsExceptions.afficheException(message, origine, "FATALE");
-        TraitementsExceptions.ecritureException(message, origine, cause);
+        TraitementsExceptions.ecritureException(message, origine, cause, "FATALE");
         System.exit(1); // Arrêt de l'application
     }
 }

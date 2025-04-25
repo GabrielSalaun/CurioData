@@ -26,6 +26,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
@@ -447,8 +448,8 @@ public class Traitements {
 
         // Vérifier si le fichier CSV existe
         if (!fichier.exists() || !fichier.isFile()) {
-            throw new ErreurCritique(
-                    "Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(), Traitements.class,
+            throw new ErreurFatale(
+                    "Le fichier CSV spécifié est introuvable " + Propriete.getCheminFichierCsv(), Traitements.class,
                     new FileNotFoundException());
         }
 
@@ -468,7 +469,7 @@ public class Traitements {
                 if (elements.length < 11) { // TODO : test à vérifier
                     // Passer la ligne incomplète mais continuer le programme
                     TraitementsExceptions.afficheException(
-                            "La ligne du fichier CSV est incomplète : " + ligne, Traitements.class,
+                            "La ligne du fichier CSV est incomplète " + ligne, Traitements.class,
                             "Erreur FONCTIONNELLE");
                     // TODO : à revoir
                     
