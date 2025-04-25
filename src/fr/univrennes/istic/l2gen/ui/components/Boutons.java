@@ -50,7 +50,7 @@ public class Boutons extends JButton {
 
     @Override
     protected void paintComponent(Graphics g) {
-        Graphics g2 = (Graphics2D) g;
+        Graphics2D g2 = (Graphics2D) g;
 
         int margin = 5;
 

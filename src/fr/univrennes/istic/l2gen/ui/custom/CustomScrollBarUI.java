@@ -53,68 +53,92 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
     }
 
     public CustomScrollBarUI(JScrollBar bar, Color thumbColor, Color trackColor, int width) {
-        if (bar == null) {
-            throw new IllegalArgumentException("JScrollBar ne peut pas être null");
-        }
-        if (thumbColor == null || trackColor == null) {
-            throw new IllegalArgumentException("Couleurs ne peuvent pas être nulles");
-        }
-        if (width <= 0) {
-            throw new IllegalArgumentException("La largeur doit être supérieure à 0");
-        }
+        try {
+            if (bar == null) {
+                throw new IllegalArgumentException("JScrollBar ne peut pas être null");
+            }
+            if (thumbColor == null || trackColor == null) {
+                throw new IllegalArgumentException("Couleurs ne peuvent pas être nulles");
+            }
+            if (width <= 0) {
+                throw new IllegalArgumentException("La largeur doit être supérieure à 0");
+            }
 
-        this.thumbColor = thumbColor;
-        this.trackColor = trackColor;
-        this.width = width;
-        this.bar = bar;
+            this.thumbColor = thumbColor;
+            this.trackColor = trackColor;
+            this.width = width;
+            this.bar = bar;
+        } catch (IllegalArgumentException e) {
+            throw new ErreurCritique("Erreur dans la création de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
+        } catch (Exception e) {
+            throw new ErreurCritique("Erreur inattendue dans la création de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
+        }
     }
 
     @Override
     public void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
-        if (thumbBounds == null) {
-            throw new IllegalArgumentException("Le rectangle de la barre de défilement ne peut pas être null");
+        try {
+            if (thumbBounds == null) {
+                throw new IllegalArgumentException("Le rectangle de la barre de défilement ne peut pas être null");
+            }
+
+            if (bar.getOrientation() == VERTICAL) {
+                setThumbBounds(thumbBounds.x, thumbBounds.y, width, (int) thumbBounds.getHeight());
+            } else {
+                setThumbBounds(thumbBounds.x, thumbBounds.y, (int) thumbBounds.getWidth(), width);
+            }
+
+            super.paintThumb(g, c, getThumbBounds());
+            int tw = thumbBounds.width;
+            int th = thumbBounds.height;
+            g.translate(thumbBounds.x, thumbBounds.y);
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            g2.setColor(trackColor);
+            g2.fillRect(0, 0, tw, th);
+
+            g2.setPaint(thumbColor);
+
+            g2.fillRoundRect(0, 0, tw - 1, th - 1, 10, 10);
+
+            g2.setColor(UIManagerConfigurateur.getCouleurElements());
+
+            g2.drawRoundRect(0, 0, tw - 1, th - 1, 10, 10);
+        } catch (IllegalArgumentException e) {
+            throw new ErreurCritique("Erreur dans le dessin de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
+        } catch (Exception e) {
+            throw new ErreurCritique("Erreur inattendue dans le dessin de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
         }
-
-        if (bar.getOrientation() == VERTICAL) {
-            setThumbBounds(thumbBounds.x, thumbBounds.y, width, (int) thumbBounds.getHeight());
-        } else {
-            setThumbBounds(thumbBounds.x, thumbBounds.y, (int) thumbBounds.getWidth(), width);
-        }
-
-        super.paintThumb(g, c, getThumbBounds());
-        int tw = thumbBounds.width;
-        int th = thumbBounds.height;
-        g.translate(thumbBounds.x, thumbBounds.y);
-        Graphics2D g2 = (Graphics2D) g;
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-        g2.setColor(trackColor);
-        g2.fillRect(0, 0, tw, th);
-
-        g2.setPaint(thumbColor);
-
-        g2.fillRoundRect(0, 0, tw - 1, th - 1, 10, 10);
-
-        g2.setColor(UIManagerConfigurateur.getCouleurElements());
-
-        g2.drawRoundRect(0, 0, tw - 1, th - 1, 10, 10);
     }
 
     @Override
     protected void paintTrack(Graphics g, JComponent c, Rectangle trackBounds) {
-        if (trackBounds == null) {
-            throw new IllegalArgumentException("Le rectangle de la barre de défilement ne peut pas être null");
+        try {
+            if (trackBounds == null) {
+                throw new IllegalArgumentException("Le rectangle de la barre de défilement ne peut pas être null");
+            }
+
+            super.paintTrack(g, c, trackBounds);
+            int tw = trackBounds.width;
+            int th = trackBounds.height;
+            g.translate(trackBounds.x, trackBounds.y);
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            g2.setColor(trackColor);
+            g2.fillRect(0, 0, tw, th);
+        } catch (IllegalArgumentException e) {
+            throw new ErreurCritique("Erreur dans le dessin de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
+        } catch (Exception e) {
+            throw new ErreurCritique("Erreur inattendue dans le dessin de la barre de défilement personnalisée",
+                    CustomScrollBarUI.class, e);
         }
-
-        super.paintTrack(g, c, trackBounds);
-        int tw = trackBounds.width;
-        int th = trackBounds.height;
-        g.translate(trackBounds.x, trackBounds.y);
-        Graphics2D g2 = (Graphics2D) g;
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-        g2.setColor(trackColor);
-        g2.fillRect(0, 0, tw, th);
     }
 
     @Override

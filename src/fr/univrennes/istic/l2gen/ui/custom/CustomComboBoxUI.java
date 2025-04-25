@@ -12,7 +12,6 @@ import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
-import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CustomComboBoxUI extends BasicComboBoxUI {
@@ -26,6 +25,8 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
             this.scrollWidth = scrollWidth;
         } catch (IllegalArgumentException e) {
             throw new ErreurCritique("Erreur dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
+        } catch (Exception e) {
+            throw new ErreurCritique("Erreur inattendue dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
         }
     }
 
@@ -53,7 +54,9 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
                 }
             };
         } catch (IllegalStateException e) {
-            throw new ErreurFatale("Erreur dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
+            throw new ErreurCritique("Erreur dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
+        } catch (Exception e) {
+            throw new ErreurCritique("Erreur inattendue dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
         }
     }
 
