@@ -23,7 +23,7 @@ public class Main {
 
     public void run() {
         try {
-            // Création d'une instance de l'interface utilisateur
+            // Initialisation des données CSV
             Traitements donnees = new Traitements();
             donnees.initialisation();
 

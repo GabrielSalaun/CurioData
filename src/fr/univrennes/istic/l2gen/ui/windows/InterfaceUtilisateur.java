@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.WindowConstants;
 import java.awt.Image;
 import java.awt.Toolkit;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
@@ -211,7 +212,7 @@ public class InterfaceUtilisateur extends JPanel {
         frame.add(panelDroit, BorderLayout.CENTER);
 
         // Configurer et afficher la fenêtre
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.setSize(UIManagerConfigurateur.getWidth(), UIManagerConfigurateur.getHeight());
         frame.setLocationRelativeTo(null); // Centrer la fenêtre sur l'écran
 
@@ -231,6 +232,5 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public void setTraitement(Traitements traitement) {
         this.donnees = traitement;
-}
-
+    }
 }

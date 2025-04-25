@@ -2,13 +2,16 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
+import javax.swing.SwingConstants;
+import javax.swing.WindowConstants;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
@@ -61,7 +64,7 @@ public class PanelFinition extends JPanel {
         rapport = new Boutons("Générer le rapport");
 
         // Création d'un label "Rapport" pour identifier le panneau
-        JLabel titre = new JLabel("Finition :", JLabel.CENTER);
+        JLabel titre = new JLabel("Finition :", SwingConstants.CENTER);
 
         // Coloration du label en blanc
         titre.setFont(UIManagerConfigurateur.getTitreFont());
@@ -89,14 +92,19 @@ public class PanelFinition extends JPanel {
         rapport.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                JFrame frame = new JFrame();
+                JFrame frame = new JFrame(UIManagerConfigurateur.getNomApplication());
                 frame.add(new PanelParametre(donnees, panelDroit, frame));
                 frame.setVisible(true);
 
                 frame.setLayout(new GridLayout());
-                frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 frame.setSize(400, 600);
                 frame.setLocationRelativeTo(null);
+
+                // Chargement de l’icône
+                Image icone = Toolkit.getDefaultToolkit().getImage(UIManagerConfigurateur.getCheminIcone());
+                frame.setIconImage(icone); // Définir l'icône de la fenêtre
+
                 frame.setResizable(false);
                 frame.setVisible(true);
             }
