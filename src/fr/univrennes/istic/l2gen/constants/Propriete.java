@@ -83,7 +83,7 @@ public class Propriete {
     /**
      * Chemin du fichier du log d'erreur.
      */
-    private static final String CHEMIN_FICHIER_ERREUR = "data/Erreur/log_erreur_";
+    private static final String CHEMIN_FICHIER_ERREUR = "data/erreur/log_erreur_";
 
     /**
      * En-tête du fichier CSV.

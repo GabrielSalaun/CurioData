@@ -48,3 +48,11 @@ FATALE : Le fichier CSV spécifié est introuvable data/base_donnee/musees.csv d
 	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
 	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
 --------------------------------------------------
+--------------------------------------------------
+FATALE : Le fichier CSV spécifié est introuvable data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-25T16:10:12.225010800] java.io.FileNotFoundException
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:453)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:115)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:28)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:21)
+--------------------------------------------------

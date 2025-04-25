@@ -151,7 +151,7 @@ Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, 
 
 <!-- En cours de codage, la feature n'est pas encore disponible -->
 <div align="center">
-    <img src="doc/img/" alt="Menu de configuration"/>
+    <img src="doc/img/Parametre_Rapport.png" alt="Menu de configuration"/>
 </div>
 
 #### 2 - Visualisation du rapport
@@ -304,10 +304,12 @@ Type d'erreur : Fichier introuvable : data\musees-de-france-base-musee.json\fich
 <br>
 
 <div align="center">
-  <img src="doc/img/" alt="Message d'erreur"/>
+  <img src="doc/img/Message_d_erreur.png" alt="Message d'erreur"/>
 </div>
 
 - **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` pour une meilleure expérience utilisateur.
+
+<br>
 
 #### 2 - Classification des Erreurs et Actions Associées
 
@@ -445,9 +447,11 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
   <!-- Création d'un tableau avec 6 cases -->
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/equiniou">
-      <!-- Redirection vers le fichier CONTRIBUTIONG lors d'un clique sur les composant compris dans l'encapsulation -->
+      <!-- Redirection vers le profil de la personne lors d'un clique sur les composant compris dans l'encapsulation -->
         <img src="doc/img/profil/Ewen.jpg" width="100px;" alt="Ewen Quiniou"/><br/>
         <sub><b>Ewen Quiniou</b></sub>
+        <br>
+        <sub><em>Product Owner</em></sub>
       </a>
     </td>
     <td align="center">
@@ -455,30 +459,40 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
         <!-- Image défini à 100 pixel sur 100 pixel -->
         <img src="https://avatars.githubusercontent.com/u/00000002?v=4" width="100px;" alt="Gabriel Salaün"/><br/>
         <sub><b>Gabriel Salaün</b></sub>
+        <br>
+        <sub><em>Scrum Master</em></sub>
       </a>
     </td>
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/jvautrain">
         <img src="doc/img/profil/Jolan.png" width="100px;" alt="Jolan Vautrain"/><br/>
         <sub><b>Jolan Vautrain</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
       </a>
     </td>
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/lalucas">
         <img src="https://avatars.githubusercontent.com/u/00000006?v=4" width="100px;" alt="Lalo Lucas"/><br/>
         <sub><b>Lalo Lucas</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
       </a>
     </td>
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/vmariette">
         <img src="https://avatars.githubusercontent.com/u/00000007?v=4" width="100px;" alt="Valentin Mariette"/><br/>
         <sub><b>Valentin Mariette</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
       </a>
     </td>
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/pielecoz">
         <img src="https://avatars.githubusercontent.com/u/00000003?v=4" width="100px;" alt="Pierre Lecoz"/><br/>
         <sub><b>Pierre Lecoz</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
       </a>
     </td>
   </table>
