@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter; // Importation de FileWriter pour écrire dans un fichier
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -154,13 +155,13 @@ public class GenerateurRapport {
         return ("Date : "
                 + date.toInstant().toString().substring(0, 16).replace("T", " ")
                 + "<br>")
-                + (PanelDescription.getDomainesSelectionnees().size() > 0
+                + (!PanelDescription.getDomainesSelectionnees().isEmpty()
                         ? ("Domaines thématiques sélectionnés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
                         : "")
-                + (PanelDescription.getRegionsSelectionnees().size() > 0
+                + (!PanelDescription.getRegionsSelectionnees().isEmpty()
                         ? ("Régions sélectionées - " + PanelDescription.getRegionsSelectionnees() + "<br>")
                         : "")
-                + (PanelDescription.getDepartementsSelectionnees().size() > 0
+                + (!PanelDescription.getDepartementsSelectionnees().isEmpty()
                         ? ("Départements sélectionnés - " + PanelDescription.getDepartementsSelectionnees() + "<br>")
                         : "");
     }
@@ -170,7 +171,7 @@ public class GenerateurRapport {
     }
 
     private String afficherNbMuseesDomaines() {
-        if (donnees.getMuseesSelectionnes().size() > 0 && afficherNbMuseesDomaines) {
+        if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesDomaines) {
             String str = "<h2>Nombres de musées par domaine thématique :</h2><ul>";
             List<String> nbMusees = new ArrayList<>();
 
@@ -192,7 +193,7 @@ public class GenerateurRapport {
     }
 
     private String afficherNbMuseesRegions() {
-        if (donnees.getMuseesSelectionnes().size() > 0 && afficherNbMuseesRegions) {
+        if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesRegions) {
             String str = "<h2>Nombres de musées par région :</h2><ul>";
             List<String> nbMusees = new ArrayList<>();
 
@@ -214,7 +215,7 @@ public class GenerateurRapport {
     }
 
     private String afficherNbMuseesDepartements() {
-        if (donnees.getMuseesSelectionnes().size() > 0 && afficherNbMuseesDepartements) {
+        if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesDepartements) {
             String str = "<h2>Nombres de musées par département :</h2><ul>";
             List<String> nbMusees = new ArrayList<>();
 
@@ -301,7 +302,7 @@ public class GenerateurRapport {
     }
 
     private String afficherListeMusees() {
-        if (donnees.getMuseesSelectionnes().size() > 0 && afficherListeMusees) {
+        if (!donnees.getMuseesSelectionnes().isEmpty() && afficherListeMusees) {
             String str = "<h2>Liste des musées sélectionnés :</h2><ul id=\"liste-musees\">";
             List<String> listMusees = donnees.getMuseesSelectionnes().stream()
                     .map(x -> "Nom : " + x.getNomOfficiel() + " - Ville : " + x.getVille()
@@ -332,14 +333,15 @@ public class GenerateurRapport {
         try (BufferedWriter writer = new BufferedWriter(
                 new FileWriter(Propriete.getCheminFichierRapportHtml(),
                         // Utilisation de l'encodage UTF-8 pour le fichier
-                        java.nio.charset.StandardCharsets.UTF_8))) {
-
+                        StandardCharsets.UTF_8))) {
             // Crée un BufferedWriter pour écrire dans le fichier
             writer.write(contenu); // Écrit le contenu dans le fichier
 
         } catch (IOException e) {
-            throw new ErreurCritique("Une erreur s'est produite lors de l'enregistrement du rapport",
-                    GenerateurRapport.class, e);
+            throw new ErreurCritique(
+                "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
+                GenerateurRapport.class, 
+                new IOException("Une erreur s'est produite lors de l'enregistrement du rapport"));
         }
     }
 }

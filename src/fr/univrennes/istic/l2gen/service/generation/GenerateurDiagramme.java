@@ -18,6 +18,8 @@ import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurFonctionnelle;
+import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
@@ -51,6 +53,7 @@ public class GenerateurDiagramme {
      * Constructeur privé pour empêcher l'instanciation de la classe utilitaire.
      */
     private GenerateurDiagramme() {
+        // Empêche l'instanciation de la classe utilitaire
         throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instancier");
     }
 
@@ -71,7 +74,7 @@ public class GenerateurDiagramme {
         museesSelectionnees = donnees.getMuseesSelectionnes();
 
         // Appel les méthodes de creation de diagramme.
-        if (museesSelectionnees.size() > 0) {
+        if (!museesSelectionnees.isEmpty()) {
             creationDiagrammeDomainesThematiques(donnees);
             creationDiagrammeCriteres();
             creationDiagrammeAgeMusees(donnees);
@@ -79,6 +82,13 @@ public class GenerateurDiagramme {
             PanelResultat.diagDomaines = null;
             PanelResultat.diagAgesMusees = null;
             PanelResultat.diagCriteres = null;
+            // Utilisation directement de la classe TraitementsExceptions pour afficher une
+            // exception car l'utilisation de la classe ErreurFonctionnelle laisse
+            // apparaitre une erreur de compilation à cause de swing.
+            TraitementsExceptions.afficheException(
+                    "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
+                    GenerateurDiagramme.class, 
+                    null);
         }
     }
 

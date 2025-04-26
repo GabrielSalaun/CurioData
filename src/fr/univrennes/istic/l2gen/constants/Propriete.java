@@ -42,6 +42,7 @@ public class Propriete {
      * @throws UnsupportedOperationException si la classe est instanciée.
      */
     private Propriete() {
+        // Constructeur privé pour empêcher l'instanciation de la classe
         throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instanciée");
     }
 

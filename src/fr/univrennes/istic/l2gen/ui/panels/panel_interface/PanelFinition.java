@@ -4,14 +4,16 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
+import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
+import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
+import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
@@ -66,32 +68,36 @@ public class PanelFinition extends JPanel {
         // Création d'un label "Rapport" pour identifier le panneau
         JLabel titre = new JLabel("Finition :", SwingConstants.CENTER);
 
-        // Coloration du label en blanc
+        // Définition de la Font du label
         titre.setFont(UIManagerConfigurateur.getTitreFont());
 
         // Ajout du label et du bouton au panneau
         add(titre);
         add(visualiser);
         add(rapport);
-
         actionListenerPanelFinition();
     }
 
     public void actionListenerPanelFinition() {
         // Détection d'un clic sur le bouton
-        visualiser.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
-                // PanelResultat
-                donnees.museesCorrespondants();
-                panelDroit.afficherPanelResultat();
-            }
+        visualiser.addActionListener(e -> {
+            // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
+            // PanelResultat
+            donnees.museesCorrespondants();
+            panelDroit.afficherPanelResultat();
         });
 
-        rapport.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        rapport.addActionListener(e -> {
+            List<Musee> museesSelectionnees = donnees.getMuseesSelectionnes();
+            if (museesSelectionnees.isEmpty()) {// Si la liste est vide, on affiche un message d'erreur
+                // Utilisation directement de la classe TraitementsExceptions pour afficher une
+                // exception car l'utilisation de la classe ErreurFonctionnelle laisse
+                // apparaitre une erreur de compilation à cause de swing.
+                TraitementsExceptions.afficheException(
+                    "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
+                    GenerateurDiagramme.class, 
+                    null);
+            } else {
                 JFrame frame = new JFrame(UIManagerConfigurateur.getNomApplication());
                 frame.add(new PanelParametre(donnees, panelDroit, frame));
                 frame.setVisible(true);

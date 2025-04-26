@@ -6,8 +6,11 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+
+import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
+import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
  * La classe {@code TraitementsExceptions} est une classe utilitaire qui gère
@@ -51,10 +54,23 @@ public class TraitementsExceptions {
      * @param typeException {@code String} le type d'exception à afficher.
      */
     public static void afficheException(String message, Class<?> nomClass, String typeException) {
-        JOptionPane.showMessageDialog(null,
-                message + " dans " + nomClass + ", \nplus d'information : " + getNomFichierErreur(),
-                typeException, // titre de la fenêtre
-                JOptionPane.ERROR_MESSAGE); // type de message de la fenêtre
+        String messageErreur = message + " dans " + nomClass + ", \nplus d'information dans : " + getNomFichierErreur();
+
+        // Si l'exception est une erreur fonctionnelle, on affiche le message d'erreur
+        // sans le nom de la classe et le type d'exception
+        if ("ERREUR FONCTIONNELLE".equals(typeException)) {
+            messageErreur = message;
+        }
+
+        JOptionPane panel = new JOptionPane(
+            messageErreur, // message d'erreur
+            JOptionPane.ERROR_MESSAGE); // type de message
+
+        // Couleur de fond de la boîte de dialogue
+        panel.setBackground(UIManagerConfigurateur.getCouleurBackground2());
+        // Création et affichage de la boîte de dialogue
+        JDialog dialogue = panel.createDialog(null, typeException); // titre de la fenêtre
+        dialogue.setVisible(true);
     }
 
     /**
