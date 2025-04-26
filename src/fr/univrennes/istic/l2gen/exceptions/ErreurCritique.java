@@ -15,7 +15,7 @@ public class ErreurCritique extends RuntimeException {
      * la classe d'origine et la cause de l'exception.
      * </p>
      *
-     * @param message  Le message d'erreur.
+     * @param message  Le message pour résoudre l'erreur.
      * @param origine  La classe d'origine de l'erreur.
      * @param cause    La cause de l'erreur.
      */

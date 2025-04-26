@@ -234,7 +234,7 @@ public class PanelCarteIdentite {
     public void jTextLabelSiteWeb() {
         try {
             // Verifier si l'url est bien construit, sinon le modifier
-            if (!Traitements.URLisValide(siteWeb)) {
+            if (!Traitements.valideURL(siteWeb)) {
             siteWeb = "https://" + siteWeb;
             }
 
