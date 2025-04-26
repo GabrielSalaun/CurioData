@@ -7,8 +7,6 @@ import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.net.URI;
 import java.util.List;
 import javax.swing.JButton;
@@ -45,24 +43,25 @@ public class PanelCarteIdentite {
     private String coordonnees;
 
     // Organisation des Jpanels
-    private JPanel elementsCI;
+    private JPanel elementsCI; // Conteneur de tous les elements constituants la carte d'identité
 
-    private JPanel panelinfosDeBase;
-    private JPanel panelAutreinfos;
-    private JPanel panelADecouvrir;
-    private JPanel panelVisite;
+    private JPanel panelinfosDeBase; // conteneur du nom, region, departement, domaine thematique, ville, adresse
+    private JPanel panelAutreinfos; // conteneur de l'année de création, catégorie
+    private JPanel panelADecouvrir; // conteneur de l'histoire, theme, Protection du batiment
+    private JPanel panelVisite; // Conteneur boutons siteweb, voir sur la carte
 
-    // Histoire du musée
-    private Scrollpane scrollBarHistoire;
-    private Scrollpane scrollBarthem;
+    // JScrollPane
+    private Scrollpane scrollBarDomaineThem; // Conteneur éléments du domaine thématique
+    private Scrollpane scrollBarHistoire; // Conteneur éléments Histoire du musée
+    private Scrollpane scrollBarThem; // Conteneurs des thématiques du musée
 
     // Quitter la fenetre
     private JButton quit;
 
-    private Boutons siteWebBoutons;
-    private Boutons carteBouton;
+    private Boutons siteWebBoutons; // Bouton d'acces au site Web
+    private Boutons carteBouton; // Bouton acces localisation du musée 
 
-    private boolean siteAccessible;
+    private boolean siteAccessible; // Booléen Vrai si le site Web est accessible sinon Faux
 
     GridBagConstraints gbc = new GridBagConstraints(); // Règles de présentation du GridBagLayout
 
@@ -338,6 +337,13 @@ public class PanelCarteIdentite {
             "<html><div style = 'width:150px'> &nbsp; <strong> Domaine Thématique </strong>: " + domainethematique
                 + "</div></html>");
 
+        // Ajouter le Jlabel avec les élements du domaine thématique 
+        scrollBarDomaineThem =new Scrollpane(domaineThematiqueJLabel,
+                ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, // Afficher la barre verticale seulement si nécessaire
+                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
+
+        scrollBarDomaineThem.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2()); // Couleur Background ScrollBarDomaineThem
+
         // Mise en forme ville du musée dans un Jlabel : titre + ville
         JLabel villeJLabel = new JLabel("<html>  &nbsp;<strong>Ville </strong>: " + ville + "</html>");
 
@@ -348,7 +354,7 @@ public class PanelCarteIdentite {
         panelinfosDeBase.add(nomJLabel);
         panelinfosDeBase.add(regionJLabel);
         panelinfosDeBase.add(departementJLabel);
-        panelinfosDeBase.add(domaineThematiqueJLabel);
+        panelinfosDeBase.add(scrollBarDomaineThem);
         panelinfosDeBase.add(villeJLabel);
         panelinfosDeBase.add(adressJLabel);
     }
@@ -382,24 +388,24 @@ public class PanelCarteIdentite {
         // Options de formatage du texte
 
         // Ajout d'une scroll bar pour l'affichage des themes
-        scrollBarthem = new Scrollpane(themJLabel,
+        scrollBarThem = new Scrollpane(themJLabel,
                 ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, // Afficher la barre verticale seulement si nécessaire
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
 
          // Changer la couleur de fond
-        scrollBarthem.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2());
+        scrollBarThem.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
         // Définir une taille minimale et maximale pour le JScrollPane
-        scrollBarthem.setMinimumSize(new Dimension(150, 50)); // Taille minimale
-        scrollBarthem.setPreferredSize(new Dimension(150, 100)); // Taille préférée
-        scrollBarthem.setMaximumSize(new Dimension(150, 150)); // Taille maximale
+        scrollBarThem.setMinimumSize(new Dimension(150, 50)); // Taille minimale
+        scrollBarThem.setPreferredSize(new Dimension(150, 100)); // Taille préférée
+        scrollBarThem.setMaximumSize(new Dimension(150, 150)); // Taille maximale
 
         // Mise en place de la protection du batiment, titre + booléen
         JLabel protectionJLabel = new JLabel(
                 "<html> &nbsp; <strong> Protection Batiment</strong> : " + protectionBatiment + "</html>");
 
         // Ajouter les éléments au JPanel panelADecouvrir
-        panelADecouvrir.add(scrollBarthem);
+        panelADecouvrir.add(scrollBarThem);
         panelADecouvrir.add(protectionJLabel);
     }
 
@@ -434,7 +440,7 @@ public class PanelCarteIdentite {
                     throw new IllegalArgumentException("Le site web est null ou vide");
                 }
                 Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
-                if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE) && siteAccessible) {
+                if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                     try {
                         desktop.browse(new URI(siteWeb));
                     } catch (Exception ex) {
