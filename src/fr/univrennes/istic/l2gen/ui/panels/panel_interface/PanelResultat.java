@@ -10,17 +10,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
-
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import java.awt.event.MouseEvent;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
@@ -78,8 +77,15 @@ public class PanelResultat extends Scrollpane {
          * @param height   La hauteur de l'image.
          */
         public ImagePanel(String filename, int width, int height) {
-            FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
-            setIcon(img);
+            try {
+                FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
+                setIcon(img);
+            } catch (Exception e) {
+                throw new ErreurFatale(
+                        "Veuillez vérifier que le fichier " + filename + " existe bien dans le dossier data/diagramme",
+                        PanelResultat.class,
+                        new Exception("Erreur lors de la création de l'icône SVG"));
+            }
         }
     }
 
@@ -121,9 +127,16 @@ public class PanelResultat extends Scrollpane {
 
     private class Placeholder extends JLabel {
         public Placeholder() {
-            setText("PlaceHolder");
-            setFont(UIManagerConfigurateur.getTitreFont());
-            setForeground(UIManagerConfigurateur.getCouleurBackground1());
+            try {
+                setText("PlaceHolder");
+                setFont(UIManagerConfigurateur.getTitreFont());
+                setForeground(UIManagerConfigurateur.getCouleurBackground1());
+            } catch (Exception e) {
+                throw new ErreurFatale(
+                        "Veuillez vérifier que le fichier configuration de l'interface est correct",
+                        PanelResultat.class,
+                        new Exception("Erreur lors de la configuration de l'interface"));
+            }
         }
     }
 
@@ -146,13 +159,9 @@ public class PanelResultat extends Scrollpane {
 
         panelFinal = new JPanel();
         panelFinal.setBackground(backgroundColor);
-        // panelFinal.setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK,
-        // 3));
 
         add(panelFinal);
-
         setViewportView(panelFinal);
-
         setAlignmentY(LEFT_ALIGNMENT);
     }
 
@@ -221,22 +230,25 @@ public class PanelResultat extends Scrollpane {
                     width *= facteur;
                     height *= facteur;
                 }
-
-                switch (path) {
-                    case "data/diagramme/domaine_thematique.svg" -> {
-                        image = new ImagePanel(pathDomaine,
-                                width,
-                                height);
-                    }
-                    case "data/diagramme/critere.svg" -> {
-                        image = new ImagePanel(pathCritere,
-                                width, height);
-                    }
-                    case "data/diagramme/annee_creation.svg" -> {
-                        image = new ImagePanel(pathCreation,
-                                width, height);
+                try {
+                    String resolvedPath = null;
+                    if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
+                        resolvedPath = pathDomaine;
+                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere())) {
+                        resolvedPath = pathCritere;
+                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation())) {
+                        resolvedPath = pathCreation;
                     }
 
+                    if (resolvedPath != null) {
+                        image = new ImagePanel(resolvedPath, width, height);
+                    }
+
+                } catch (Exception e) {
+                    throw new ErreurFatale(
+                            "Veuillez vérifier que le fichier " + path + " existe bien dans le dossier data/diagramme",
+                            PanelResultat.class,
+                            new Exception("Erreur lors de la création du diagramme"));
                 }
 
                 panelFinal.add(image);
@@ -248,34 +260,19 @@ public class PanelResultat extends Scrollpane {
         JButton sortButton2 = new Boutons("Trier par Régions");
         JButton sortButton3 = new Boutons("Trier par Départements");
 
-        sortButton1.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                sortingMethod = "nom";
-                afficherPanelResultat();
-            }
-
+        sortButton1.addActionListener(e -> {
+            sortingMethod = "nom";
+            afficherPanelResultat();
         });
 
-        sortButton2.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                sortingMethod = "région";
-                afficherPanelResultat();
-            }
-
+        sortButton2.addActionListener(e -> {
+            sortingMethod = "région";
+            afficherPanelResultat();
         });
 
-        sortButton3.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                sortingMethod = "département";
-                afficherPanelResultat();
-            }
-
+        sortButton3.addActionListener(e -> {
+            sortingMethod = "département";
+            afficherPanelResultat();
         });
 
         panelFinal.add(texte);

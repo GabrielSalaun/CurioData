@@ -3,12 +3,10 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import javax.swing.JPanel;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
@@ -78,60 +76,59 @@ public class PanelParametre extends JPanel {
      * </p>
      */
     public void contenuPanel() {
-        // Ajout du panneau des statistiques
-        statistiques = new JLabel("  Statistiques :");
-        add(statistiques);
-        add(new JLabel(""));
+        try {
+            // Ajout du panneau des statistiques
+            statistiques = new JLabel("  Statistiques :");
+            add(statistiques);
+            add(new JLabel(""));
 
-        // Initialisation du panneau de recherche de l'âge des musées
-        JLabel ageMusee = new JLabel("  Âge des musées :");
-        add(ageMusee);
-        CheckBox ageMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        add(ageMuseeCheckBox);
+            // Initialisation du panneau de recherche de l'âge des musées
+            JLabel ageMusee = new JLabel("  Âge des musées :");
+            add(ageMusee);
+            CheckBox ageMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                    UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+            add(ageMuseeCheckBox);
 
-        // Initialisation du panneau de Nombre de musées par domaine
-        JLabel nbMuseeDomaine = new JLabel("  Nombre de musées par domaine :");
-        add(nbMuseeDomaine);
-        CheckBox nbMuseeDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        add(nbMuseeDomaineCheckBox);
+            // Initialisation du panneau de Nombre de musées par domaine
+            JLabel nbMuseeDomaine = new JLabel("  Nombre de musées par domaine :");
+            add(nbMuseeDomaine);
+            CheckBox nbMuseeDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                    UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+            add(nbMuseeDomaineCheckBox);
 
-        // Initialisation du panneau de Nombre de musées par région
-        JLabel nbMuseeRegion = new JLabel("  Nombre de musées par région :");
-        add(nbMuseeRegion);
-        CheckBox nbMuseeRegionCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        add(nbMuseeRegionCheckBox);
+            // Initialisation du panneau de Nombre de musées par région
+            JLabel nbMuseeRegion = new JLabel("  Nombre de musées par région :");
+            add(nbMuseeRegion);
+            CheckBox nbMuseeRegionCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                    UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+            add(nbMuseeRegionCheckBox);
 
-        // Initialisation du panneau de Nombre de musées par département
-        JLabel nbMuseeDepartement = new JLabel("  Nombre de musées par département :");
-        add(nbMuseeDepartement);
-        CheckBox nbMuseeDepartementCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        add(nbMuseeDepartementCheckBox);
+            // Initialisation du panneau de Nombre de musées par département
+            JLabel nbMuseeDepartement = new JLabel("  Nombre de musées par département :");
+            add(nbMuseeDepartement);
+            CheckBox nbMuseeDepartementCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                    UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+            add(nbMuseeDepartementCheckBox);
 
-        // Initialisation du panneau des Graphes
-        JLabel graphiques = new JLabel("  Graphique :");
-        add(graphiques);
-        CheckBox graphiquesCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        add(graphiquesCheckBox);
+            // Initialisation du panneau des Graphes
+            JLabel graphiques = new JLabel("  Graphique :");
+            add(graphiques);
+            CheckBox graphiquesCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                    UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+            add(graphiquesCheckBox);
 
-        // Initialisation du panneau de Liste Musées Détaillé
-        JLabel listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
-        add(listeMusee);
-        CheckBox listeMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        add(listeMuseeCheckBox);
+            // Initialisation du panneau de Liste Musées Détaillé
+            JLabel listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
+            add(listeMusee);
+            CheckBox listeMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                    UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+            add(listeMuseeCheckBox);
 
-        // Initialisation du bouton pour générer le rapport
-        rapport = new Boutons("  Générer le rapport");
-        add(rapport);
+            // Initialisation du bouton pour générer le rapport
+            rapport = new Boutons("  Générer le rapport");
+            add(rapport);
 
-        rapport.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
+            rapport.addActionListener(e -> {
                 GenerateurRapport generateur = new GenerateurRapport();
                 String rapportHTML = generateur.genererRapportHTML("Rapport",
                         "Rapport de l'application CurioData, d'après vos critères.");
@@ -143,13 +140,21 @@ public class PanelParametre extends JPanel {
                 try {
                     Desktop.getDesktop().browse(htmlFile.toURI());
 
-                } catch (IOException e1) {
-                    throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du fichier HTML",
-                            PanelFinition.class, e1);
+                } catch (IOException ex) {
+                    throw new ErreurCritique(
+                        "Veuillez vérifier le code",
+                            PanelFinition.class, 
+                            new IOException("Erreur d'ouverture du fichier HTML"));
                 } finally {
                     frame.dispose();
                 }
-            }
-        });
+            });
+
+        } catch (Exception e) {
+            throw new ErreurCritique(
+                    "Veuillez vérifier le fichier de configuration de l'interface utilisateur",
+                    PanelFinition.class,
+                    new Exception("Erreur du fichier configuration"));
+        }
     }
 }

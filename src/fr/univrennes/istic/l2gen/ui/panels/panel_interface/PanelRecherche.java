@@ -15,7 +15,6 @@ import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Combobox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
 
-
 /**
  * La classe {@code PanelRecherche}.
  * <p>
@@ -43,8 +42,6 @@ public class PanelRecherche extends JPanel {
      * Liste des régions.
      */
     private List<String> listRegions;
-
-    
 
     /**
      * Liste des domaines thématiques à afficher dans le JComboBox.
@@ -83,8 +80,6 @@ public class PanelRecherche extends JPanel {
 
     private boolean resetting;
 
-
-
     /**
      * Constructeur du panneau de recherche.
      * <p>
@@ -102,14 +97,6 @@ public class PanelRecherche extends JPanel {
         // et un espacement de 0 pixels entre les lignes
         setLayout(new GridLayout(5, 2, 0, 5));
         setPreferredSize(new Dimension(360, 180));
-
-        // JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au
-        // centre
-        // titre.setForeground(Color.WHITE);
-
-        // add(titre); // Ajout du titre à la ligne supérieure du panneau
-        // add(new JLabel(" ")); // Ajout d'un espace vide pour l'alignement
-
         initialisationPanel();
         contenuPanel();
 
@@ -121,7 +108,6 @@ public class PanelRecherche extends JPanel {
         // Initialisation des JComboBox avec les listes de thématiques, départements et
         // régions
         actualiseJcombobox();
-
         setActionListener();
     }
 
@@ -251,75 +237,61 @@ public class PanelRecherche extends JPanel {
      */
     public void setActionListener() {
         // Ajout d'actions listeners pour le JComboBox de thématiques
-        comboDomaineThematique.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s = (String) comboDomaineThematique.getSelectedItem();
-                if (!resetting) {
-                    panelDescription.ajoutDomaineThematique(s);
-                    comboDomaineThematique.removeItem(s);
-                }
+        comboDomaineThematique.addActionListener(e -> {
+            String s = (String) comboDomaineThematique.getSelectedItem();
+            if (!resetting) {
+                panelDescription.ajoutDomaineThematique(s);
+                comboDomaineThematique.removeItem(s);
             }
         });
         // Ajout d'actions listeners pour le JComboBox de départements
-        comboDepartements.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s = (String) comboDepartements.getSelectedItem();
-                if (!resetting) {
-                    panelDescription.ajoutDepartement(s);
-                    comboDepartements.removeItem(s);
-                }
+        comboDepartements.addActionListener(e -> {
+            String s = (String) comboDepartements.getSelectedItem();
+            if (!resetting) {
+                panelDescription.ajoutDepartement(s);
+                comboDepartements.removeItem(s);
             }
         });
         // Ajout d'actions listeners pour le JComboBox de régions
-        comboRegions.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String s = (String) comboRegions.getSelectedItem();
-                if (!resetting) {
-                    panelDescription.ajoutRegion(s);
-                    comboRegions.removeItem(s);
-                }
+        comboRegions.addActionListener(e -> {
+            String s = (String) comboRegions.getSelectedItem();
+            if (!resetting) {
+                panelDescription.ajoutRegion(s);
+                comboRegions.removeItem(s);
             }
         });
         // Ajout d'actions listeners pour le boutons de réinitialisation
-        resetButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                resetting = true;
-                actualiseJcombobox();
-                panelDescription.reset();
-                resetting = false;
-            }
+        resetButton.addActionListener(e -> {
+            resetting = true;
+            actualiseJcombobox();
+            panelDescription.reset();
+            resetting = false;
         });
 
         // Ajout d'actions listeners pour le boutons aléatoires
-        aleatoireButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                resetButton.doClick();
-                
-                Traitements donnees = new Traitements(); // Récupération des données
-                donnees.recuperationDonnees(); // Récupération des données
-                List<Musee> listeMusee = donnees.getMusees(); // Récupération de la liste des musées
-                String theme, departement, region;
-                do {
-                    theme = getRandomElement(listTheme);  // Récupération d'un thème aléatoire
-                    departement = getRandomElement(listDepartements); // Récupération d'un département aléatoire
-                    region = getRandomElement(listRegions); // Récupération d'une région aléatoire
-                } while (!museeExiste(theme, departement, region, listeMusee)); // Vérification de l'existence d'un musée avec les critères donnés
+        aleatoireButton.addActionListener(e -> {
+            resetButton.doClick();
 
-                panelDescription.ajoutDomaineThematique(theme); // Ajoute un domaine thématique
-                                                                // aléatoire
-                panelDescription.ajoutDepartement(departement); // Ajoute un département
-                                                                // aléatoire
-                panelDescription.ajoutRegion(region); // Ajoute une région aléatoire
+            Traitements donnees = new Traitements(); // Récupération des données
+            donnees.recuperationDonnees(); // Récupération des données
+            List<Musee> listeMusee = donnees.getMusees(); // Récupération de la liste des musées
+            String theme, departement, region;
+            do {
+                theme = getRandomElement(listTheme); // Récupération d'un thème aléatoire
+                departement = getRandomElement(listDepartements); // Récupération d'un département aléatoire
+                region = getRandomElement(listRegions); // Récupération d'une région aléatoire
+            } while (!museeExiste(theme, departement, region, listeMusee)); // Vérification de l'existence d'un musée
+                                                                            // avec les critères donnés
 
-                comboDomaineThematique.removeItem(theme);
-                comboDepartements.removeItem(departement);
-                comboRegions.removeItem(region);
-            }
+            // Ajoute un domaine thématique aléatoire
+            panelDescription.ajoutDomaineThematique(theme);
+            // Ajoute un département aléatoire
+            panelDescription.ajoutDepartement(departement);
+            panelDescription.ajoutRegion(region); // Ajoute une région aléatoire
+
+            comboDomaineThematique.removeItem(theme);
+            comboDepartements.removeItem(departement);
+            comboRegions.removeItem(region);
         });
     }
 
@@ -337,9 +309,10 @@ public class PanelRecherche extends JPanel {
      *         {@code false} sinon
      */
     private boolean museeExiste(String theme, String departement, String region, List<Musee> listeMusee) {
-        for(Musee musee : listeMusee) { // Parcourt la liste des musées
+        for (Musee musee : listeMusee) { // Parcourt la liste des musées
             // Vérifie si le musée a le domaine thématique et le département/la région)
-            if (musee.getDomainesThematiques().contains(theme) && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region))) { 
+            if (musee.getDomainesThematiques().contains(theme)
+                    && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region))) {
                 return true; // Un musée a été trouvé avec les critères donnés
             }
         }
