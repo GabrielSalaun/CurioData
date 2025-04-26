@@ -53,15 +53,11 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
 
                 @Override
                 public void mouseClicked(MouseEvent e) {
-                    try {
-                        if (checkBox.isSelected()) {
-                            checkBox.setIcon(selectedIcon());
-                        } else {
-                            checkBox.setIcon(unselectedIcon());
-                        }
-                    } catch (RuntimeException ex) {
-                        throw new ErreurFatale("Erreur lors du clic sur la case à cocher", CustomCheckBoxUI.class, ex);
-                    }
+                    if (checkBox.isSelected()) {
+                        checkBox.setIcon(selectedIcon());
+                    } else {
+                        checkBox.setIcon(unselectedIcon());
+                    }  
                 }
 
                 @Override
@@ -71,20 +67,12 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
 
                 @Override
                 public void mouseEntered(MouseEvent e) {
-                    try {
-                        checkBox.setBackground(focusColor);
-                    } catch (RuntimeException ex) {
-                        throw new ErreurFatale("Erreur lors de l'entrée de la souris", CustomCheckBoxUI.class, ex);
-                    }
+                    checkBox.setBackground(focusColor);
                 }
 
                 @Override
                 public void mouseExited(MouseEvent e) {
-                    try {
-                        checkBox.setBackground(bgColor);
-                    } catch (RuntimeException ex) {
-                        throw new ErreurFatale("Erreur lors de la sortie de la souris", CustomCheckBoxUI.class, ex);
-                    }
+                    checkBox.setBackground(bgColor);
                 }
 
                 @Override
@@ -94,7 +82,10 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
 
             });
         } catch (RuntimeException ex) {
-            throw new ErreurFatale("Erreur lors de l'initialisation de la case à cocher", CustomCheckBoxUI.class, ex);
+            throw new ErreurFatale(
+                "Veuillez vérifier la configuration ou les paramètres fournis.",
+                CustomCheckBoxUI.class, 
+                new RuntimeException("Erreur lors de l'initialisation de la case à cocher"));
         }
     }
 
@@ -116,7 +107,10 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                 try {
                     img = ImageIO.read(new File("data/graphisms/checkmark.png"));
                 } catch (IOException e) {
-                    throw new ErreurFatale("Erreur lors du chargement de l'image de la case à cocher", CustomCheckBoxUI.class, e);
+                    throw new ErreurFatale(
+                        "Veuillez vérifier le chemin de l'image.", 
+                        CustomCheckBoxUI.class, 
+                        new IOException("Erreur lors de la lecture de l'image"));
                 }
 
                 g.drawImage(img, x, y, checkSize, checkSize, null);
@@ -131,7 +125,6 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
             public int getIconHeight() {
                 return checkSize;
             }
-
         };
     }
 

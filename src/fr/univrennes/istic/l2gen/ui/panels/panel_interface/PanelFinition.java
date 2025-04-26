@@ -12,6 +12,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
@@ -93,7 +94,7 @@ public class PanelFinition extends JPanel {
                 // Utilisation directement de la classe TraitementsExceptions pour afficher une
                 // exception car l'utilisation de la classe ErreurFonctionnelle laisse
                 // apparaitre une erreur de compilation à cause de swing.
-                TraitementsExceptions.afficheException(
+                throw new ErreurFatale(
                     "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
                     GenerateurDiagramme.class, 
                     null);

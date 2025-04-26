@@ -6,7 +6,6 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.JButton;
-
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -22,9 +21,11 @@ public class Boutons extends JButton {
         } catch (Exception e) {
             setForeground(Color.WHITE); // couleur par défaut
             setBackground(Color.GRAY); // couleur par défaut
-            throw new ErreurCritique("Erreur lors de la création du bouton", Boutons.class, e);
+            throw new ErreurCritique(
+                    "Verifiez que le fichier de configuration est bien présent",
+                    Boutons.class,
+                    new Exception("Erreur lors de la sélection de la couleur"));
         }
-
         baseColor = UIManagerConfigurateur.getCouleurElements(); // initialiser la couleur de base de l'objet
 
         // Rendre le fond transparent
@@ -40,11 +41,8 @@ public class Boutons extends JButton {
     public Boutons(String name, Color background, Color foreground) {
         super(name);
         setForeground(foreground);
-
         baseColor = background; // initialiser la couleur de base de l'objet
-
         setBackground(baseColor);
-
 
         // Rendre le fond transparent
         setContentAreaFilled(false);
@@ -85,7 +83,10 @@ public class Boutons extends JButton {
                     setBackground(UIManagerConfigurateur.getCouleurBackground3());
                 } catch (Exception ex) {
                     setBackground(Color.LIGHT_GRAY); // couleur par défaut
-                    throw new ErreurCritique("Erreur lors de la sélection de la couleur", Boutons.class, ex);
+                    throw new ErreurCritique(
+                        "Verifiez que le fichier de configuration est bien présent",
+                        Boutons.class, 
+                        new Exception("Erreur lors de la sélection de la couleur"));
                 }
                 repaint();
             }
@@ -102,7 +103,10 @@ public class Boutons extends JButton {
                     setBackground(UIManagerConfigurateur.getCouleurRouge());
                 } catch (Exception ex) {
                     setBackground(Color.RED); // couleur par défaut
-                    throw new ErreurCritique("Erreur lors de la sélection de la couleur", Boutons.class, ex);
+                    throw new ErreurCritique(
+                        "Verifiez que le fichier de configuration est bien présent", 
+                        Boutons.class,
+                        new Exception("Erreur lors de la sélection de la couleur"));
                 }
                 repaint();
             }

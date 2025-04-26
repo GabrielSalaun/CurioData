@@ -96,11 +96,16 @@ public class CustomToggleButton extends JPanel {
                     Thread.sleep(5); // Attente de 5 ms pour l'animation
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt(); // Arrêt du thread en cas d'interruption
-                    throw new ErreurCritique("Erreur lors de l'animation du basculement du ToogleBouton.",
-                            CustomToggleButton.class, e);
+                    throw new ErreurCritique(
+                            "Veuillez vérifier la configuration ou les paramètres fournis.",
+                            CustomToggleButton.class,
+                            new InterruptedException("Le thread a été interrompu"));
+
                 } catch (Exception e) {
-                    throw new ErreurCritique("Erreur inattendue lors de l'animation du basculement du ToogleBouton.",
-                            CustomToggleButton.class, e);
+                    throw new ErreurCritique(
+                            "Veuillez vérifier la configuration ou les paramètres fournis.",
+                            CustomToggleButton.class,
+                            new Exception("Erreur inattendue lors de l'animation du basculement"));
                 }
             }
         }).start(); // Démarre le thread
@@ -204,12 +209,16 @@ public class CustomToggleButton extends JPanel {
                     Thread.sleep(20); // Attente de 20 ms pour l'animation
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt(); // Arrêt du thread en cas d'interruption
-                    throw new ErreurCritique("Erreur lors de l'animation du changement de couleur du ToogleBouton.",
-                            CustomToggleButton.class, e);
+                    throw new ErreurCritique(
+                            "Veuillez vérifier la configuration ou les paramètres fournis.",
+                            CustomToggleButton.class,
+                            new InterruptedException("Le thread a été interrompu"));
+
                 } catch (Exception e) {
                     throw new ErreurCritique(
-                            "Erreur inattendue lors de l'animation du changement de couleur du ToogleBouton.",
-                            CustomToggleButton.class, e);
+                            "Veuillez vérifier la configuration ou les paramètres fournis.",
+                            CustomToggleButton.class,
+                            new Exception("Erreur inattendue lors de l'animation du changement de couleur"));
                 }
             }
         }).start(); // Démarre le thread
@@ -225,39 +234,34 @@ public class CustomToggleButton extends JPanel {
      */
     @Override
     protected void paintComponent(Graphics graphics) {
-        try {
-            super.paintComponent(graphics); // Appel de la méthode paintComponent de la classe mère
-            Graphics2D bouton = (Graphics2D) graphics; // Conversion de l'objet Graphics en Graphics2D
-            bouton.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        super.paintComponent(graphics); // Appel de la méthode paintComponent de la classe mère
+        Graphics2D bouton = (Graphics2D) graphics; // Conversion de l'objet Graphics en Graphics2D
+        bouton.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-            // Arrière-plan du bouton et position du cercle
-            bouton.setColor(couleurActuelle);
-            // Dessin du rectangle
-            bouton.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight());
+        // Arrière-plan du bouton et position du cercle
+        bouton.setColor(couleurActuelle);
+        // Dessin du rectangle
+        bouton.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight());
 
-            // Dessin du cercle
-            bouton.setColor(Color.WHITE); // Couleur du cercle
-            bouton.fillOval(rondX, 6, 20, 20); // Dessin du cercle
+        // Dessin du cercle
+        bouton.setColor(Color.WHITE); // Couleur du cercle
+        bouton.fillOval(rondX, 6, 20, 20); // Dessin du cercle
 
-            // Texte du bouton en arrière-plan
-            bouton.setColor(Color.WHITE); // Couleur du texte
-            bouton.setFont(new Font("Arial", Font.BOLD, 12));
-            // Calcul de la position du texte pour le centrer
-            Font font = new Font("Arial", Font.BOLD, 12);
-            bouton.setFont(font);
+        // Texte du bouton en arrière-plan
+        bouton.setColor(Color.WHITE); // Couleur du texte
+        bouton.setFont(new Font("Arial", Font.BOLD, 12));
+        // Calcul de la position du texte pour le centrer
+        Font font = new Font("Arial", Font.BOLD, 12);
+        bouton.setFont(font);
 
-            // Calcul de la position du texte pour le centrer
-            // stringWidth retourne la longueur du texte en pixels
-            int longueurTexte = bouton.getFontMetrics(font).stringWidth(texte);
-            // getAscent retourne la hauteur du texte en pixels
-            int hauteurTexte = bouton.getFontMetrics(font).getAscent();
-            int x = (getWidth() - longueurTexte) / 2; // Position du texte centré
-            int y = (getHeight() + hauteurTexte) / 2; // Position du texte centré
-            bouton.drawString(texte, x, y); // Dessin du texte centré
-        } catch (Exception e) {
-            throw new ErreurCritique("Erreur lors du rendu graphique du CustomToggleButton.", CustomToggleButton.class,
-                    e);
-        }
+        // Calcul de la position du texte pour le centrer
+        // stringWidth retourne la longueur du texte en pixels
+        int longueurTexte = bouton.getFontMetrics(font).stringWidth(texte);
+        // getAscent retourne la hauteur du texte en pixels
+        int hauteurTexte = bouton.getFontMetrics(font).getAscent();
+        int x = (getWidth() - longueurTexte) / 2; // Position du texte centré
+        int y = (getHeight() + hauteurTexte) / 2; // Position du texte centré
+        bouton.drawString(texte, x, y); // Dessin du texte centré
     }
 
     /**

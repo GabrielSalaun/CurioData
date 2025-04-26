@@ -22,7 +22,10 @@ public class CheckBox extends JCheckBox {
                     UIManagerConfigurateur.getCouleurBackground2(),
                     UIManagerConfigurateur.getCouleurBackground1()));
         } catch (Exception e) {
-            throw new ErreurFatale("Erreur lors de la création du checkBox", CheckBox.class, e);
+            throw new ErreurFatale(
+                    "Verifiez que le fichier de configuration est bien présent",
+                    CheckBox.class,
+                    new Exception("Erreur lors de la sélection de la couleur"));
         }
     }
 

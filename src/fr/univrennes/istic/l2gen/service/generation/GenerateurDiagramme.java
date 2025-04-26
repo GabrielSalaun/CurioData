@@ -85,7 +85,7 @@ public class GenerateurDiagramme {
             // Utilisation directement de la classe TraitementsExceptions pour afficher une
             // exception car l'utilisation de la classe ErreurFonctionnelle laisse
             // apparaitre une erreur de compilation à cause de swing.
-            TraitementsExceptions.afficheException(
+            throw new ErreurFonctionnelle(
                     "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
                     GenerateurDiagramme.class, 
                     null);

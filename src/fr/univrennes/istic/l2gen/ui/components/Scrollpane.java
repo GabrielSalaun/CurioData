@@ -52,5 +52,4 @@ public class Scrollpane extends JScrollPane {
 
         setBorder(BorderFactory.createEmptyBorder());
     }
-
 }

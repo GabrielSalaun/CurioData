@@ -23,7 +23,10 @@ public class Combobox<T> extends JComboBox<T> {
         try {
         setBackground(UIManagerConfigurateur.getCouleurBackground3());
         } catch (Exception e) {
-            throw new ErreurCritique("Erreur lors de la création du combobox", Combobox.class, e);
+            throw new ErreurCritique(
+                "Verifiez que le fichier de configuration est bien présent",
+                Combobox.class,
+                new Exception("Erreur lors de la sélection de la couleur"));
         }
 
         setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurElements()));
@@ -51,7 +54,10 @@ public class Combobox<T> extends JComboBox<T> {
                     setBorder(BorderFactory.createEmptyBorder());
                 }
             } catch (Exception e) {
-                throw new ErreurCritique("Erreur lors de la création du combobox", Combobox.class, e);
+                throw new ErreurCritique(
+                    "Verifiez que le fichier de configuration est bien présent",
+                    Combobox.class, 
+                    new Exception("Erreur lors de la sélection de la couleur"));
             }
 
             return this;

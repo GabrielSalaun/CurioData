@@ -1,5 +1,7 @@
 package src.fr.univrennes.istic.l2gen.exceptions;
 
+import java.awt.AWTEvent;
+import java.awt.EventQueue;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
@@ -23,22 +25,6 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * @author CurioData
  */
 public class TraitementsExceptions {
-
-    /**
-     * Constructeur privé pour empêcher l'instanciation de la classe.
-     * <p>
-     * Cette classe est une classe utilitaire et ne doit pas être instanciée. Dans
-     * le cas où elle est instanciée, une Exception sera levée de la forme
-     * {@code UnsupportedOperationException}.
-     * </p>
-     * 
-     * @throws UnsupportedOperationException si la classe est instanciée
-     */
-    private TraitementsExceptions() {
-        // Constructeur privé pour empêcher l'instanciation de la classe
-        // Si la classe est instanciée, une exception sera levée
-        throw new UnsupportedOperationException("Cette classe utilitaire ne peut être instanciée");
-    }
 
     /**
      * Affiche une exception dans une boîte de dialogue.
@@ -144,5 +130,27 @@ public class TraitementsExceptions {
     private static String getDateMoisJour() {
         // Récupération de la date du jour au format "mois_jour"
         return LocalDateTime.now().getMonthValue() + "_" + LocalDateTime.now().getDayOfMonth();
+    }
+
+    /**
+     * Classe interne {@code SafeEventQueue} qui étend {@code EventQueue} pour
+     * gérer les exceptions dans la boucle d'événements de Swing.
+     * <p>
+     * Cette classe est utilisée pour éviter que les exceptions apparaissent dans la
+     * console. Cette classe est vide et ne fait rien, elle est juste là pour éviter que
+     * les exceptions apparaissent dans la console.
+     * </p>
+     */
+    public static class SafeEventQueue extends EventQueue {
+        @Override
+        protected void dispatchEvent(AWTEvent event) {
+            try {
+                super.dispatchEvent(event);
+            } catch (ErreurFonctionnelle ef) {
+                // Rien à faire ici, l'erreur fonctionnelle est gérée dans la classe
+            } catch (Throwable t) {
+                // Rien à faire ici, l'erreur est gérée dans la classe
+            }
+        }
     }
 }
