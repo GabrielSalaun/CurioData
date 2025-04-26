@@ -11,9 +11,9 @@ public class ErreurFonctionnelle extends RuntimeException {
     /**
      * Constructeur de l'exception {@code ErreurFonctionnelle}.
      *
-     * @param message le message d'erreur
-     * @param origine la classe d'origine de l'erreur
-     * @param cause   l'exception d'origine
+     * @param message le message pour résoudre l'erreur.
+     * @param origine la classe d'origine de l'erreur.
+     * @param cause   l'exception d'origine.
      */
     public ErreurFonctionnelle(String message, Class<?> origine, Exception cause) {
         super(message, cause);

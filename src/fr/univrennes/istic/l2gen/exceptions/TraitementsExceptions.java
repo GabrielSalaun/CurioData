@@ -44,11 +44,11 @@ public class TraitementsExceptions {
      * message d'erreur, le nom de la classe et le type d'exception.
      * </p>
      * 
-     * @param message       {@code String} le message d'erreur à afficher
+     * @param message       {@code String} le message pour résoudre l'erreur.
      * @param nomClass      {@code Class<?>} le nom de la classe où l'erreur est
-     *                      survenue
-     * @param erreur        {@code Exception} l'exception à afficher
-     * @param typeException {@code String} le type d'exception à afficher
+     *                      survenue.
+     * @param erreur        {@code Exception} l'exception à afficher.
+     * @param typeException {@code String} le type d'exception à afficher.
      */
     public static void afficheException(String message, Class<?> nomClass, String typeException) {
         JOptionPane.showMessageDialog(null,
@@ -63,10 +63,11 @@ public class TraitementsExceptions {
      * Cette méthode écrit une exception dans un fichier de log.
      * </p>
      * 
-     * @param message  {@code String} le message d'erreur à afficher
-     * @param nomClass {@code Class<?>} le nom de la classe où l'erreur est survenue
-     * @param erreur   {@code Exception} l'exception à logguer
-     * @param typeException {@code String} le type d'exception à afficher
+     * @param message       {@code String} le message pour résoudre l'erreur.
+     * @param nomClass      {@code Class<?>} le nom de la classe où l'erreur est
+     *                      survenue.
+     * @param erreur        {@code Exception} l'exception à logguer.
+     * @param typeException {@code String} le type d'exception à afficher.
      */
     public static void ecritureException(String message, Class<?> nomClass, Exception erreur, String typeException) {
         // Mode append = ne pas écraser le fichier existant
@@ -103,11 +104,12 @@ public class TraitementsExceptions {
      * Retourne le nom du fichier de log d'erreur du jour.
      * <p>
      * Cette méthode utilise la classe {@code LocalDateTime} pour récupérer la date
-     * du jour et la formater sous la forme "mois_jour.log".
-     * Exemple : 10_12.log pour le 12 octobre
+     * du jour et la formater sous la forme "mois_jour.log" et ajoute le chemin 
+     * de fichier d'erreur défini dans {@code Propriete}.
+     * Exemple : "data/erreur/log_erreur_10_12.log" pour le 12 octobre.
      * </p>
      * 
-     * @return {@code String} le nom du fichier de log d'erreur du jour
+     * @return {@code String} le nom du fichier de log d'erreur du jour.
      */
     private static String getNomFichierErreur() {
         return Propriete.getCheminFichierErreur() + getDateMoisJour() + ".log";
@@ -118,10 +120,10 @@ public class TraitementsExceptions {
      * <p>
      * Cette méthode utilise la classe {@code LocalDateTime} pour récupérer la date
      * du jour et la formater sous la forme "mois_jour".
-     * Exemple : 10_12 pour le 12 octobre
+     * Exemple : 10_12 pour le 12 octobre.
      * </p>
      * 
-     * @return {@code String} la date du jour sous la forme "mois_jour"
+     * @return {@code String} la date du jour sous la forme "mois_jour".
      */
     private static String getDateMoisJour() {
         // Récupération de la date du jour au format "mois_jour"

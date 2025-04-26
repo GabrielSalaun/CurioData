@@ -1,33 +1,32 @@
 package src.fr.univrennes.istic.l2gen.service.gestion;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.io.FileNotFoundException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
+import java.util.List;
+import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.stream.Collectors;
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.JSONException;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
-import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
 
@@ -173,7 +172,10 @@ public class Traitements {
      */
     public static String lireFichier(String cheminFichier) {
         if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
-            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
+            throw new ErreurFatale(
+                    "Veuillez vérifier que le chemin du fichier est correct : " + cheminFichier,
+                    Traitements.class,
+                    new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
         }
 
         StringBuilder contenu = new StringBuilder();
@@ -185,18 +187,28 @@ public class Traitements {
             }
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            throw new ErreurCritique("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le chemin du fichier est correct : " + cheminFichier,
+                    Traitements.class,
+                    new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
 
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
-            throw new ErreurCritique("Fichier introuvable : " + cheminFichier, Traitements.class, e);
+            throw new ErreurCritique(
+                    "Vérifiez que le chemin est correct et que le fichier existe : " + cheminFichier,
+                    Traitements.class,
+                    new FileNotFoundException("Le fichier spécifié n'existe pas."));
 
         } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
-            throw new ErreurCritique("Erreur lors de la lecture du fichier JSON.", Traitements.class, e);
+            throw new ErreurCritique(
+                    "Vérifiez les permissions ou la validité du fichier : " + cheminFichier,
+                    Traitements.class,
+                    new IOException("Erreur lors de la lecture du fichier JSON."));
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
-                    Traitements.class, e);
-
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier JSON est correct : " + cheminFichier,
+                    Traitements.class,
+                    new Exception("Erreur inattendue lors de la lecture du fichier JSON."));
         }
         return contenu.toString();
     }
@@ -219,7 +231,10 @@ public class Traitements {
      */
     public static String getCheminAbsolue(String cheminFichier) {
         if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
-            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le chemin du fichier est correct : " + cheminFichier,
+                    Traitements.class,
+                    new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
         }
 
         try {
@@ -228,23 +243,37 @@ public class Traitements {
             File cheminFile = new File(cheminCanonical); // Créer un objet File avec le chemin canonique
 
             if (!cheminFile.exists()) { // Si le fichier n'existe pas
-                throw new FileNotFoundException("Le fichier spécifié n'existe pas : " + cheminFichier);
+                throw new ErreurCritique(
+                        "Vérifiez que le chemin est correct et que le fichier existe : " + cheminFichier,
+                        Traitements.class,
+                        new FileNotFoundException("Le fichier n'existe pas."));
             }
 
             return cheminFile.getAbsolutePath(); // Récupérer le chemin absolu du fichier
 
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
-            throw new ErreurCritique("Fichier introuvable : " + cheminFichier, Traitements.class, e);
+            throw new ErreurCritique(
+                    "Vérifiez que le chemin est correct et que le fichier existe : " + cheminFichier,
+                    Traitements.class,
+                    new FileNotFoundException("Le fichier spécifié n'existe pas."));
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
-            throw new ErreurCritique("Le chemin du fichier ne peut pas être null ou vide.", Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier qu'il n'est ni null ni vide : " + cheminFichier,
+                    Traitements.class,
+                    new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
 
         } catch (IOException e) { // Si une erreur est survenue dans le chemin absolu du fichier
-            throw new ErreurCritique("Erreur dans le chemin absolu du fichier.", Traitements.class, e);
+            throw new ErreurCritique(
+                    "Vérifiez les permissions ou la validité du chemin : " + cheminFichier,
+                    Traitements.class,
+                    new IOException("Erreur dans le chemin absolu du fichier."));
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
-                    Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier le fichier et réessayer : " + cheminFichier,
+                    Traitements.class,
+                    new Exception("Erreur inattendue lors de la lecture du fichier."));
         }
     }
 
@@ -258,13 +287,13 @@ public class Traitements {
      * @param cheminFichier {@String} Chemin du fichier CSV
      * @throws IllegalArgumentException {@IllegalArgumentException} Le tableau JSON
      *                                  ou le chemin du fichier ne peuvent pas être
-     *                                  null ou vides
+     *                                  null ou vides.
      * @throws JSONException            {@JSONException} Erreur lors de la lecture
-     *                                  du tableau JSON
+     *                                  du tableau JSON.
      * @throws IOException              {@IOException} Erreur lors de l'écriture du
-     *                                  fichier CSV
+     *                                  fichier CSV.
      * @throws Exception                {@Exception} Une erreur inattendue est
-     *                                  survenue lors de la lecture du fichier
+     *                                  survenue lors de la lecture du fichier.
      * 
      * @see #getCheminAbsolue(String)
      * @see #saisiValide(JSONArray, String)
@@ -277,15 +306,17 @@ public class Traitements {
         try (BufferedWriter fichierCSV = new BufferedWriter(
                 new OutputStreamWriter( // Écrire dans le fichier CSV
                         // Créer un FileOutputStream pour écrire dans le fichier CSV
+                        // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
                         new FileOutputStream(cheminFichier), StandardCharsets.UTF_8))) {
-            // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
             // Écrire les en-têtes du fichier CSV
             fichierCSV.write(Propriete.getEnteteFichierCsv());
             // Itérer sur le tableau JSON
             for (int i = 0; i < tableauJson.length(); i++) {
                 JSONObject musee = tableauJson.getJSONObject(i);
                 if (musee == null) {
-                    throw new JSONException("Un des objets JSON est null.");
+                    throw new ErreurCritique("Veuillez vérifier que le tableau JSON est correct",
+                            Traitements.class,
+                            new JSONException("Un des objets JSON est null."));
                 }
 
                 // Récupérer les données du musée
@@ -301,7 +332,7 @@ public class Traitements {
                 String ville = musee.optString("ville", "N/A");
 
                 String adresse = musee.optString("adresse", "N/A");
-                adresse = adresse.replaceAll(";", ",");
+                adresse = adresse.replace(";", ",");
 
                 String anneeCreation = musee.optString("annee_creation", "N/A");
                 // Convertit les dates non conformes en "N/A".
@@ -312,16 +343,16 @@ public class Traitements {
                 }
 
                 String categorie = musee.optString("categorie", "N/A");
-                categorie = categorie.replaceAll(";", ",");
+                categorie = categorie.replace(";", ",");
 
                 String histoire = musee.optString("histoire", "N/A");
-                histoire = histoire.replaceAll(";", ",");
+                histoire = histoire.replace(";", ",");
 
                 String themes = musee.optString("themes", "N/A");
-                themes = themes.replaceAll(";", ","); // plusieurs thèmes sont séparés par des points virgules.
+                themes = themes.replace(";", ","); // plusieurs thèmes sont séparés par des points virgules.
 
                 String protectionBatiment = musee.optString("protection_batiment", "N/A");
-                protectionBatiment = protectionBatiment.replaceAll(";", ",");
+                protectionBatiment = protectionBatiment.replace(";", ",");
 
                 String url = musee.optString("url", "N/A");
 
@@ -347,18 +378,28 @@ public class Traitements {
             }
         } catch (IllegalArgumentException e) {
             throw new ErreurCritique(
-                    "Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides.",
-                    Traitements.class, e);
+                    "Veuillez vérifier que le tableau JSON est correct " + cheminFichier,
+                    Traitements.class,
+                    new IllegalArgumentException(
+                            "Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides."));
 
         } catch (JSONException e) {
-            throw new ErreurCritique("Erreur lors de la lecture du tableau JSON.", Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier CSV est correct " + cheminFichier,
+                    Traitements.class,
+                    new JSONException("Erreur lors de la lecture du tableau JSON."));
 
         } catch (IOException e) {
-            throw new ErreurCritique("Erreur lors de l'écriture du fichier CSV.", Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le chemin du fichier est correct " + cheminFichier,
+                    Traitements.class,
+                    new IOException("Erreur lors de l'écriture du fichier CSV."));
 
         } catch (Exception e) {
-            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
-                    Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier CSV est correct",
+                    Traitements.class,
+                    new Exception("Erreur inattendue lors de la lecture du fichier CSV."));
         }
     }
 
@@ -371,18 +412,22 @@ public class Traitements {
      * @param tableauJson   {@JSONArray} Tableau JSON contenant les données
      * @param cheminFichier {@String} Chemin du fichier CSV
      * @throws IllegalArgumentException {@IllegalArgumentException} Le tableau JSON
-     *                                  ou
-     *                                  le chemin du fichier ne peuvent pas être
-     *                                  null ou
-     *                                  vides
+     *                                  ou le chemin du fichier ne peuvent pas être
+     *                                  null ou vides
      */
     private static void saisiValide(JSONArray tableauJson, String cheminFichier) {
         // Vérifie si le tableau JSON et le chemin du fichier ne sont pas null ou vides
         if (cheminFichier == null || cheminFichier.isBlank()) {
-            throw new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide.");
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier existe et que le chemin est correct " + cheminFichier,
+                    Traitements.class,
+                    new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
         }
         if (tableauJson == null || tableauJson.isEmpty()) {
-            throw new IllegalArgumentException("Le tableau JSON ne peut pas être null ou vide.");
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le tableau JSON est correct",
+                    Traitements.class,
+                    new IllegalArgumentException("Le tableau JSON ne peut pas être null ou vide."));
         }
     }
 
@@ -431,11 +476,11 @@ public class Traitements {
      * </p>
      * 
      * @throws IllegalArgumentException {@exception} Le fichier CSV
-     *                                  est introuvable
+     *                                  est introuvable.
      * @throws IOException              {@exception} Erreur lors de la lecture du
-     *                                  fichier CSV
+     *                                  fichier CSV.
      * @throws Exception                {@exception} Une erreur inattendue est
-     *                                  survenue lors de la lecture du fichier
+     *                                  survenue lors de la lecture du fichier.
      * 
      * @see #getCheminAbsolue(String)
      */
@@ -445,10 +490,10 @@ public class Traitements {
         // Vérifier si le fichier CSV existe
         if (!fichier.exists() || !fichier.isFile()) {
             throw new ErreurFatale(
-                    "Veuillez vérifier que le fichier existe et que le chemin est correct " 
-                    + Propriete.getCheminFichierCsv(), 
+                    "Veuillez vérifier que le fichier existe et que le chemin est correct "
+                            + Propriete.getCheminFichierCsv(),
                     Traitements.class,
-                    new FileNotFoundException("fichier CSV introuvable"));
+                    new FileNotFoundException("Le fichier spécifié n'existe pas."));
         }
 
         // Lire le fichier CSV
@@ -458,17 +503,25 @@ public class Traitements {
                         StandardCharsets.UTF_8))) { // force la lecture par l'encodage UTF-8
 
             String ligne;
-            reader.readLine(); // Passer la première ligne
-            while (((ligne = reader.readLine())) != null) { // Lire le fichier si la ligne n'est pas vide
+            String headerLine = reader.readLine(); // Passer la première ligne
+            if (headerLine == null || headerLine.isBlank()) {
+                throw new ErreurCritique(
+                        "Veuillez vérifier que le fichier CSV est correct, notamment la première ligne.",
+                        Traitements.class,
+                        new IllegalArgumentException("Le fichier CSV est vide ou mal formé."));
+            }
+
+            while ((ligne = reader.readLine()) != null) { // Lire le fichier si la ligne n'est pas vide
 
                 Musee musee = new Musee();
                 String[] elements = ligne.split(";"); // Séparer les éléments par le point-virgule
 
-                if (elements.length < 11) { // TODO : test
-                    // Passer la ligne incomplète mais continuer le programme
-                    throw new ErreurFatale("Veuillez vérifier que le fichier CSV est correct", 
+                if (elements.length < 11) {
+                    // Si la ligne est incomplète, lancer une exception
+                    throw new ErreurFatale(
+                            "Veuillez vérifier que le fichier CSV est correct",
                             Traitements.class,
-                            new IllegalArgumentException("ligne incomplète"));
+                            new IllegalArgumentException("La ligne est incomplète."));
                 }
 
                 boolean isProtected = false;
@@ -485,8 +538,8 @@ public class Traitements {
                 // Décompose le String contenant les thématiques en plusieurs.
                 for (String theme : elements[3].split(",")) {
                     domaineThematique.add(formatString(theme)); // Ajouter le domaine thématique à la liste
-                    musee.addDomainesThematiques(formatString(theme)); // Ajoute le theme à la liste des domaines du
-                                                                       // musée.
+                    // Ajoute le theme à la liste des domaines du musée.
+                    musee.addDomainesThematiques(formatString(theme));
                 }
 
                 musee.setVille(formatString(elements[4]));
@@ -497,8 +550,8 @@ public class Traitements {
 
                 // Décompose le String contenant les thèmes en plusieurs.
                 for (String theme : elements[9].split(",")) {
-                    musee.addThemes(formatString(theme)); // Ajoute le theme à la liste des themes
-                                                          // du musée.
+                    // Ajoute le theme à la liste des themes du musée.
+                    musee.addThemes(formatString(theme));
                 }
 
                 musee.setProtected(isProtected);
@@ -508,19 +561,19 @@ public class Traitements {
                 listNomsMusees.add(formatString(elements[0])); // Ajouter le nom du musée à la liste
                 regions.add(formatString(elements[1])); // Ajouter la région à la liste
                 departements.add(formatString(elements[2])); // Ajouter le département à la liste
-
                 listMusees.add(musee); // Ajoute le musée à la liste de tout les musées
             }
-        } catch (IllegalArgumentException e) { // Si le fichier CSV est introuvable
-            throw new ErreurCritique("Le fichier CSV spécifié est introuvable : " + Propriete.getCheminFichierCsv(),
-                    Traitements.class, e);
-
         } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
-            throw new ErreurCritique("Erreur lors de la lecture du fichier CSV.", Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier CSV est correct",
+                    Traitements.class,
+                    new IOException("Erreur lors de la lecture du fichier CSV."));
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            throw new ErreurCritique("Une erreur inattendue est survenue lors de la lecture du fichier.",
-                    Traitements.class, e);
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier CSV est correct",
+                    Traitements.class,
+                    new Exception("Erreur inattendue lors de la lecture du fichier CSV."));
         }
     }
 
@@ -533,10 +586,8 @@ public class Traitements {
      */
     private String formatString(String mot) {
         String newMot = mot.trim(); // Retire les espaces.
-
         // trouve le premier caractère.
         String firstChar = newMot.substring(0, 0);
-
         return newMot.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
     }
 
@@ -625,7 +676,7 @@ public class Traitements {
         donneesSelectionnees = p;
     }
 
-    public PanelDescription getDonneSelectionées() {
+    public PanelDescription getDonnesSelectionner() {
         return donneesSelectionnees;
     }
 
@@ -637,7 +688,6 @@ public class Traitements {
      * </p>
      */
     public void museesCorrespondants() {
-
         // Importe les données sélectionnées.
         List<String> departementsSelec = PanelDescription.getDepartementsSelectionnees();
         List<String> themesSelec = PanelDescription.getDomainesSelectionnees();
@@ -659,36 +709,59 @@ public class Traitements {
     // ###########################################################################################################//
 
     /**
-     * Verification si le site web est accessible
+     * Verification si le site web est accessible.
      * 
-     * @param s {@code String} représentant l'url du site web
-     * @return {@code boolean} Vrai si le site web est accessible, sinon faux
+     * @param s {@code String} représentant l'url du site web.
+     * @return {@code boolean} Vrai si le site web est accessible, sinon faux.
      */
     public static boolean checkWebSite(String s) {
-        int status;
-        HttpClient client = HttpClient.newHttpClient(); // Créer un nouvelle objet HttpClient pour effectuer des
-                                                        // requettes
+        try {
+            // Créer un nouvel objet HttpClient pour effectuer des requêtes
+            HttpClient client = HttpClient.newHttpClient();
 
-        // Création de la requete sur le site demandé par l'utilisateur
-        HttpRequest requete = HttpRequest.newBuilder()
+            // Création de la requête sur le site demandé par l'utilisateur
+            HttpRequest requete = HttpRequest.newBuilder()
                 .uri(URI.create(s))
                 .timeout(Duration.ofSeconds(2))
                 .GET()
                 .build();
 
-        try {
-            HttpResponse<String> reponse = client.send(requete, HttpResponse.BodyHandlers.ofString()); // Essayer
-                                                                                                       // d'envoyer la
-                                                                                                       // requete
-            status = reponse.statusCode(); // Recuperer le status du site dans la reponse
+            // Essayer d'envoyer la requête
+            HttpResponse<String> reponse = client.send(requete, HttpResponse.BodyHandlers.ofString());
+            int status = reponse.statusCode(); // Récupérer le statut du site dans la réponse
+            return status == 200; // Si le code de statut du site est 200, alors il est accessible
 
-            return status == 200; // Si le code de status du site est 200, alors il est accessible
+        } catch (IllegalArgumentException e) {
+            throw new ErreurCritique(
+                "Veuillez vérifier la syntaxe de l'URL.",
+                Traitements.class,
+                new IllegalArgumentException("L'URL fournie est invalide : " + s));
 
-        } catch (IOException | InterruptedException e) { // Recuperer les exceptions si une erreur a lieu
-            System.out.println(e);
-            return false;
+        } catch (SecurityException e) {
+            throw new ErreurCritique(
+                "Vérifiez les permissions ou les restrictions de sécurité.",
+                Traitements.class,
+                new SecurityException("Accès refusé à l'URL : " + s));
+
+        } catch (IOException e) {
+            throw new ErreurCritique(
+                "Vérifiez votre connexion réseau ou l'accessibilité du site.",
+                Traitements.class,
+                new IOException("Erreur lors de l'envoi de la requête HTTP à l'URL"));
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new ErreurCritique(
+                "Réessayez l'opération après avoir corrigé l'interruption.",
+                Traitements.class,
+                new InterruptedException("La requête a été interrompue pour l'URL : " + s));
+
+        } catch (Exception e) {
+            throw new ErreurCritique(
+                "Contactez le support technique pour plus d'informations.",
+                Traitements.class,
+                new Exception("Erreur inattendue lors de la vérification de l'URL : " + s));
         }
-
     }
 
     /**
@@ -697,9 +770,9 @@ public class Traitements {
      * @param s {@code String} correspondant a l'url a analyser
      * @return {@code boolean} vrai si l'url est bien construit, sinon faux
      */
-    public static boolean URLisValide(String s) {
+    public static boolean valideURL(String s) {
         String[] stringSplit = s.split("//"); // séparer l'url
-        return stringSplit[0] == "https:" || stringSplit[0] == "http:"; // Verifier si la première partie de l'url est
-                                                                        // correcte
+        // Verifier si la première partie de l'url est correcte
+        return "https:".equals(stringSplit[0]) || "http:".equals(stringSplit[0]);
     }
 }
