@@ -1,8 +1,6 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Color;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -127,16 +125,9 @@ public class PanelResultat extends Scrollpane {
 
     private class Placeholder extends JLabel {
         public Placeholder() {
-            try {
-                setText("PlaceHolder");
-                setFont(UIManagerConfigurateur.getTitreFont());
-                setForeground(UIManagerConfigurateur.getCouleurBackground1());
-            } catch (Exception e) {
-                throw new ErreurFatale(
-                        "Veuillez vérifier que le fichier configuration de l'interface est correct",
-                        PanelResultat.class,
-                        new Exception("Erreur lors de la configuration de l'interface"));
-            }
+            setText("PlaceHolder");
+            setFont(UIManagerConfigurateur.getTitreFont());
+            setForeground(UIManagerConfigurateur.getCouleurBackground1());
         }
     }
 
@@ -232,11 +223,14 @@ public class PanelResultat extends Scrollpane {
                 }
                 try {
                     String resolvedPath = null;
-                    if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
+                    if (path.equals(
+                            Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
                         resolvedPath = pathDomaine;
-                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere())) {
+                    } else if (path
+                            .equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere())) {
                         resolvedPath = pathCritere;
-                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation())) {
+                    } else if (path
+                            .equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation())) {
                         resolvedPath = pathCreation;
                     }
 

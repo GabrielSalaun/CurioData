@@ -87,8 +87,8 @@ public class PanelCarteIdentite {
         protectionBatiment = l.get(10);
         siteWeb = l.get(11);
         coordonnees = l.get(12);
-
         frame.setSize(1580, UIManagerConfigurateur.getHeight()); // Redimensionner l'application
+
         initialisation(); // intialiser les composants du panelCarteIdentité
     }
 
@@ -96,145 +96,132 @@ public class PanelCarteIdentite {
      * Méthode de mise en place des éléments du Jpanel
      */
     public void initialisation() {
-        try {
-            // Création du Jpanel elementsCI qui rassemble tous les elements de la carte
-            // d'identité
-            elementsCI = new JPanel();
-            elementsCI.setBounds(1180, 0, 400, 720); // Position + dimensions du Jpanel
-            elementsCI.setLayout(new GridBagLayout()); // Création d'un GridBagLayout (Une grille personnalisable)
+        // Création du Jpanel elementsCI qui rassemble tous les elements de la carte
+        // d'identité
+        elementsCI = new JPanel();
+        elementsCI.setBounds(1180, 0, 400, 720); // Position + dimensions du Jpanel
+        elementsCI.setLayout(new GridBagLayout()); // Création d'un GridBagLayout (Une grille personnalisable)
 
-            gbc.fill = GridBagConstraints.HORIZONTAL; // Les éléments prennent le plus d'espace horizontal
-            gbc.weightx = 1.0; // s'agrandir sur x
-            gbc.weighty = 1.0; // s'agrandir sur y
+        gbc.fill = GridBagConstraints.HORIZONTAL; // Les éléments prennent le plus d'espace horizontal
+        gbc.weightx = 1.0; // s'agrandir sur x
+        gbc.weighty = 1.0; // s'agrandir sur y
 
-            // JLabel qui représente le titre du Jpanel avec le nom du musée en majuscule
-            JLabel titre = new JLabel(nom.toUpperCase(), SwingConstants.CENTER);
-            titre.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
+        // JLabel qui représente le titre du Jpanel avec le nom du musée en majuscule
+        JLabel titre = new JLabel(nom.toUpperCase(), SwingConstants.CENTER);
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
 
-            // JLabel qui représente le sous-titre 1 (Informations de base :)
-            JLabel informationDeBaseJLabel = new JLabel("Information de base :", SwingConstants.CENTER);
-            // Ajout options de formatage du texte
-            informationDeBaseJLabel.setFont(UIManagerConfigurateur.getTitreFont());
-            initPanelInfosDeBase(); // initialisation des éléments du sous-titre 1
+        // JLabel qui représente le sous-titre 1 (Informations de base :)
+        JLabel informationDeBaseJLabel = new JLabel("Information de base :", SwingConstants.CENTER);
+        // Ajout options de formatage du texte
+        informationDeBaseJLabel.setFont(UIManagerConfigurateur.getTitreFont());
+        initPanelInfosDeBase(); // initialisation des éléments du sous-titre 1
 
-            // JLabel qui représente le sous-titre 2 (Autres Informations :)
-            JLabel autreInfosJLabel = new JLabel("Autres informations :", SwingConstants.CENTER);
-            autreInfosJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
-            initPanelAutreinfos(); // Initialisation des éléments du sous-titre 2
+        // JLabel qui représente le sous-titre 2 (Autres Informations :)
+        JLabel autreInfosJLabel = new JLabel("Autres informations :", SwingConstants.CENTER);
+        autreInfosJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
+        initPanelAutreinfos(); // Initialisation des éléments du sous-titre 2
 
-            // JLabel qui représente le sous-titre 3 (A découvrir : )
-            JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", SwingConstants.CENTER);
-            aDecouvrirJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
+        // JLabel qui représente le sous-titre 3 (A découvrir : )
+        JLabel aDecouvrirJLabel = new JLabel("A Découvrir : ", SwingConstants.CENTER);
+        aDecouvrirJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
 
-            // Initialisation des éléments du sous-titre 3
-            initHistoire();
-            initPanelADecouvrir();
-            jTextLabelSiteWeb();
+        // Initialisation des éléments du sous-titre 3
+        initHistoire();
+        initPanelADecouvrir();
+        jTextLabelSiteWeb();
 
-            // JLabel qui représente le sous-titre 4 (A visiter :)
-            JLabel aVisiterJLabel = new JLabel("Visiter : ", SwingConstants.CENTER);
-            aVisiterJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
-            initPanelVisite(); // Initialisation des éléments du sous-titre 4
+        // JLabel qui représente le sous-titre 4 (A visiter :)
+        JLabel aVisiterJLabel = new JLabel("Visiter : ", SwingConstants.CENTER);
+        aVisiterJLabel.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
+        initPanelVisite(); // Initialisation des éléments du sous-titre 4
 
-            // Création du Bouton Quitter
-            quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE);
+        // Création du Bouton Quitter
+        quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE);
 
-            // Ajout éléments au JPanel en précisant leur position dans la grille ainsi que
-            // l'espace qu'ils prennent
-            gbc.gridx = 0;
-            gbc.gridy = 0;
-            gbc.gridwidth = 2;
-            elementsCI.add(titre, gbc);
+        // Ajout éléments au JPanel en précisant leur position dans la grille ainsi que
+        // l'espace qu'ils prennent
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        elementsCI.add(titre, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 1;
-            elementsCI.add(informationDeBaseJLabel, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        elementsCI.add(informationDeBaseJLabel, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 2;
-            elementsCI.add(panelinfosDeBase, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        elementsCI.add(panelinfosDeBase, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 3;
-            elementsCI.add(autreInfosJLabel, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        elementsCI.add(autreInfosJLabel, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 4;
-            elementsCI.add(panelAutreinfos, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        elementsCI.add(panelAutreinfos, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 5;
-            elementsCI.add(aDecouvrirJLabel, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        elementsCI.add(aDecouvrirJLabel, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 6;
-            gbc.fill = GridBagConstraints.BOTH;
-            elementsCI.add(scrollBarHistoire, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        gbc.fill = GridBagConstraints.BOTH;
+        elementsCI.add(scrollBarHistoire, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 7;
-            elementsCI.add(panelADecouvrir, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 7;
+        elementsCI.add(panelADecouvrir, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 8;
-            elementsCI.add(aVisiterJLabel, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 8;
+        elementsCI.add(aVisiterJLabel, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 9;
-            elementsCI.add(siteWebBoutons, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 9;
+        elementsCI.add(siteWebBoutons, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 10;
-            elementsCI.add(panelVisite, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 10;
+        elementsCI.add(panelVisite, gbc);
 
-            gbc.gridx = 0;
-            gbc.gridy = 11;
-            elementsCI.add(quit, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 11;
+        elementsCI.add(quit, gbc);
 
-            // Ajout du Jpanel à l'application
-            frame.add(elementsCI, BorderLayout.EAST);
-            frame.revalidate();
-            frame.repaint();
-            addActionListenerCI(); // Mise en place des actions listeners
-        } catch (Exception e) {
-            throw new ErreurFatale(
-                    "Veuillez vérifier la présence du fichier de configuration.",
-                    PanelCarteIdentite.class,
-                    new Exception("Erreur lors de l'initialisation du panel carte d'identité"));
-        }
+        // Ajout du Jpanel à l'application
+        frame.add(elementsCI, BorderLayout.EAST);
+        frame.revalidate();
+        frame.repaint();
+        addActionListenerCI(); // Mise en place des actions listeners
     }
 
     /**
      * Initialisation du JCrollPane de l'histoire du musée
      */
     public void initHistoire() {
-        try {
-            // JLabel qui contient l'histoire du musée, ajout d'un retour a la ligne lorsque
-            // la ligne fait plus de 300px
-            JLabel historieJLabel = new JLabel(
-                    "<html><div style ='width:300px'> &nbsp; <strong>Histoire </strong>: " + histoire
-                            + "</div></html>");
-            // historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
+        // JLabel qui contient l'histoire du musée, ajout d'un retour a la ligne lorsque
+        // la ligne fait plus de 300px
+        JLabel historieJLabel = new JLabel(
+                "<html><div style ='width:300px'> &nbsp; <strong>Histoire </strong>: " + histoire
+                        + "</div></html>");
+        // historieJLabel.setBackground(InterfaceUtilisateur.couleurBackground1);
 
-            // Ajout d'une scroll bar pour l'affichage de l'histoire
-            scrollBarHistoire = new Scrollpane(historieJLabel,
-                    // Afficher la barre verticale seulement si nécessaire
-                    ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
-                    ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
+        // Ajout d'une scroll bar pour l'affichage de l'histoire
+        scrollBarHistoire = new Scrollpane(historieJLabel,
+                // Afficher la barre verticale seulement si nécessaire
+                ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de bar horizontal
 
-            // Changer la couleur de fond
-            scrollBarHistoire.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2());
+        // Changer la couleur de fond
+        scrollBarHistoire.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
-            // Définir une taille minimale et maximale pour le JScrollPane
-            scrollBarHistoire.setMinimumSize(new Dimension(400, 50)); // Taille minimale
-            scrollBarHistoire.setPreferredSize(new Dimension(400, 100)); // Taille préférée
-            scrollBarHistoire.setMaximumSize(new Dimension(400, 300)); // Taille maximale
-        } catch (Exception e) {
-            throw new ErreurFatale(
-                    "Veuillez vérifier la présence du fichier de configuration.",
-                    PanelCarteIdentite.class,
-                    new Exception("Erreur lors de l'initialisation du JScrollPane de l'histoire"));
-        }
+        // Définir une taille minimale et maximale pour le JScrollPane
+        scrollBarHistoire.setMinimumSize(new Dimension(400, 50)); // Taille minimale
+        scrollBarHistoire.setPreferredSize(new Dimension(400, 100)); // Taille préférée
+        scrollBarHistoire.setMaximumSize(new Dimension(400, 300)); // Taille maximale
+
     }
 
     /**
@@ -460,7 +447,10 @@ public class PanelCarteIdentite {
     private void addSiteWebButtonListener() {
         siteWebBoutons.addActionListener(e -> {
             if (siteWeb == null || siteWeb.isEmpty()) {
-                throw new IllegalArgumentException("Le site web est null ou vide");
+                throw new ErreurCritique(
+                        "Veuillez vérifier l'URL fournie.",
+                        PanelCarteIdentite.class,
+                        new IllegalArgumentException("L'URL est nulle ou vide"));
             }
             Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
@@ -488,7 +478,10 @@ public class PanelCarteIdentite {
     private void addCarteButtonListener() {
         carteBouton.addActionListener(e -> {
             if (coordonnees == null || coordonnees.isEmpty()) {
-                throw new IllegalArgumentException("Les coordonnées sont nulles ou vides");
+                throw new ErreurCritique(
+                        "Veuillez vérifier les coordonnées fournies.",
+                        PanelCarteIdentite.class,
+                        new IllegalArgumentException("Les coordonnées sont nulles ou vides"));
             }
             Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
@@ -500,7 +493,7 @@ public class PanelCarteIdentite {
                     throw new ErreurCritique(
                             "Veuillez vérifier les coordonnées fournies.",
                             PanelCarteIdentite.class,
-                            new Exception("Erreur lors de l'ouverture de la carte", ex));
+                            new Exception("Erreur lors de l'ouverture de la carte"));
                 }
             } else {
                 // L'exception est lancée si l'action BROWSE n'est pas supportée
@@ -518,6 +511,7 @@ public class PanelCarteIdentite {
     public void quitter() {
         frame.remove(elementsCI); // Enlever la carte d'identité de l'affichage global
         frame.setSize(1180, UIManagerConfigurateur.getHeight()); // Redimensionner la fenêtre
+
     }
 
     /**

@@ -49,7 +49,6 @@ public class Scrollpane extends JScrollPane {
         // Appliquer Style aux barres
         getVerticalScrollBar().setUI(new CustomScrollBarUI(getVerticalScrollBar(), 4));
         getHorizontalScrollBar().setUI(new CustomScrollBarUI(getHorizontalScrollBar(), 4));
-
         setBorder(BorderFactory.createEmptyBorder());
     }
 }

@@ -15,17 +15,9 @@ public class Boutons extends JButton {
 
     public Boutons(String name) {
         super(name);
-        try {
-            setForeground(UIManagerConfigurateur.getCouleurBackground1());
-            setBackground(UIManagerConfigurateur.getCouleurElements());
-        } catch (Exception e) {
-            setForeground(Color.WHITE); // couleur par défaut
-            setBackground(Color.GRAY); // couleur par défaut
-            throw new ErreurCritique(
-                    "Verifiez que le fichier de configuration est bien présent",
-                    Boutons.class,
-                    new Exception("Erreur lors de la sélection de la couleur"));
-        }
+        setForeground(UIManagerConfigurateur.getCouleurBackground1());
+        setBackground(UIManagerConfigurateur.getCouleurElements());
+
         baseColor = UIManagerConfigurateur.getCouleurElements(); // initialiser la couleur de base de l'objet
 
         // Rendre le fond transparent
@@ -79,15 +71,7 @@ public class Boutons extends JButton {
 
             @Override
             public void mouseEntered(MouseEvent e) {
-                try {
-                    setBackground(UIManagerConfigurateur.getCouleurBackground3());
-                } catch (Exception ex) {
-                    setBackground(Color.LIGHT_GRAY); // couleur par défaut
-                    throw new ErreurCritique(
-                        "Verifiez que le fichier de configuration est bien présent",
-                        Boutons.class, 
-                        new Exception("Erreur lors de la sélection de la couleur"));
-                }
+                setBackground(UIManagerConfigurateur.getCouleurBackground3());
                 repaint();
             }
 
@@ -99,15 +83,7 @@ public class Boutons extends JButton {
 
             @Override
             public void mousePressed(MouseEvent e) {
-                try {
-                    setBackground(UIManagerConfigurateur.getCouleurRouge());
-                } catch (Exception ex) {
-                    setBackground(Color.RED); // couleur par défaut
-                    throw new ErreurCritique(
-                        "Verifiez que le fichier de configuration est bien présent", 
-                        Boutons.class,
-                        new Exception("Erreur lors de la sélection de la couleur"));
-                }
+                setBackground(UIManagerConfigurateur.getCouleurRouge());
                 repaint();
             }
 

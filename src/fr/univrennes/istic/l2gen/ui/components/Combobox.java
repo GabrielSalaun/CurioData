@@ -20,15 +20,7 @@ public class Combobox<T> extends JComboBox<T> {
         setRenderer(new CustomComboBoxRenderer());
         setUI(new CustomComboBoxUI(scrollWidth));
 
-        try {
         setBackground(UIManagerConfigurateur.getCouleurBackground3());
-        } catch (Exception e) {
-            throw new ErreurCritique(
-                "Verifiez que le fichier de configuration est bien présent",
-                Combobox.class,
-                new Exception("Erreur lors de la sélection de la couleur"));
-        }
-
         setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurElements()));
     }
 
@@ -43,23 +35,15 @@ public class Combobox<T> extends JComboBox<T> {
         public Component getListCellRendererComponent(JList list, Object value,
                 int index, boolean isSelected, boolean cellHasFocus) {
             setText(value == null ? "" : value.toString());
-            try {
+            setBackground(UIManagerConfigurateur.getCouleurBackground2());
+
+            if (isSelected) {
+                setBackground(UIManagerConfigurateur.getCouleurBackground1());
+                setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground3()));
+            } else {
                 setBackground(UIManagerConfigurateur.getCouleurBackground2());
-
-                if (isSelected) {
-                    setBackground(UIManagerConfigurateur.getCouleurBackground1());
-                    setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground3()));
-                } else {
-                    setBackground(UIManagerConfigurateur.getCouleurBackground2());
-                    setBorder(BorderFactory.createEmptyBorder());
-                }
-            } catch (Exception e) {
-                throw new ErreurCritique(
-                    "Verifiez que le fichier de configuration est bien présent",
-                    Combobox.class, 
-                    new Exception("Erreur lors de la sélection de la couleur"));
+                setBorder(BorderFactory.createEmptyBorder());
             }
-
             return this;
         }
     }

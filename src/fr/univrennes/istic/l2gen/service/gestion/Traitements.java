@@ -143,7 +143,11 @@ public class Traitements {
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
             String contenuJSON = lireFichier(Propriete.getCheminFichierJson()); // Lire le contenu du fichier JSON
             if (contenuJSON == null) { // Si le contenu du fichier JSON est null
-                return; // Arrêter la méthode
+
+                throw new ErreurCritique(
+                        "Veuillez vérifier que le fichier JSON est correct ",
+                        Traitements.class,
+                        new IllegalArgumentException("Le contenu du fichier JSON est null."));
             }
 
             JSONArray tableauJSON = new JSONArray(contenuJSON); // Convertir le contenu en tableau JSON
@@ -173,7 +177,7 @@ public class Traitements {
     public static String lireFichier(String cheminFichier) {
         if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
             throw new ErreurFatale(
-                    "Veuillez vérifier que le chemin du fichier est correct : " + cheminFichier,
+                    "Veuillez vérifier que le chemin du fichier est correct " + cheminFichier,
                     Traitements.class,
                     new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
         }
@@ -188,25 +192,25 @@ public class Traitements {
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
             throw new ErreurCritique(
-                    "Veuillez vérifier que le chemin du fichier est correct : " + cheminFichier,
+                    "Veuillez vérifier que le chemin du fichier est correct " + cheminFichier,
                     Traitements.class,
                     new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
 
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
             throw new ErreurCritique(
-                    "Vérifiez que le chemin est correct et que le fichier existe : " + cheminFichier,
+                    "Vérifiez que le chemin est correct et que le fichier existe " + cheminFichier,
                     Traitements.class,
                     new FileNotFoundException("Le fichier spécifié n'existe pas."));
 
         } catch (IOException e) { // Si une erreur est survenue lors de la lecture du fichier
             throw new ErreurCritique(
-                    "Vérifiez les permissions ou la validité du fichier : " + cheminFichier,
+                    "Vérifiez les permissions ou la validité du fichier " + cheminFichier,
                     Traitements.class,
                     new IOException("Erreur lors de la lecture du fichier JSON."));
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
             throw new ErreurCritique(
-                    "Veuillez vérifier que le fichier JSON est correct : " + cheminFichier,
+                    "Veuillez vérifier que le fichier JSON est correct " + cheminFichier,
                     Traitements.class,
                     new Exception("Erreur inattendue lors de la lecture du fichier JSON."));
         }
@@ -232,7 +236,7 @@ public class Traitements {
     public static String getCheminAbsolue(String cheminFichier) {
         if (cheminFichier == null || cheminFichier.isBlank()) { // Si le chemin du fichier est null ou vide
             throw new ErreurCritique(
-                    "Veuillez vérifier que le chemin du fichier est correct : " + cheminFichier,
+                    "Veuillez vérifier que le chemin du fichier est correct " + cheminFichier,
                     Traitements.class,
                     new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
         }
@@ -244,7 +248,7 @@ public class Traitements {
 
             if (!cheminFile.exists()) { // Si le fichier n'existe pas
                 throw new ErreurCritique(
-                        "Vérifiez que le chemin est correct et que le fichier existe : " + cheminFichier,
+                        "Vérifiez que le chemin est correct et que le fichier existe " + cheminFichier,
                         Traitements.class,
                         new FileNotFoundException("Le fichier n'existe pas."));
             }
@@ -253,25 +257,25 @@ public class Traitements {
 
         } catch (FileNotFoundException e) { // Si le fichier est introuvable
             throw new ErreurCritique(
-                    "Vérifiez que le chemin est correct et que le fichier existe : " + cheminFichier,
+                    "Vérifiez que le chemin est correct et que le fichier existe " + cheminFichier,
                     Traitements.class,
                     new FileNotFoundException("Le fichier spécifié n'existe pas."));
 
         } catch (IllegalArgumentException e) { // Si le chemin du fichier est null ou vide
             throw new ErreurCritique(
-                    "Veuillez vérifier qu'il n'est ni null ni vide : " + cheminFichier,
+                    "Veuillez vérifier qu'il n'est ni null ni vide " + cheminFichier,
                     Traitements.class,
                     new IllegalArgumentException("Le chemin du fichier ne peut pas être null ou vide."));
 
         } catch (IOException e) { // Si une erreur est survenue dans le chemin absolu du fichier
             throw new ErreurCritique(
-                    "Vérifiez les permissions ou la validité du chemin : " + cheminFichier,
+                    "Vérifiez les permissions ou la validité du chemin " + cheminFichier,
                     Traitements.class,
                     new IOException("Erreur dans le chemin absolu du fichier."));
 
         } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
             throw new ErreurCritique(
-                    "Veuillez vérifier le fichier et réessayer : " + cheminFichier,
+                    "Veuillez vérifier le fichier et réessayer " + cheminFichier,
                     Traitements.class,
                     new Exception("Erreur inattendue lors de la lecture du fichier."));
         }
@@ -314,7 +318,7 @@ public class Traitements {
             for (int i = 0; i < tableauJson.length(); i++) {
                 JSONObject musee = tableauJson.getJSONObject(i);
                 if (musee == null) {
-                    throw new ErreurCritique("Veuillez vérifier que le tableau JSON est correct",
+                    throw new ErreurCritique("Veuillez vérifier que le tableau JSON est correct ",
                             Traitements.class,
                             new JSONException("Un des objets JSON est null."));
                 }
@@ -397,7 +401,7 @@ public class Traitements {
 
         } catch (Exception e) {
             throw new ErreurCritique(
-                    "Veuillez vérifier que le fichier CSV est correct",
+                    "Veuillez vérifier que le fichier CSV est correct ",
                     Traitements.class,
                     new Exception("Erreur inattendue lors de la lecture du fichier CSV."));
         }
@@ -493,7 +497,7 @@ public class Traitements {
                     "Veuillez vérifier que le fichier existe et que le chemin est correct "
                             + Propriete.getCheminFichierCsv(),
                     Traitements.class,
-                    new FileNotFoundException("Le fichier spécifié n'existe pas."));
+                    new FileNotFoundException("Le fichier " + Propriete.getCheminFichierCsv() + "n'existe pas."));
         }
 
         // Lire le fichier CSV

@@ -40,53 +40,48 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         this.focusColor = focusColor;
         this.checkColor = checkColor;
         this.checkBox = c;
-        
+
         initialize();
     }
 
     public void initialize() {
-        try {
-            checkBox.setBackground(bgColor);
-            checkBox.setIcon(unselectedIcon());
+        checkBox.setBackground(bgColor);
+        checkBox.setIcon(unselectedIcon());
 
-            checkBox.addMouseListener(new MouseListener() {
+        checkBox.addMouseListener(new MouseListener() {
 
-                @Override
-                public void mouseClicked(MouseEvent e) {
-                    if (checkBox.isSelected()) {
-                        checkBox.setIcon(selectedIcon());
-                    } else {
-                        checkBox.setIcon(unselectedIcon());
-                    }  
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (checkBox.isSelected()) {
+                    checkBox.setIcon(selectedIcon());
+                } else {
+                    checkBox.setIcon(unselectedIcon());
                 }
+            }
 
-                @Override
-                public void mousePressed(MouseEvent e) {
-                    // Cette méthode est vide car nous ne voulons pas de comportement particulier lors du clic
-                }
+            @Override
+            public void mousePressed(MouseEvent e) {
+                // Cette méthode est vide car nous ne voulons pas de comportement particulier
+                // lors du clic
+            }
 
-                @Override
-                public void mouseEntered(MouseEvent e) {
-                    checkBox.setBackground(focusColor);
-                }
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                checkBox.setBackground(focusColor);
+            }
 
-                @Override
-                public void mouseExited(MouseEvent e) {
-                    checkBox.setBackground(bgColor);
-                }
+            @Override
+            public void mouseExited(MouseEvent e) {
+                checkBox.setBackground(bgColor);
+            }
 
-                @Override
-                public void mouseReleased(MouseEvent e) {
-                    // Cette méthode est vide car nous ne voulons pas de comportement particulier lors du relâchement du clic
-                }
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                // Cette méthode est vide car nous ne voulons pas de comportement particulier
+                // lors du relâchement du clic
+            }
 
-            });
-        } catch (RuntimeException ex) {
-            throw new ErreurFatale(
-                "Veuillez vérifier la configuration ou les paramètres fournis.",
-                CustomCheckBoxUI.class, 
-                new RuntimeException("Erreur lors de l'initialisation de la case à cocher"));
-        }
+        });
     }
 
     private Icon selectedIcon() {
@@ -108,9 +103,9 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                     img = ImageIO.read(new File("data/graphisms/checkmark.png"));
                 } catch (IOException e) {
                     throw new ErreurFatale(
-                        "Veuillez vérifier le chemin de l'image.", 
-                        CustomCheckBoxUI.class, 
-                        new IOException("Erreur lors de la lecture de l'image"));
+                            "Veuillez vérifier le chemin de l'image.",
+                            CustomCheckBoxUI.class,
+                            new IOException("Erreur lors de la lecture de l'image"));
                 }
 
                 g.drawImage(img, x, y, checkSize, checkSize, null);

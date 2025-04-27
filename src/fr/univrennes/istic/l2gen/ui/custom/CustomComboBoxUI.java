@@ -69,18 +69,11 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
 
     @Override
     protected JButton createArrowButton() {
-        try {
-            JButton arrowButton = new BasicArrowButton(SwingConstants.SOUTH,
-                    UIManagerConfigurateur.getCouleurElements(),
-                    Color.red, UIManagerConfigurateur.getCouleurBackground2(), Color.green);
-            arrowButton.setBorder(BorderFactory.createEmptyBorder());
-
-        } catch (Exception e) {
-            throw new ErreurCritique(
-                    "Veuillez vérifier le fichier de configuration",
-                    CustomCheckBoxUI.class,
-                    new Exception("Erreur lors de la création du bouton flèche"));
-        }
+        JButton arrowButton = new BasicArrowButton(SwingConstants.SOUTH,
+                UIManagerConfigurateur.getCouleurElements(),
+                Color.red, UIManagerConfigurateur.getCouleurBackground2(), Color.green);
+                
+        arrowButton.setBorder(BorderFactory.createEmptyBorder());
         return arrowButton;
     }
 }

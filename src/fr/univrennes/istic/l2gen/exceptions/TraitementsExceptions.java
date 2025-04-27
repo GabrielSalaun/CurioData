@@ -8,9 +8,9 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
-
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
+import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -47,15 +47,20 @@ public class TraitementsExceptions {
         if ("ERREUR FONCTIONNELLE".equals(typeException)) {
             messageErreur = message;
         }
+        Boutons boutonOk = new Boutons("OK"); // Création du bouton OK
 
         JOptionPane panel = new JOptionPane(
-            messageErreur, // message d'erreur
-            JOptionPane.ERROR_MESSAGE); // type de message
+                messageErreur,
+                JOptionPane.ERROR_MESSAGE, // Type de message d'erreur
+                JOptionPane.DEFAULT_OPTION, // Type de bouton par défaut
+                null, // Icône par défaut
+                new Object[] {boutonOk}); // Options pour personnaliser le bouton
 
         // Couleur de fond de la boîte de dialogue
         panel.setBackground(UIManagerConfigurateur.getCouleurBackground2());
         // Création et affichage de la boîte de dialogue
         JDialog dialogue = panel.createDialog(null, typeException); // titre de la fenêtre
+        boutonOk.addActionListener(e -> dialogue.dispose()); // Action du bouton OK pour fermer la boîte de dialogue
         dialogue.setVisible(true);
     }
 
@@ -106,7 +111,7 @@ public class TraitementsExceptions {
      * Retourne le nom du fichier de log d'erreur du jour.
      * <p>
      * Cette méthode utilise la classe {@code LocalDateTime} pour récupérer la date
-     * du jour et la formater sous la forme "mois_jour.log" et ajoute le chemin 
+     * du jour et la formater sous la forme "mois_jour.log" et ajoute le chemin
      * de fichier d'erreur défini dans {@code Propriete}.
      * Exemple : "data/erreur/log_erreur_10_12.log" pour le 12 octobre.
      * </p>
@@ -137,7 +142,8 @@ public class TraitementsExceptions {
      * gérer les exceptions dans la boucle d'événements de Swing.
      * <p>
      * Cette classe est utilisée pour éviter que les exceptions apparaissent dans la
-     * console. Cette classe est vide et ne fait rien, elle est juste là pour éviter que
+     * console. Cette classe est vide et ne fait rien, elle est juste là pour éviter
+     * que
      * les exceptions apparaissent dans la console.
      * </p>
      */
