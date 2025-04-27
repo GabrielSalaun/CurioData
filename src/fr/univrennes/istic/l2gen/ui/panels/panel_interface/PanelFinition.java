@@ -92,8 +92,7 @@ public class PanelFinition extends JPanel {
             if (museesSelectionnees.isEmpty()) {// Si la liste est vide, on affiche un message d'erreur
                 throw new ErreurFonctionnelle(
                         "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
-                        PanelFinition.class,
-                        null);
+                        PanelFinition.class);
             } else {
                 JFrame frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
                 frame.add(new PanelParametre(donnees, panelDroit, frame));

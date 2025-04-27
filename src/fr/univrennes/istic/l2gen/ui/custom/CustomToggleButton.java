@@ -9,11 +9,10 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 
 /**
- * La classe {@code NewToggleButton} représente un bouton à bascule
+ * La classe {@code CustomToggleButton} représente un bouton à bascule
  * personnalisé.
  * <p>
  * Cette classe hérite de {@code JPanel} et permet de créer un bouton qui
@@ -45,8 +44,14 @@ public class CustomToggleButton extends JPanel {
      */
     private String texte = "DÉSACTIVÉ";
 
+    /**
+     * Couleurs utilisées pour l'animation de changement de couleur.
+     */
     private static Color colorOff = new Color(200, 50, 50); // Rouge
 
+    /**
+     * Couleur utilisée lorsque le bouton est activé (vert).
+     */
     private static Color colorON = new Color(76, 175, 80); // Vert
 
     /**

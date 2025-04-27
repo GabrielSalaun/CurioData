@@ -195,6 +195,7 @@ public class PanelResultat extends Scrollpane {
         double time = System.currentTimeMillis();
 
         while (System.currentTimeMillis() - time < 500) {
+            // TODO : à revoir
         }
 
         JLabel titre = new JLabel("Résultat de la recherche :");
