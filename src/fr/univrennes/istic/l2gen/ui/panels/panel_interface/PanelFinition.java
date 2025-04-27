@@ -114,7 +114,6 @@ public class PanelFinition extends JPanel {
                             new NullPointerException("L'icône est nulle."));
                 }
                 frame.setIconImage(icone); // Définir l'icône de la fenêtre
-
                 frame.setResizable(false);
                 frame.setVisible(true);
             }

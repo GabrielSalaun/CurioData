@@ -1,12 +1,12 @@
 <!-- LOGO DU PROJET-->
 <div align="center">
-  <img src="doc/img/Icone.png" alt="Logo"/>
+  <img src="ressources/image/Logo.png" alt="Logo"/>
 </div>
 <p align="center" style="color:red; font-size:24px;">La curiosité d'explorer</p>
 
 <br>
 
-<!-- 
+<!--
 *** format d'un badge avec img.shields
 *** https://img.shields.io/badge/ partie_gris - partie_colorier - couleur ? ajout d'élément
 -->
@@ -44,29 +44,31 @@
 <br>
 
 <!-- TABLE DES MATIERES-->
+
 ## Sommaire
 
 - [➤ Installation](#i---installation)
 - [➤ Utilisation de l'application](#ii---utilisation-de-lapplication)
-    - [➤ Interface Utilisateur](#a---interface-utilisateur)
-        - [➤ Section gauche : Configuration des paramètres](#1---section-gauche--configuration-des-paramètres)
-        - [➤ Section droite : Résultats](#2---section-droite--résultats)
-    - [➤ Rapport](#b---rapport)
-        - [➤ Menu de configuration](#1---menu-de-configuration)
-        - [➤ Visualisation du rapport](#2---visualisation-du-rapport)
+  - [➤ Interface Utilisateur](#a---interface-utilisateur)
+    - [➤ Section gauche : Configuration des paramètres](#1---section-gauche--configuration-des-paramètres)
+    - [➤ Section droite : Résultats](#2---section-droite--résultats)
+  - [➤ Rapport](#b---rapport)
+    - [➤ Menu de configuration](#1---menu-de-configuration)
+    - [➤ Visualisation du rapport](#2---visualisation-du-rapport)
 - [➤ Fonctionnalités supplémentaires](#iii---fonctionnalités-supplémentaires)
-    - [➤ Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
-    - [➤ Critères de filtrage avancés](#b---critères-de-filtrage-avancés)
-    - [➤ Triage de la listes musées](#c---triage-de-la-listes)
-    - [➤ Gestion des erreurs](#d---gestion-des-erreurs-)
-    - [➤ Carte d'identité des musées](#e---carte-didentité-des-musées)
-    - [➤ Compatibilité](#f---compatibilité)
-    - [➤ Autres Fonctionnalités](#g---autres-fonctionnalités)
+  - [➤ Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
+  - [➤ Critères de filtrage avancés](#b---critères-de-filtrage-avancés)
+  - [➤ Triage de la listes musées](#c---triage-de-la-listes)
+  - [➤ Gestion des erreurs](#d---gestion-des-erreurs-)
+  - [➤ Carte d'identité des musées](#e---carte-didentité-des-musées)
+  - [➤ Compatibilité](#f---compatibilité)
+  - [➤ Autres Fonctionnalités](#g---autres-fonctionnalités)
 - [➤ Bibliothèques utilisées](#iv---bibliothèques-utilisées)
 - [➤ Contributions](#v---contribution)
 - [➤ Remarques](#vi---remarques)
 
 <!-- INSTALLATION ET DEMARRAGE -->
+
 ## I - Installation et Démarrage
 
 Avant de commencer à utiliser l'application, vous devez l'installer et l'exécuter. Suivez ces étapes simples :
@@ -76,60 +78,63 @@ Avant de commencer à utiliser l'application, vous devez l'installer et l'exécu
 3. Compilez et exécutez le fichier pour lancer l'application.
 
 <!-- UTILISATION -->
+
 ## II - Utilisation de l'application
 
 ### A - Interface Utilisateur
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 L'interface graphique est divisée en deux sections principales, nous allons commencer par la partie de gauche :
 
 #### 1 - Section gauche : Configuration des paramètres
 
 <div align="center">
-  <img src="doc/img/Section_gauche.png" alt="Section de gauche"/>
+  <img src="doc/images/Section_gauche.png" alt="Section de gauche"/>
 </div>
 
 - **Critères de filtrage des musées** : Nous pouvons, par exemple, dans cette partie, sélectionner des critères spécifiques pour affiner la recherche des musées.
-    - Sélectionnez parmi une liste de domaines thématiques.
-    - Filtrez par département et/ou région.
-    - Activez l'option pour inclure uniquement les musées historiques.
-    - Deux boutons sont disponibles :
-        - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.  
-        - **Générer aléatoirement** : Propose des critères aléatoires garantissant au moins un musée correspondant.
+
+  - Sélectionnez parmi une liste de domaines thématiques.
+  - Filtrez par département et/ou région.
+  - Activez l'option pour inclure uniquement les musées historiques.
+  - Deux boutons sont disponibles :
+    - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.
+    - **Générer aléatoirement** : Propose des critères aléatoires garantissant au moins un musée correspondant.
 
 - **Type de graphique à afficher** : Ensuite, nous pouvons modifier le type de graphique qu'on va afficher dans la partie Résultat à droite et le rapport.
-    - Diagramme en camembert.
-    - Diagramme en barres horizontales.
-    - Diagramme en barres verticales.
-    - **Résumé des critères sélectionnés** : Cette section affiche un récapitulatif clair et concis des critères choisis, permettant à l'utilisateur de vérifier rapidement les paramètres appliqués avant de générer les résultats.
-    - Affiche un récapitulatif clair des critères choisis.
+  - Diagramme en camembert.
+  - Diagramme en barres horizontales.
+  - Diagramme en barres verticales.
+  - **Résumé des critères sélectionnés** : Cette section affiche un récapitulatif clair et concis des critères choisis, permettant à l'utilisateur de vérifier rapidement les paramètres appliqués avant de générer les résultats.
+  - Affiche un récapitulatif clair des critères choisis.
 
 #### 2 - Section droite : Résultats
 
 Cette section affiche les musées correspondant aux critères sélectionnés, offrant une vue détaillée et interactive. Vous pouvez explorer les résultats sous forme de liste ou de diagrammes.
 
 - **Visualisation des données** :
-    - Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.
-    
-  <!-- Menu déroulant -->    
+
+  - Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.
+
+  <!-- Menu déroulant -->
   <details>
     <!-- Résumer de se menu déroulant -->
     <summary>Nombres de musée par année de création</summary>
     <div align="center">
-      <img src="doc/img/Diagramme_1.png" alt="Diagramme par rapport années"/>
+      <img src="doc/images/Diagramme_1.png" alt="Diagramme par rapport années"/>
     </div>
   </details>
   <details>
     <summary>Nombres de musée par critères de sélection</summary>
     <div align="center">
-      <img src="doc/img/Diagramme_2.png" alt="Diagramme par rapport critères"/>
+      <img src="doc/images/Diagramme_2.png" alt="Diagramme par rapport critères"/>
     </div>
   </details>
   <details>
     <summary>Nombres de musée par domaines thématiques</summary>
     <div align="center">
-      <img src="doc/img/Diagramme_3.png" alt="Diagramme par rapport domaines thématiques"/>
+      <img src="doc/images/Diagramme_3.png" alt="Diagramme par rapport domaines thématiques"/>
     </div>
   </details>    
   <!-- Saut de Ligne avec br -->
@@ -138,12 +143,12 @@ Cette section affiche les musées correspondant aux critères sélectionnés, of
     - Une légende explicative pour chaque diagramme.
 
 - **Liste des musées** : Cette liste affiche directement les musées correspondant aux critères sélectionnés.
-    - Cliquez sur un musée pour avoir plus d'information sur le musée en ouvrant sa "carte d'identité"
-    - Chaque musée est accompagné de son URL cliquable dans la "carte d'identité"
+  - Cliquez sur un musée pour avoir plus d'information sur le musée en ouvrant sa "carte d'identité"
+  - Chaque musée est accompagné de son URL cliquable dans la "carte d'identité"
 
 ### B - Rapport
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 #### 1 - Menu de configuration
 
@@ -151,7 +156,7 @@ Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, 
 
 <!-- En cours de codage, la feature n'est pas encore disponible -->
 <div align="center">
-    <img src="doc/img/Parametre_Rapport.png" alt="Menu de configuration"/>
+    <img src="doc/images/Parametre_Rapport.png" alt="Menu de configuration"/>
 </div>
 
 #### 2 - Visualisation du rapport
@@ -161,7 +166,7 @@ Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, 
 <details>
   <summary>Première page du rapport</summary>
   <div align="center">
-    <img src="doc/img/Rapport_1.png" alt="Page 1 du rapport"/>
+    <img src="doc/images/Rapport_1.png" alt="Page 1 du rapport"/>
   </div>
 </details> 
 <br>
@@ -171,9 +176,10 @@ Le rapport récapitule tous les musées avec leurs données détaillées, offran
 - **Date de génération du rapport** :  
   La date à laquelle le rapport a été généré est automatiquement incluse pour référence.
 
-- **Critères de sélection appliqués** :  
-  - **Domaines thématiques sélectionnés** : Liste des thèmes choisis pour filtrer les musées.  
-  - **Régions sélectionnées** : Régions géographiques incluses dans la recherche.  
+- **Critères de sélection appliqués** :
+
+  - **Domaines thématiques sélectionnés** : Liste des thèmes choisis pour filtrer les musées.
+  - **Régions sélectionnées** : Régions géographiques incluses dans la recherche.
   - **Départements sélectionnés** : Départements spécifiques pris en compte.
 
 - **Nombre total de musées sélectionnés** :  
@@ -197,7 +203,7 @@ Le rapport récapitule tous les musées avec leurs données détaillées, offran
 <details>
   <summary>Deuxième page du rapport</summary>
   <div align="center">
-    <img src="doc/img/Rapport_2.png" alt="Page 2 du rapport"/>
+    <img src="doc/images/Rapport_2.png" alt="Page 2 du rapport"/>
   </div>
 </details>
 <br>
@@ -205,13 +211,13 @@ Le rapport récapitule tous les musées avec leurs données détaillées, offran
 Les trois diagrammes permettent une visualisation claire :
 
 1. **Répartition des musées par année de création** :  
-  Ce diagramme montre le nombre de musées créés au fil des années, offrant une perspective historique.
+   Ce diagramme montre le nombre de musées créés au fil des années, offrant une perspective historique.
 
 2. **Répartition des musées par domaine thématique** :  
-  Visualisez la diversité des musées selon leurs domaines thématiques.
+   Visualisez la diversité des musées selon leurs domaines thématiques.
 
 3. **Répartition des musées par critères de sélection** :  
-  Analysez les musées correspondant aux critères personnalisés définis par l'utilisateur.
+   Analysez les musées correspondant aux critères personnalisés définis par l'utilisateur.
 
 La liste des musées regroupe les résultats correspondant aux critères de recherche. Pour chaque musée, les informations suivantes sont affichées :
 
@@ -223,32 +229,33 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 > Si certaines informations, comme l'URL, sont manquantes dans la base de données, l'application affichera "N/A" à la place.
 
 <!-- FONCTIONNALITES SUPPLEMENTAIRES -->
+
 ## III - Fonctionnalités supplémentaires
 
 ### A - Personnalisation de l'interface graphique :
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 - **Ajout de couleurs variées pour l'arrière-plan** :
 
 - **Boutons personnalisés** :
 
-  ![Bouton](doc/img/JBouton.gif)
+  ![Bouton](doc/gifs/JBouton.gif)
 
   - Remplacement des `JButton` standards par des versions personnalisées avec des formes et couleurs spécifiques, ainsi qu'un espacement ajusté entre les boutons.
   - Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.
   - Changement de couleur en rouge lors d'un clic sur un bouton.
   - Animation pour les trois boutons de sélection du "type de graphique" : lorsqu'un bouton est cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.
 
-  ![ToggleButton](doc/img/ToggleButton.gif)
-    
+  ![ToggleButton](doc/gifs/ToggleButton.gif)
+
   - Animation du bouton `JToggleButton` "Musées protégés", avec un changement de couleur dynamique (vert à rouge) et inversement.
 
   <br>
 
 - **Composants personnalisés** :
 
-  ![JComboBox](doc/img/JComboBox.gif)
+  ![JComboBox](doc/gifs/JComboBox.gif)
 
   - Remplacement des `JComboBox` standards par des versions personnalisées avec des formes et couleurs adaptées.
   - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
@@ -256,32 +263,32 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 
 ### B - Critères de filtrage avancés
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 - Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
 
 ### C - Triage de la listes musées
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
-![Liste_musee](doc/img/Liste_musee.gif)
+![Liste_musee](doc/gifs/Liste_musee.gif)
 
 La liste des musées peut être triée selon trois critères principaux :
 
 1. **Tri par le nom officiel du musée** :  
-  Les musées sont classés par ordre alphabétique en fonction de leur nom officiel.
+   Les musées sont classés par ordre alphabétique en fonction de leur nom officiel.
 
 2. **Tri par région** :  
-  Les musées sont regroupés et triés par région géographique, facilitant la recherche par zone.
+   Les musées sont regroupés et triés par région géographique, facilitant la recherche par zone.
 
 3. **Tri par département** :  
-  Les musées sont organisés par département, permettant une exploration plus locale.
+   Les musées sont organisés par département, permettant une exploration plus locale.
 
 Ces options de tri offrent un éventail de choix pour naviguer dans la liste des musées et trouver rapidement les informations souhaitées.
 
 ### D - Gestion des erreurs
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 #### 1 - Journaux et Fenêtres d'Alerte
 
@@ -304,65 +311,97 @@ Type d'erreur : Fichier introuvable : data\musees-de-france-base-musee.json\fich
 <br>
 
 <div align="center">
-  <img src="doc/img/Message_d_erreur.png" alt="Message d'erreur"/>
+  <img src="doc/gifs/Message_Erreur.gif" alt="Message d'erreur"/>
 </div>
 
-- **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` pour une meilleure expérience utilisateur.
+<br>
+
+- **Fenêtres graphiques** : Les erreurs sont affichées dans des fenêtres `JOptionPane` tous en respectant le style graphique de l'application.
 
 <br>
 
 #### 2 - Classification des Erreurs et Actions Associées
 
-Les erreurs sont classées en trois catégories principales, chacune avec des actions spécifiques en fonction  de leur gravité :
+Les erreurs sont classées en trois catégories principales, chacune avec des actions spécifiques en fonction de leur gravité :
 
 1. **_Erreur Fonctionnelle_** :
-    - **Description** : Erreurs dues à une mauvaise saisie ou une action incorrecte de l'utilisateur.
-    - **Exemple** : 
-    > Saisie d'un critère de recherche invalide.
-    - **Action** : Affichage d'un message d'erreur clair et informatif.
+
+   - **Description** : Erreurs dues à une mauvaise saisie ou une action incorrecte de l'utilisateur.
+   - **Exemple** :
+     > Saisie d'un critère de recherche invalide.
+   - **Action** : Affichage d'un message d'erreur clair et informatif.
+
+<br>
+<details>
+<summary>Exemple de message d'erreur Fonctionnelle</summary>
+<div>
+  <img src="doc\images\Erreur_Fonctionnelle.png" alt="Message d'erreur Fonctionnelle"/>
+</div>
+</details>
+<br> 
+
 
 2. **_Erreur Critique_** :
-    - **Description** : Erreurs liées au traitement des données, comme une incohérence dans les fichiers ou une opération non valide.
-    - **Exemple** : 
-    > Échec de la conversion d'un fichier JSON en CSV.
-    - **Actions** :
-        - Enregistrement de l'erreur dans le journal.
-        - Affichage d'un message d'erreur critique pour informer l'utilisateur.
+
+   - **Description** : Erreurs liées au traitement des données, comme une incohérence dans les fichiers ou une opération non valide.
+   - **Exemple** :
+     > Échec de la conversion d'un fichier JSON en CSV.
+   - **Actions** :
+     - Enregistrement de l'erreur dans le journal.
+     - Affichage d'un message d'erreur critique pour informer l'utilisateur.
+
+<br>
+<details>
+<summary>Exemple de message d'erreur Critique</summary>
+<div>
+  <img src="doc\images\Erreur_Critique.png" alt="Message d'erreur Critique"/>
+</div>
+</details>
+<br> 
 
 3. **_Erreur Fatale_** :
-    - **Description** : Erreurs graves empêchant l'application de fonctionner correctement.
-    - **Exemple** : 
-    > Fichier de configuration manquant ou corrompu.
-    - **Actions** :
-        - Enregistrement de l'erreur dans le journal.
-        - Affichage d'un message d'erreur fatal pour l'utilisateur.
-        - Arrêt immédiat de l'application pour éviter des comportements imprévisibles.
+   - **Description** : Erreurs graves empêchant l'application de fonctionner correctement.
+   - **Exemple** :
+     > Fichier de configuration manquant ou corrompu.
+   - **Actions** :
+     - Enregistrement de l'erreur dans le journal.
+     - Affichage d'un message d'erreur fatal pour l'utilisateur.
+     - Arrêt immédiat de l'application pour éviter des comportements imprévisibles.
+
+<br>
+<details>
+<summary>Exemple de message d'erreur Fatale</summary>
+<div>
+  <img src="doc\images\Erreur_Fatale.png" alt="Message d'erreur Fatale"/>
+</div>
+</details>
+<br> 
 
 ### E - Carte d'identité des musées
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 <div align="center">
-  <img src="doc/img/Carte_identite.png" alt="Carte Identité"/>
+  <img src="doc/images/Carte_identite.png" alt="Carte Identité"/>
 </div>
 
 Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :
 
 1. **_Informations de base_** :
-    - Nom officiel du musée.
-    - Région, département, ville, et adresse.
-    - Domaine thématique.
+   - Nom officiel du musée.
+   - Région, département, ville, et adresse.
+   - Domaine thématique.
 2. **_Autres informations_** :
-    - Année de création.
-    - Catégorie du musée.
+   - Année de création.
+   - Catégorie du musée.
 3. **_À découvrir_** :
-    - Histoire autour du musée.
-    - Thème principal du musée.
-    - Statut de protection du bâtiment (pour les musées historiques).
-    - Lien cliquable vers le site officiel du musée.
+   - Histoire autour du musée.
+   - Thème principal du musée.
+   - Statut de protection du bâtiment (pour les musées historiques).
+   - Lien cliquable vers le site officiel du musée.
 4. **_À visiter_** :
-    - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
-  
+   - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
+
 - Le bouton "Siteweb" permet d'aller sur le site web du musée
 - Le bouton "voir sur la carte" permet d'aller sur google maps grâce aux coordonnées GPS donner
 - Le bouton "Quitter" permet de fermer la carte identité
@@ -372,19 +411,19 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 ![---](ressources/image/rainbow.png)
 
 | **Système d'exploitation** | **Très bonne** | **Moyenne** | **Faible** |
-|----------------------------|----------------|-------------|------------|
-| **Windows 11**             | ✔️            | ☐           | ☐         |
-| **Arch Linux Plasma 11**   | ☐             | ✔️          | ☐         |
-| **Ubuntu**                 | ☐             | ✔️          | ☐         |
-| **Hyprland on Arch Linux** | ☐             | ✔️          | ☐         |
-| **MacOS**                  | ✔️             | ☐          |  ☐        |
+| -------------------------- | -------------- | ----------- | ---------- |
+| **Windows 11**             | ✔️             | ☐           | ☐          |
+| **Arch Linux Plasma 11**   | ☐              | ✔️          | ☐          |
+| **Ubuntu**                 | ☐              | ✔️          | ☐          |
+| **Hyprland on Arch Linux** | ☐              | ✔️          | ☐          |
+| **MacOS**                  | ✔️             | ☐           | ☐          |
 
 > [!WARNING]
 > Actuellement, la meilleure version d'OS pour une expérience sans bug est Windows 11. La compatibilité n'est pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour garantir une expérience utilisateur optimale sur tous les systèmes d'exploitation.
 
 ### G - Autres Fonctionnalités
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 - **Ajout d'une icône pour l'application** :  
   Une icône personnalisée a été ajoutée pour représenter l'application.
@@ -399,26 +438,28 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
   À la fin du rapport, une option "Export to PDF" est disponible. En cliquant sur ce bouton, vous pouvez générer une version PDF du rapport.
 
 - **Correction de la base de données** :  
-  Nous avons constaté des erreurs de saisie dans le fichier `musee-de-france-base-musee.json`. Ces erreurs sont automatiquement corrigées dans le fichier `musees.csv` grâce à des traitements effectués dans la classe `Traitement.java`. Les corrections incluent :  
-  - **Harmonisation des mots** : Mise en majuscule des mots pour uniformiser les données.  
-  - **Suppression des doublons** : Élimination des incohérences telles que "Océanie/OCéanie" ou "Beaux-Arts/Beaux-arts".  
+  Nous avons constaté des erreurs de saisie dans le fichier `musee-de-france-base-musee.json`. Ces erreurs sont automatiquement corrigées dans le fichier `musees.csv` grâce à des traitements effectués dans la classe `Traitement.java`. Les corrections incluent :
+
+  - **Harmonisation des mots** : Mise en majuscule des mots pour uniformiser les données.
+  - **Suppression des doublons** : Élimination des incohérences telles que "Océanie/OCéanie" ou "Beaux-Arts/Beaux-arts".
 
 - **Amélioration de la présentation dans les JComboBox** :
   - **Ordre alphabétique** : Les éléments affichés dans les `JComboBox` sont désormais triés par ordre alphabétique, facilitant la recherche et la sélection des options.
-  - **Découpage des domaines thématiques multiples** :  Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
+  - **Découpage des domaines thématiques multiples** : Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
 
 <!-- BIBLIOTHEQUES UTILISEES -->
+
 ## IV - Bibliothèques utilisées
 
 ### A - Conversion JSON vers CSV
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 - [json-20210307.jar](https://jar-download.com/artifacts/org.json/json/20210307/source-code) : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
 
 ### B - Génération de diagrammes au format SVG
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 - [jsvg-1.7.0.jar](https://github.com/weisJ/jsvg) : Permet la création de diagrammes au format SVG.
 - [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne pour l'interface graphique.
@@ -426,7 +467,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ### C - Tests unitaires
 
-![---](ressources/image/rainbow.png)
+![---](ressources/image/Rainbow.png)
 
 - [junit-4.13.2.jar](https://mvnrepository.com/artifact/junit/junit/4.13.2) : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
 - [hamcrest-core-1.3.jar](https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3) : Permet de formuler des assertions de manière claire et expressive
@@ -434,11 +475,13 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 ### D - Génération des diagrammes
 
 <!-- l'image d'origine de l'arc-en-ciel vient de cette personne -->
+
 ![-](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
 - [L2GEN.jar](https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND) : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).
 
 <!-- CONTRIBUTION -->
+
 ## V - Contribution
 
 <!-- TABLEAU DES CONTRIBUTEURS-->
@@ -448,7 +491,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/equiniou">
       <!-- Redirection vers le profil de la personne lors d'un clique sur les composant compris dans l'encapsulation -->
-        <img src="doc/img/profil/Ewen.jpg" width="100px;" alt="Ewen Quiniou"/><br/>
+        <img src="doc/images/profil/Ewen.jpg" width="100px;" alt="Ewen Quiniou"/><br/>
         <sub><b>Ewen Quiniou</b></sub>
         <br>
         <sub><em>Product Owner</em></sub>
@@ -465,7 +508,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
     </td>
     <td align="center">
       <a href="https://gitlab2.istic.univ-rennes1.fr/jvautrain">
-        <img src="doc/img/profil/Jolan.png" width="100px;" alt="Jolan Vautrain"/><br/>
+        <img src="doc/images/profil/Jolan.png" width="100px;" alt="Jolan Vautrain"/><br/>
         <sub><b>Jolan Vautrain</b></sub>
         <br>
         <sub><em>Développeur</em></sub>
@@ -508,6 +551,7 @@ Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des
 > Nous rappelons que les images proviennent d'internet et ne correspondent pas à notre aspect.
 
 <!-- A PROPOS -->
+
 ## VI - Remarques
 
 Si vous rencontrez des difficultés lors de l'utilisation de l'application, voici quelques étapes pour vous aider à résoudre les problèmes :
@@ -517,18 +561,20 @@ Si vous rencontrez des difficultés lors de l'utilisation de l'application, voic
 <summary> Les étapes à suivre </summary>
 
 1. **Consultez les journaux d'erreurs** :  
-  Les journaux d'erreurs sont disponibles dans le dossier `data/erreur`. Ils contiennent des informations détaillées sur les erreurs rencontrées, ce qui peut vous aider à identifier et résoudre les problèmes.
+   Les journaux d'erreurs sont disponibles dans le dossier `data/erreur`. Ils contiennent des informations détaillées sur les erreurs rencontrées, ce qui peut vous aider à identifier et résoudre les problèmes.
 
 2. **Vérifiez la configuration de votre environnement** :  
-  Assurez-vous que votre environnement est correctement configuré, notamment :
-  - **Version de Java** : Utilisez une version compatible avec l'application.
-  - **Encodage UTF-8** : Vérifiez que l'encodage des fichiers est bien en UTF-8.
-  - **Dépendances** : Assurez-vous que toutes les bibliothèques nécessaires sont correctement installées.
+   Assurez-vous que votre environnement est correctement configuré, notamment :
+
+- **Version de Java** : Utilisez une version compatible avec l'application.
+- **Encodage UTF-8** : Vérifiez que l'encodage des fichiers est bien en UTF-8.
+- **Dépendances** : Assurez-vous que toutes les bibliothèques nécessaires sont correctement installées.
 
 3. **Référez-vous à la documentation** :  
-  Une documentation complète est incluse dans le projet. Vous pouvez la trouver dans le dossier `doc/javadoc`. Elle contient des explications détaillées sur les fonctionnalités et l'utilisation de l'application.
+   Une documentation complète est incluse dans le projet. Vous pouvez la trouver dans le dossier `doc/javadoc`. Elle contient des explications détaillées sur les fonctionnalités et l'utilisation de l'application.
 
-Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet. 
+Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet.
+
 </details>
 <br>
 
