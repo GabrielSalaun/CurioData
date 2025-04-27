@@ -11,6 +11,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.plaf.basic.BasicCheckBoxUI;
+import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
@@ -100,7 +101,7 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
 
                 BufferedImage img = null;
                 try {
-                    img = ImageIO.read(new File("data/graphisms/checkmark.png"));
+                    img = ImageIO.read(new File(Propriete.getCheminFichierCheckmark()));
                 } catch (IOException e) {
                     throw new ErreurFatale(
                             "Veuillez vérifier le chemin de l'image.",

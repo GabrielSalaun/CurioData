@@ -83,7 +83,7 @@ Avant de commencer à utiliser l'application, vous devez l'installer et l'exécu
 
 ### A - Interface Utilisateur
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 L'interface graphique est divisée en deux sections principales, nous allons commencer par la partie de gauche :
 
@@ -148,7 +148,7 @@ Cette section affiche les musées correspondant aux critères sélectionnés, of
 
 ### B - Rapport
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 #### 1 - Menu de configuration
 
@@ -234,7 +234,7 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 
 ### A - Personnalisation de l'interface graphique :
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - **Ajout de couleurs variées pour l'arrière-plan** :
 
@@ -263,13 +263,13 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 
 ### B - Critères de filtrage avancés
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
 
 ### C - Triage de la listes musées
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 ![Liste_musee](doc/gifs/Liste_musee.gif)
 
@@ -288,22 +288,30 @@ Ces options de tri offrent un éventail de choix pour naviguer dans la liste des
 
 ### D - Gestion des erreurs
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 #### 1 - Journaux et Fenêtres d'Alerte
 
-- **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier `data\erreur` et suivent une convention de nommage claire : `log_erreur_<Mois>_<Jour>.log`. Par exemple, un fichier généré le 25 mars sera nommé `log_erreur_03_25.log`.
+- **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier `data\erreur` et suivent une convention de nommage explicite : `log_erreur_<Mois>_<Jour>.log`. Par exemple, un fichier généré le 25 mars sera nommé `log_erreur_03_25.log`.  
+
+Chaque fichier journal est structuré de la même manière pour une lecture et une analyse simplifiées :  
+1. **Niveau de gravité** : Indique la sévérité de l'erreur (par exemple, `FATALE` dans l'exemple ci-dessous).  
+2. **Message descriptif** : Fournit des informations claires sur l'erreur et des pistes pour la résoudre, incluant la classe et le fichier concernés.  
+3. **Horodatage** : Affiche la date et l'heure précises de l'erreur.  
+4. **Exception levée** : Contient le type d'exception et son message associé.  
+5. **Trace de la pile** : Fournit un pavé détaillé des appels de méthode ayant conduit à l'erreur pour faciliter l'identification de la source du problème.  
 
 <br>
 <details>
-<summary>Exemple de message d'erreurs dans le fichier "log_erreur_03_25" :</summary>
+<summary>Exemple de message d'erreurs dans le fichier "log_erreur_04_27" :</summary>
 <pre>
 --------------------------------------------------
-Type d'erreur : Fichier introuvable : data\musees-de-france-base-musee.json\fichier.json dans class src.fr.univrennes.istic.l2gen.musee.Traitements
-[2025-03-25T14:05:00.039996700] java.io.FileNotFoundException: Le fichier spécifié n'existe pas : data\musees-de-france-base-musee.json\fichier.json
-    at src.fr.univrennes.istic.l2gen.musee.Traitements.getCheminAbsolue(Traitements. java:228)
-    at src.fr.univrennes.istic.l2gen.musee.Traitements.lireFichier(Traitements.java:178)
-    at test.fr.univrennes.istic.l2gen.musee.TestTraitements.testLireFichierFileNotFound(TestTraitements.java:81)
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:49:20.697808600] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
 --------------------------------------------------
 </pre>
 </details>
@@ -379,7 +387,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
 
 ### E - Carte d'identité des musées
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 <div align="center">
   <img src="doc/images/Carte_identite.png" alt="Carte Identité"/>
@@ -423,7 +431,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ### G - Autres Fonctionnalités
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - **Ajout d'une icône pour l'application** :  
   Une icône personnalisée a été ajoutée pour représenter l'application.
@@ -453,13 +461,13 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ### A - Conversion JSON vers CSV
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - [json-20210307.jar](https://jar-download.com/artifacts/org.json/json/20210307/source-code) : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.
 
 ### B - Génération de diagrammes au format SVG
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - [jsvg-1.7.0.jar](https://github.com/weisJ/jsvg) : Permet la création de diagrammes au format SVG.
 - [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne pour l'interface graphique.
@@ -467,7 +475,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ### C - Tests unitaires
 
-![---](ressources/image/Rainbow.png)
+![---](ressources/image/rainbow.png)
 
 - [junit-4.13.2.jar](https://mvnrepository.com/artifact/junit/junit/4.13.2) : Utilisée pour les tests unitaires afin d'assurer la fiabilité du code.
 - [hamcrest-core-1.3.jar](https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3) : Permet de formuler des assertions de manière claire et expressive

@@ -45,6 +45,10 @@ public class CustomToggleButton extends JPanel {
      */
     private String texte = "DÉSACTIVÉ";
 
+    private static Color colorOff = new Color(200, 50, 50); // Rouge
+
+    private static Color colorON = new Color(76, 175, 80); // Vert
+
     /**
      * Constructeur du bouton personnalisé.
      * <p>
@@ -183,15 +187,15 @@ public class CustomToggleButton extends JPanel {
             int etape = 30; // Nombre d'étapes pour le dégradé
             Color couleurDepart;
             if (isActive) { // Si le bouton est activé
-                couleurDepart = Propriete.getColorOff(); // Si le bouton est activé, la couleur de départ est rouge
+                couleurDepart = colorOff; // Si le bouton est activé, la couleur de départ est rouge
             } else {
-                couleurDepart = Propriete.getColorOn(); // Sinon, la couleur de départ est verte
+                couleurDepart = colorON; // Sinon, la couleur de départ est verte
             }
             Color couleurFin;
             if (isActive) { // Si le bouton est activé
-                couleurFin = Propriete.getColorOn(); // Si le bouton est activé, la couleur de fin est verte
+                couleurFin = colorON; // Si le bouton est activé, la couleur de fin est verte
             } else {
-                couleurFin = Propriete.getColorOff(); // Sinon, la couleur de fin est rouge
+                couleurFin = colorOff; // Sinon, la couleur de fin est rouge
             }
 
             for (int i = 0; i <= etape; i++) { // Pour chaque étape du dégradé

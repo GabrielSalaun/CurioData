@@ -13,7 +13,6 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFonctionnelle;
-import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
@@ -96,7 +95,7 @@ public class PanelFinition extends JPanel {
                         PanelFinition.class,
                         null);
             } else {
-                JFrame frame = new JFrame(UIManagerConfigurateur.getNomApplication());
+                JFrame frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
                 frame.add(new PanelParametre(donnees, panelDroit, frame));
                 frame.setVisible(true);
 
