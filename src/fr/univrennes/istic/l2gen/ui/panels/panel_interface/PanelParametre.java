@@ -3,10 +3,10 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import javax.swing.JPanel;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -176,25 +176,24 @@ public class PanelParametre extends JPanel {
         rapport = new Boutons("  Générer le rapport");
         add(rapport);
 
-        rapport.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String rapportHTML = generateur.genererRapportHTML("Rapport",
-                        "Rapport de l'application CurioData, d'après vos critères.");
-                donnees.museesCorrespondants();
-                panelDroit.afficherPanelResultat();
-                generateur.enregistrerRapport(rapportHTML);
+        rapport.addActionListener(e -> {
+            String rapportHTML = generateur.genererRapportHTML("Rapport",
+                    "Rapport de l'application CurioData, d'après vos critères.");
+            donnees.museesCorrespondants();
+            panelDroit.afficherPanelResultat();
+            generateur.enregistrerRapport(rapportHTML);
 
-                File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
-                try {
-                    Desktop.getDesktop().browse(htmlFile.toURI());
+            File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
+            try {
+                Desktop.getDesktop().browse(htmlFile.toURI());
 
-                } catch (IOException e1) {
-                    throw new ErreurCritique("Une erreur est survenue lors de l'ouverture du fichier HTML",
-                            PanelFinition.class, e1);
-                } finally {
-                    frame.dispose();
-                }
+            } catch (IOException ex) {
+                throw new ErreurCritique(
+                        "Veuillez vérifier le code",
+                        PanelFinition.class,
+                        new IOException("Erreur d'ouverture du fichier HTML"));
+            } finally {
+                frame.dispose();
             }
         });
     }

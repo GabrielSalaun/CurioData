@@ -1,8 +1,10 @@
 package src.fr.univrennes.istic.l2gen;
 
+import java.awt.Toolkit;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFonctionnelle;
+import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 
@@ -23,6 +25,10 @@ public class Main {
 
     public void run() {
         try {
+            // Configuration de SafeEventQueue pour gérer les exceptions dans l'interface graphique
+            // et éviter l'affichage des erreurs de compilation dans la console.
+            Toolkit.getDefaultToolkit().getSystemEventQueue().push(new TraitementsExceptions.SafeEventQueue());
+
             // Initialisation des données CSV
             Traitements donnees = new Traitements();
             donnees.initialisation();

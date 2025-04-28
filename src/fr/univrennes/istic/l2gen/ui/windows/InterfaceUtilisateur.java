@@ -204,7 +204,7 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public void lancerFrame() {
-        frame = new JFrame(UIManagerConfigurateur.getNomApplication());
+        frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
         frame.setLayout(null);
 
         // Ajouter les panneaux à la fenêtre
@@ -213,7 +213,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Configurer et afficher la fenêtre
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        frame.setSize(UIManagerConfigurateur.getWidth(), UIManagerConfigurateur.getHeight());
+        frame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight());
         frame.setLocationRelativeTo(null); // Centrer la fenêtre sur l'écran
 
         // Chargement de l’icône

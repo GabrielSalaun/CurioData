@@ -1,0 +1,104 @@
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:05:52.746727800] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:06:56.184795600] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:07:58.053909100] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:08:08.491298] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:09:40.729101600] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:10:37.326901800] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:11:22.129257900] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:15:37.318588] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:16:18.431632700] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:17:52.983781600] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:49:20.697808600] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+CRITIQUE : Veuillez vérifier que le fichier CSV est correct dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:51:45.927542] java.io.IOException: Erreur lors de la lecture du fichier CSV.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:574)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------
+--------------------------------------------------
+CRITIQUE : Veuillez vérifier que le fichier CSV est correct dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-27T14:52:13.218742800] java.io.IOException: Erreur lors de la lecture du fichier CSV.
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:574)
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
+	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
+	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+--------------------------------------------------

@@ -34,7 +34,10 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
     protected ComboPopup createPopup() {
         try {
             if (comboBox == null) {
-                throw new IllegalStateException("ComboBox est null");
+                throw new ErreurCritique(
+                        "Veuillez instancier le comboBox avant d'utiliser CustomComboBoxUI",
+                        CustomCheckBoxUI.class,
+                        new NullPointerException("Le comboBox est null"));
             }
             return new BasicComboPopup(comboBox) {
                 @Override
@@ -45,7 +48,10 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
                     JScrollBar scrollBar = scroller.getVerticalScrollBar();
 
                     if (scrollBar == null) {
-                        throw new IllegalStateException("VerticalScrollBar est null");
+                        throw new ErreurCritique(
+                                "Veuillez instancier le scrollBar avant d'utiliser CustomComboBoxUI",
+                                CustomCheckBoxUI.class,
+                                new NullPointerException("Le scrollBar est null"));
                     }
 
                     scrollBar.setUI(new CustomScrollBarUI(scrollBar, scrollWidth));
@@ -53,17 +59,20 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
                     return scroller;
                 }
             };
-        } catch (IllegalStateException e) {
-            throw new ErreurCritique("Erreur dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
         } catch (Exception e) {
-            throw new ErreurCritique("Erreur inattendue dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
+            throw new ErreurCritique(
+                    "Veuillez instancier le comboBox avant d'utiliser CustomComboBoxUI",
+                    CustomCheckBoxUI.class,
+                    new Exception("Erreur lors de la création du popup"));
         }
     }
 
     @Override
     protected JButton createArrowButton() {
-        JButton arrowButton = new BasicArrowButton(SwingConstants.SOUTH, UIManagerConfigurateur.getCouleurElements(),
+        JButton arrowButton = new BasicArrowButton(SwingConstants.SOUTH,
+                UIManagerConfigurateur.getCouleurElements(),
                 Color.red, UIManagerConfigurateur.getCouleurBackground2(), Color.green);
+                
         arrowButton.setBorder(BorderFactory.createEmptyBorder());
         return arrowButton;
     }

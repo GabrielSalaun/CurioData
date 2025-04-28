@@ -1,29 +1,38 @@
 package src.fr.univrennes.istic.l2gen.constants;
 
-import java.awt.Color;
-
 /**
  * Classe contenant les propriétés du package.
  * <p>
- * Ce fichier contient les propriétés du package. Il inclut les chemins de fichiers,
- * les URL, et les couleurs utilisées dans l'application. Les propriétés sont les suivantes :
+ * Ce fichier contient les propriétés du package. Il inclut les chemins de
+ * fichiers,
+ * les URL, et les couleurs utilisées dans l'application. Les propriétés sont
+ * les suivantes :
  * <ul>
- *     <li>{@code URL_JSON} : URL du fichier JSON à télécharger.</li>
- *     <li>{@code CHEMIN_FICHIER_CSV} : Chemin du fichier CSV.</li>
- *     <li>{@code CHEMIN_FICHIER_JSON} : Chemin du fichier JSON.</li>
- *     <li>{@code CHEMIN_TEST_IMPORTATION_JSON} : Chemin du fichier de test d'importation JSON.</li>
- *     <li>{@code CHEMIN_TEST_IMPORTATION_CSV} : Chemin du fichier de test d'importation CSV.</li>
- *     <li>{@code CHEMIN_TEST_TRAITEMENT_JSON} : Chemin du fichier de test de traitement JSON.</li>
- *     <li>{@code CHEMIN_TEST_TRAITEMENT_CSV} : Chemin du fichier de test de traitement CSV.</li>
- *     <li>{@code CHEMIN_FICHIER_ERREUR} : Chemin du fichier du log d'erreur.</li>
- *     <li>{@code COLOR_OFF} : Couleur du bouton désactivé pour le ToggleButton.</li>
- *     <li>{@code COLOR_ON} : Couleur du bouton activé pour le ToggleButton.</li>
- *     <li>{@code CHEMIN_FICHIER_RAPPORT_HTML} : Chemin du fichier de rapport HTML.</li>
- *     <li>{@code CHEMIN_FICHIER_RAPPORT_PDF} : Chemin du fichier de rapport PDF.</li>
- *     <li>{@code CHEMIN_DOSSIER_DIAGRAMME} : Chemin du dossier des diagrammes.</li>
- *     <li>{@code NOM_DIAGRAMME_DOMAINE_THEMATIQUE} : Nom du diagramme pour le domaine thématique.</li>
- *     <li>{@code NOM_DIAGRAMME_CRITERE} : Nom du diagramme pour les critères.</li>
- *     <li>{@code NOM_DIAGRAMME_ANNEE_CREATION} : Nom du diagramme pour l'année de création.</li>
+ * <li>{@code URL_JSON} : URL du fichier JSON à télécharger.</li>
+ * <li>{@code CHEMIN_FICHIER_CSV} : Chemin du fichier CSV.</li>
+ * <li>{@code CHEMIN_FICHIER_JSON} : Chemin du fichier JSON.</li>
+ * <li>{@code CHEMIN_TEST_IMPORTATION_JSON} : Chemin du fichier de test
+ * d'importation JSON.</li>
+ * <li>{@code CHEMIN_TEST_IMPORTATION_CSV} : Chemin du fichier de test
+ * d'importation CSV.</li>
+ * <li>{@code CHEMIN_TEST_TRAITEMENT_JSON} : Chemin du fichier de test de
+ * traitement JSON.</li>
+ * <li>{@code CHEMIN_TEST_TRAITEMENT_CSV} : Chemin du fichier de test de
+ * traitement CSV.</li>
+ * <li>{@code CHEMIN_FICHIER_ERREUR} : Chemin du fichier du log d'erreur.</li>
+ * <li>{@code COLOR_OFF} : Couleur du bouton désactivé pour le
+ * ToggleButton.</li>
+ * <li>{@code COLOR_ON} : Couleur du bouton activé pour le ToggleButton.</li>
+ * <li>{@code CHEMIN_FICHIER_RAPPORT_HTML} : Chemin du fichier de rapport
+ * HTML.</li>
+ * <li>{@code CHEMIN_FICHIER_RAPPORT_PDF} : Chemin du fichier de rapport
+ * PDF.</li>
+ * <li>{@code CHEMIN_DOSSIER_DIAGRAMME} : Chemin du dossier des diagrammes.</li>
+ * <li>{@code NOM_DIAGRAMME_DOMAINE_THEMATIQUE} : Nom du diagramme pour le
+ * domaine thématique.</li>
+ * <li>{@code NOM_DIAGRAMME_CRITERE} : Nom du diagramme pour les critères.</li>
+ * <li>{@code NOM_DIAGRAMME_ANNEE_CREATION} : Nom du diagramme pour l'année de
+ * création.</li>
  * </ul>
  * </p>
  *
@@ -90,19 +99,19 @@ public class Propriete {
      * En-tête du fichier CSV.
      */
     private static final String ENTETE_FICHIER_CSV = "nom_officiel;"
-                                                    + "region;"
-                                                    + "departement;"
-                                                    + "domaine_thematique;"
-                                                    + "ville;"
-                                                    + "adresse;"
-                                                    + "annee_creation;"
-                                                    + "categorie;"
-                                                    + "histoire;"
-                                                    + "themes;"
-                                                    + "protection_batiment;"
-                                                    + "url;"
-                                                    + "coordonnees;"
-                                                    + "\n";
+            + "region;"
+            + "departement;"
+            + "domaine_thematique;"
+            + "ville;"
+            + "adresse;"
+            + "annee_creation;"
+            + "categorie;"
+            + "histoire;"
+            + "themes;"
+            + "protection_batiment;"
+            + "url;"
+            + "coordonnees;"
+            + "\n";
 
     /**
      * Chemin du fichier de rapport HTML.
@@ -134,15 +143,7 @@ public class Propriete {
      */
     private static final String NOM_DIAGRAMME_ANNEE_CREATION = "annee_creation.svg";
 
-    /**
-     * Couleur du bouton désactivé pour le ToggleButton.
-     */
-    private static final Color COLOR_OFF = new Color(200, 50, 50); // Rouge
-
-    /**
-     * Couleur du bouton activé pour le ToggleButton.
-     */
-    private static final Color COLOR_ON = new Color(76, 175, 80); // Vert
+    private static final String CHEMIN_FICHIER_CHECKMARK = "data/graphisms/checkmark.png";
 
     /**
      * Retourne l'URL du fichier JSON.
@@ -226,24 +227,6 @@ public class Propriete {
     }
 
     /**
-     * Retourne la couleur du bouton désactivé.
-     *
-     * @return {@code Color} : Couleur du bouton désactivé.
-     */
-    public static Color getColorOff() {
-        return COLOR_OFF;
-    }
-
-    /**
-     * Retourne la couleur du bouton activé.
-     *
-     * @return {@code Color} : Couleur du bouton activé.
-     */
-    public static Color getColorOn() {
-        return COLOR_ON;
-    }
-
-    /**
      * Retourne le chemin du fichier de rapport HTML.
      *
      * @return {@code String} : Chemin du fichier de rapport HTML.
@@ -295,5 +278,14 @@ public class Propriete {
      */
     public static String getNomDiagrammeAnneeCreation() {
         return NOM_DIAGRAMME_ANNEE_CREATION;
+    }
+
+    /**
+     * Retourne le chemin du fichier de checkmark.
+     *
+     * @return {@code String} : Chemin du fichier de checkmark.
+     */
+    public static String getCheminFichierCheckmark() {
+        return CHEMIN_FICHIER_CHECKMARK;
     }
 }

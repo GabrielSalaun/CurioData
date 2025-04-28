@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
@@ -79,15 +80,15 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public PanelDescription() {
-        this.typeGraphique = "Diagramme Vertical";
-        setLayout(new GridLayout(5, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
-        setPreferredSize(new Dimension(360, 250)); // Dimensions du panneau
+            this.typeGraphique = "Diagramme Vertical";
+            setLayout(new GridLayout(5, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
+            setPreferredSize(new Dimension(360, 250)); // Dimensions du panneau
 
-        JLabel titre = new JLabel("Description : ", JLabel.CENTER); // JLabel titre au centre
-        titre.setFont(UIManagerConfigurateur.getTitreFont());
-        add(titre); // Ajout du titre à la ligne 1
+            JLabel titre = new JLabel("Description : ", SwingConstants.CENTER); // JLabel titre au centre
+            titre.setFont(UIManagerConfigurateur.getTitreFont());
+            add(titre); // Ajout du titre à la ligne 1
 
-        contenuPanelDescription(); // Initialisation des listes de données
+            contenuPanelDescription(); // Initialisation des listes de données
     }
 
     /**
@@ -231,7 +232,7 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseTypeGraphique() {
-        descriptionTypeGraphique.setText("Type de graphique : " + typeGraphique);
+        descriptionTypeGraphique.setText(" Type de graphique : " + typeGraphique);
     }
 
     /**

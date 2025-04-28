@@ -3,6 +3,7 @@ package src.fr.univrennes.istic.l2gen.utilis;
 import java.awt.Color;
 import java.awt.Font;
 import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 
 /**
@@ -28,11 +29,13 @@ public class UIManagerConfigurateur {
         throw new UnsupportedOperationException("Cette classe ne peut pas être instanciée.");
     }
 
-    private static final String NOM_APPLICATION = "CurioData";
+    private static final String APPLICATION_NOM = "CurioData";
 
-    private static final int WIDTH = 1189;
+    private static final int APPLICATION_WIDTH = 1189;
 
-    private static final int HEIGHT = 760;
+    private static final int APPLICATION_HEIGHT = 760;
+
+    private static final int CARTE_ID_WIDTH = 1580;
 
     /**
      * Font pour les titres
@@ -76,8 +79,20 @@ public class UIManagerConfigurateur {
 
     private static final String CHEMIN_ICONE = "ressources\\image\\icone.png";
 
-    public static String getNomApplication() {
-        return NOM_APPLICATION;
+    public static String getApplicationNom() {
+        return APPLICATION_NOM;
+    }
+
+    public static int getApplicationWidth() {
+        return APPLICATION_WIDTH;
+    }
+
+    public static int getApplicationHeight() {
+        return APPLICATION_HEIGHT;
+    }
+
+    public static int getCarteIdWidth() {
+        return CARTE_ID_WIDTH;
     }
 
     public static Font getTitreFont() {
@@ -108,14 +123,6 @@ public class UIManagerConfigurateur {
         return COULEUR_ROUGE;
     }
 
-    public static int getWidth() {
-        return WIDTH;
-    }
-
-    public static int getHeight() {
-        return HEIGHT;
-    }
-
     public static String getCheminIcone() {
         return CHEMIN_ICONE;
     }
@@ -131,13 +138,51 @@ public class UIManagerConfigurateur {
         try {
             // Configuration de l'interface utilisateur avec le look and feel du
             // système d'exploitation
-            javax.swing.UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+            UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
             gestionFonts();
             gestionCouleur();
 
-        } catch (Exception e) {
-            throw new ErreurFatale("Erreur lors de la configuration de l'interface utilisateur",
-                    UIManagerConfigurateur.class, e);
+        } catch (ClassNotFoundException ex) {
+            throw new ErreurFatale(
+                    "Vérifiez que le nom du LookAndFeel est correct.",
+                    UIManagerConfigurateur.class,
+                    new ClassNotFoundException("La classe du LookAndFeel spécifié est introuvable."));
+
+        } catch (InstantiationException ex) {
+            throw new ErreurFatale(
+                    "Assurez-vous que le LookAndFeel est correctement implémenté.",
+                    UIManagerConfigurateur.class,
+                    new InstantiationException("Impossible d'instancier le LookAndFeel spécifié."));
+
+        } catch (IllegalAccessException ex) {
+            throw new ErreurFatale(
+                    "Vérifiez les permissions d'accès.",
+                    UIManagerConfigurateur.class,
+                    new IllegalAccessException("Accès illégal à la classe du LookAndFeel."));
+
+        } catch (IllegalArgumentException ex) {
+            throw new ErreurFatale(
+                    "Vérifiez les paramètres passés.",
+                    UIManagerConfigurateur.class,
+                    new IllegalArgumentException("Argument invalide pour la configuration des couleurs."));
+
+        } catch (UnsupportedLookAndFeelException ex) {
+            throw new ErreurFatale(
+                    "Essayez un autre LookAndFeel.",
+                    UIManagerConfigurateur.class,
+                    new UnsupportedLookAndFeelException("Le LookAndFeel spécifié n'est pas pris en charge par la plateforme."));
+
+        } catch (ClassCastException ex) {
+            throw new ErreurFatale(
+                    "Vérifiez les types utilisés.",
+                    UIManagerConfigurateur.class,
+                    new ClassCastException("Erreur de conversion de classe lors de la configuration de l'interface utilisateur."));
+
+        } catch (Exception ex) {
+            throw new ErreurFatale(
+                    "Consultez les détails de l'exception.",
+                    UIManagerConfigurateur.class,
+                    new Exception("Erreur inattendue lors de la configuration de l'interface utilisateur."));
         }
     }
 

@@ -3,7 +3,6 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -11,6 +10,7 @@ import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
@@ -88,33 +88,24 @@ public class PanelTypeGraphique extends JPanel {
         fHorizontal = new Boutons("<html><div style='text-align: center'>Faisceau<br>Horizontal</div></html>");
         fVertical = new Boutons("<html><div style='text-align: center'>Faisceau<br>Vertical</div></html>");
 
-        camembert.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                typeDiagramme = DiagType.DIAGCAMEMBERTS;
-                if (panelDescription != null) {
-                    panelDescription.ajoutTypeGraphique();
-                }
+        camembert.addActionListener(e -> {
+            typeDiagramme = DiagType.DIAGCAMEMBERTS;
+            if (panelDescription != null) {
+                panelDescription.ajoutTypeGraphique();
             }
         });
 
-        fHorizontal.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                typeDiagramme = DiagType.DIAGBARRES;
-                if (panelDescription != null) {
-                    panelDescription.ajoutTypeGraphique();
-                }
+        fHorizontal.addActionListener(e -> {
+            typeDiagramme = DiagType.DIAGBARRES;
+            if (panelDescription != null) {
+                panelDescription.ajoutTypeGraphique();
             }
         });
 
-        fVertical.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                typeDiagramme = DiagType.DIAGCOLONNES;
-                if (panelDescription != null) {
-                    panelDescription.ajoutTypeGraphique();
-                }
+        fVertical.addActionListener(e -> {
+            typeDiagramme = DiagType.DIAGCOLONNES;
+            if (panelDescription != null) {
+                panelDescription.ajoutTypeGraphique();
             }
         });
 
@@ -218,7 +209,7 @@ public class PanelTypeGraphique extends JPanel {
         });
 
         // Ajout du titre
-        JLabel titre = new JLabel("Type de graphique :", JLabel.CENTER);
+        JLabel titre = new JLabel("Type de graphique :", SwingConstants.CENTER);
         titre.setFont(UIManagerConfigurateur.getTitreFont());
         add(titre);
 
@@ -238,16 +229,12 @@ public class PanelTypeGraphique extends JPanel {
         groupeBouton.add(fVertical);
 
         // Ajout d'un écouteur d'action pour les boutons
-        ActionListener boutonListener = new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                JButton source = (JButton) e.getSource(); // Récupère le bouton cliqué
-                camembert.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des boutons
-                fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des
-                                                                                    // boutons
-                fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des boutons
-                source.setBackground(Color.lightGray); // Change la couleur du bouton cliqué
-            }
+        ActionListener boutonListener = e -> {
+            JButton source = (JButton) e.getSource(); // Récupère le bouton cliqué
+            camembert.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des boutons
+            fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des boutons
+            fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3()); // Réinitialise la couleur des boutons
+            source.setBackground(Color.lightGray); // Change la couleur du bouton cliqué
         };
 
         camembert.addActionListener(boutonListener); // Ajout de l'écouteur d'action pour le bouton "Camembert"

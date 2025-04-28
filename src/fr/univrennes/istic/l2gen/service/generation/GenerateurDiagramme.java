@@ -19,7 +19,6 @@ import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFonctionnelle;
-import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
@@ -85,9 +84,9 @@ public class GenerateurDiagramme {
             // Utilisation directement de la classe TraitementsExceptions pour afficher une
             // exception car l'utilisation de la classe ErreurFonctionnelle laisse
             // apparaitre une erreur de compilation à cause de swing.
-            TraitementsExceptions.afficheException(
+            throw new ErreurFonctionnelle(
                     "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
-                    GenerateurDiagramme.class, 
+                    GenerateurDiagramme.class,
                     null);
         }
     }
@@ -348,18 +347,12 @@ public class GenerateurDiagramme {
 
         // Creation du diagramme en fonction du type de diagramme voulus.
         switch (PanelTypeGraphique.typeDiagramme) {
-            case DIAGCAMEMBERTS -> {
-                // Creer un diagramme de type Camembert.
-                diag = new DiagCamemberts(title);
-            }
-            case DIAGBARRES -> {
-                // Creer un diagramme de type FaisceauH.
-                diag = new DiagBarres(title);
-            }
-            case DIAGCOLONNES -> {
-                // Creer un diagramme de type FaisceauV.
-                diag = new DiagColonnes(title);
-            }
+            // Creer un diagramme de type Camembert.
+            case DIAGCAMEMBERTS -> diag = new DiagCamemberts(title);
+            // Creer un diagramme de type FaisceauH.
+            case DIAGBARRES -> diag = new DiagBarres(title);
+            // Creer un diagramme de type FaisceauV.
+            case DIAGCOLONNES -> diag = new DiagColonnes(title);
         }
 
         /*
@@ -445,6 +438,10 @@ public class GenerateurDiagramme {
                 case 5 -> couleurs[i] = "cyan";
                 case 6 -> couleurs[i] = "blue";
                 case 7 -> couleurs[i] = "magenta";
+                default -> throw new ErreurCritique(
+                        "Veuillez choisir un nombre de couleurs entre 1 et 8",
+                        GenerateurDiagramme.class,
+                        new IllegalArgumentException("Erreur dans la génération des couleurs"));
             }
         }
         return couleurs;
@@ -480,7 +477,15 @@ public class GenerateurDiagramme {
             ecriture.write(diag.enSVG());
             ecriture.write("\n</svg>");
         } catch (IOException e) {
-            throw new ErreurCritique("Erreur d'écriture dans le fichier", GenerateurDiagramme.class, e);
+            throw new ErreurCritique(
+                "Veuillez choisir un nom de fichier valide",
+                GenerateurDiagramme.class, 
+                new IOException("Erreur d'écriture dans le fichier"));
+        } catch (Exception e) {
+            throw new ErreurCritique(
+                "Veuillez vérifier le code de votre diagramme",
+                GenerateurDiagramme.class, 
+                new Exception("Erreur inattendue lors de la sauvegarde du fichier SVG"));
         }
     }
 }

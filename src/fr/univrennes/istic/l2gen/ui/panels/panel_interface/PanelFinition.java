@@ -11,8 +11,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
-import src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions;
-import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurFonctionnelle;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
@@ -90,15 +90,11 @@ public class PanelFinition extends JPanel {
         rapport.addActionListener(e -> {
             List<Musee> museesSelectionnees = donnees.getMuseesSelectionnes();
             if (museesSelectionnees.isEmpty()) {// Si la liste est vide, on affiche un message d'erreur
-                // Utilisation directement de la classe TraitementsExceptions pour afficher une
-                // exception car l'utilisation de la classe ErreurFonctionnelle laisse
-                // apparaitre une erreur de compilation à cause de swing.
-                TraitementsExceptions.afficheException(
-                    "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
-                    GenerateurDiagramme.class, 
-                    null);
+                throw new ErreurFonctionnelle(
+                        "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
+                        PanelFinition.class);
             } else {
-                JFrame frame = new JFrame(UIManagerConfigurateur.getNomApplication());
+                JFrame frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
                 frame.add(new PanelParametre(donnees, panelDroit, frame));
                 frame.setVisible(true);
 
@@ -109,8 +105,13 @@ public class PanelFinition extends JPanel {
 
                 // Chargement de l’icône
                 Image icone = Toolkit.getDefaultToolkit().getImage(UIManagerConfigurateur.getCheminIcone());
+                if (icone == null) {
+                    throw new ErreurFatale(
+                            "Veuillez vérifier que le chemin de l'icône est correct.",
+                            PanelFinition.class,
+                            new NullPointerException("L'icône est nulle."));
+                }
                 frame.setIconImage(icone); // Définir l'icône de la fenêtre
-
                 frame.setResizable(false);
                 frame.setVisible(true);
             }

@@ -1,30 +1,94 @@
 package src.fr.univrennes.istic.l2gen.exceptions;
 
 /**
- * Classe d'exception pour les erreurs fatales.
+ * Exception personnalisée représentant une erreur fatale empêchant la poursuite de l'exécution de l'application.
+ *
  * <p>
- * Problème de corruption de données ou de perte de données.
- * Classes manquantes, fichiers manquants, etc.
- * Initialisation de l'application impossible.
+ * L' {@code ErreurFatale} est levée lorsqu'un événement critique survient, tel qu'une corruption de données,
+ * une perte irrémédiable d'informations, ou une erreur bloquante lors de l'initialisation.
  * </p>
+ *
+ * <p>
+ * Lorsqu'une {@link #ErreurFatale(String, Class, Exception)} est déclenchée :
+ * <ul>
+ *   <li>Un message d'alerte est affiché à l'utilisateur via {@link TraitementsExceptions}.</li>
+ *   <li>L'erreur est enregistrée dans un fichier de log pour analyse ultérieure.</li>
+ *   <li>Le programme est arrêté immédiatement après le traitement de l'erreur.</li>
+ * </ul>
+ * </p>
+ *
+ * <h3>Exemple d'utilisation :</h3>
+ * <pre>{@code
+ * try {
+ *     initialiserApplication();
+ * } catch (Exception e) {
+ *     throw new ErreurFatale(
+ *           "Veuillez vérifier la configuration de l'application.", 
+ *           InitialisationService.class, 
+ *           new Exception("Erreur d'initialisation"));
+ * *     );     
+ * }
+ * }</pre>
+ *
+ * @see TraitementsExceptions
  */
 public class ErreurFatale extends RuntimeException {
 
     /**
-     * Constructeur de la classe {@code ErreurFatale}.
+     * Représente une erreur fatale nécessitant l'arrêt immédiat de l'application.
+     *
      * <p>
-     * Initialise une nouvelle instance de l'exception avec le message spécifié,
-     * la classe d'origine et la cause de l'exception.
+     * Cette exception est utilisée lorsqu'une situation critique empêche
+     * l'application de continuer à fonctionner normalement.
      * </p>
      *
-     * @param message  Le message pour résoudre l'erreur.
-     * @param origine  La classe d'origine de l'erreur.
-     * @param cause    La cause de l'erreur.
+     * <p>
+     * Lorsqu'une {@code ErreurFatale} est levée :
+     * <ul>
+     * <li>Un message d'erreur est affiché à l'utilisateur via une boîte de
+     * dialogue.</li>
+     * <li>L'erreur est enregistrée dans un fichier de log.</li>
+     * <li>L'application est arrêtée via {@code System.exit(1)}.</li>
+     * </ul>
+     * </p>
+     *
+     * <h3>Exemples d'utilisation :</h3>
+     *
+     * <pre>{@code
+     * try {
+     *     // Code susceptible de provoquer une erreur critique
+     * } catch (Exception e) {
+     *     throw new ErreurFatale(
+     *             "Veuillez vérifier la configuration de l'application.",
+     *             MaClasse.class,
+     *             new Exception("Erreur de configuration")
+     *      );
+     * }
+     * }</pre>
+     *
+     * <pre>{@code
+     * if (configuration == null) {
+     *     throw new ErreurFatale(
+     *             "Configuration introuvable.",
+     *             ConfigurationLoader.class,
+     *             new NullPointerException("Configuration est null"));
+     * }
+     * }</pre>
+     *
+     * @param message Le message destiné à l'utilisateur pour expliquer l'erreur.
+     * @param origine La classe où l'erreur a été détectée.
+     * @param cause   L'exception sous-jacente ayant causé cette erreur fatale (peut
+     *                être {@code null}).
+     * 
+     * @see TraitementsExceptions
+     * @see ErreurCritique
+     * @see ErreurFonctionnelle
      */
     public ErreurFatale(String message, Class<?> origine, Exception cause) {
-        super(message, cause);
-        
+        super(message, cause); // Appel du constructeur de la classe parente avec le message et la cause
+        // Affichage de l'erreur dans une fenêtre d'alerte
         TraitementsExceptions.afficheException(message, origine, "FATALE");
+        // Écriture de l'erreur dans un fichier de log
         TraitementsExceptions.ecritureException(message, origine, cause, "FATALE");
         System.exit(1); // Arrêt de l'application
     }

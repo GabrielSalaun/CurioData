@@ -45,9 +45,9 @@ public class Importation {
      * @param cheminFichierJson Le chemin du fichier JSON local où le contenu
      * 
      * @throws IllegalArgumentException Si l'URL du fichier JSON est invalide.
-     * @throws InterruptedException Si une interruption a été ordonnée
-     * @throws IOException Si il y a une erreure d'entrée/sortie
-     * @throws Exception Si il y a une erreure inattendue
+     * @throws InterruptedException     Si une interruption a été ordonnée
+     * @throws IOException              Si il y a une erreure d'entrée/sortie
+     * @throws Exception                Si il y a une erreure inattendue
      * 
      */
     public static void telechargerJSON(String cheminFichierJson) {
@@ -74,19 +74,30 @@ public class Importation {
             System.out.println("Fichier JSON téléchargé !");
 
         } catch (IOException e) { // Gère les exceptions d'entrée/sortie.
-            throw new ErreurCritique("Erreur lors du téléchargement du JSON.", Importation.class, e);
+            throw new ErreurCritique(
+                    "Vérifiez que l'URL du JSON est correcte et que le fichier n'est pas déjà ouvert.",
+                    Importation.class,
+                    new IOException("Erreur lors de l'écriture du fichier JSON."));
 
         } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             // Ordonne l'interruption du thread car l'exception est levée par un thread.
             Thread.currentThread().interrupt();
-            throw new ErreurCritique("Le téléchargement du JSON a été interrompu.", Importation.class, e);
+            throw new ErreurCritique(
+                    "Veuillez réessayer plus tard.",
+                    Importation.class,
+                    new InterruptedException("Téléchargement du JSON interrompu."));
 
         } catch (IllegalArgumentException e) { // Gère les exceptions d'argument illégal.
-            throw new ErreurCritique("L'URL du JSON est incorrecte.", Importation.class, e);
+            throw new ErreurCritique(
+                    "Vérifiez que l'URL du JSON est correcte.",
+                    Importation.class,
+                    new IllegalArgumentException("L'URL du JSON est incorrecte."));
 
         } catch (Exception e) { // Gère les exceptions inattendues.
-            throw new ErreurCritique("Une erreur inattendue est survenue",
-                    Importation.class, e);
+            throw new ErreurCritique(
+                    "Vérifiez que l'URL du JSON est correcte.",
+                    Importation.class, 
+                    new Exception("Erreur inattendue lors du téléchargement du JSON."));
         }
     }
 }
