@@ -24,7 +24,6 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * Cette classe représente un panneau de finition qui contient des boutons
  * pour rafraîchir les résultats et générer un rapport. Elle hérite de
  * {@code JPanel}.
- * </p>
  *
  * @author Groupe A
  */
@@ -35,23 +34,14 @@ public class PanelFinition extends JPanel {
      */
     private JButton visualiser;
 
-    /**
-     * Bouton pour générer un rapport.
-     */
     private JButton rapport;
 
-    /**
-     * Objet contenant les données et traitements des musées.
-     */
     private Traitements donnees;
 
-    /**
-     * Panneau de résultats à actualiser.
-     */
     private PanelResultat panelDroit;
 
     /**
-     * Constructeur du panneau de finition.
+     * Constructeur du panneau de rapport.
      * <p>
      * Initialise les listes de granulités et de critères, configure le panneau,
      * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de
@@ -64,52 +54,46 @@ public class PanelFinition extends JPanel {
     public PanelFinition(PanelResultat panelDroit) {
         this.panelDroit = panelDroit;
 
-        // Mise en forme du panneau avec une grille de 3 lignes et 1 colonne
+        // Mise en forme du panneau avec une grille de 2 lignes et 2 colonnes
         setLayout(new GridLayout(3, 1));
         // Définition de la taille du panneau
         setPreferredSize(new Dimension(360, 100));
+        // Couleur de l'arrière-plan du panneau
 
-        // Création d'un bouton "Visualiser les résultats" pour actualiser l'affichage de PanelResultat
+        // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
+        // PanelResultat
         visualiser = new Boutons("Visualiser les résultats");
-        // Création d'un bouton "Générer le rapport" pour générer un rapport
         rapport = new Boutons("Générer le rapport");
 
-        // Création d'un label "Finition :" pour identifier le panneau
+        // Création d'un label "Rapport" pour identifier le panneau
         JLabel titre = new JLabel("Finition :", SwingConstants.CENTER);
 
-        // Définition de la police du label
+        // Définition de la Font du label
         titre.setFont(UIManagerConfigurateur.getTitreFont());
 
-        // Ajout du label et des boutons au panneau
+        // Ajout du label et du bouton au panneau
         add(titre);
         add(visualiser);
         add(rapport);
-
-        // Ajout des écouteurs d'événements aux boutons
         actionListenerPanelFinition();
     }
 
-    /**
-     * Ajoute des écouteurs d'événements aux boutons du panneau.
-     */
     public void actionListenerPanelFinition() {
-        // Détection d'un clic sur le bouton "Visualiser les résultats"
+        // Détection d'un clic sur le bouton
         visualiser.addActionListener(e -> {
-            // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans PanelResultat
+            // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
+            // PanelResultat
             donnees.museesCorrespondants();
             panelDroit.afficherPanelResultat();
         });
 
-        // Détection d'un clic sur le bouton "Générer le rapport"
         rapport.addActionListener(e -> {
             List<Musee> museesSelectionnees = donnees.getMuseesSelectionnes();
-            if (museesSelectionnees.isEmpty()) {
-                // Si la liste est vide, on affiche un message d'erreur
+            if (museesSelectionnees.isEmpty()) {// Si la liste est vide, on affiche un message d'erreur
                 throw new ErreurFonctionnelle(
                         "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
                         PanelFinition.class);
             } else {
-                // Création d'une nouvelle fenêtre pour afficher le rapport
                 JFrame frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
                 frame.add(new PanelParametre(donnees, panelDroit, frame));
                 frame.setVisible(true);
@@ -134,11 +118,6 @@ public class PanelFinition extends JPanel {
         });
     }
 
-    /**
-     * Définit les données et traitements des musées.
-     *
-     * @param donnee L'objet contenant les données et traitements des musées.
-     */
     public void setDonnees(Traitements donnee) {
         donnees = donnee;
     }
