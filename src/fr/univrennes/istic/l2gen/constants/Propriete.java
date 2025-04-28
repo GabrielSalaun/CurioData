@@ -4,39 +4,38 @@ package src.fr.univrennes.istic.l2gen.constants;
  * Classe contenant les propriétés du package.
  * <p>
  * Ce fichier contient les propriétés du package. Il inclut les chemins de
- * fichiers,
- * les URL, et les couleurs utilisées dans l'application. Les propriétés sont
- * les suivantes :
+ * fichiers, de l'entete CSV, ainsi que l'url de la base de donnée utilisées
+ * dans l'application. Les propriétés sont les suivantes :
  * <ul>
- * <li>{@code URL_JSON} : URL du fichier JSON à télécharger.</li>
- * <li>{@code CHEMIN_FICHIER_CSV} : Chemin du fichier CSV.</li>
- * <li>{@code CHEMIN_FICHIER_JSON} : Chemin du fichier JSON.</li>
- * <li>{@code CHEMIN_TEST_IMPORTATION_JSON} : Chemin du fichier de test
- * d'importation JSON.</li>
- * <li>{@code CHEMIN_TEST_IMPORTATION_CSV} : Chemin du fichier de test
- * d'importation CSV.</li>
- * <li>{@code CHEMIN_TEST_TRAITEMENT_JSON} : Chemin du fichier de test de
- * traitement JSON.</li>
- * <li>{@code CHEMIN_TEST_TRAITEMENT_CSV} : Chemin du fichier de test de
- * traitement CSV.</li>
- * <li>{@code CHEMIN_FICHIER_ERREUR} : Chemin du fichier du log d'erreur.</li>
- * <li>{@code COLOR_OFF} : Couleur du bouton désactivé pour le
- * ToggleButton.</li>
- * <li>{@code COLOR_ON} : Couleur du bouton activé pour le ToggleButton.</li>
- * <li>{@code CHEMIN_FICHIER_RAPPORT_HTML} : Chemin du fichier de rapport
- * HTML.</li>
- * <li>{@code CHEMIN_FICHIER_RAPPORT_PDF} : Chemin du fichier de rapport
- * PDF.</li>
- * <li>{@code CHEMIN_DOSSIER_DIAGRAMME} : Chemin du dossier des diagrammes.</li>
- * <li>{@code NOM_DIAGRAMME_DOMAINE_THEMATIQUE} : Nom du diagramme pour le
- * domaine thématique.</li>
- * <li>{@code NOM_DIAGRAMME_CRITERE} : Nom du diagramme pour les critères.</li>
- * <li>{@code NOM_DIAGRAMME_ANNEE_CREATION} : Nom du diagramme pour l'année de
+ * <li>CHEMIN_DOSSIER_DIAGRAMME : Chemin du dossier des diagrammes.</li>
+ * <li>CHEMIN_FICHIER_CSV : Chemin du fichier CSV.</li>
+ * <li>CHEMIN_FICHIER_JSON : Chemin du fichier JSON.</li>
+ * <li>CHEMIN_FICHIER_ERREUR : Chemin du fichier d'erreur.</li>
+ * <li>CHEMIN_FICHIER_RAPPORT_HTML : Chemin du fichier de rapport HTML.</li>
+ * <li>CHEMIN_FICHIER_RAPPORT_PDF : Chemin du fichier de rapport PDF.</li>
+ * <li>CHEMIN_FICHIER_CHECKMARK : Chemin du fichier de checkmark.</li>
+ * <li>CHEMIN_TEST_IMPORTATION_JSON : Chemin du fichier de test d'importation
+ * JSON.</li>
+ * <li>CHEMIN_TEST_IMPORTATION_CSV : Chemin du fichier de test d'importation
+ * CSV.</li>
+ * <li>CHEMIN_TEST_TRAITEMENT_JSON : Chemin du fichier de test de traitement
+ * JSON.</li>
+ * <li>CHEMIN_TEST_TRAITEMENT_CSV : Chemin du fichier de test de traitement
+ * CSV.</li>
+ * <li>ENTETE_FICHIER_CSV : En-tête du fichier CSV.</li>
+ * <li>NOM_DIAGRAMME_DOMAINE_THEMATIQUE : Nom du diagramme pour le domaine
+ * thématique.</li>
+ * <li>NOM_DIAGRAMME_CRITERE : Nom du diagramme pour les critères.</li>
+ * <li>NOM_DIAGRAMME_ANNEE_CREATION : Nom du diagramme pour l'année de
  * création.</li>
+ * <li>URL_JSON : URL du fichier JSON à télécharger.</li>
  * </ul>
- * </p>
+ * <p>
  *
- * @author Groupe A
+ * @see <a href="https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json">URL JSON</a>
+ * @see <a href="https://data.culture.gouv.fr/explore/dataset/musees-de-france-base-museofile/information/">Documentation de l'API</a>
+ * @author CurioData
+ * @version 1.0
  */
 public class Propriete {
 
@@ -56,9 +55,39 @@ public class Propriete {
     }
 
     /**
-     * URL du fichier JSON à télécharger.
+     * Chemin du dossier des diagrammes.
      */
-    private static final String URL_JSON = "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json";
+    private static final String CHEMIN_DOSSIER_DIAGRAMME = "data/diagramme/";
+
+    /**
+     * Chemin du fichier CSV.
+     */
+    private static final String CHEMIN_FICHIER_CSV = "data/base_donnee/musees.csv";
+
+    /**
+     * Chemin du fichier JSON.
+     */
+    private static final String CHEMIN_FICHIER_JSON = "data/base_donnee/musees-de-france-base-musee.json";
+
+    /**
+     * Chemin du fichier du log d'erreur.
+     */
+    private static final String CHEMIN_FICHIER_ERREUR = "data/erreur/log_erreur_";
+
+    /**
+     * Chemin du fichier de rapport HTML.
+     */
+    private static final String CHEMIN_FICHIER_RAPPORT_HTML = "data//rapport//rapport.html";
+
+    /**
+     * Chemin du fichier de rapport PDF.
+     */
+    private static final String CHEMIN_FICHIER_RAPPORT_PDF = "data/rapport/rapport.pdf";
+
+    /**
+     * Chemin du fichier de checkmark.
+     */
+    private static final String CHEMIN_FICHIER_CHECKMARK = "data/graphisms/checkmark.png";
 
     /**
      * Chemin du fichier de test d'importation JSON.
@@ -81,21 +110,6 @@ public class Propriete {
     private static final String CHEMIN_TEST_TRAITEMENT_CSV = "test/fr/univrennes/istic/l2gen/musee/test_traitement.csv";
 
     /**
-     * Chemin du fichier CSV.
-     */
-    private static final String CHEMIN_FICHIER_CSV = "data/base_donnee/musees.csv";
-
-    /**
-     * Chemin du fichier JSON.
-     */
-    private static final String CHEMIN_FICHIER_JSON = "data/base_donnee/musees-de-france-base-musee.json";
-
-    /**
-     * Chemin du fichier du log d'erreur.
-     */
-    private static final String CHEMIN_FICHIER_ERREUR = "data/erreur/log_erreur_";
-
-    /**
      * En-tête du fichier CSV.
      */
     private static final String ENTETE_FICHIER_CSV = "nom_officiel;"
@@ -114,21 +128,6 @@ public class Propriete {
             + "\n";
 
     /**
-     * Chemin du fichier de rapport HTML.
-     */
-    private static final String CHEMIN_FICHIER_RAPPORT_HTML = "data//rapport//rapport.html";
-
-    /**
-     * Chemin du fichier de rapport PDF.
-     */
-    private static final String CHEMIN_FICHIER_RAPPORT_PDF = "data/rapport/rapport.pdf";
-
-    /**
-     * Chemin du dossier des diagrammes.
-     */
-    private static final String CHEMIN_DOSSIER_DIAGRAMME = "data/diagramme/";
-
-    /**
      * Nom du diagramme pour le domaine thématique.
      */
     private static final String NOM_DIAGRAMME_DOMAINE_THEMATIQUE = "domaine_thematique.svg";
@@ -143,15 +142,72 @@ public class Propriete {
      */
     private static final String NOM_DIAGRAMME_ANNEE_CREATION = "annee_creation.svg";
 
-    private static final String CHEMIN_FICHIER_CHECKMARK = "data/graphisms/checkmark.png";
+    /**
+     * URL du fichier JSON à télécharger.
+     */
+    private static final String URL_JSON = "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json";
 
     /**
-     * Retourne l'URL du fichier JSON.
+     * Retourne le chemin du dossier des diagrammes.
      *
-     * @return {@code String} : URL du fichier JSON.
+     * @return {@code String} : Chemin du dossier des diagrammes.
      */
-    public static String getUrlJson() {
-        return URL_JSON;
+    public static String getCheminDossierDiagramme() {
+        return CHEMIN_DOSSIER_DIAGRAMME;
+    }
+
+    /**
+     * Retourne le chemin du fichier CSV.
+     *
+     * @return {@code String} : Chemin du fichier CSV.
+     */
+    public static String getCheminFichierCsv() {
+        return CHEMIN_FICHIER_CSV;
+    }
+
+    /**
+     * Retourne le chemin du fichier JSON.
+     *
+     * @return {@code String} : Chemin du fichier JSON.
+     */
+    public static String getCheminFichierJson() {
+        return CHEMIN_FICHIER_JSON;
+    }
+
+    /**
+     * Retourne le chemin du fichier d'erreur.
+     *
+     * @return {@code String} : Chemin du fichier d'erreur.
+     */
+    public static String getCheminFichierErreur() {
+        return CHEMIN_FICHIER_ERREUR;
+    }
+
+    /**
+     * Retourne le chemin du fichier de rapport HTML.
+     *
+     * @return {@code String} : Chemin du fichier de rapport HTML.
+     */
+    public static String getCheminFichierRapportHtml() {
+        return CHEMIN_FICHIER_RAPPORT_HTML;
+    }
+
+    /**
+     * Retourne le chemin du fichier de rapport PDF.
+     *
+     * @return {@code String} : Chemin du fichier de rapport PDF.
+     */
+    public static String getCheminFichierRapportPdf() {
+        return CHEMIN_FICHIER_RAPPORT_PDF;
+    }
+
+    /**
+     * Retourne le chemin du fichier de checkmark.
+     *
+     * @return {@code String} : Chemin du fichier de checkmark.
+     */
+    public static String getCheminFichierCheckmark() {
+        return CHEMIN_FICHIER_CHECKMARK;
     }
 
     /**
@@ -191,66 +247,12 @@ public class Propriete {
     }
 
     /**
-     * Retourne le chemin du fichier CSV.
-     *
-     * @return {@code String} : Chemin du fichier CSV.
-     */
-    public static String getCheminFichierCsv() {
-        return CHEMIN_FICHIER_CSV;
-    }
-
-    /**
-     * Retourne le chemin du fichier JSON.
-     *
-     * @return {@code String} : Chemin du fichier JSON.
-     */
-    public static String getCheminFichierJson() {
-        return CHEMIN_FICHIER_JSON;
-    }
-
-    /**
-     * Retourne le chemin du fichier d'erreur.
-     *
-     * @return {@code String} : Chemin du fichier d'erreur.
-     */
-    public static String getCheminFichierErreur() {
-        return CHEMIN_FICHIER_ERREUR;
-    }
-
-    /**
      * Retourne l'en-tête du fichier CSV.
      *
      * @return {@code String} : En-tête du fichier CSV.
      */
     public static String getEnteteFichierCsv() {
         return ENTETE_FICHIER_CSV;
-    }
-
-    /**
-     * Retourne le chemin du fichier de rapport HTML.
-     *
-     * @return {@code String} : Chemin du fichier de rapport HTML.
-     */
-    public static String getCheminFichierRapportHtml() {
-        return CHEMIN_FICHIER_RAPPORT_HTML;
-    }
-
-    /**
-     * Retourne le chemin du fichier de rapport PDF.
-     *
-     * @return {@code String} : Chemin du fichier de rapport PDF.
-     */
-    public static String getCheminFichierRapportPdf() {
-        return CHEMIN_FICHIER_RAPPORT_PDF;
-    }
-
-    /**
-     * Retourne le chemin du dossier des diagrammes.
-     *
-     * @return {@code String} : Chemin du dossier des diagrammes.
-     */
-    public static String getCheminDossierDiagramme() {
-        return CHEMIN_DOSSIER_DIAGRAMME;
     }
 
     /**
@@ -281,11 +283,11 @@ public class Propriete {
     }
 
     /**
-     * Retourne le chemin du fichier de checkmark.
+     * Retourne l'URL du fichier JSON.
      *
-     * @return {@code String} : Chemin du fichier de checkmark.
+     * @return {@code String} : URL du fichier JSON.
      */
-    public static String getCheminFichierCheckmark() {
-        return CHEMIN_FICHIER_CHECKMARK;
+    public static String getUrlJson() {
+        return URL_JSON;
     }
 }

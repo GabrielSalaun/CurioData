@@ -116,16 +116,18 @@ public class ErreurFonctionnelle extends RuntimeException {
      * </ul>
      * </p>
      *
-     * <h3>Paramètres :</h3>
-     * <ul>
-     * <li><b>message</b> : Le message explicatif destiné à aider l'utilisateur ou
-     * le développeur à comprendre l'erreur.</li>
-     * <li><b>origine</b> : La classe à partir de laquelle l'erreur est levée, pour
-     * faciliter le traçage dans les logs.</li>
-     * </ul>
+     * <pre>{@code
+     * if (configuration == null) {
+     *     throw new ErreurFonctionnelle(
+     *             "Mauvaise saisi.",
+     *             InterfaceUtilisateur.class,
+     * }
+     * }</pre>
      *
-     * @param message {@code String} le message décrivant l'erreur fonctionnelle
-     * @param origine {@code Class} la classe source de l'erreur
+     * @param message {@code String} Le message explicatif destiné à aider
+     *                l'utilisateur ou le développeur à comprendre l'erreur.
+     * @param origine {@code Class} La classe à partir de laquelle l'erreur est
+     *                levée, pour faciliter le traçage dans les logs
      *
      * @see TraitementsExceptions
      * @see ErreurCritique
