@@ -40,6 +40,12 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * pour gérer les événements de clic sur la barre de défilement pour pouvir deplacer
      * la barre.
      * </p>
+     * @param bar la barre de défilement
+     * @param width la largeur de la barre de défilement
+     * @throws IllegalArgumentException si la scrollBar est null 
+     * @throws IllegalArgumentException si la largeur est inférieure ou égale à 0
+     * @throws ErreurCritique           si il y a une erreur dans la création de la barre de défilement personnalisée
+     * @throws ErreurCritique           si il y a une erreur inattendue dans la création de la barre de défilement personnalisée
      */
     public CustomScrollBarUI(JScrollBar bar, int width) {
         try {
@@ -78,11 +84,20 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * personnalisées d'une barre de défilement.
      * 
      * <p>
-     * Ce constructeur initialise la couleur du barre, la couleur de la piste et la
+     * Ce constructeur initialise la couleur de la barre, la couleur de la piste et la
      * largeur de la barre de défilement. Il crée également un écouteur de souris
      * pour gérer les événements de clic sur la barre de défilement pour pouvir deplacer
      * la barre.
      * </p>
+     * @param bar la barre de défilement
+     * @param thumbColor la couleur de la barre
+     * @param trackColor la couleur de la piste
+     * @param width la largeur de la barre de défilement
+     * @throws IllegalArgumentException si la scrollBar est null
+     * @throws IllegalArgumentException si la couleur de la barre est null
+     * @throws IllegalArgumentException si la largeur est inférieure ou égale à 0
+     * @throws ErreurCritique           si il y a une erreur dans la création de la barre de défilement personnalisée
+     * @throws ErreurCritique           si il y a une erreur inattendue dans la création de la barre de défilement personnalisée
      */
     public CustomScrollBarUI(JScrollBar bar, Color thumbColor, Color trackColor, int width) {
         try {
@@ -117,6 +132,10 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * graphiques définis dans le constructeur et ajoute un écouteur de souris
      * pour gérer les événements de clic.
      * </p>
+     * @param le composant graphique
+     * @param la piste de la barre de défilement
+     * @param le rectangle de la barre de défilement
+     * @throws ErreurCritique si le composant est null
      */
     @Override
     public void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
@@ -155,6 +174,10 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * Cette méthode configure la piste de la barre de défilement avec les
      * paramètres graphiques définis dans le constructeur.
      * </p>
+     * @param le composant graphique
+     * @param la piste de la barre de défilement
+     * @param le rectangle de la barre de défilement
+     * @throws ErreurCritique si le rectangle est null
      */
     @Override
     protected void paintTrack(Graphics g, JComponent c, Rectangle trackBounds) {
@@ -185,6 +208,8 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * l'orientation spécifiée. Elle crée un bouton de taille nulle pour
      * masquer le bouton de défilement par défaut.
      * </p>
+     * @param orientation l'orientation du bouton
+     * @return le bouton de défilement personnalisé
      */
     @Override
     protected JButton createDecreaseButton(int orientation) {
@@ -199,6 +224,8 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * l'orientation spécifiée. Elle crée un bouton de taille nulle pour
      * masquer le bouton de défilement par défaut.
      * </p>
+     * @param orientation l'orientation du bouton
+     * @return le bouton de défilement personnalisé
      */
     @Override
     protected JButton createIncreaseButton(int orientation) {
@@ -211,6 +238,7 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * <p>
      * Cette méthode crée un bouton de taille nulle pour ??????N????????.
      * </p>
+     * @return le bouton de taille nulle
      */
     private JButton createZeroButton() {
         JButton jbutton = new JButton();

@@ -66,6 +66,11 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * la couleur de focus et la couleur de la case à cocher. Il crée également un
      * écouteur de souris pour gérer les événements de clic sur la case à cocher.
      * </p>
+     * @param c le CheckBox à personnaliser
+     * @param checkSize  la taille de la case à cocher
+     * @param bgColor    la couleur de fond de la case à cocher
+     * @param focusColor la couleur de focus de la case à cocher
+     * @param checkColor la couleur de la case à cocher
      */
     public CustomCheckBoxUI(CheckBox c, int checkSize, Color bgColor, Color focusColor, Color checkColor) {
         super();
@@ -127,6 +132,16 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         });
     }
 
+    /**
+     * methode de création de l'icône de la case à cocher sélectionnée.
+     * 
+     * <p>
+     * cette méthode crée une icône personnalisée pour la case à cocher
+     * avec une image de checkmark. elle utilise la classe BufferedImage pour
+     * charger l'image à partir d'un fichier et la dessine sur la case à cocher.
+     * </p>
+     * @throws ErreurFatale si le chemin de l'image est incorrect
+     */
     private Icon selectedIcon() {
         return new Icon() {
 
@@ -166,6 +181,14 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         };
     }
 
+    /**
+     * méthode de création de l'icône de la case à cocher non sélectionnée.
+     * 
+     * <p>
+     * cette méthode crée une icône personnalisée pour la case à cocher
+     * non sélectionnée. elle dessine un carré vide avec une bordure.
+     * </p>
+     */
     private Icon unselectedIcon() {
         return new Icon() {
             @Override
