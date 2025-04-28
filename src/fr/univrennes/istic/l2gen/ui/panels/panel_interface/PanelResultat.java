@@ -28,9 +28,8 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * La classe {@code PanelResultat}.
  * <p>
  * Cette classe représente un panneau de résultats qui affiche des diagrammes et
- * des informations
- * sur les musées en fonction des critères et granularités sélectionnés. Elle
- * hérite de {@code JScrollPane}.
+ * des informations sur les musées en fonction des critères et granularités sélectionnés.
+ * Elle hérite de {@code Scrollpane}.
  * </p>
  *
  * @author Groupe A
@@ -61,82 +60,10 @@ public class PanelResultat extends Scrollpane {
     private PanelCarteIdentite panelCI;
 
     /**
-     * Classe interne {@code ImagePanel} qui hérite de {@code JLabel}.
-     * <p>
-     * Cette classe permet d'afficher une image SVG avec des dimensions spécifiques.
-     * </p>
-     */
-    private class ImagePanel extends JLabel {
-        /**
-         * Constructeur de la classe {@code ImagePanel}.
-         *
-         * @param filename Le nom du fichier SVG à afficher.
-         * @param width    La largeur de l'image.
-         * @param height   La hauteur de l'image.
-         */
-        public ImagePanel(String filename, int width, int height) {
-            try {
-                FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
-                setIcon(img);
-            } catch (Exception e) {
-                throw new ErreurFatale(
-                        "Veuillez vérifier que le fichier " + filename + " existe bien dans le dossier data/diagramme",
-                        PanelResultat.class,
-                        new Exception("Erreur lors de la création de l'icône SVG"));
-            }
-        }
-    }
-
-    private class TexteBouton extends JLabel {
-
-        public TexteBouton(Musee musee) {
-            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement());
-
-            addMouseListener(new MouseAdapter() {
-                @Override
-                public void mouseClicked(MouseEvent e) {
-                    if (panelCI != null) {
-                        panelCI.quitter();
-                        if (musee.getNomOfficiel().equals(panelCI.getNom())) {
-                            panelCI = null;
-                            return;
-                        }
-                    }
-
-                    List<String> l = new ArrayList<>();
-                    l.add(musee.getNomOfficiel());
-                    l.add(musee.getRegion());
-                    l.add(musee.getDepartement());
-                    l.add(musee.getDomainesThematiques().toString());
-                    l.add(musee.getVille());
-                    l.add(musee.getAdresse());
-                    l.add(musee.getAnneeDeCreation());
-                    l.add(musee.getCategorie());
-                    l.add(musee.getHistoire());
-                    l.add(musee.getThemes().toString());
-                    l.add((musee.isProtected() == true ? "OUI" : "NON"));
-                    l.add(musee.getUrl());
-                    l.add(musee.getCoordonnees());
-                    panelCI = new PanelCarteIdentite(frame, l);
-                }
-            });
-        }
-    }
-
-    private class Placeholder extends JLabel {
-        public Placeholder() {
-            setText("PlaceHolder");
-            setFont(UIManagerConfigurateur.getTitreFont());
-            setForeground(UIManagerConfigurateur.getCouleurBackground1());
-        }
-    }
-
-    /**
      * Constructeur du panneau de résultats.
      * <p>
      * Initialise le panneau de résultats avec une couleur de fond spécifiée et
-     * configure
-     * les propriétés de base du panneau.
+     * configure les propriétés de base du panneau.
      * </p>
      *
      * @param backgroundColor La couleur de fond du panneau.
@@ -205,14 +132,12 @@ public class PanelResultat extends Scrollpane {
         panelFinal.add(new Placeholder());
 
         for (Entry<String, IDataVisualiseur> entry : diags.entrySet()) {
-
             IDataVisualiseur diag = entry.getValue();
             String path = entry.getKey();
 
             JLabel image = new JLabel();
 
             if (diag != null) {
-
                 double facteur = (800 / diag.largeur());
 
                 int width = (int) diag.largeur();
@@ -224,21 +149,17 @@ public class PanelResultat extends Scrollpane {
                 }
                 try {
                     String resolvedPath = null;
-                    if (path.equals(
-                            Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
+                    if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
                         resolvedPath = pathDomaine;
-                    } else if (path
-                            .equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere())) {
+                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere())) {
                         resolvedPath = pathCritere;
-                    } else if (path
-                            .equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation())) {
+                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation())) {
                         resolvedPath = pathCreation;
                     }
 
                     if (resolvedPath != null) {
                         image = new ImagePanel(resolvedPath, width, height);
                     }
-
                 } catch (Exception e) {
                     throw new ErreurFatale(
                             "Veuillez vérifier que le fichier " + path + " existe bien dans le dossier data/diagramme",
@@ -315,7 +236,7 @@ public class PanelResultat extends Scrollpane {
             }
         }
 
-        // Crer les boutons pour afficher le panel de droite.
+        // Créer les boutons pour afficher le panel de droite.
         for (Musee m : musees) {
             TexteBouton bouton = new TexteBouton(m);
             panelFinal.add(bouton);
@@ -324,7 +245,102 @@ public class PanelResultat extends Scrollpane {
         setViewportView(panelFinal);
     }
 
+    /**
+     * Définit le JFrame parent pour ce panneau.
+     *
+     * @param f Le JFrame parent.
+     */
     public void setJFrame(JFrame f) {
         frame = f;
+    }
+
+    /**
+     * Classe interne {@code ImagePanel} qui hérite de {@code JLabel}.
+     * <p>
+     * Cette classe permet d'afficher une image SVG avec des dimensions spécifiques.
+     * </p>
+     */
+    private class ImagePanel extends JLabel {
+        /**
+         * Constructeur de la classe {@code ImagePanel}.
+         *
+         * @param filename Le nom du fichier SVG à afficher.
+         * @param width    La largeur de l'image.
+         * @param height   La hauteur de l'image.
+         */
+        public ImagePanel(String filename, int width, int height) {
+            try {
+                FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
+                setIcon(img);
+            } catch (Exception e) {
+                throw new ErreurFatale(
+                        "Veuillez vérifier que le fichier " + filename + " existe bien dans le dossier data/diagramme",
+                        PanelResultat.class,
+                        new Exception("Erreur lors de la création de l'icône SVG"));
+            }
+        }
+    }
+
+    /**
+     * Classe interne {@code TexteBouton} qui hérite de {@code JLabel}.
+     * <p>
+     * Cette classe permet d'afficher un bouton de texte cliquable pour chaque musée.
+     * </p>
+     */
+    private class TexteBouton extends JLabel {
+        /**
+         * Constructeur de la classe {@code TexteBouton}.
+         *
+         * @param musee Le musée associé à ce bouton.
+         */
+        public TexteBouton(Musee musee) {
+            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement());
+
+            addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    if (panelCI != null) {
+                        panelCI.quitter();
+                        if (musee.getNomOfficiel().equals(panelCI.getNom())) {
+                            panelCI = null;
+                            return;
+                        }
+                    }
+
+                    List<String> l = new ArrayList<>();
+                    l.add(musee.getNomOfficiel());
+                    l.add(musee.getRegion());
+                    l.add(musee.getDepartement());
+                    l.add(musee.getDomainesThematiques().toString());
+                    l.add(musee.getVille());
+                    l.add(musee.getAdresse());
+                    l.add(musee.getAnneeDeCreation());
+                    l.add(musee.getCategorie());
+                    l.add(musee.getHistoire());
+                    l.add(musee.getThemes().toString());
+                    l.add((musee.isProtected() == true ? "OUI" : "NON"));
+                    l.add(musee.getUrl());
+                    l.add(musee.getCoordonnees());
+                    panelCI = new PanelCarteIdentite(frame, l);
+                }
+            });
+        }
+    }
+
+    /**
+     * Classe interne {@code Placeholder} qui hérite de {@code JLabel}.
+     * <p>
+     * Cette classe permet d'afficher un espace réservé avec un texte par défaut.
+     * </p>
+     */
+    private class Placeholder extends JLabel {
+        /**
+         * Constructeur de la classe {@code Placeholder}.
+         */
+        public Placeholder() {
+            setText("PlaceHolder");
+            setFont(UIManagerConfigurateur.getTitreFont());
+            setForeground(UIManagerConfigurateur.getCouleurBackground1());
+        }
     }
 }

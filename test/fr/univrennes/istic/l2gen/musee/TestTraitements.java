@@ -246,10 +246,10 @@ public class TestTraitements {
      */
     @Test
     public void testSauvegarde5() {
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+        ErreurCritique exception = assertThrows(ErreurCritique.class, () -> {
             Traitements.sauvegardeCsv(null, cheminTestCsv);
         });
-        assertEquals("Le tableau JSON ne peut pas être null ou vide.", exception.getMessage());
+        assertEquals("Veuillez vérifier que le tableau JSON est correct", exception.getMessage());
     }
 
     /**
