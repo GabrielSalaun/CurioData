@@ -1,4 +1,5 @@
 package src.fr.univrennes.istic.l2gen.ui.custom;
+ 
 
 import java.awt.Color;
 import java.awt.Component;
@@ -16,6 +17,18 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
+/**
+ * creation d'un checkBox personnalisé pour l'interface graphique du projet
+ * 
+ * <p>
+ * un {@code CustomCheckBoxUI} est une classe qui étend {@link BasicCheckBoxUI} 
+ * pour créer une interface utilisateur personnalisée pour les cases à cocher.
+ * elle sert dans l'application pour customiser le raport des musées 
+ * et les options de recherche.
+ * </p>
+ * 
+ * 
+ * */
 public class CustomCheckBoxUI extends BasicCheckBoxUI {
     private int checkSize;
     private Color bgColor;
@@ -23,6 +36,16 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
     private Color checkColor;
     private CheckBox checkBox;
 
+    /**
+     * Constructeur de la classe CustomCheckBoxUI qui initialise les propriétés
+     * par défaut d'un CheckBox.
+     * 
+     * <p>
+     * Ce constructeur initialise la taille de la case à cocher, la couleur de fond,
+     * la couleur de focus et la couleur de la case à cocher. Il crée également un
+     * écouteur de souris pour gérer les événements de clic sur la case à cocher.
+     * </p>
+     */
     public CustomCheckBoxUI(CheckBox c) {
         super();
         this.checkSize = 20;
@@ -34,6 +57,16 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         initialize();
     }
 
+    /**
+     * Constructeur de la classe CustomCheckBoxUI qui initialise les propriétés
+     * personnalisées d'un CheckBox.
+     * 
+     * <p>
+     * Ce constructeur initialise la taille de la case à cocher, la couleur de fond,
+     * la couleur de focus et la couleur de la case à cocher. Il crée également un
+     * écouteur de souris pour gérer les événements de clic sur la case à cocher.
+     * </p>
+     */
     public CustomCheckBoxUI(CheckBox c, int checkSize, Color bgColor, Color focusColor, Color checkColor) {
         super();
         this.checkSize = checkSize;
@@ -45,6 +78,15 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         initialize();
     }
 
+    /**
+     * Méthode d'initialisation de la case à cocher personnalisée.
+     * 
+     * <p>
+     * Cette méthode configure la case à cocher avec les propriétés définies dans le
+     * constructeur et ajoute un écouteur de souris pour gérer les événements de
+     * clic.
+     * </p>
+     */
     public void initialize() {
         checkBox.setBackground(bgColor);
         checkBox.setIcon(unselectedIcon());
@@ -150,3 +192,5 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         };
     }
 }
+
+
