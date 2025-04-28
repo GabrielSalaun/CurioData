@@ -14,12 +14,33 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
+/**
+ * creation d'une barre de défilement personnalisée pour l'interface graphique 
+ * du projet 
+ * 
+ * <p>
+ * Un {@code CustomScrollBarUI} est une classe qui étend {@link BasicScrollBarUI}
+ * pour créer une interface utilisateur personnalisée pour les barres de
+ * défilement.
+ * </p>
+ */
 public class CustomScrollBarUI extends BasicScrollBarUI {
     private Color thumbColor;
     private Color trackColor;
     private int width;
     private JScrollBar bar;
 
+    /**
+     * Constructeur de la classe CustomScrollBarUI qui initialise les propriétés
+     * par défaut d'une barre de défilement.
+     * 
+     * <p>
+     * Ce constructeur initialise la couleur du barre, la couleur de la piste et la
+     * largeur de la barre de défilement. Il crée également un écouteur de souris
+     * pour gérer les événements de clic sur la barre de défilement pour pouvir deplacer
+     * la barre.
+     * </p>
+     */
     public CustomScrollBarUI(JScrollBar bar, int width) {
         try {
             if (bar == null) {
@@ -52,6 +73,17 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
         }
     }
 
+    /**
+     * Constructeur de la classe CustomScrollBarUI qui initialise les propriétés
+     * personnalisées d'une barre de défilement.
+     * 
+     * <p>
+     * Ce constructeur initialise la couleur du barre, la couleur de la piste et la
+     * largeur de la barre de défilement. Il crée également un écouteur de souris
+     * pour gérer les événements de clic sur la barre de défilement pour pouvir deplacer
+     * la barre.
+     * </p>
+     */
     public CustomScrollBarUI(JScrollBar bar, Color thumbColor, Color trackColor, int width) {
         try {
             if (bar == null) {
@@ -77,6 +109,15 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
         }
     }
 
+    /**
+     * Méthode d'initialisation de la barre de défilement personnalisée.
+     * 
+     * <p>
+     * Cette méthode configure la barre de défilement avec les paramètres
+     * graphiques définis dans le constructeur et ajoute un écouteur de souris
+     * pour gérer les événements de clic.
+     * </p>
+     */
     @Override
     public void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
         if (thumbBounds == null) {
@@ -107,6 +148,14 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
         g2.drawRoundRect(0, 0, tw - 1, th - 1, 10, 10);
     }
 
+    /**
+     * Méthode d'initialisation de la piste de la barre de défilement
+     * 
+     * <p>
+     * Cette méthode configure la piste de la barre de défilement avec les
+     * paramètres graphiques définis dans le constructeur.
+     * </p>
+     */
     @Override
     protected void paintTrack(Graphics g, JComponent c, Rectangle trackBounds) {
         if (trackBounds == null) {
@@ -128,16 +177,41 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
 
     }
 
+    /**
+     * Méthode d'initialisation du bouton de la barre de défilement
+     * 
+     * <p>
+     * Cette méthode configure le bouton de la barre de défilement avec 
+     * l'orientation spécifiée. Elle crée un bouton de taille nulle pour
+     * masquer le bouton de défilement par défaut.
+     * </p>
+     */
     @Override
     protected JButton createDecreaseButton(int orientation) {
         return createZeroButton();
     }
 
+    /**
+     * Méthode d'initialisation du bouton de la barre de défilement
+     * 
+     * <p>
+     * Cette méthode configure le bouton de la barre de défilement avec 
+     * l'orientation spécifiée. Elle crée un bouton de taille nulle pour
+     * masquer le bouton de défilement par défaut.
+     * </p>
+     */
     @Override
     protected JButton createIncreaseButton(int orientation) {
         return createZeroButton();
     }
 
+    /**
+     * Méthode de création d'un bouton de taille nulle
+     * 
+     * <p>
+     * Cette méthode crée un bouton de taille nulle pour ??????N????????.
+     * </p>
+     */
     private JButton createZeroButton() {
         JButton jbutton = new JButton();
         jbutton.setPreferredSize(new Dimension(0, 0));
