@@ -7,6 +7,7 @@ import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.JPanel;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -51,6 +52,8 @@ public class PanelParametre extends JPanel {
 
     private JFrame frame;
 
+    private GenerateurRapport generateur;
+
     /**
      * Constructeur de la classe {@code PanelParametre}.
      * <p>
@@ -62,6 +65,7 @@ public class PanelParametre extends JPanel {
         this.donnees = donnees;
         this.panelDroit = panelDroit;
         this.frame = frame;
+        this.generateur = new GenerateurRapport();
 
         // Paramètres d'affichage du panneau avec une grille de 5 lignes et 2 colonnes
         setLayout(new GridLayout(0, 2, 0, 5));
@@ -125,6 +129,49 @@ public class PanelParametre extends JPanel {
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
         add(listeMuseeCheckBox);
 
+        // Ajouts des listeners
+        ageMuseeCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                generateur.setAfficherAgesMusees(ageMuseeCheckBox.isSelected());
+            }
+        });
+
+        nbMuseeDomaineCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                generateur.setAfficherNbMuseesDomaines(nbMuseeDomaineCheckBox.isSelected());
+            }
+        });
+
+        nbMuseeRegionCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                generateur.setAfficherNbMuseesRegions(nbMuseeRegionCheckBox.isSelected());
+            }
+        });
+
+        nbMuseeDepartementCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected());
+            }
+        });
+
+        graphiquesCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                generateur.setAfficherGraphs(graphiquesCheckBox.isSelected());
+            }
+        });
+
+        listeMuseeCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                generateur.setAfficherListeMusees(listeMuseeCheckBox.isSelected());
+            }
+        });
+
         // Initialisation du bouton pour générer le rapport
         rapport = new Boutons("  Générer le rapport");
         add(rapport);
@@ -132,7 +179,6 @@ public class PanelParametre extends JPanel {
         rapport.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                GenerateurRapport generateur = new GenerateurRapport();
                 String rapportHTML = generateur.genererRapportHTML("Rapport",
                         "Rapport de l'application CurioData, d'après vos critères.");
                 donnees.museesCorrespondants();

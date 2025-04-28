@@ -26,12 +26,12 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 
 public class GenerateurRapport {
-    private boolean afficherAgesMusees = true;
-    private boolean afficherNbMuseesDomaines = true;
-    private boolean afficherNbMuseesRegions = true;
-    private boolean afficherNbMuseesDepartements = true;
-    private boolean afficherGraphs = true;
-    private boolean afficherListeMusees = true;
+    private boolean afficherAgesMusees;
+    private boolean afficherNbMuseesDomaines;
+    private boolean afficherNbMuseesRegions;
+    private boolean afficherNbMuseesDepartements;
+    private boolean afficherGraphs;
+    private boolean afficherListeMusees;
     private Traitements donnees;
 
     public GenerateurRapport() {
@@ -156,7 +156,8 @@ public class GenerateurRapport {
                 + date.toInstant().toString().substring(0, 16).replace("T", " ")
                 + "<br>")
                 + (!PanelDescription.getDomainesSelectionnees().isEmpty()
-                        ? ("Domaines thématiques sélectionnés - " + PanelDescription.getDomainesSelectionnees() + "<br>")
+                        ? ("Domaines thématiques sélectionnés - " + PanelDescription.getDomainesSelectionnees()
+                                + "<br>")
                         : "")
                 + (!PanelDescription.getRegionsSelectionnees().isEmpty()
                         ? ("Régions sélectionées - " + PanelDescription.getRegionsSelectionnees() + "<br>")
@@ -245,15 +246,15 @@ public class GenerateurRapport {
             int ageMoyen = 0;
             int nbMuseesAges = 0; // Nombre de musées ayant un âge valide
             for (String age : ages) {
-                if (!age.equals("N/A")){
+                if (!age.equals("N/A")) {
                     ageMoyen += (anneActuelle - Integer.valueOf(age));
                     nbMuseesAges++;
                 }
             }
-            ageMoyen = (nbMuseesAges> 0 ? ageMoyen / nbMuseesAges : 0);
+            ageMoyen = (nbMuseesAges > 0 ? ageMoyen / nbMuseesAges : 0);
             if (ageMoyen <= 0) {
                 return str += ages.toString() + "<br>Age moyen des musées : [N/A]"
-                    + "</p>";
+                        + "</p>";
             }
             return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen + " ans"
                     + "</p>";
@@ -339,9 +340,9 @@ public class GenerateurRapport {
 
         } catch (IOException e) {
             throw new ErreurCritique(
-                "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
-                GenerateurRapport.class, 
-                new IOException("Une erreur s'est produite lors de l'enregistrement du rapport"));
+                    "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
+                    GenerateurRapport.class,
+                    new IOException("Une erreur s'est produite lors de l'enregistrement du rapport"));
         }
     }
 }
