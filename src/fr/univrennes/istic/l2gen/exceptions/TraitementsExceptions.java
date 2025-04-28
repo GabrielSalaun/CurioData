@@ -27,7 +27,11 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * forme "mois_jour.log".
  * </p>
  * 
+ * @see ErreurFonctionnelle
+ * @see ErreurCritique
+ * @see ErreurFatale
  * @author CurioData
+ * @version 1.0
  */
 public class TraitementsExceptions {
 
@@ -79,6 +83,8 @@ public class TraitementsExceptions {
      *                      survenue
      * @param typeException {@code String} le type d'exception ("ERREUR
      *                      FONCTIONNELLE", "ERREUR CRITIQUE" ou "ERREUR FATALE").
+     * 
+     * @see UIManagerConfigurateur#getCouleurBackground2()
      */
     public static void afficheException(String message, Class<?> nomClass, String typeException) {
         String messageErreur = message + " dans " + nomClass + ", \nplus d'information dans : " + getNomFichierErreur();
@@ -123,7 +129,7 @@ public class TraitementsExceptions {
      * déjà, les nouvelles erreurs sont ajoutées sans écraser le contenu existant.
      * </p>
      *
-     * <h2>Comportement en cas d'erreur d'écriture :</h2>
+     * <h3>Comportement en cas d'erreur d'écriture :</h3>
      * <p>
      * Si une erreur d'écriture survient (ex : problème d'accès disque), une boîte
      * de dialogue est affichée à l'utilisateur, et l'erreur est également affichée
@@ -138,6 +144,10 @@ public class TraitementsExceptions {
      *                      d'exécution.
      * @param typeException {@code String} le type d'exception ("ERREUR
      *                      FONCTIONNELLE", "ERREUR CRITIQUE" ou "ERREUR FATALE").
+     * 
+     * @see Propriete#getCheminFichierErreur()
+     * @see DateTimeFormatter
+     * @see LocalDateTime
      */
     public static void ecritureException(String message, Class<?> nomClass, Exception erreur, String typeException) {
         // Mode append = ne pas écraser le fichier existant
@@ -188,6 +198,9 @@ public class TraitementsExceptions {
      * </p>
      *
      * @return le chemin complet du fichier de log d'erreur pour la date du jour.
+     * 
+     * @see Propriete#getCheminFichierErreur()
+     * @see #getDateMoisJour()
      */
     private static String getNomFichierErreur() {
         return Propriete.getCheminFichierErreur() + getDateMoisJour() + ".log";
@@ -205,6 +218,8 @@ public class TraitementsExceptions {
      * </p>
      *
      * @return la date du jour au format {@code "mois_jour"}.
+     * 
+     * @see LocalDateTime
      */
     private static String getDateMoisJour() {
         // Récupération de la date du jour au format "mois_jour"
@@ -226,6 +241,9 @@ public class TraitementsExceptions {
      * {@code catch}, car la gestion des erreurs est réalisée ailleurs dans
      * l'application.
      * </p>
+     * 
+     * @see EventQueue
+     * @see ErreurFonctionnelle
      */
     public static class SafeEventQueue extends EventQueue {
         @Override
@@ -234,9 +252,9 @@ public class TraitementsExceptions {
                 // Appel de la méthode de la classe parente pour traiter l'événement
                 // et gérer les exceptions
                 super.dispatchEvent(event);
-            } catch (ErreurFonctionnelle ef) {
+            } catch (ErreurFonctionnelle e) {
                 // Rien à faire ici, l'erreur fonctionnelle est gérée dans la classe
-            } catch (Throwable t) {
+            } catch (Throwable ex) {
                 // Rien à faire ici, l'erreur est gérée dans la classe
             }
         }

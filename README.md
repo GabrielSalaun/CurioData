@@ -12,7 +12,7 @@
 -->
 <div align="center">
   <tr>
-    <td><img src="https://img.shields.io/badge/Platform-windows_%7C_linux-a?style=flat-square&logo=linux&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Platform-windows_%7C_linux_%7C_macos-a?style=flat-square&logo=linux&logoColor=white"/></td>
   </tr>
   <tr>
     <td><img src="https://img.shields.io/badge/Last_commit-april-a?style=flat-square&logo=github&logoColor=white"/></td>
@@ -27,7 +27,7 @@
     <td><img src="https://img.shields.io/badge/Documentation-en_cours-orange?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
-    <td><img src="https://img.shields.io/badge/Latest-v04.19-black?style=flat-square&logo=github&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Latest-v04.28-black?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
     <td><img src="https://img.shields.io/badge/Build-passing-a?style=flat-square&logo=github&logoColor=white"/></td>
@@ -343,7 +343,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
 <details>
 <summary>Exemple de message d'erreur Fonctionnelle</summary>
 <div>
-  <img src="doc\images\Erreur_Fonctionnelle.png" alt="Message d'erreur Fonctionnelle"/>
+  <img src="doc/images/Erreur_Fonctionnelle.png" alt="Message d'erreur Fonctionnelle"/>
 </div>
 </details>
 <br> 
@@ -362,7 +362,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
 <details>
 <summary>Exemple de message d'erreur Critique</summary>
 <div>
-  <img src="doc\images\Erreur_Critique.png" alt="Message d'erreur Critique"/>
+  <img src="doc/images/Erreur_Critique.png" alt="Message d'erreur Critique"/>
 </div>
 </details>
 <br> 
@@ -380,7 +380,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
 <details>
 <summary>Exemple de message d'erreur Fatale</summary>
 <div>
-  <img src="doc\images\Erreur_Fatale.png" alt="Message d'erreur Fatale"/>
+  <img src="doc/images/Erreur_Fatale.png" alt="Message d'erreur Fatale"/>
 </div>
 </details>
 <br> 

@@ -36,6 +36,10 @@ package src.fr.univrennes.istic.l2gen.exceptions;
  * }</pre>
  *
  * @see TraitementsExceptions
+ * @see ErreurFatale
+ * @see ErreurFonctionnelle
+ * @author CurioData
+ * @version 1.0
  */
 public class ErreurCritique extends RuntimeException {
 
