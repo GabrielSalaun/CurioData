@@ -100,6 +100,10 @@ public class InterfaceUtilisateur extends JPanel {
 
     /**
      * Récupère le panneau de gauche.
+     * <p>
+     * renvoie le panneau de gauche qui contient les panneaux de recherche
+     * et de type graphique.
+     * </p>
      *
      * @return {@code JPanel} le panneau de gauche
      */
@@ -109,6 +113,10 @@ public class InterfaceUtilisateur extends JPanel {
 
     /**
      * Récupère le panneau de droite.
+     * <p>
+     * renvoie le panneau de droite qui contient le panneau de résultat.
+     * (donc les diagrammes)
+     * </p>
      *
      * @return {@code PanelResultat} le panneau de droite
      */
@@ -118,6 +126,9 @@ public class InterfaceUtilisateur extends JPanel {
 
     /**
      * Récupère le panneau de recherche.
+     * <p>
+     * renvoie le panneau de recherche qui contient les critères de recherche.
+     * </p>
      *
      * @return {@code PanelRecherche} le panneau de recherche
      */
@@ -127,6 +138,10 @@ public class InterfaceUtilisateur extends JPanel {
 
     /**
      * Récupère le panneau de type graphique.
+     * <p>
+     * renvoie le panneau de type graphique qui contient les options de
+     * représentation graphique.
+     * </p>
      *
      * @return {@code PanelTypeGraphique} le panneau de type graphique
      */
@@ -136,6 +151,10 @@ public class InterfaceUtilisateur extends JPanel {
 
     /**
      * Récupère le panneau de type description.
+     * <p>
+     * renvoie le panneau de type description qui rappelle les
+     * critères de recherche et les options de recherche.
+     * </p>
      *
      * @return {@code PanelTypeGraphique} le panneau de type graphique
      */
@@ -226,6 +245,9 @@ public class InterfaceUtilisateur extends JPanel {
 
     /**
      * Setter pour l'objet {@code Traitements}.
+     * </p>
+     * Cette méthode permet d'associer un objet {@code Traitements} à cette
+     * instance de l'interface utilisateur.
      * </p>
      *
      * @param traitement l'objet {@code Traitements} à associer à cette instance.
