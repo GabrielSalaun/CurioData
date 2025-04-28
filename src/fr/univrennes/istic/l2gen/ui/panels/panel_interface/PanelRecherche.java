@@ -385,6 +385,10 @@ public class PanelRecherche extends JPanel {
         panelDescription = p;
     }
 
+    /**
+     * Récupère le bouton du musée historique.
+     * <p>
+     */
     public static CustomToggleButton getProtectionMusee() {
         return protectionMusee;
     }
