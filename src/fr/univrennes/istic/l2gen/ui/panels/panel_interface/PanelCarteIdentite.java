@@ -87,7 +87,8 @@ public class PanelCarteIdentite {
         protectionBatiment = l.get(10);
         siteWeb = l.get(11);
         coordonnees = l.get(12);
-        frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner l'application
+        frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
+                                                                                                                // l'application
 
         initialisation(); // intialiser les composants du panelCarteIdentité
     }
@@ -228,26 +229,19 @@ public class PanelCarteIdentite {
      * Méthode de création du Bouton siteWeb
      */
     public void jTextLabelSiteWeb() {
-        try {
-            // Verifier si l'url est bien construit, sinon le modifier
-            if (!Traitements.valideURL(siteWeb)) {
-                siteWeb = "https://" + siteWeb;
-            }
+        // Verifier si l'url est bien construit, sinon le modifier
+        if (!Traitements.valideURL(siteWeb)) {
+            siteWeb = "https://" + siteWeb;
+        }
 
-            siteAccessible = Traitements.checkWebSite(siteWeb); // Regarder si le site web est accessible
+        siteAccessible = Traitements.checkWebSite(siteWeb); // Regarder si le site web est accessible
 
-            // Si l'url est accessible, alors créer son bouton d'acces, sinon créer un
-            // bouton qui montre que le musée n'a pas de site
-            if (siteAccessible) {
-                siteWebBoutons = new Boutons("SiteWeb");
-            } else {
-                siteWebBoutons = new Boutons("SiteWeb non disponible");
-            }
-        } catch (Exception e) {
-            throw new ErreurCritique(
-                    "Veuillez vérifier l'URL fournie.",
-                    PanelCarteIdentite.class,
-                    new Exception("Échec lors de la création du bouton site web"));
+        // Si l'url est accessible, alors créer son bouton d'acces, sinon créer un
+        // bouton qui montre que le musée n'a pas de site
+        if (siteAccessible) {
+            siteWebBoutons = new Boutons("SiteWeb");
+        } else {
+            siteWebBoutons = new Boutons("SiteWeb non disponible");
         }
     }
 

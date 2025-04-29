@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
@@ -94,13 +95,21 @@ public class TraitementsExceptions {
         if ("ERREUR FONCTIONNELLE".equals(typeException)) {
             messageErreur = message;
         }
+        
+        ImageIcon iconErreur = null; // Icône d'erreur par défaut
+        try {
+            iconErreur = new ImageIcon(Propriete.getCheminFichierCroix()); // Icône d'erreur
+        } catch (Exception e) {
+            iconErreur = new ImageIcon(); // Icône d'erreur par défaut
+        }
+
         Boutons boutonOk = new Boutons("OK"); // Création du bouton OK
 
         JOptionPane panel = new JOptionPane(
                 messageErreur,
                 JOptionPane.ERROR_MESSAGE, // Type de message d'erreur
                 JOptionPane.DEFAULT_OPTION, // Type de bouton par défaut
-                null, // Icône par défaut
+                iconErreur, // Icône d'erreur
                 new Object[] { boutonOk }); // Options pour personnaliser le bouton
 
         // Couleur de fond de la boîte de dialogue

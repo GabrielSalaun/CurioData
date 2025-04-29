@@ -8,12 +8,13 @@ package src.fr.univrennes.istic.l2gen.constants;
  * dans l'application. Les propriétés sont les suivantes :
  * <ul>
  * <li>CHEMIN_DOSSIER_DIAGRAMME : Chemin du dossier des diagrammes.</li>
+ * <li>CHEMIN_FICHIER_CHECKMARK : Chemin du fichier de checkmark.</li>
+ * <li>CHEMIN_FICHIER_CROIX : Chemin du fichier de croix.</li>
  * <li>CHEMIN_FICHIER_CSV : Chemin du fichier CSV.</li>
  * <li>CHEMIN_FICHIER_JSON : Chemin du fichier JSON.</li>
  * <li>CHEMIN_FICHIER_ERREUR : Chemin du fichier d'erreur.</li>
  * <li>CHEMIN_FICHIER_RAPPORT_HTML : Chemin du fichier de rapport HTML.</li>
  * <li>CHEMIN_FICHIER_RAPPORT_PDF : Chemin du fichier de rapport PDF.</li>
- * <li>CHEMIN_FICHIER_CHECKMARK : Chemin du fichier de checkmark.</li>
  * <li>CHEMIN_TEST_IMPORTATION_JSON : Chemin du fichier de test d'importation
  * JSON.</li>
  * <li>CHEMIN_TEST_IMPORTATION_CSV : Chemin du fichier de test d'importation
@@ -32,8 +33,12 @@ package src.fr.univrennes.istic.l2gen.constants;
  * </ul>
  * <p>
  *
- * @see <a href="https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json">URL JSON</a>
- * @see <a href="https://data.culture.gouv.fr/explore/dataset/musees-de-france-base-museofile/information/">Documentation de l'API</a>
+ * @see <a href=
+ *      "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/musees-de-france-base-museofile/exports/json">URL
+ *      JSON</a>
+ * @see <a href=
+ *      "https://data.culture.gouv.fr/explore/dataset/musees-de-france-base-museofile/information/">Documentation
+ *      de l'API</a>
  * @author CurioData
  * @version 1.0
  */
@@ -60,6 +65,16 @@ public class Propriete {
     private static final String CHEMIN_DOSSIER_DIAGRAMME = "data/diagramme/";
 
     /**
+     * Chemin du fichier de checkmark.
+     */
+    private static final String CHEMIN_FICHIER_CHECKMARK = "ressources/graphisms/Checkmark.png";
+
+    /**
+     * Chemin du fichier de croix.
+     */
+    private static final String CHEMIN_FICHIER_CROIX = "ressources/graphisms/Erreur.png";
+
+    /**
      * Chemin du fichier CSV.
      */
     private static final String CHEMIN_FICHIER_CSV = "data/base_donnee/musees.csv";
@@ -83,11 +98,6 @@ public class Propriete {
      * Chemin du fichier de rapport PDF.
      */
     private static final String CHEMIN_FICHIER_RAPPORT_PDF = "data/rapport/rapport.pdf";
-
-    /**
-     * Chemin du fichier de checkmark.
-     */
-    private static final String CHEMIN_FICHIER_CHECKMARK = "data/graphisms/checkmark.png";
 
     /**
      * Chemin du fichier de test d'importation JSON.
@@ -157,6 +167,24 @@ public class Propriete {
     }
 
     /**
+     * Retourne le chemin du fichier de checkmark.
+     *
+     * @return {@code String} : Chemin du fichier de checkmark.
+     */
+    public static String getCheminFichierCheckmark() {
+        return CHEMIN_FICHIER_CHECKMARK;
+    }
+
+    /**
+     * Retourne le chemin du fichier de croix.
+     *
+     * @return {@code String} : Chemin du fichier de croix.
+     */
+    public static String getCheminFichierCroix() {
+        return CHEMIN_FICHIER_CROIX;
+    }
+
+    /**
      * Retourne le chemin du fichier CSV.
      *
      * @return {@code String} : Chemin du fichier CSV.
@@ -199,15 +227,6 @@ public class Propriete {
      */
     public static String getCheminFichierRapportPdf() {
         return CHEMIN_FICHIER_RAPPORT_PDF;
-    }
-
-    /**
-     * Retourne le chemin du fichier de checkmark.
-     *
-     * @return {@code String} : Chemin du fichier de checkmark.
-     */
-    public static String getCheminFichierCheckmark() {
-        return CHEMIN_FICHIER_CHECKMARK;
     }
 
     /**

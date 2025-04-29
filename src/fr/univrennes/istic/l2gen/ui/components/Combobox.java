@@ -7,7 +7,6 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.ListCellRenderer;
-import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomComboBoxUI;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 

@@ -748,10 +748,11 @@ public class Traitements {
                 new SecurityException("Accès refusé à l'URL : " + s));
 
         } catch (IOException e) {
-            throw new ErreurCritique(
-                "Vérifiez votre connexion réseau ou l'accessibilité du site.",
-                Traitements.class,
-                new IOException("Erreur lors de l'envoi de la requête HTTP à l'URL"));
+            return false;
+            // throw new ErreurCritique(
+            //     "Vérifiez votre connexion réseau ou l'accessibilité du site.",
+            //     Traitements.class,
+            //     new IOException("Erreur lors de l'envoi de la requête HTTP à l'URL"));
 
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
