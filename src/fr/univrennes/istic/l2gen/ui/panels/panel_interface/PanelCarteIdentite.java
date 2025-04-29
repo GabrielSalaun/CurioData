@@ -9,12 +9,16 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.net.URI;
 import java.util.List;
+
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
+import javax.swing.border.Border;
+
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
@@ -108,7 +112,7 @@ public class PanelCarteIdentite {
         gbc.weighty = 1.0; // s'agrandir sur y
 
         // JLabel qui représente le titre du Jpanel avec le nom du musée en majuscule
-        JLabel titre = new JLabel(nom.toUpperCase(), SwingConstants.CENTER);
+        JLabel titre = new JLabel("<html><div style ='width:300px'; text-align: center>" + nom.toUpperCase() + "</div></html>");
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
 
         // JLabel qui représente le sous-titre 1 (Informations de base :)
@@ -352,10 +356,10 @@ public class PanelCarteIdentite {
         scrollBarDomaineThem.getViewport().setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
         // Mise en forme ville du musée dans un Jlabel : titre + ville
-        JLabel villeJLabel = new JLabel("<html>  &nbsp;<strong>Ville </strong>: " + ville + "</html>");
+        JLabel villeJLabel = new JLabel("<html>  &nbsp;<strong> Ville </strong>: " + ville + "</html>");
 
         // Mise en forme de l'adresse du musée dans un Jlabel : titre : adresse
-        JLabel adressJLabel = new JLabel("<html>  &nbsp;<strong>Adresse</strong> : " + adresse + "</html>");
+        JLabel adressJLabel = new JLabel("<html>  &nbsp;<strong> Adresse</strong> : " + adresse + "</html>");
 
         // Ajout des éléments crées dans le Jpanel panelinfosDeBase
         panelinfosDeBase.add(nomJLabel);
@@ -410,6 +414,12 @@ public class PanelCarteIdentite {
         // Mise en place de la protection du batiment, titre + booléen
         JLabel protectionJLabel = new JLabel(
                 "<html> &nbsp; <strong> Protection Batiment</strong> : " + protectionBatiment + "</html>");
+
+        Border optionsBordure = BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground2(), 2);
+        Border positionBordures = BorderFactory.createEmptyBorder(2,0,0,0);
+        Border bordure = BorderFactory.createCompoundBorder(optionsBordure, positionBordures);
+
+        panelADecouvrir.setBorder(bordure);
 
         // Ajouter les éléments au JPanel panelADecouvrir
         panelADecouvrir.add(scrollBarThem);
