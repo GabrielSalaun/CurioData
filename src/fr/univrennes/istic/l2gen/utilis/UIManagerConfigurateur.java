@@ -14,6 +14,7 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
  * utilisateur.
  * </p>
  *
+ * @see UIManager
  * @author CurioData
  * @version 1.0
  */
@@ -247,22 +248,38 @@ public class UIManagerConfigurateur {
     }
 
     /**
-     * Configure l'apparence de l'interface utilisateur Swing.
+     * Initialise l'apparence graphique de l'interface utilisateur Swing.
      * <p>
-     * Cette méthode applique un look and feel multiplateforme à l'interface
-     * graphique,
-     * et initialise la configuration des polices et des couleurs des composants.
+     * Cette méthode applique un look and feel multiplateforme à l'interface, puis
+     * configure les polices et les couleurs des composants via
+     * {@link #gestionFonts()} et {@link #gestionCouleur()}.
      * </p>
      * <p>
-     * En cas d'échec de la configuration (problèmes de chargement, instanciation ou
-     * accès
-     * au look and feel), une {@code ErreurFatale} est levée pour signaler l'erreur.
+     * En cas d'échec (classe introuvable, instanciation, accès illégal, etc.), une
+     * {@link ErreurFatale} est levée pour signaler une erreur de configuration
+     * critique.
      * </p>
      *
-     * @throws ErreurFatale si la configuration du look and feel échoue pour
-     *                      diverses raisons : classe introuvable, instanciation
-     *                      impossible, accès illégal, argument invalide, look and
-     *                      feel non supporté ou erreur inattendue.
+     * @throws ErreurFatale si la configuration du look and feel échoue pour l'une
+     *                      des raisons suivantes :
+     *                      <ul>
+     *                      <li>Classe introuvable
+     *                      ({@code ClassNotFoundException})</li>
+     *                      <li>Instanciation impossible
+     *                      ({@code InstantiationException})</li>
+     *                      <li>Accès illégal ({@code IllegalAccessException})</li>
+     *                      <li>Argument invalide
+     *                      ({@code IllegalArgumentException})</li>
+     *                      <li>Look and Feel non supporté
+     *                      ({@code UnsupportedLookAndFeelException})</li>
+     *                      <li>Erreur de conversion de type
+     *                      ({@code ClassCastException})</li>
+     *                      <li>Autre erreur inattendue</li>
+     *                      </ul>
+     * @see UIManager
+     * @see ErreurFatale
+     * @see #gestionFonts()
+     * @see #gestionCouleur()
      */
     public static void configurerUI() {
         try {
@@ -332,6 +349,9 @@ public class UIManagerConfigurateur {
      * Elle utilise {@code UIManager} pour appliquer ces polices à l'ensemble de
      * l'application.
      * </p>
+     * 
+     * @see UIManager
+     * @see #getCorpsFont()
      */
     public static void gestionFonts() {
         UIManager.put("Label.font", getCorpsFont()); // Police pour les labels par défaut
@@ -349,6 +369,9 @@ public class UIManagerConfigurateur {
      * Les couleurs sont appliquées via {@code UIManager} afin d'assurer une
      * cohérence visuelle sur l'ensemble de l'application.
      * </p>
+     * 
+     * @see UIManager
+     * @see #getCouleurBackground2()
      */
     public static void gestionCouleur() {
         UIManager.put("Panel.background", getCouleurBackground2()); // Couleur de fond pour les panneaux par défaut
