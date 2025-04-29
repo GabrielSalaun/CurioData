@@ -11,14 +11,16 @@ import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 
 /**
- * Classe {@code Importation}.
+ * Classe utilitaire responsable de l'importation de données au format JSON.
  * <p>
- * Cette classe permet de télécharger un fichier JSON depuis une URL prédéfinie
- * et de l'enregistrer localement. Elle utilise les fonctionnalités de Java pour
- * effectuer des requêtes HTTP et gérer les fichiers.
+ * La classe {@code Importation} fournit des méthodes pour télécharger un
+ * fichier JSON à partir d'une URL spécifiée dans le fichier {@link Propriete},
+ * puis l'enregistrer localement. Elle repose sur les API HTTP de Java pour
+ * effectuer les requêtes et sur {@link Traitements} pour gérer l'analyse des
+ * données.
  * </p>
- * 
- * @see Importation#telechargerJSON(String cheminFichierJson)
+ *
+ * @see Importation#telechargerJSON(String)
  * @author CurioData
  * @version 1.0
  */
@@ -31,7 +33,7 @@ public class Importation {
      * </p>
      * 
      * @throws UnsupportedOperationException Si une tentative d'instanciation est
-     *                                        effectuée.
+     *                                       effectuée.
      * 
      * @see Importation#telechargerJSON(String cheminFichierJson)
      */
@@ -40,26 +42,33 @@ public class Importation {
     }
 
     /**
-     * Télécharge un fichier JSON.
+     * Télécharge un fichier JSON à partir d'une URL définie dans les propriétés de
+     * configuration.
      * <p>
-     * Cette méthode télécharge un fichier JSON * depuis une URL prédéfinie et
-     * l'enregistre dans le package. Pour cela la méthode prépare un client HTTP
-     * pour télécharger le fichier JSON, crée une requête HTTP, envoie la requête et
-     * récupère la réponse, puis écrit le contenu de la réponse dans un fichier
-     * local.
+     * Cette méthode établit une connexion HTTP avec l'URL du fichier JSON spécifiée
+     * dans la configuration, télécharge le contenu, puis l'enregistre dans un
+     * fichier local au chemin spécifié. Elle effectue des vérifications sur l'URL
+     * et gère plusieurs types d'exceptions pour assurer une robustesse maximale du
+     * processus de téléchargement.
      * </p>
-     * 
-     * @param cheminFichierJson Le chemin du fichier JSON local où le contenu
-     * 
-     * @throws IllegalArgumentException Si l'URL du fichier JSON est invalide.
-     * @throws InterruptedException     Si une interruption a été ordonnée
-     * @throws IOException              Si il y a une erreure d'entrée/sortie
-     * @throws Exception                Si il y a une erreure inattendue
-     * 
+     *
+     * @param cheminFichierJson {@code String} chemin local du fichier dans lequel
+     *                          le contenu JSON sera enregistré.
+     *
+     * @throws IllegalArgumentException si l'URL définie dans les propriétés est
+     *                                  vide ou invalide.
+     * @throws InterruptedException     si l'opération de téléchargement est
+     *                                  interrompue.
+     * @throws IOException              si une erreur d'entrée/sortie survient lors
+     *                                  de l'écriture du fichier.
+     * @throws RuntimeException         si une erreur inattendue survient pendant le
+     *                                  téléchargement.
+     *
+     * @see Propriete#getUrlJson()
      */
     public static void telechargerJSON(String cheminFichierJson) {
         try {
-            String url = Propriete.getUrlJson();
+            String url = Propriete.getUrlJson(); // Récupère l'URL du JSON depuis les propriétés.
             if (url == null || url.isBlank()) { // vérifie si l'URL est vide ou nulle.
                 throw new ErreurCritique(
                         "Vérifiez que l'URL du JSON est correcte.",
@@ -75,13 +84,12 @@ public class Importation {
 
             if (response.statusCode() != 200) { // Vérifie si le code de statut de la réponse est différent de 200 (code
                 throw new ErreurCritique(
-                    "Vérifiez que l'URL du JSON est correcte et que le fichier n'est pas déjà ouvert.",
-                    Importation.class,
-                    new IOException("Erreur lors de l'écriture du fichier JSON."));
+                        "Vérifiez que l'URL du JSON est correcte et que le fichier n'est pas déjà ouvert.",
+                        Importation.class,
+                        new IOException("Erreur lors de l'écriture du fichier JSON."));
             }
             // Écrit le contenu de la réponse dans un fichier local.
             Files.write(Paths.get(cheminFichierJson), response.body().getBytes());
-            System.out.println("Fichier JSON téléchargé !");
 
         } catch (InterruptedException e) { // Gère les exceptions d'interruption.
             // Ordonne l'interruption du thread car l'exception est levée par un thread.
