@@ -14,66 +14,130 @@ import javax.swing.plaf.basic.ComboPopup;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
+/**
+ * Classe personnalisée pour l'interface utilisateur des combobox.
+ * <p>
+ * {@code CustomComboBoxUI} étend {@link BasicComboBoxUI} pour fournir une interface utilisateur personnalisée
+ * pour les combobox, incluant des styles spécifiques pour les barres de défilement et les boutons de flèche.
+ * </p>
+ */
 public class CustomComboBoxUI extends BasicComboBoxUI {
+
+    /**
+     * Largeur de la barre de défilement.
+     */
     private int scrollWidth;
 
+    /**
+     * Constructeur de la classe {@code CustomComboBoxUI}.
+     * <p>
+     * Initialise la largeur de la barre de défilement.
+     * </p>
+     *
+     * @param scrollWidth La largeur de la barre de défilement.
+     * @throws IllegalArgumentException Si la largeur de défilement est inférieure ou égale à 0.
+     * @throws ErreurCritique En cas d'erreur critique lors de l'initialisation.
+     */
     public CustomComboBoxUI(int scrollWidth) {
         try {
+            // Vérifier que la largeur de défilement est valide
             if (scrollWidth <= 0) {
                 throw new IllegalArgumentException("scrollWidth doit être supérieur à 0");
             }
+            // Initialiser la largeur de défilement
             this.scrollWidth = scrollWidth;
         } catch (IllegalArgumentException e) {
-            throw new ErreurCritique("Erreur dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
+            // Gérer les erreurs d'argument invalide
+            throw new ErreurCritique("Erreur dans CustomComboBoxUI", CustomComboBoxUI.class, e);
         } catch (Exception e) {
-            throw new ErreurCritique("Erreur inattendue dans CustomComboBoxUI", CustomCheckBoxUI.class, e);
+            // Gérer les autres exceptions inattendues
+            throw new ErreurCritique("Erreur inattendue dans CustomComboBoxUI", CustomComboBoxUI.class, e);
         }
     }
 
+    /**
+     * Crée et retourne le popup personnalisé pour la combobox.
+     * <p>
+     * Cette méthode redéfinit la création du popup pour appliquer un style personnalisé
+     * à la barre de défilement verticale.
+     * </p>
+     *
+     * @return Le popup personnalisé pour la combobox.
+     * @throws ErreurCritique Si le comboBox ou le scrollBar n'est pas initialisé.
+     */
     @Override
     protected ComboPopup createPopup() {
         try {
+            // Vérifier que le comboBox est initialisé
             if (comboBox == null) {
                 throw new ErreurCritique(
                         "Veuillez instancier le comboBox avant d'utiliser CustomComboBoxUI",
-                        CustomCheckBoxUI.class,
+                        CustomComboBoxUI.class,
                         new NullPointerException("Le comboBox est null"));
             }
+            // Créer un nouveau popup personnalisé
             return new BasicComboPopup(comboBox) {
+                /**
+                 * Crée et retourne le composant de défilement personnalisé pour le popup.
+                 * <p>
+                 * Cette méthode applique un style personnalisé à la barre de défilement verticale.
+                 * </p>
+                 *
+                 * @return Le composant de défilement personnalisé.
+                 * @throws ErreurCritique Si le scrollBar n'est pas initialisé.
+                 */
                 @Override
                 protected JScrollPane createScroller() {
+                    // Créer un JScrollPane avec une barre de défilement verticale
                     JScrollPane scroller = new JScrollPane(list, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
                             ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
+                    // Obtenir la barre de défilement verticale
                     JScrollBar scrollBar = scroller.getVerticalScrollBar();
 
+                    // Vérifier que la barre de défilement est initialisée
                     if (scrollBar == null) {
                         throw new ErreurCritique(
                                 "Veuillez instancier le scrollBar avant d'utiliser CustomComboBoxUI",
-                                CustomCheckBoxUI.class,
+                                CustomComboBoxUI.class,
                                 new NullPointerException("Le scrollBar est null"));
                     }
 
+                    // Appliquer l'interface utilisateur personnalisée à la barre de défilement
                     scrollBar.setUI(new CustomScrollBarUI(scrollBar, scrollWidth));
 
+                    // Retourner le composant de défilement personnalisé
                     return scroller;
                 }
             };
         } catch (Exception e) {
+            // Gérer les exceptions lors de la création du popup
             throw new ErreurCritique(
                     "Veuillez instancier le comboBox avant d'utiliser CustomComboBoxUI",
-                    CustomCheckBoxUI.class,
+                    CustomComboBoxUI.class,
                     new Exception("Erreur lors de la création du popup"));
         }
     }
 
+    /**
+     * Crée et retourne le bouton de flèche personnalisé pour la combobox.
+     * <p>
+     * Cette méthode redéfinit la création du bouton de flèche pour appliquer un style personnalisé.
+     * </p>
+     *
+     * @return Le bouton de flèche personnalisé.
+     */
     @Override
     protected JButton createArrowButton() {
+        // Créer un bouton de flèche personnalisé avec des couleurs spécifiques
         JButton arrowButton = new BasicArrowButton(SwingConstants.SOUTH,
                 UIManagerConfigurateur.getCouleurElements(),
                 Color.red, UIManagerConfigurateur.getCouleurBackground2(), Color.green);
-                
+
+        // Définir une bordure vide pour le bouton de flèche
         arrowButton.setBorder(BorderFactory.createEmptyBorder());
+
+        // Retourner le bouton de flèche personnalisé
         return arrowButton;
     }
 }
