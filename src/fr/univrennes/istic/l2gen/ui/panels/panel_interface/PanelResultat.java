@@ -44,8 +44,19 @@ public class PanelResultat extends Scrollpane {
      */
     public static Map<String, IDataVisualiseur> diags;
 
+    /**
+     * Diagramme des critères.
+     */
     public static IDataVisualiseur diagCriteres;
+
+    /**
+     * Diagramme des domaines thématiques.
+     */
     public static IDataVisualiseur diagDomaines;
+
+    /**
+     * Diagramme des âges des musées.
+     */
     public static IDataVisualiseur diagAgesMusees;
 
     /**
@@ -53,10 +64,19 @@ public class PanelResultat extends Scrollpane {
      */
     private JPanel panelFinal;
 
+    /**
+     * Fenêtre principale associée à ce panneau.
+     */
     private JFrame frame;
 
+    /**
+     * Méthode de tri actuelle.
+     */
     private String sortingMethod;
 
+    /**
+     * Panneau de carte d'identité pour afficher les détails d'un musée.
+     */
     private PanelCarteIdentite panelCI;
 
     /**
@@ -69,15 +89,20 @@ public class PanelResultat extends Scrollpane {
      * @param backgroundColor La couleur de fond du panneau.
      */
     public PanelResultat(Color backgroundColor) {
+        // Initialisation de la liste des diagrammes
         PanelResultat.diags = new TreeMap<>();
+        // Définition de la méthode de tri par défaut
         this.sortingMethod = "nom";
 
+        // Configuration des propriétés du panneau
         setDoubleBuffered(true);
         setFocusable(true);
 
+        // Création et configuration du panneau interne
         panelFinal = new JPanel();
         panelFinal.setBackground(backgroundColor);
 
+        // Ajout du panneau interne au panneau principal
         add(panelFinal);
         setViewportView(panelFinal);
         setAlignmentY(LEFT_ALIGNMENT);
@@ -93,44 +118,54 @@ public class PanelResultat extends Scrollpane {
      * </p>
      */
     public void afficherPanelResultat() {
+        // Chemins des fichiers de diagrammes
         String pathDomaine = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique();
         String pathCritere = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere();
         String pathCreation = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation();
 
+        // Réinitialisation de la liste des diagrammes
         diags.clear();
 
+        // Génération des diagrammes
         GenerateurDiagramme.genererDiagrammes();
 
+        // Ajout des diagrammes à la liste
         diags.put(pathDomaine, diagDomaines);
         diags.put(pathCritere, diagCriteres);
         diags.put(pathCreation, diagAgesMusees);
 
+        // Configuration du layout du panneau interne
         panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.Y_AXIS));
 
+        // Fermeture du panneau de carte d'identité s'il est ouvert
         if (panelCI != null) {
             panelCI.quitter();
         }
 
+        // Récupération des musées sélectionnés
         List<Musee> musees = new ArrayList<>();
         musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes());
 
+        // Création du label de texte pour les liens des musées
         JLabel texte = new JLabel("Liens des musées correspondants à la sélection :\n");
         texte.setFont(UIManagerConfigurateur.getTitreFont());
 
+        // Suppression de tous les composants du panneau interne
         panelFinal.removeAll();
 
+        // Attente de 500 ms (à revoir)
         double time = System.currentTimeMillis();
-
         while (System.currentTimeMillis() - time < 500) {
             // TODO : à revoir
         }
 
+        // Création et ajout du titre du panneau
         JLabel titre = new JLabel("Résultat de la recherche :");
         titre.setFont(UIManagerConfigurateur.getTitreFont());
-
         panelFinal.add(titre);
         panelFinal.add(new Placeholder());
 
+        // Ajout des diagrammes au panneau
         for (Entry<String, IDataVisualiseur> entry : diags.entrySet()) {
             IDataVisualiseur diag = entry.getValue();
             String path = entry.getKey();
@@ -138,16 +173,19 @@ public class PanelResultat extends Scrollpane {
             JLabel image = new JLabel();
 
             if (diag != null) {
+                // Calcul du facteur de redimensionnement
                 double facteur = (800 / diag.largeur());
-
                 int width = (int) diag.largeur();
                 int height = (int) diag.hauteur();
 
+                // Redimensionnement si nécessaire
                 if (facteur < 1) {
                     width *= facteur;
                     height *= facteur;
                 }
+
                 try {
+                    // Résolution du chemin du fichier de diagramme
                     String resolvedPath = null;
                     if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
                         resolvedPath = pathDomaine;
@@ -157,6 +195,7 @@ public class PanelResultat extends Scrollpane {
                         resolvedPath = pathCreation;
                     }
 
+                    // Création de l'image SVG si le chemin est résolu
                     if (resolvedPath != null) {
                         image = new ImagePanel(resolvedPath, width, height);
                     }
@@ -167,15 +206,18 @@ public class PanelResultat extends Scrollpane {
                             new Exception("Erreur lors de la création du diagramme"));
                 }
 
+                // Ajout de l'image au panneau
                 panelFinal.add(image);
                 panelFinal.add(new Placeholder());
             }
         }
 
+        // Création des boutons de tri
         JButton sortButton1 = new Boutons("Trier par Noms");
         JButton sortButton2 = new Boutons("Trier par Régions");
         JButton sortButton3 = new Boutons("Trier par Départements");
 
+        // Ajout des écouteurs d'action pour les boutons de tri
         sortButton1.addActionListener(e -> {
             sortingMethod = "nom";
             afficherPanelResultat();
@@ -191,12 +233,13 @@ public class PanelResultat extends Scrollpane {
             afficherPanelResultat();
         });
 
+        // Ajout du label de texte et des boutons de tri au panneau
         panelFinal.add(texte);
-
         panelFinal.add(sortButton1);
         panelFinal.add(sortButton2);
         panelFinal.add(sortButton3);
 
+        // Tri des musées en fonction de la méthode de tri sélectionnée
         switch (sortingMethod) {
             case "nom" -> {
                 musees.sort(new Comparator<Musee>() {
@@ -236,12 +279,13 @@ public class PanelResultat extends Scrollpane {
             }
         }
 
-        // Créer les boutons pour afficher le panel de droite.
+        // Création des boutons pour afficher le panel de droite
         for (Musee m : musees) {
             TexteBouton bouton = new TexteBouton(m);
             panelFinal.add(bouton);
         }
 
+        // Mise à jour de la vue du panneau
         setViewportView(panelFinal);
     }
 
@@ -270,6 +314,7 @@ public class PanelResultat extends Scrollpane {
          */
         public ImagePanel(String filename, int width, int height) {
             try {
+                // Création de l'icône SVG
                 FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
                 setIcon(img);
             } catch (Exception e) {
@@ -294,8 +339,10 @@ public class PanelResultat extends Scrollpane {
          * @param musee Le musée associé à ce bouton.
          */
         public TexteBouton(Musee musee) {
+            // Définition du texte du bouton
             setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement());
 
+            // Ajout d'un écouteur de clic pour afficher les détails du musée
             addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e) {
@@ -307,6 +354,7 @@ public class PanelResultat extends Scrollpane {
                         }
                     }
 
+                    // Création de la liste des informations du musée
                     List<String> l = new ArrayList<>();
                     l.add(musee.getNomOfficiel());
                     l.add(musee.getRegion());
@@ -338,6 +386,7 @@ public class PanelResultat extends Scrollpane {
          * Constructeur de la classe {@code Placeholder}.
          */
         public Placeholder() {
+            // Définition du texte et des propriétés du placeholder
             setText("PlaceHolder");
             setFont(UIManagerConfigurateur.getTitreFont());
             setForeground(UIManagerConfigurateur.getCouleurBackground1());
