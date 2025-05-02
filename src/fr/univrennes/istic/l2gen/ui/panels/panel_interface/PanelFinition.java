@@ -131,7 +131,6 @@ public class PanelFinition extends JPanel {
                             new NullPointerException("L'icône est nulle."));
                 }
                 frame.setIconImage(icone); // Définir l'icône de la fenêtre
-                frame.setResizable(false); // Bloquer le plein écran
                 frame.setVisible(true);
             }
         });

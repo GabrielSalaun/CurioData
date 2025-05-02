@@ -241,6 +241,7 @@ public class InterfaceUtilisateur extends JPanel {
 
         frame.setResizable(true);
         frame.setVisible(true);
+        frame.setResizable(false); // Bloquer le plein écran
     }
 
     /**
