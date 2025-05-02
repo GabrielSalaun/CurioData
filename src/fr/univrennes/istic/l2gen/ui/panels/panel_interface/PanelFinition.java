@@ -24,6 +24,7 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * Cette classe représente un panneau de finition qui contient des boutons
  * pour rafraîchir les résultats et générer un rapport. Elle hérite de
  * {@code JPanel}.
+ * </p>
  *
  * @author Groupe A
  */
@@ -34,14 +35,23 @@ public class PanelFinition extends JPanel {
      */
     private JButton visualiser;
 
+    /**
+     * Bouton pour générer un rapport.
+     */
     private JButton rapport;
 
+    /**
+     * Instance de la classe {@code Traitements} pour gérer les données.
+     */
     private Traitements donnees;
 
+    /**
+     * Panneau de résultats associé.
+     */
     private PanelResultat panelDroit;
 
     /**
-     * Constructeur du panneau de rapport.
+     * Constructeur du panneau de finition.
      * <p>
      * Initialise les listes de granulités et de critères, configure le panneau,
      * crée un bouton "Rafraîchir" pour actualiser l'affichage du panneau de
@@ -54,11 +64,10 @@ public class PanelFinition extends JPanel {
     public PanelFinition(PanelResultat panelDroit) {
         this.panelDroit = panelDroit;
 
-        // Mise en forme du panneau avec une grille de 2 lignes et 2 colonnes
+        // Mise en forme du panneau avec une grille de 3 lignes et 1 colonne
         setLayout(new GridLayout(3, 1));
         // Définition de la taille du panneau
         setPreferredSize(new Dimension(360, 100));
-        // Couleur de l'arrière-plan du panneau
 
         // Création d'un bouton "Rafraîchir" pour actualiser l'affichage de
         // PanelResultat
@@ -71,15 +80,23 @@ public class PanelFinition extends JPanel {
         // Définition de la Font du label
         titre.setFont(UIManagerConfigurateur.getTitreFont());
 
-        // Ajout du label et du bouton au panneau
+        // Ajout du label et des boutons au panneau
         add(titre);
         add(visualiser);
         add(rapport);
         actionListenerPanelFinition();
     }
 
+    /**
+     * Ajoute des contrôleurs d'action aux boutons du panneau.
+     * <p>
+     * Le bouton "Visualiser les résultats" rafraîchit les résultats affichés dans
+     * le panneau de résultats. Le bouton "Générer le rapport" ouvre une nouvelle
+     * fenêtre pour générer un rapport si des musées sont sélectionnés.
+     * </p>
+     */
     public void actionListenerPanelFinition() {
-        // Détection d'un clic sur le bouton
+        // Détection d'un clic sur le bouton "Visualiser les résultats"
         visualiser.addActionListener(e -> {
             // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
             // PanelResultat
@@ -87,9 +104,11 @@ public class PanelFinition extends JPanel {
             panelDroit.afficherPanelResultat();
         });
 
+        // Détection d'un clic sur le bouton "Générer le rapport"
         rapport.addActionListener(e -> {
             List<Musee> museesSelectionnees = donnees.getMuseesSelectionnes();
-            if (museesSelectionnees.isEmpty()) {// Si la liste est vide, on affiche un message d'erreur
+            if (museesSelectionnees.isEmpty()) {
+                // Si la liste est vide, on affiche un message d'erreur
                 throw new ErreurFonctionnelle(
                         "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
                         PanelFinition.class);
@@ -112,12 +131,21 @@ public class PanelFinition extends JPanel {
                             new NullPointerException("L'icône est nulle."));
                 }
                 frame.setIconImage(icone); // Définir l'icône de la fenêtre
-                frame.setResizable(false);
+                frame.setResizable(false); // Bloquer le plein écran
                 frame.setVisible(true);
             }
         });
     }
 
+    /**
+     * Définit les données à utiliser pour le traitement.
+     * <p>
+     * Permet de définir une instance de la classe {@code Traitements} pour gérer
+     * les données.
+     * </p>
+     *
+     * @param donnee Une instance de la classe {@code Traitements}.
+     */
     public void setDonnees(Traitements donnee) {
         donnees = donnee;
     }
