@@ -18,11 +18,25 @@ import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
  */
 public class Main {
 
+    /**
+     * Point d'entrée principal de l'application.
+     * <p>
+     * Crée une instance de {@code Main} et lance la méthode {@code run()}.
+     * </p>
+     *
+     * @param args Les arguments de la ligne de commande (non utilisés).
+     */
     public static void main(String[] args) {
         Main main = new Main();
         main.run();
     }
 
+    /**
+     * Méthode principale pour exécuter l'application.
+     * <p>
+     * Initialise l'interface utilisateur et les données nécessaires.
+     * </p>
+     */
     public void run() {
         try {
             // Configuration de SafeEventQueue pour gérer les exceptions dans l'interface graphique
@@ -33,6 +47,7 @@ public class Main {
             Traitements donnees = new Traitements();
             donnees.initialisation();
 
+            // Création et initialisation de l'interface utilisateur
             InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur();
             interfaceUtilisateur.setTraitement(donnees);
             interfaceUtilisateur.initialisation();
