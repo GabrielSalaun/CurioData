@@ -1,5 +1,4 @@
 package src.fr.univrennes.istic.l2gen.ui.custom;
- 
 
 import java.awt.Color;
 import java.awt.Component;
@@ -18,33 +17,51 @@ import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * creation d'un checkBox personnalisé pour l'interface graphique du projet
- * 
+ * Création d'un checkBox personnalisé pour l'interface graphique du projet.
  * <p>
- * un {@code CustomCheckBoxUI} est une classe qui étend {@link BasicCheckBoxUI} 
+ * Un {@code CustomCheckBoxUI} est une classe qui étend {@link BasicCheckBoxUI}
  * pour créer une interface utilisateur personnalisée pour les cases à cocher.
- * elle sert dans l'application pour customiser le raport des musées 
+ * Elle sert dans l'application pour customiser le rapport des musées
  * et les options de recherche.
  * </p>
- * 
- * 
- * */
+ */
 public class CustomCheckBoxUI extends BasicCheckBoxUI {
+
+    /**
+     * Taille de la case à cocher.
+     */
     private int checkSize;
+
+    /**
+     * Couleur de fond de la case à cocher.
+     */
     private Color bgColor;
+
+    /**
+     * Couleur de focus de la case à cocher.
+     */
     private Color focusColor;
+
+    /**
+     * Couleur de la case à cocher.
+     */
     private Color checkColor;
+
+    /**
+     * Instance de la case à cocher personnalisée.
+     */
     private CheckBox checkBox;
 
     /**
-     * Constructeur de la classe CustomCheckBoxUI qui initialise les propriétés
-     * par défaut d'un CheckBox.
-     * 
+     * Constructeur de la classe {@code CustomCheckBoxUI} qui initialise les propriétés
+     * par défaut d'un {@code CheckBox}.
      * <p>
      * Ce constructeur initialise la taille de la case à cocher, la couleur de fond,
      * la couleur de focus et la couleur de la case à cocher. Il crée également un
      * écouteur de souris pour gérer les événements de clic sur la case à cocher.
      * </p>
+     *
+     * @param c La case à cocher à personnaliser.
      */
     public CustomCheckBoxUI(CheckBox c) {
         super();
@@ -58,19 +75,19 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
     }
 
     /**
-     * Constructeur de la classe CustomCheckBoxUI qui initialise les propriétés
-     * personnalisées d'un CheckBox.
-     * 
+     * Constructeur de la classe {@code CustomCheckBoxUI} qui initialise les propriétés
+     * personnalisées d'un {@code CheckBox}.
      * <p>
      * Ce constructeur initialise la taille de la case à cocher, la couleur de fond,
      * la couleur de focus et la couleur de la case à cocher. Il crée également un
      * écouteur de souris pour gérer les événements de clic sur la case à cocher.
      * </p>
-     * @param c le CheckBox à personnaliser
-     * @param checkSize  la taille de la case à cocher
-     * @param bgColor    la couleur de fond de la case à cocher
-     * @param focusColor la couleur de focus de la case à cocher
-     * @param checkColor la couleur de la case à cocher
+     *
+     * @param c         La case à cocher à personnaliser.
+     * @param checkSize  La taille de la case à cocher.
+     * @param bgColor    La couleur de fond de la case à cocher.
+     * @param focusColor La couleur de focus de la case à cocher.
+     * @param checkColor La couleur de la case à cocher.
      */
     public CustomCheckBoxUI(CheckBox c, int checkSize, Color bgColor, Color focusColor, Color checkColor) {
         super();
@@ -85,7 +102,6 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
 
     /**
      * Méthode d'initialisation de la case à cocher personnalisée.
-     * 
      * <p>
      * Cette méthode configure la case à cocher avec les propriétés définies dans le
      * constructeur et ajoute un écouteur de souris pour gérer les événements de
@@ -93,11 +109,22 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * </p>
      */
     public void initialize() {
+        // Définir la couleur de fond de la case à cocher
         checkBox.setBackground(bgColor);
+        // Définir l'icône de la case à cocher non sélectionnée
         checkBox.setIcon(unselectedIcon());
 
+        // Ajouter un écouteur de souris pour gérer les événements de clic
         checkBox.addMouseListener(new MouseListener() {
 
+            /**
+             * Méthode appelée lorsque la case à cocher est cliquée.
+             * <p>
+             * Change l'icône en fonction de l'état de sélection de la case à cocher.
+             * </p>
+             *
+             * @param e L'événement de la souris.
+             */
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (checkBox.isSelected()) {
@@ -107,22 +134,56 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                 }
             }
 
+            /**
+             * Méthode appelée lorsque la souris est pressée sur la case à cocher.
+             * <p>
+             * Cette méthode est vide car nous ne voulons pas de comportement particulier
+             * lors du clic.
+             * </p>
+             *
+             * @param e L'événement de la souris.
+             */
             @Override
             public void mousePressed(MouseEvent e) {
                 // Cette méthode est vide car nous ne voulons pas de comportement particulier
                 // lors du clic
             }
 
+            /**
+             * Méthode appelée lorsque la souris entre dans la zone de la case à cocher.
+             * <p>
+             * Change la couleur de fond lorsque la souris entre dans la zone de la case à cocher.
+             * </p>
+             *
+             * @param e L'événement de la souris.
+             */
             @Override
             public void mouseEntered(MouseEvent e) {
                 checkBox.setBackground(focusColor);
             }
 
+            /**
+             * Méthode appelée lorsque la souris sort de la zone de la case à cocher.
+             * <p>
+             * Réinitialise la couleur de fond lorsque la souris sort de la zone de la case à cocher.
+             * </p>
+             *
+             * @param e L'événement de la souris.
+             */
             @Override
             public void mouseExited(MouseEvent e) {
                 checkBox.setBackground(bgColor);
             }
 
+            /**
+             * Méthode appelée lorsque la souris est relâchée sur la case à cocher.
+             * <p>
+             * Cette méthode est vide car nous ne voulons pas de comportement particulier
+             * lors du relâchement du clic.
+             * </p>
+             *
+             * @param e L'événement de la souris.
+             */
             @Override
             public void mouseReleased(MouseEvent e) {
                 // Cette méthode est vide car nous ne voulons pas de comportement particulier
@@ -133,29 +194,42 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
     }
 
     /**
-     * methode de création de l'icône de la case à cocher sélectionnée.
-     * 
+     * Méthode de création de l'icône de la case à cocher sélectionnée.
      * <p>
-     * cette méthode crée une icône personnalisée pour la case à cocher
-     * avec une image de checkmark. elle utilise la classe BufferedImage pour
+     * Cette méthode crée une icône personnalisée pour la case à cocher
+     * avec une image de checkmark. Elle utilise la classe {@code BufferedImage} pour
      * charger l'image à partir d'un fichier et la dessine sur la case à cocher.
      * </p>
-     * @throws ErreurFatale si le chemin de l'image est incorrect
+     *
+     * @return L'icône personnalisée pour la case à cocher sélectionnée.
+     * @throws ErreurFatale Si le chemin de l'image est incorrect.
      */
     private Icon selectedIcon() {
         return new Icon() {
 
+            /**
+             * Dessine l'icône de la case à cocher sélectionnée.
+             *
+             * @param c Le composant sur lequel dessiner l'icône.
+             * @param g Le contexte graphique utilisé pour dessiner l'icône.
+             * @param x La coordonnée x de l'icône.
+             * @param y La coordonnée y de l'icône.
+             */
             @Override
             public void paintIcon(Component c, Graphics g, int x, int y) {
+                // Centrer l'icône dans la case à cocher
                 x = c.getWidth() / 2 - checkSize / 2;
                 y = c.getHeight() / 2 - checkSize / 2;
 
+                // Dessiner le fond de la case à cocher
                 g.setColor(checkColor);
                 g.fillRect(x, y, checkSize, checkSize);
 
+                // Dessiner la bordure de la case à cocher
                 g.setColor(UIManagerConfigurateur.getCouleurElements());
                 g.drawRect(x, y, checkSize, checkSize);
 
+                // Charger et dessiner l'image de checkmark
                 BufferedImage img = null;
                 try {
                     img = ImageIO.read(new File(Propriete.getCheminFichierCheckmark()));
@@ -169,11 +243,21 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
                 g.drawImage(img, x, y, checkSize, checkSize, null);
             }
 
+            /**
+             * Retourne la largeur de l'icône.
+             *
+             * @return La largeur de l'icône.
+             */
             @Override
             public int getIconWidth() {
                 return checkSize;
             }
 
+            /**
+             * Retourne la hauteur de l'icône.
+             *
+             * @return La hauteur de l'icône.
+             */
             @Override
             public int getIconHeight() {
                 return checkSize;
@@ -182,32 +266,55 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
     }
 
     /**
-     * méthode de création de l'icône de la case à cocher non sélectionnée.
-     * 
+     * Méthode de création de l'icône de la case à cocher non sélectionnée.
      * <p>
-     * cette méthode crée une icône personnalisée pour la case à cocher
-     * non sélectionnée. elle dessine un carré vide avec une bordure.
+     * Cette méthode crée une icône personnalisée pour la case à cocher
+     * non sélectionnée. Elle dessine un carré vide avec une bordure.
      * </p>
+     *
+     * @return L'icône personnalisée pour la case à cocher non sélectionnée.
      */
     private Icon unselectedIcon() {
         return new Icon() {
+
+            /**
+             * Dessine l'icône de la case à cocher non sélectionnée.
+             *
+             * @param c Le composant sur lequel dessiner l'icône.
+             * @param g Le contexte graphique utilisé pour dessiner l'icône.
+             * @param x La coordonnée x de l'icône.
+             * @param y La coordonnée y de l'icône.
+             */
             @Override
             public void paintIcon(Component c, Graphics g, int x, int y) {
+                // Centrer l'icône dans la case à cocher
                 x = c.getWidth() / 2 - checkSize / 2;
                 y = c.getHeight() / 2 - checkSize / 2;
 
+                // Dessiner le fond de la case à cocher
                 g.setColor(checkColor);
                 g.fillRect(x, y, checkSize, checkSize);
 
+                // Dessiner la bordure de la case à cocher
                 g.setColor(UIManagerConfigurateur.getCouleurElements());
                 g.drawRect(x, y, checkSize, checkSize);
             }
 
+            /**
+             * Retourne la largeur de l'icône.
+             *
+             * @return La largeur de l'icône.
+             */
             @Override
             public int getIconWidth() {
                 return checkSize;
             }
 
+            /**
+             * Retourne la hauteur de l'icône.
+             *
+             * @return La hauteur de l'icône.
+             */
             @Override
             public int getIconHeight() {
                 return checkSize;
@@ -215,5 +322,3 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
         };
     }
 }
-
-
