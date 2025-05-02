@@ -5,50 +5,70 @@ import javax.swing.BorderFactory;
 import javax.swing.JScrollPane;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomScrollBarUI;
 
+/**
+ * La classe {@code Scrollpane} étend {@code JScrollPane} pour créer des panneaux de défilement personnalisés.
+ * <p>
+ * Cette classe permet de créer des panneaux de défilement avec une interface utilisateur personnalisée,
+ * en appliquant un style spécifique aux barres de défilement verticale et horizontale.
+ * </p>
+ */
 public class Scrollpane extends JScrollPane {
 
     /**
-     * Constructeur sans paramètre
+     * Constructeur sans paramètre.
+     * <p>
+     * Initialise un panneau de défilement avec le style personnalisé.
+     * </p>
      */
     public Scrollpane() {
         super();
-
+        // Appliquer le style personnalisé aux barres de défilement
         setUIStyle();
     }
 
     /**
-     * Constructeur a 1 paramètre
-     * 
-     * @param c Element {@code Component} désignant l'élément a ajouter dans la
-     *          ScrollBar pouvant être un JPanel, JLabel,...
+     * Constructeur avec un paramètre.
+     * <p>
+     * Initialise un panneau de défilement avec un composant spécifié et le style personnalisé.
+     * </p>
+     *
+     * @param c Composant {@code Component} à ajouter dans le panneau de défilement (peut être un JPanel, JLabel, etc.).
      */
     public Scrollpane(Component c) {
         super(c);
-
+        // Appliquer le style personnalisé aux barres de défilement
         setUIStyle();
-
     }
 
     /**
-     * Constructeur a 3 paramètre
-     * 
-     * @param c {@code Component} qui désigne l'élément a ajouter dans la ScrollBar
-     * @param a {@code int} paramètre de précision du comportement de la ScrollBar
-     * @param b {@code int} paramètre de précision du comportemetn de la ScrollBar
+     * Constructeur avec trois paramètres.
+     * <p>
+     * Initialise un panneau de défilement avec un composant spécifié et des paramètres de précision pour le comportement des barres de défilement.
+     * </p>
+     *
+     * @param c Composant {@code Component} à ajouter dans le panneau de défilement.
+     * @param a Paramètre de précision du comportement de la barre de défilement verticale.
+     * @param b Paramètre de précision du comportement de la barre de défilement horizontale.
      */
     public Scrollpane(Component c, int a, int b) {
         super(c, a, b);
-
+        // Appliquer le style personnalisé aux barres de défilement
         setUIStyle();
     }
 
     /**
-     * Mise en place du style de la scrollBar
+     * Méthode pour appliquer le style personnalisé aux barres de défilement.
+     * <p>
+     * Applique un style spécifique aux barres de défilement verticale et horizontale,
+     * et définit une bordure vide pour le panneau de défilement.
+     * </p>
      */
     private void setUIStyle() {
-        // Appliquer Style aux barres
+        // Appliquer le style personnalisé à la barre de défilement verticale
         getVerticalScrollBar().setUI(new CustomScrollBarUI(getVerticalScrollBar(), 4));
+        // Appliquer le style personnalisé à la barre de défilement horizontale
         getHorizontalScrollBar().setUI(new CustomScrollBarUI(getHorizontalScrollBar(), 4));
+        // Définir une bordure vide pour le panneau de défilement
         setBorder(BorderFactory.createEmptyBorder());
     }
 }
