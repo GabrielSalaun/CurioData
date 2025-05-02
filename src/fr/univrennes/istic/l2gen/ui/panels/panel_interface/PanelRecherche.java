@@ -76,6 +76,9 @@ public class PanelRecherche extends JPanel {
      */
     private PanelDescription panelDescription;
 
+    /**
+     * Booléen du reset.
+     */
     private boolean resetting;
 
     /**
