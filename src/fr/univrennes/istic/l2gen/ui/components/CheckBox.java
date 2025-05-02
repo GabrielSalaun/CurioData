@@ -5,25 +5,54 @@ import javax.swing.JCheckBox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomCheckBoxUI;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
+/**
+ * La classe {@code CheckBox} étend {@code JCheckBox} pour créer des cases à cocher personnalisées.
+ * <p>
+ * Cette classe permet de créer des cases à cocher avec des couleurs et des tailles personnalisées, en utilisant
+ * l'interface utilisateur personnalisée {@code CustomCheckBoxUI}.
+ * </p>
+ */
 public class CheckBox extends JCheckBox {
 
-    // Crer un checkBox par défaut avec les couleurs de l'interface utilisateur et
-    // un check de 20 px.
+    /**
+     * Constructeur par défaut de la classe {@code CheckBox}.
+     * <p>
+     * Initialise une case à cocher avec les couleurs de l'interface utilisateur par défaut et une taille de check de 20 pixels.
+     * </p>
+     */
     public CheckBox() {
+        // Définir l'interface utilisateur personnalisée pour la case à cocher
         setUI(new CustomCheckBoxUI(this));
     }
 
-    // Crer un checkBox avec les couleurs de l'interface utilisateur et
-    // un check de "checkSize" px.
+    /**
+     * Constructeur de la classe {@code CheckBox} avec une taille de check personnalisée.
+     * <p>
+     * Initialise une case à cocher avec les couleurs de l'interface utilisateur par défaut et une taille de check spécifiée.
+     * </p>
+     *
+     * @param checkSize La taille de la case à cocher en pixels.
+     */
     public CheckBox(int checkSize) {
+        // Définir l'interface utilisateur personnalisée pour la case à cocher avec une taille de check spécifiée
         setUI(new CustomCheckBoxUI(this, checkSize, UIManagerConfigurateur.getCouleurBackground3(),
                 UIManagerConfigurateur.getCouleurBackground2(),
                 UIManagerConfigurateur.getCouleurBackground1()));
     }
 
-    // Crer un checkBox avec les couleurs et un check custom.
+    /**
+     * Constructeur de la classe {@code CheckBox} avec des couleurs et une taille de check personnalisées.
+     * <p>
+     * Initialise une case à cocher avec des couleurs personnalisées et une taille de check spécifiée.
+     * </p>
+     *
+     * @param checkSize   La taille de la case à cocher en pixels.
+     * @param bgColor     La couleur de fond de la case à cocher.
+     * @param focusColor  La couleur de focus de la case à cocher.
+     * @param checkColor  La couleur de la coche de la case à cocher.
+     */
     public CheckBox(int checkSize, Color bgColor, Color focusColor, Color checkColor) {
+        // Définir l'interface utilisateur personnalisée pour la case à cocher avec des couleurs et une taille de check personnalisées
         setUI(new CustomCheckBoxUI(this, checkSize, bgColor, focusColor, checkColor));
     }
-
 }
