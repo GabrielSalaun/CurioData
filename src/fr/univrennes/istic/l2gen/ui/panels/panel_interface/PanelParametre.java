@@ -7,7 +7,6 @@ import javax.swing.JPanel;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -22,14 +21,12 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
  * La classe {@code PanelParametre} représente un panneau d'interface
- * utilisateur
- * permettant de configurer et générer un rapport personnalisé.
+ * utilisateur permettant de configurer et générer un rapport personnalisé.
  * <p>
  * Ce panneau inclut des options pour sélectionner les statistiques à afficher
  * dans le rapport, telles que l'âge des musées, le nombre de musées par
- * domaine,
- * région, département, ainsi que des graphiques et une liste détaillée des
- * musées.
+ * domaine, région, département, ainsi que des graphiques et une liste détaillée
+ * des musées.
  * </p>
  *
  * @author CurioData
@@ -46,12 +43,24 @@ public class PanelParametre extends JPanel {
      */
     private JLabel statistiques;
 
+    /**
+     * Instance de la classe {@code Traitements} pour gérer les données.
+     */
     private Traitements donnees;
 
+    /**
+     * Panneau de résultat où les résultats seront affichés.
+     */
     private PanelResultat panelDroit;
 
+    /**
+     * Fenêtre principale de l'application.
+     */
     private JFrame frame;
 
+    /**
+     * Instance de la classe {@code GenerateurRapport} pour générer le rapport.
+     */
     private GenerateurRapport generateur;
 
     /**
@@ -60,6 +69,10 @@ public class PanelParametre extends JPanel {
      * Initialise le panneau avec une grille de 6 lignes et 2 colonnes,
      * et appelle la méthode {@code contenuPanel()} pour ajouter les composants.
      * </p>
+     *
+     * @param donnees Les données à utiliser pour le traitement.
+     * @param panelDroit Le panneau de résultat où les résultats seront affichés.
+     * @param frame La fenêtre principale de l'application.
      */
     public PanelParametre(Traitements donnees, PanelResultat panelDroit, JFrame frame) {
         this.donnees = donnees;
@@ -129,7 +142,7 @@ public class PanelParametre extends JPanel {
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
         add(listeMuseeCheckBox);
 
-        // Ajouts des listeners
+        // Ajout du listener pour la case à cocher de l'âge des musées
         ageMuseeCheckBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -137,6 +150,12 @@ public class PanelParametre extends JPanel {
             }
         });
 
+        /**
+         * Ajout du listener pour la case à cocher du nombre de musées par domaine.
+         * <p>
+         * Met à jour l'option d'affichage du nombre de musées par domaine dans le générateur de rapport.
+         * </p>
+         */
         nbMuseeDomaineCheckBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -144,6 +163,12 @@ public class PanelParametre extends JPanel {
             }
         });
 
+        /**
+         * Ajout du listener pour la case à cocher du nombre de musées par région.
+         * <p>
+         * Met à jour l'option d'affichage du nombre de musées par région dans le générateur de rapport.
+         * </p>
+         */
         nbMuseeRegionCheckBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -151,6 +176,12 @@ public class PanelParametre extends JPanel {
             }
         });
 
+        /**
+         * Ajout du listener pour la case à cocher du nombre de musées par département.
+         * <p>
+         * Met à jour l'option d'affichage du nombre de musées par département dans le générateur de rapport.
+         * </p>
+         */
         nbMuseeDepartementCheckBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -158,6 +189,12 @@ public class PanelParametre extends JPanel {
             }
         });
 
+        /**
+         * Ajout du listener pour la case à cocher des graphiques.
+         * <p>
+         * Met à jour l'option d'affichage des graphiques dans le générateur de rapport.
+         * </p>
+         */
         graphiquesCheckBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -165,6 +202,12 @@ public class PanelParametre extends JPanel {
             }
         });
 
+        /**
+         * Ajout du listener pour la case à cocher de la liste détaillée des musées.
+         * <p>
+         * Met à jour l'option d'affichage de la liste détaillée des musées dans le générateur de rapport.
+         * </p>
+         */
         listeMuseeCheckBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -176,6 +219,13 @@ public class PanelParametre extends JPanel {
         rapport = new Boutons("  Générer le rapport");
         add(rapport);
 
+        /**
+         * ActionListener pour le bouton de génération de rapport.
+         * <p>
+         * Génère le rapport HTML avec les options sélectionnées, enregistre le fichier,
+         * et ouvre le fichier dans le navigateur par défaut.
+         * </p>
+         */
         rapport.addActionListener(e -> {
             String rapportHTML = generateur.genererRapportHTML("Rapport",
                     "Rapport de l'application CurioData, d'après vos critères.");
