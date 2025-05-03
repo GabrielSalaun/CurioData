@@ -292,8 +292,10 @@ public class GenerateurRapport {
                     str += strDiag + "<br>";
                     myReader.close();
                 } catch (FileNotFoundException e) {
-                    System.out.println("An error occurred.");
-                    e.printStackTrace();
+                    throw new ErreurCritique(
+                            "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
+                            GenerateurRapport.class,
+                            new FileNotFoundException("Le fichier n'a pas été trouvé"));
                 }
             }
             return str + "</div>";

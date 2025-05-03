@@ -15,7 +15,7 @@
     <td><img src="https://img.shields.io/badge/Platform-windows_%7C_linux_%7C_macos-a?style=flat-square&logo=linux&logoColor=white"/></td>
   </tr>
   <tr>
-    <td><img src="https://img.shields.io/badge/Last_commit-april-a?style=flat-square&logo=github&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Last_commit-may-a?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
     <td><img src="https://img.shields.io/badge/All_contributors-6-red?style=rectangle-square&logo=github&logoColor=white"/></td>
@@ -27,7 +27,7 @@
     <td><img src="https://img.shields.io/badge/Documentation-en_cours-orange?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
-    <td><img src="https://img.shields.io/badge/Latest-v04.28-black?style=flat-square&logo=github&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Latest-v05.03-black?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
     <td><img src="https://img.shields.io/badge/Build-passing-a?style=flat-square&logo=github&logoColor=white"/></td>
@@ -227,6 +227,17 @@ Les trois diagrammes permettent une visualisation claire :
 
 La liste des musées regroupe les résultats correspondant aux critères de recherche. Pour chaque musée, les informations suivantes sont affichées :
 
+<br>
+
+<!-- TROISIEME PAGE DU RAPPORT -->
+<details>
+  <summary>Troisième page du rapport</summary>
+  <div align="center">
+    <img src="doc/images/Rapport_3.png" alt="Page 3 du rapport"/>
+  </div>
+</details>
+<br>
+
 - **Nom officiel** : Le nom complet du musée.
 - **Ville** : La localisation géographique du musée.
 - **URL du site web** : Un lien cliquable vers le site officiel du musée, si disponible.
@@ -270,7 +281,7 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
   - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
   - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
 
-![JCheckBox](doc/gifs/JCo.gif)
+![JCheckBox](doc/gifs/JCheckBox.gif)
   
   - Remplacement du `CheckBox` pour changer l'apparence par défaut (taille, couleur, forme)
 
@@ -284,7 +295,9 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 
 ![---](ressources/image/rainbow.png)
 
-![Liste_musee](doc/gifs/Liste_musee.gif)
+<div align="center">
+    <img src="doc/gifs/Liste_musee.gif" alt="Liste des musées"/>
+</div>
 
 La liste des musées peut être triée selon trois critères principaux :
 
@@ -308,7 +321,7 @@ Ces options de tri offrent un éventail de choix pour naviguer dans la liste des
 - **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier `data\erreur` et suivent une convention de nommage explicite : `log_erreur_<Mois>_<Jour>.log`. Par exemple, un fichier généré le 25 mars sera nommé `log_erreur_03_25.log`.  
 
 Chaque fichier journal est structuré de la même manière pour une lecture et une analyse simplifiées :  
-1. **Niveau de gravité** : Indique la sévérité de l'erreur (par exemple, `FATALE` dans l'exemple ci-dessous).  
+1. **Niveau de gravité** : Indique la sévérité de l'erreur (par exemple, `CRITIQUE` dans l'exemple ci-dessous).  
 2. **Message descriptif** : Fournit des informations claires sur l'erreur et des pistes pour la résoudre, incluant la classe et le fichier concernés.  
 3. **Horodatage** : Affiche la date et l'heure précises de l'erreur.  
 4. **Exception levée** : Contient le type d'exception et son message associé.  
@@ -316,15 +329,47 @@ Chaque fichier journal est structuré de la même manière pour une lecture et u
 
 <br>
 <details>
-<summary>Exemple de message d'erreurs dans le fichier "log_erreur_04_27" :</summary>
+<summary>Exemple de message d'erreurs dans le fichier "log_erreur_04_29" :</summary>
 <pre>
 --------------------------------------------------
-FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
-[2025-04-27T14:49:20.697808600] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
-	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
-	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
-	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
-	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+CRITIQUE : Vérifiez votre connexion réseau ou l'accessibilité du site. dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-29 10:29:15] java.io.IOException: Erreur lors de l'envoi de la requête HTTP à l'URL
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.checkWebSite(Traitements.java:754)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelCarteIdentite.jTextLabelSiteWeb(PanelCarteIdentite.java:237)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelCarteIdentite.initialisation(PanelCarteIdentite.java:131)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelCarteIdentite.<init>(PanelCarteIdentite.java:92)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat$TexteBouton$1.mouseClicked(PanelResultat.java:324)
+	at java.desktop/java.awt.Component.processMouseEvent(Component.java:6629)
+	at java.desktop/javax.swing.JComponent.processMouseEvent(JComponent.java:3389)
+	at java.desktop/java.awt.Component.processEvent(Component.java:6391)
+	at java.desktop/java.awt.Container.processEvent(Container.java:2266)
+	at java.desktop/java.awt.Component.dispatchEventImpl(Component.java:5001)
+	at java.desktop/java.awt.Container.dispatchEventImpl(Container.java:2324)
+	at java.desktop/java.awt.Component.dispatchEvent(Component.java:4833)
+	at java.desktop/java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4948)
+	at java.desktop/java.awt.LightweightDispatcher.processMouseEvent(Container.java:4584)
+	at java.desktop/java.awt.LightweightDispatcher.dispatchEvent(Container.java:4516)
+	at java.desktop/java.awt.Container.dispatchEventImpl(Container.java:2310)
+	at java.desktop/java.awt.Window.dispatchEventImpl(Window.java:2780)
+	at java.desktop/java.awt.Component.dispatchEvent(Component.java:4833)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:722)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:716)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:86)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:97)
+	at java.desktop/java.awt.EventQueue$5.run(EventQueue.java:746)
+	at java.desktop/java.awt.EventQueue$5.run(EventQueue.java:744)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:86)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:743)
+	at src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions$SafeEventQueue.dispatchEvent(TraitementsExceptions.java:263)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
 --------------------------------------------------
 </pre>
 </details>
@@ -423,10 +468,13 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 4. **_À visiter_** :
    - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
+<br>
+<div>
+  <img src="doc/images/Site_web_indisponible.png" alt="Site web indisponible"/>
+</div>
+
 - **Bouton "Site Web"** :  
   Ce bouton permet d'accéder directement au site officiel du musée. Lors du chargement de la carte d'identité, le programme vérifie automatiquement la disponibilité du site web. Si le site est inaccessible, le bouton changera son texte pour en informer l'utilisateur. Notez que cette vérification peut entraîner un léger délai lors du chargement de la fenêtre.
-
-![site indisponible]()
 
 - **Bouton "Voir sur la carte"** :  
   Ce bouton permet d'ouvrir Google Maps directement à l'emplacement du musée en utilisant les coordonnées GPS fournies. Cela facilite la planification de votre visite.

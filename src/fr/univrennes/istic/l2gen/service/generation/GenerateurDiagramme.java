@@ -99,7 +99,7 @@ public class GenerateurDiagramme {
      */
     private static void creationDiagrammeDomainesThematiques(Traitements data) {
         // Initialisation du titre du diagramme.
-        String title = "Nombres de musée pour chaque domaine thématique par granulitées";
+        String title = "Nombres de musee pour chaque domaine thematique par granulitees";
 
         // Initialise la map du nombre d'instance des thématiques présentes dans la
         // sélection par granularité.
@@ -227,7 +227,7 @@ public class GenerateurDiagramme {
      */
     private static void creationDiagrammeCriteres() {
         // Initialisation du titre du diagramme.
-        String title = "Nombres de musée de chaque granularites correspondants aux critères de sélection";
+        String title = "Nombres de musee de chaque granularites correspondants aux criteres de selection";
 
         // Initialise la map des musées présents par granularités.
         Map<String, Integer> nbMuseesPresents = new TreeMap<>();
@@ -337,7 +337,7 @@ public class GenerateurDiagramme {
      */
     private static void creationDiagrammeAgeMusees(Traitements data) {
         // Initialisation du titre du diagramme.
-        String title = "Nombres de musée par année de création";
+        String title = "Nombres de musee par annee de creation";
 
         // Initialise la map du nombre de musées par années.
         Map<String, Integer> nbMuseesParAnnees = new TreeMap<>();
