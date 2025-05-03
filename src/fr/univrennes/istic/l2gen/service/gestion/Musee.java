@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * La classe {@code Musee}.
  * <p>
- * Cette classe permet l'utilisation de l'objet Musee et de toutes ses caractéristiques
+ * Classe représentant un musée avec toutes ses caractéristiques
  * </p>
  *
  * @author CurioData

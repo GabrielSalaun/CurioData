@@ -180,7 +180,7 @@ public class PanelParametre extends JPanel {
             String rapportHTML = generateur.genererRapportHTML("Rapport",
                     "Rapport de l'application CurioData, d'après vos critères.");
             donnees.museesCorrespondants();
-            panelDroit.afficherPanelResultat();
+            panelDroit.affichageResultats();
             generateur.enregistrerRapport(rapportHTML);
 
             File htmlFile = new File(Propriete.getCheminFichierRapportHtml());

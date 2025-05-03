@@ -101,7 +101,7 @@ public class PanelFinition extends JPanel {
             // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
             // PanelResultat
             donnees.museesCorrespondants();
-            panelDroit.afficherPanelResultat();
+            panelDroit.affichageResultats();
         });
 
         // Détection d'un clic sur le bouton "Générer le rapport"
