@@ -24,7 +24,7 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * l'utilisateur peut sélectionner via des boutons.
  * </p>
  *
- * @author Groupe A
+ * @author CurioData
  */
 public class PanelTypeGraphique extends JPanel {
 
@@ -94,7 +94,7 @@ public class PanelTypeGraphique extends JPanel {
         fHorizontal = new Boutons("<html><div style='text-align: center'>Faisceau<br>Horizontal</div></html>");
         fVertical = new Boutons("<html><div style='text-align: center'>Faisceau<br>Vertical</div></html>");
 
-        // Ajouter des écouteurs d'action pour chaque bouton
+        // Ajouter des actions listeners pour chaque bouton
         camembert.addActionListener(e -> {
             // Mettre à jour le type de diagramme et le panneau de description
             typeDiagramme = DiagType.DIAGCAMEMBERTS;
@@ -119,7 +119,7 @@ public class PanelTypeGraphique extends JPanel {
             }
         });
 
-        // Ajouter des écouteurs de souris pour chaque bouton
+        // Ajouter des mouses listeners pour chaque bouton
         camembert.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
@@ -252,7 +252,7 @@ public class PanelTypeGraphique extends JPanel {
         groupeBouton.add(fHorizontal);
         groupeBouton.add(fVertical);
 
-        // Ajouter un écouteur d'action pour les boutons
+        // Ajouter un action listener pour les boutons
         ActionListener boutonListener = e -> {
             JButton source = (JButton) e.getSource(); // Récupérer le bouton cliqué
             // Réinitialiser la couleur de fond des boutons
@@ -263,7 +263,7 @@ public class PanelTypeGraphique extends JPanel {
             source.setBackground(Color.lightGray);
         };
 
-        // Ajouter l'écouteur d'action à chaque bouton
+        // Ajouter un action listener à chaque bouton
         camembert.addActionListener(boutonListener);
         fHorizontal.addActionListener(boutonListener);
         fVertical.addActionListener(boutonListener);
