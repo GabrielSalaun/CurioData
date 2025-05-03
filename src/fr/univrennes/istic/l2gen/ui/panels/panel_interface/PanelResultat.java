@@ -32,7 +32,8 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * Elle hérite de {@code Scrollpane}.
  * </p>
  *
- * @author Groupe A
+ * @author CurioData
+ * @version 1.0
  */
 public class PanelResultat extends Scrollpane {
 

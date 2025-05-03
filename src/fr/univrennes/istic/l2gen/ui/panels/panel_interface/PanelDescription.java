@@ -21,7 +21,8 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * dynamiquement.
  * </p>
  *
- * @author Groupe A
+ * @author CurioData
+ * @version 1.0
  */
 public class PanelDescription extends JPanel {
 
@@ -171,7 +172,8 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseDomaineThematique() {
-        StringBuilder line = new StringBuilder("  Domaine thématique : "); // Création d'un StringBuilder pour stocker les éléments
+        StringBuilder line = new StringBuilder("  Domaine thématique : "); // Création d'un StringBuilder pour stocker
+                                                                           // les éléments
         for (int i = 0; i < domaineThematiques.size(); i++) {
             line.append(domaineThematiques.get(i));
             if (i < domaineThematiques.size() - 1) {

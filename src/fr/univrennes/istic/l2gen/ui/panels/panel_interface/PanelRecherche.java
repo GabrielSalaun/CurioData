@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
-import src.fr.univrennes.istic.l2gen.ui.components.Combobox;
+import src.fr.univrennes.istic.l2gen.ui.components.ComboBox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
 
 /**
@@ -44,17 +44,17 @@ public class PanelRecherche extends JPanel {
     /**
      * Liste des domaines thématiques à afficher dans le JComboBox.
      */
-    private Combobox<String> comboDomaineThematique;
+    private ComboBox<String> comboDomaineThematique;
 
     /**
      * Liste des départements à afficher dans le JComboBox.
      */
-    private Combobox<String> comboDepartements;
+    private ComboBox<String> comboDepartements;
 
     /**
      * Liste des régions à afficher dans le JComboBox.
      */
-    private Combobox<String> comboRegions;
+    private ComboBox<String> comboRegions;
 
     /**
      * Bouton de réinitialisation.
@@ -126,9 +126,9 @@ public class PanelRecherche extends JPanel {
         listRegions = new ArrayList<>();
 
         // Initialisation des listes déroulantes
-        comboDomaineThematique = new Combobox<>(6);
-        comboDepartements = new Combobox<>(6);
-        comboRegions = new Combobox<>(6);
+        comboDomaineThematique = new ComboBox<>(6);
+        comboDepartements = new ComboBox<>(6);
+        comboRegions = new ComboBox<>(6);
     }
 
     /**

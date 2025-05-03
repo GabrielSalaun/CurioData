@@ -9,7 +9,6 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.net.URI;
 import java.util.List;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -18,7 +17,6 @@ import javax.swing.JPanel;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
-
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
@@ -27,7 +25,8 @@ import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * Classe représentant le panneau de la carte d'identité d'un musée dans l'application.
+ * Classe représentant le panneau de la carte d'identité d'un musée dans
+ * l'application.
  */
 public class PanelCarteIdentite {
 
@@ -188,7 +187,8 @@ public class PanelCarteIdentite {
         protectionBatiment = l.get(10);
         siteWeb = l.get(11);
         coordonnees = l.get(12);
-        frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner l'application
+        frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
+                                                                                                                // l'application
 
         initialisation(); // Initialiser les composants du panelCarteIdentité
     }
@@ -197,7 +197,8 @@ public class PanelCarteIdentite {
      * Méthode de mise en place des éléments du JPanel.
      */
     public void initialisation() {
-        // Création du JPanel elementsCI qui rassemble tous les éléments de la carte d'identité
+        // Création du JPanel elementsCI qui rassemble tous les éléments de la carte
+        // d'identité
         elementsCI = new JPanel();
         elementsCI.setBounds(1180, 0, 400, 720); // Position + dimensions du JPanel
         elementsCI.setLayout(new GridBagLayout()); // Création d'un GridBagLayout (Une grille personnalisable)
@@ -207,7 +208,8 @@ public class PanelCarteIdentite {
         gbc.weighty = 1.0; // S'agrandir sur y
 
         // JLabel qui représente le titre du JPanel avec le nom du musée en majuscule
-        JLabel titre = new JLabel("<html><div style ='width:300px'; text-align: center>" + nom.toUpperCase() + "</div></html>");
+        JLabel titre = new JLabel(
+                "<html><div style ='width:300px'; text-align: center>" + nom.toUpperCase() + "</div></html>");
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Ajout options de formatage du texte
 
         // JLabel qui représente le sous-titre 1 (Informations de base :)
@@ -238,7 +240,8 @@ public class PanelCarteIdentite {
         // Création du bouton Quitter
         quit = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE);
 
-        // Ajout éléments au JPanel en précisant leur position dans la grille ainsi que l'espace qu'ils prennent
+        // Ajout éléments au JPanel en précisant leur position dans la grille ainsi que
+        // l'espace qu'ils prennent
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
@@ -300,7 +303,8 @@ public class PanelCarteIdentite {
      * Initialisation du JScrollPane de l'histoire du musée.
      */
     public void initHistoire() {
-        // JLabel qui contient l'histoire du musée, ajout d'un retour à la ligne lorsque la ligne fait plus de 300px
+        // JLabel qui contient l'histoire du musée, ajout d'un retour à la ligne lorsque
+        // la ligne fait plus de 300px
         JLabel historieJLabel = new JLabel(
                 "<html><div style ='width:300px'> &nbsp; <strong>Histoire </strong>: " + histoire
                         + "</div></html>");
@@ -331,7 +335,8 @@ public class PanelCarteIdentite {
 
         siteAccessible = Traitements.checkWebSite(siteWeb); // Vérifier si le site web est accessible
 
-        // Si l'URL est accessible, alors créer son bouton d'accès, sinon créer un bouton qui montre que le musée n'a pas de site
+        // Si l'URL est accessible, alors créer son bouton d'accès, sinon créer un
+        // bouton qui montre que le musée n'a pas de site
         if (siteAccessible) {
             siteWebBoutons = new Boutons("SiteWeb");
         } else {
@@ -340,7 +345,8 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * Méthode de création du JPanel panelinfosDeBase ainsi que l'appel de la méthode pour remplir elementsPanelInfosDeBase.
+     * Méthode de création du JPanel panelinfosDeBase ainsi que l'appel de la
+     * méthode pour remplir elementsPanelInfosDeBase.
      */
     public void initPanelInfosDeBase() {
         try {
@@ -362,7 +368,8 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * Méthode de création du JPanel panelAutreinfos ainsi que l'appel de la méthode pour le remplir elementsPanelAutresInfos.
+     * Méthode de création du JPanel panelAutreinfos ainsi que l'appel de la méthode
+     * pour le remplir elementsPanelAutresInfos.
      */
     public void initPanelAutreinfos() {
         try {
@@ -378,7 +385,8 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * Méthode de création du JPanel panelADecouvrir ainsi que l'appel de la méthode pour le remplir elementsPanelADecouvrir.
+     * Méthode de création du JPanel panelADecouvrir ainsi que l'appel de la méthode
+     * pour le remplir elementsPanelADecouvrir.
      */
     public void initPanelADecouvrir() {
         try {
@@ -394,7 +402,8 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * Méthode de création du JPanel panelVisite ainsi que l'appel de la méthode pour le remplir elementsPanelAVisiter.
+     * Méthode de création du JPanel panelVisite ainsi que l'appel de la méthode
+     * pour le remplir elementsPanelAVisiter.
      */
     public void initPanelVisite() {
         try {
@@ -410,7 +419,8 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * Méthode d'ajout des éléments (Nom + région + département + domaine thématique + ville + adresse) dans le JPanel panelInfosDeBase.
+     * Méthode d'ajout des éléments (Nom + région + département + domaine thématique
+     * + ville + adresse) dans le JPanel panelInfosDeBase.
      */
     public void elementspanelInfosDeBase() {
         // Mise en forme du nom du musée dans un JLabel : titre + nom
@@ -425,7 +435,8 @@ public class PanelCarteIdentite {
         JLabel departementJLabel = new JLabel(
                 "<html> &nbsp; <strong>Département </strong>: " + departement + "</html>");
 
-        // Mise en forme du domaine thématique du musée dans un JLabel : titre + domaines thématiques
+        // Mise en forme du domaine thématique du musée dans un JLabel : titre +
+        // domaines thématiques
         // Retour à la ligne si longueur d'une ligne > 150px
         JLabel domaineThematiqueJLabel = new JLabel(
                 "<html><div style = 'width:150px'> &nbsp; <strong> Domaine Thématique </strong>: " + domainethematique
@@ -455,7 +466,8 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * Méthode d'ajout des éléments (Année de création + Catégorie) dans le JPanel panelAutresInfos.
+     * Méthode d'ajout des éléments (Année de création + Catégorie) dans le JPanel
+     * panelAutresInfos.
      */
     public void elementspanelAutresInfos() {
         // Mise en place de l'année de création dans un JLabel : titre + date
@@ -471,10 +483,12 @@ public class PanelCarteIdentite {
     }
 
     /**
-     * Méthode d'ajout des éléments (Thématiques + Protection du musée) dans le JPanel panelADecouvrir.
+     * Méthode d'ajout des éléments (Thématiques + Protection du musée) dans le
+     * JPanel panelADecouvrir.
      */
     public void elementsPanelADecouvrir() {
-        // Mise en place des thématiques dans un JLabel avec titre + élément, ainsi qu'un retour à la ligne lorsque celle-ci fait plus de 150px
+        // Mise en place des thématiques dans un JLabel avec titre + élément, ainsi
+        // qu'un retour à la ligne lorsque celle-ci fait plus de 150px
         JLabel themJLabel = new JLabel(
                 "<html><div style = 'width:150px'> &nbsp; <strong> Thème </strong>: " + theme + "</div></html>");
 
@@ -547,14 +561,16 @@ public class PanelCarteIdentite {
                 try {
                     desktop.browse(new URI(siteWeb));
                 } catch (Exception ex) {
-                    // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est pas supportée
+                    // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
+                    // pas supportée
                     throw new ErreurCritique(
                             "Veuillez vérifier l'URL fournie.",
                             PanelCarteIdentite.class,
                             new Exception("Erreur lors de l'ouverture du site web", ex));
                 }
             } else {
-                // L'exception est lancée si le site web n'est pas accessible ou si l'action BROWSE n'est pas supportée
+                // L'exception est lancée si le site web n'est pas accessible ou si l'action
+                // BROWSE n'est pas supportée
                 throw new ErreurCritique(
                         "L'action BROWSE n'est pas supportée sur ce système",
                         PanelCarteIdentite.class,
@@ -579,7 +595,8 @@ public class PanelCarteIdentite {
                 try {
                     desktop.browse(new URI("https://www.google.com/maps/place/" + coordonnees));
                 } catch (Exception ex) {
-                    // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est pas supportée
+                    // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
+                    // pas supportée
                     throw new ErreurCritique(
                             "Veuillez vérifier les coordonnées fournies.",
                             PanelCarteIdentite.class,

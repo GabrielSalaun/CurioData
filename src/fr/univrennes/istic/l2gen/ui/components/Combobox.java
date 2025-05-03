@@ -19,7 +19,7 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  *
  * @param <T> Le type des éléments contenus dans la liste déroulante.
  */
-public class Combobox<T> extends JComboBox<T> {
+public class ComboBox<T> extends JComboBox<T> {
 
     /**
      * Constructeur de la classe {@code Combobox}.
@@ -31,7 +31,7 @@ public class Combobox<T> extends JComboBox<T> {
      * @param scrollWidth La largeur de défilement de la liste déroulante.
      */
     @SuppressWarnings({ "rawtypes", "unchecked" })
-    public Combobox(int scrollWidth) {
+    public ComboBox(int scrollWidth) {
         super();
         // Définir le modèle par défaut pour la liste déroulante
         setModel(new DefaultComboBoxModel());
