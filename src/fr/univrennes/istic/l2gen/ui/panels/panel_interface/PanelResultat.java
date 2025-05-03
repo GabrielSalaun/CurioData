@@ -117,7 +117,7 @@ public class PanelResultat extends Scrollpane {
      * afficher les liens des musées correspondants.
      * </p>
      */
-    public void afficherPanelResultat() {
+    public void affichageResultats() {
         // Chemins des fichiers de diagrammes
         String pathDomaine = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique();
         String pathCritere = Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere();
@@ -220,17 +220,17 @@ public class PanelResultat extends Scrollpane {
         // Ajout des écouteurs d'action pour les boutons de tri
         sortButton1.addActionListener(e -> {
             sortingMethod = "nom";
-            afficherPanelResultat();
+            affichageResultats();
         });
 
         sortButton2.addActionListener(e -> {
             sortingMethod = "région";
-            afficherPanelResultat();
+            affichageResultats();
         });
 
         sortButton3.addActionListener(e -> {
             sortingMethod = "département";
-            afficherPanelResultat();
+            affichageResultats();
         });
 
         // Ajout du label de texte et des boutons de tri au panneau
