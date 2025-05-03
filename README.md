@@ -97,7 +97,7 @@ L'interface graphique est divisée en deux sections principales, nous allons com
 
   - Sélectionnez parmi une liste de domaines thématiques.
   - Filtrez par département et/ou région.
-  - Activez l'option pour inclure uniquement les musées historiques.
+  - Activez le **bouton à bascule** pour inclure uniquement les musées historiques ou pour inclure tous les musées.
   - Deux boutons sont disponibles :
     - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.
     - **Générer aléatoirement** : Propose des critères aléatoires garantissant au moins un musée correspondant.
@@ -152,9 +152,15 @@ Cette section affiche les musées correspondant aux critères sélectionnés, of
 
 #### 1 - Menu de configuration
 
-Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, un menu de personnalisation avancé est inclus. Ce menu permet de configurer divers paramètres, tels que les critères de sélection, le format des données, et les types de visualisations souhaités. Grâce à cette flexibilité, chaque utilisateur peut générer un rapport adapté à ses préférences spécifiques.
+Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, le menu de personnalisation offre une flexibilité en permettant de sélectionner les rubriques à inclure dans le rapport via des cases à cocher. Les options disponibles incluent :
 
-<!-- En cours de codage, la feature n'est pas encore disponible -->
+- **Âge des musées** : Affiche l'âge moyen des musées sélectionnés, basé sur leur année de création.
+- **Nombre de musées par domaine thématique** : Présente une répartition des musées selon leurs domaines thématiques.
+- **Nombre de musées par région** : Fournit une analyse des musées regroupés par région géographique.
+- **Nombre de musées par département** : Ventile les musées selon les départements sélectionnés.
+- **Graphiques** : Inclut des diagrammes interactifs pour une visualisation claire des données.
+- **Liste détaillée des musées** : Affiche une liste complète des musées avec leur nom officiel et un lien URL cliquable vers leur site web.
+
 <div align="center">
     <img src="doc/images/Parametre_Rapport.png" alt="Menu de configuration"/>
 </div>
@@ -228,6 +234,9 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 > [!NOTE]
 > Si certaines informations, comme l'URL, sont manquantes dans la base de données, l'application affichera "N/A" à la place.
 
+> [!WARNING]
+> Actuellement, le rapport s'affiche correctement uniquement avec Mozilla Firefox. Les navigateurs basés sur Chromium, tels que Google Chrome ou Microsoft Edge, présentent des problèmes d'affichage pour le diagramme. Nous recommandons donc d'utiliser Mozilla Firefox pour une expérience optimale.
+
 <!-- FONCTIONNALITES SUPPLEMENTAIRES -->
 
 ## III - Fonctionnalités supplémentaires
@@ -260,6 +269,10 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
   - Remplacement des `JComboBox` standards par des versions personnalisées avec des formes et couleurs adaptées.
   - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
   - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
+
+![JCheckBox](doc/gifs/JCo.gif)
+  
+  - Remplacement du `CheckBox` pour changer l'apparence par défaut (taille, couleur, forme)
 
 ### B - Critères de filtrage avancés
 
@@ -410,9 +423,19 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 4. **_À visiter_** :
    - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
-- Le bouton "Siteweb" permet d'aller sur le site web du musée
-- Le bouton "voir sur la carte" permet d'aller sur google maps grâce aux coordonnées GPS donner
-- Le bouton "Quitter" permet de fermer la carte identité
+- **Bouton "Site Web"** :  
+  Ce bouton permet d'accéder directement au site officiel du musée. Lors du chargement de la carte d'identité, le programme vérifie automatiquement la disponibilité du site web. Si le site est inaccessible, le bouton changera son texte pour en informer l'utilisateur. Notez que cette vérification peut entraîner un léger délai lors du chargement de la fenêtre.
+
+![site indisponible]()
+
+- **Bouton "Voir sur la carte"** :  
+  Ce bouton permet d'ouvrir Google Maps directement à l'emplacement du musée en utilisant les coordonnées GPS fournies. Cela facilite la planification de votre visite.
+
+- **Bouton "Quitter"** :  
+  Ce bouton permet de fermer la fenêtre de la carte d'identité du musée rapidement et simplement.
+
+> [!TIP]
+> La carte d'identité peut également être fermée en cliquant une seconde fois sur le musée sélectionné.
 
 ### F - Compatibilité
 
@@ -552,6 +575,8 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 <br>
 
 Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des membres de l'équipe dans le fichier. [CONTRIBUTING.md →](CONTRIBUTING.md)
+
+Nous avons également bénéficié de l'expertise d'un conseiller en design graphique, Labello, qui nous a apporté des recommandations précieuses sur la conception visuelle de l'interface utilisateur. Ses conseils ont porté sur des aspects tels que le choix des couleurs, l'alignement des éléments graphiques, la taille des polices et les choix artistiques globaux. Il est important de noter que son rôle s'est limité à des conseils artistiques et qu'il n'a en aucun cas contribué au développement ou à l'écriture du code source du projet.
 
 <br>
 

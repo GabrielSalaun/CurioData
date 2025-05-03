@@ -83,7 +83,7 @@ public class PanelParametre extends JPanel {
      */
     public void contenuPanel() {
         // Ajout du panneau des statistiques
-        statistiques = new JLabel("  Statistiques :");
+        statistiques = new JLabel("  Veuillez cocher les cases pour les faire apparaître dans le rapport :");
         add(statistiques);
         add(new JLabel(""));
 
