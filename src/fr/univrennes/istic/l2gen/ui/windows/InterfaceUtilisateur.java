@@ -92,6 +92,7 @@ public class InterfaceUtilisateur extends JPanel {
         lancerPanels();
         lancerFrame();
         panelDroit.setJFrame(frame);
+        panelDescription.setJFrame(frame);
     }
 
     // ###########################################################################################################//
@@ -199,7 +200,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche.add(panelTypeGraphique);
 
         // Composants du panneau de description
-        panelDescription = new PanelDescription("Afficher Description");
+        panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
         panelDescription.setTraitement(donnees);
 
