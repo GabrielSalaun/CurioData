@@ -82,6 +82,7 @@ public class PanelParametre extends JPanel {
         this.generateur = new GenerateurRapport();
         this.panelInteraction = new PanelConfigParametre();
 
+        // Utilisation de BorderLayout pour organiser les composants
         setLayout(new BorderLayout(5, 0));
         setPreferredSize(new Dimension(360, 360));
         contenuPanel();
@@ -96,54 +97,75 @@ public class PanelParametre extends JPanel {
      * </p>
      */
     public void contenuPanel() {
+        // Ajout du label des statistiques en haut du panneau
         statistiques = new JLabel("  Veuillez cocher les cases pour les faire apparaître dans le rapport :");
         add(statistiques, BorderLayout.NORTH);
+
+        // Ajout du panneau d'interaction au centre du panneau
         add(panelInteraction, BorderLayout.CENTER);
 
+        // Ajout des listeners pour les cases à cocher
         panelInteraction.getAgeMuseeCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage de l'âge des musées dans le générateur de rapport
             generateur.setAfficherAgesMusees(panelInteraction.getAgeMuseeCheckBox().isSelected());
         });
 
         panelInteraction.getNbMuseeDomaineCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage du nombre de musées par domaine dans le générateur de rapport
             generateur.setAfficherNbMuseesDomaines(panelInteraction.getNbMuseeDomaineCheckBox().isSelected());
         });
 
         panelInteraction.getNbMuseeRegionCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage du nombre de musées par région dans le générateur de rapport
             generateur.setAfficherNbMuseesRegions(panelInteraction.getNbMuseeRegionCheckBox().isSelected());
         });
 
         panelInteraction.getNbMuseeDepartementCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage du nombre de musées par département dans le générateur de rapport
             generateur.setAfficherNbMuseesDepartements(panelInteraction.getNbMuseeDepartementCheckBox().isSelected());
         });
 
         panelInteraction.getGraphiquesCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage des graphiques dans le générateur de rapport
             generateur.setAfficherGraphs(panelInteraction.getGraphiquesCheckBox().isSelected());
         });
 
         panelInteraction.getListeMuseeCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage de la liste détaillée des musées dans le générateur de rapport
             generateur.setAfficherListeMusees(panelInteraction.getListeMuseeCheckBox().isSelected());
         });
 
+        // Initialisation du bouton pour générer le rapport
         rapport = new Boutons("  Générer le rapport");
         add(rapport, BorderLayout.SOUTH);
 
+        // Ajout du listener pour le bouton de génération de rapport
         rapport.addActionListener(e -> {
+            // Génération du rapport HTML avec les options sélectionnées
             String rapportHTML = generateur.genererRapportHTML("Rapport",
                     "Rapport de l'application CurioData, d'après vos critères.");
+
+            // Mise à jour des musées correspondants
             donnees.museesCorrespondants();
+
+            // Affichage des résultats dans le panneau de résultat
             panelDroit.affichageResultats();
+
+            // Enregistrement du rapport généré
             generateur.enregistrerRapport(rapportHTML);
 
+            // Ouverture du fichier HTML généré dans le navigateur par défaut
             File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
             try {
                 Desktop.getDesktop().browse(htmlFile.toURI());
-
             } catch (IOException ex) {
+                // Gestion de l'erreur d'ouverture du fichier HTML
                 throw new ErreurCritique(
                         "Veuillez vérifier le code",
                         PanelFinition.class,
                         new IOException("Erreur d'ouverture du fichier HTML"));
             } finally {
+                // Fermeture de la fenêtre principale après la génération du rapport
                 frame.dispose();
             }
         });
