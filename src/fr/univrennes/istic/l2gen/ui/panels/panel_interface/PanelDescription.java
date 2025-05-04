@@ -2,13 +2,18 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+
+import java.awt.Button;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
+import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -71,6 +76,30 @@ public class PanelDescription extends JPanel {
      */
     private static Traitements donnees;
 
+
+    /**
+     * Constructeur du panneau descritption exclusif au Panel Gauche 
+     * <p>
+     * Initialise une grille de 2 lignes et 1 colonne contenant le titre et un bouton pour accéder a
+     * un affichage détailler des choix utilisateur
+     * </p>
+     * @param name
+     */
+    public PanelDescription(String name){
+        setLayout(new GridLayout(2, 1, 0, 0)); // Création d'une grille de 2 lignes avec 1 colonne
+        setPreferredSize(new Dimension(360, 100)); // Dimensions du panneau
+
+        JLabel titre = new JLabel("Description :", JLabel.CENTER); // Titre du panneau
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Fond du titre
+
+        Boutons button = new Boutons(name); // Création du boutton, affichant le parametre du constructeur
+
+        initialisationValeursDescription();
+
+        add(titre); // Ajout du titre l.1 / c.1
+        add(button); // Ajout du bouton l.2 / c.1
+    }
+
     /**
      * Constructeur du panneau de description.
      * <p>
@@ -92,6 +121,28 @@ public class PanelDescription extends JPanel {
         contenuPanelDescription(); // Initialisation des listes de données
     }
 
+    public void initialisationValeursDescription(){
+        // Initialisation des listes
+        domaineThematiques = new ArrayList<>();
+        departements = new ArrayList<>();
+        regions = new ArrayList<>();
+
+        // Initialisation des JLabels
+        descriptionDT = new JLabel();
+        actualiseDomaineThematique();
+
+        // Ajout du titre pour le département
+        descriptionDepart = new JLabel();
+        actualiseDepartement();
+
+        // Ajout du titre pour la région
+        descriptionReg = new JLabel();
+        actualiseRegion();
+
+        // Ajout du titre pour le type de graphique
+        descriptionTypeGraphique = new JLabel();
+        actualiseTypeGraphique();
+    }
     /**
      * Initialise les listes de données et les JLabels correspondants.
      * <p>

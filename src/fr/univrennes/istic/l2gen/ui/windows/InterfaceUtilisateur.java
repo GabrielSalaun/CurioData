@@ -199,7 +199,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche.add(panelTypeGraphique);
 
         // Composants du panneau de description
-        panelDescription = new PanelDescription();
+        panelDescription = new PanelDescription("Afficher Description");
         panelGauche.add(panelDescription);
         panelDescription.setTraitement(donnees);
 
