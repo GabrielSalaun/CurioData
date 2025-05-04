@@ -89,9 +89,13 @@ public class PanelConfigParametre extends JPanel {
      * </p>
      */
     public PanelConfigParametre() {
+        // Définit la disposition du panneau en utilisant GridLayout avec 2 colonnes et un espacement vertical de 4
         setLayout(new GridLayout(0, 2, 0, 4));
+        // Définit la taille préférée du panneau
         setPreferredSize(new Dimension(240, 180));
+        // Appelle la méthode pour ajouter les composants au panneau
         contenuPanel();
+        // Rend le panneau visible
         setVisible(true);
     }
 
@@ -102,46 +106,70 @@ public class PanelConfigParametre extends JPanel {
      * </p>
      */
     public void contenuPanel() {
-        // Initialisation du panneau de recherche de l'âge des musées
+        // Initialisation du label pour l'âge des musées
         ageMusee = new JLabel("  Âge des musées :");
+        // Ajout du label au panneau
         add(ageMusee);
+
+        // Initialisation de la case à cocher pour l'âge des musées avec des couleurs personnalisées
         ageMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+        // Ajout de la case à cocher au panneau
         add(ageMuseeCheckBox);
 
-        // Initialisation du panneau de Nombre de musées par domaine
+        // Initialisation du label pour le nombre de musées par domaine
         nbMuseeDomaine = new JLabel("  Nombre de musées par domaine :");
+        // Ajout du label au panneau
         add(nbMuseeDomaine);
+
+        // Initialisation de la case à cocher pour le nombre de musées par domaine avec des couleurs personnalisées
         nbMuseeDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+        // Ajout de la case à cocher au panneau
         add(nbMuseeDomaineCheckBox);
 
-        // Initialisation du panneau de Nombre de musées par région
+        // Initialisation du label pour le nombre de musées par région
         nbMuseeRegion = new JLabel("  Nombre de musées par région :");
+        // Ajout du label au panneau
         add(nbMuseeRegion);
+
+        // Initialisation de la case à cocher pour le nombre de musées par région avec des couleurs personnalisées
         nbMuseeRegionCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+        // Ajout de la case à cocher au panneau
         add(nbMuseeRegionCheckBox);
 
-        // Initialisation du panneau de Nombre de musées par département
+        // Initialisation du label pour le nombre de musées par département
         nbMuseeDepartement = new JLabel("  Nombre de musées par département :");
+        // Ajout du label au panneau
         add(nbMuseeDepartement);
+
+        // Initialisation de la case à cocher pour le nombre de musées par département avec des couleurs personnalisées
         nbMuseeDepartementCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+        // Ajout de la case à cocher au panneau
         add(nbMuseeDepartementCheckBox);
 
-        // Initialisation du panneau des Graphes
+        // Initialisation du label pour les graphiques
         graphiques = new JLabel("  Graphique :");
+        // Ajout du label au panneau
         add(graphiques);
+
+        // Initialisation de la case à cocher pour les graphiques avec des couleurs personnalisées
         graphiquesCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+        // Ajout de la case à cocher au panneau
         add(graphiquesCheckBox);
 
-        // Initialisation du panneau de Liste Musées Détaillé
+        // Initialisation du label pour la liste détaillée des musées
         listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
+        // Ajout du label au panneau
         add(listeMusee);
+
+        // Initialisation de la case à cocher pour la liste détaillée des musées avec des couleurs personnalisées
         listeMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+        // Ajout de la case à cocher au panneau
         add(listeMuseeCheckBox);
     }
 
