@@ -22,6 +22,7 @@ import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
+import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
@@ -78,7 +79,7 @@ public class PanelResultat extends Scrollpane {
     /**
      * Panneau de carte d'identité pour afficher les détails d'un musée.
      */
-    private PanelCarteIdentite panelCI;
+    private static PanelCarteIdentite panelCI;
 
     /**
      * Constructeur du panneau de résultats.
@@ -370,6 +371,7 @@ public class PanelResultat extends Scrollpane {
                     l.add((musee.isProtected() == true ? "OUI" : "NON"));
                     l.add(musee.getUrl());
                     l.add(musee.getCoordonnees());
+                    InterfaceUtilisateur.quitterFenetreDroit();
                     panelCI = new PanelCarteIdentite(frame, l); // Crée un nouveau panneau de carte d'identité avec les informations du musée
                 }
             });
@@ -391,6 +393,16 @@ public class PanelResultat extends Scrollpane {
             setText("PlaceHolder"); // Définit le texte du placeholder
             setFont(UIManagerConfigurateur.getTitreFont()); // Définit la police du texte
             setForeground(UIManagerConfigurateur.getCouleurBackground1()); // Définit la couleur du texte
+        }
+    }
+
+    public static boolean panelDroitActif(){
+        return panelCI != null;
+    }
+
+    public static void quitter(){
+        if(panelDroitActif()){
+            panelCI.quitter();
         }
     }
 }
