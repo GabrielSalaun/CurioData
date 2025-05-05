@@ -219,7 +219,7 @@ public class PanelDescription extends JPanel {
         departements.clear(); // Vider la liste
         regions.clear(); // Vider la liste
         typeGraphique = "Diagramme Vertical";
-        InterfaceUtilisateur.getPanelTypeGraphique().initNewPanelGraphique();
+        InterfaceUtilisateur.getPanelTypeGraphique().initialisation();
 
         actualisationPanelGauche(); 
     }
