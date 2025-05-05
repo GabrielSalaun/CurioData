@@ -53,7 +53,7 @@ public class PanelDescription extends JPanel {
     /**
      * Le type de graphique sélectionné par l'utilisateur.
      */
-    private String typeGraphique;
+    private static String typeGraphique;
 
     /**
      * JLabel affichant la liste des domaines thématiques.
@@ -104,7 +104,7 @@ public class PanelDescription extends JPanel {
 
         JLabel titre = new JLabel("Description :", JLabel.CENTER); // Titre du panneau
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Fond du titre
-        button = new Boutons("Afficher Description"); // Création du boutton
+        button = new Boutons("Afficher Critères selectionner"); // Création du boutton
 
         initialisationValeursDescription();
         actionListener();
@@ -123,9 +123,6 @@ public class PanelDescription extends JPanel {
      */
     public PanelDescription(JFrame f) {
         initialisationValeursDescription();
-        domaineThematiques = getDomainesSelectionnees();
-        departements = getDepartementsSelectionnees();
-        regions = getRegionsSelectionnees();
         frame = f;
 
         frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
@@ -297,6 +294,8 @@ public class PanelDescription extends JPanel {
      */
     public void actualiseTypeGraphique() {
         descriptionTypeGraphique.setText(" Type de graphique : " + typeGraphique);
+        System.out.println(descriptionTypeGraphique);
+        System.out.println(typeGraphique);
     }
 
     /**
@@ -425,6 +424,10 @@ public class PanelDescription extends JPanel {
      */
     public static List<String> getRegionsSelectionnees() {
         return regions;
+    }
+
+    public static String getTypeGraphique(){
+        return typeGraphique;
     }
 
     /**

@@ -240,7 +240,6 @@ public class InterfaceUtilisateur extends JPanel {
         Image icone = Toolkit.getDefaultToolkit().getImage(UIManagerConfigurateur.getCheminIcone());
         frame.setIconImage(icone); // Définir l'icône de la fenêtre
 
-        frame.setResizable(true);
         frame.setVisible(true);
         frame.setResizable(false); // Bloquer le plein écran
     }
