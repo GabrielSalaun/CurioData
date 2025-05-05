@@ -15,7 +15,7 @@
     <td><img src="https://img.shields.io/badge/Platform-windows_%7C_linux_%7C_macos-a?style=flat-square&logo=linux&logoColor=white"/></td>
   </tr>
   <tr>
-    <td><img src="https://img.shields.io/badge/Last_commit-april-a?style=flat-square&logo=github&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Last_commit-may-a?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
     <td><img src="https://img.shields.io/badge/All_contributors-6-red?style=rectangle-square&logo=github&logoColor=white"/></td>
@@ -27,7 +27,7 @@
     <td><img src="https://img.shields.io/badge/Documentation-en_cours-orange?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
-    <td><img src="https://img.shields.io/badge/Latest-v04.28-black?style=flat-square&logo=github&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Latest-v05.03-black?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
     <td><img src="https://img.shields.io/badge/Build-passing-a?style=flat-square&logo=github&logoColor=white"/></td>
@@ -97,7 +97,7 @@ L'interface graphique est divisée en deux sections principales, nous allons com
 
   - Sélectionnez parmi une liste de domaines thématiques.
   - Filtrez par département et/ou région.
-  - Activez l'option pour inclure uniquement les musées historiques.
+  - Activez le **bouton à bascule** pour inclure uniquement les musées historiques ou pour inclure tous les musées.
   - Deux boutons sont disponibles :
     - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.
     - **Générer aléatoirement** : Propose des critères aléatoires garantissant au moins un musée correspondant.
@@ -152,9 +152,15 @@ Cette section affiche les musées correspondant aux critères sélectionnés, of
 
 #### 1 - Menu de configuration
 
-Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, un menu de personnalisation avancé est inclus. Ce menu permet de configurer divers paramètres, tels que les critères de sélection, le format des données, et les types de visualisations souhaités. Grâce à cette flexibilité, chaque utilisateur peut générer un rapport adapté à ses préférences spécifiques.
+Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, le menu de personnalisation offre une flexibilité en permettant de sélectionner les rubriques à inclure dans le rapport via des cases à cocher. Les options disponibles incluent :
 
-<!-- En cours de codage, la feature n'est pas encore disponible -->
+- **Âge des musées** : Affiche l'âge moyen des musées sélectionnés, basé sur leur année de création.
+- **Nombre de musées par domaine thématique** : Présente une répartition des musées selon leurs domaines thématiques.
+- **Nombre de musées par région** : Fournit une analyse des musées regroupés par région géographique.
+- **Nombre de musées par département** : Ventile les musées selon les départements sélectionnés.
+- **Graphiques** : Inclut des diagrammes interactifs pour une visualisation claire des données.
+- **Liste détaillée des musées** : Affiche une liste complète des musées avec leur nom officiel et un lien URL cliquable vers leur site web.
+
 <div align="center">
     <img src="doc/images/Parametre_Rapport.png" alt="Menu de configuration"/>
 </div>
@@ -221,12 +227,26 @@ Les trois diagrammes permettent une visualisation claire :
 
 La liste des musées regroupe les résultats correspondant aux critères de recherche. Pour chaque musée, les informations suivantes sont affichées :
 
+<br>
+
+<!-- TROISIEME PAGE DU RAPPORT -->
+<details>
+  <summary>Troisième page du rapport</summary>
+  <div align="center">
+    <img src="doc/images/Rapport_3.png" alt="Page 3 du rapport"/>
+  </div>
+</details>
+<br>
+
 - **Nom officiel** : Le nom complet du musée.
 - **Ville** : La localisation géographique du musée.
 - **URL du site web** : Un lien cliquable vers le site officiel du musée, si disponible.
 
 > [!NOTE]
 > Si certaines informations, comme l'URL, sont manquantes dans la base de données, l'application affichera "N/A" à la place.
+
+> [!WARNING]
+> Actuellement, le rapport s'affiche correctement uniquement avec Mozilla Firefox. Les navigateurs basés sur Chromium, tels que Google Chrome ou Microsoft Edge, présentent des problèmes d'affichage pour le diagramme. Nous recommandons donc d'utiliser Mozilla Firefox pour une expérience optimale.
 
 <!-- FONCTIONNALITES SUPPLEMENTAIRES -->
 
@@ -261,6 +281,10 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
   - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
   - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
 
+![JCheckBox](doc/gifs/JCheckBox.gif)
+  
+  - Remplacement du `CheckBox` pour changer l'apparence par défaut (taille, couleur, forme)
+
 ### B - Critères de filtrage avancés
 
 ![---](ressources/image/rainbow.png)
@@ -271,7 +295,9 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 
 ![---](ressources/image/rainbow.png)
 
-![Liste_musee](doc/gifs/Liste_musee.gif)
+<div align="center">
+    <img src="doc/gifs/Liste_musee.gif" alt="Liste des musées"/>
+</div>
 
 La liste des musées peut être triée selon trois critères principaux :
 
@@ -295,7 +321,7 @@ Ces options de tri offrent un éventail de choix pour naviguer dans la liste des
 - **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier `data\erreur` et suivent une convention de nommage explicite : `log_erreur_<Mois>_<Jour>.log`. Par exemple, un fichier généré le 25 mars sera nommé `log_erreur_03_25.log`.  
 
 Chaque fichier journal est structuré de la même manière pour une lecture et une analyse simplifiées :  
-1. **Niveau de gravité** : Indique la sévérité de l'erreur (par exemple, `FATALE` dans l'exemple ci-dessous).  
+1. **Niveau de gravité** : Indique la sévérité de l'erreur (par exemple, `CRITIQUE` dans l'exemple ci-dessous).  
 2. **Message descriptif** : Fournit des informations claires sur l'erreur et des pistes pour la résoudre, incluant la classe et le fichier concernés.  
 3. **Horodatage** : Affiche la date et l'heure précises de l'erreur.  
 4. **Exception levée** : Contient le type d'exception et son message associé.  
@@ -303,15 +329,47 @@ Chaque fichier journal est structuré de la même manière pour une lecture et u
 
 <br>
 <details>
-<summary>Exemple de message d'erreurs dans le fichier "log_erreur_04_27" :</summary>
+<summary>Exemple de message d'erreurs dans le fichier "log_erreur_04_29" :</summary>
 <pre>
 --------------------------------------------------
-FATALE : Veuillez vérifier que le fichier existe et que le chemin est correct data/base_donnee/musees.csv dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
-[2025-04-27T14:49:20.697808600] java.io.FileNotFoundException: Le fichier spécifié n'existe pas.
-	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.recuperationDonnees(Traitements.java:500)
-	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.initialisation(Traitements.java:114)
-	at src.fr.univrennes.istic.l2gen.Main.run(Main.java:34)
-	at src.fr.univrennes.istic.l2gen.Main.main(Main.java:23)
+CRITIQUE : Vérifiez votre connexion réseau ou l'accessibilité du site. dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
+[2025-04-29 10:29:15] java.io.IOException: Erreur lors de l'envoi de la requête HTTP à l'URL
+	at src.fr.univrennes.istic.l2gen.service.gestion.Traitements.checkWebSite(Traitements.java:754)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelCarteIdentite.jTextLabelSiteWeb(PanelCarteIdentite.java:237)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelCarteIdentite.initialisation(PanelCarteIdentite.java:131)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelCarteIdentite.<init>(PanelCarteIdentite.java:92)
+	at src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat$TexteBouton$1.mouseClicked(PanelResultat.java:324)
+	at java.desktop/java.awt.Component.processMouseEvent(Component.java:6629)
+	at java.desktop/javax.swing.JComponent.processMouseEvent(JComponent.java:3389)
+	at java.desktop/java.awt.Component.processEvent(Component.java:6391)
+	at java.desktop/java.awt.Container.processEvent(Container.java:2266)
+	at java.desktop/java.awt.Component.dispatchEventImpl(Component.java:5001)
+	at java.desktop/java.awt.Container.dispatchEventImpl(Container.java:2324)
+	at java.desktop/java.awt.Component.dispatchEvent(Component.java:4833)
+	at java.desktop/java.awt.LightweightDispatcher.retargetMouseEvent(Container.java:4948)
+	at java.desktop/java.awt.LightweightDispatcher.processMouseEvent(Container.java:4584)
+	at java.desktop/java.awt.LightweightDispatcher.dispatchEvent(Container.java:4516)
+	at java.desktop/java.awt.Container.dispatchEventImpl(Container.java:2310)
+	at java.desktop/java.awt.Window.dispatchEventImpl(Window.java:2780)
+	at java.desktop/java.awt.Component.dispatchEvent(Component.java:4833)
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:722)
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:716)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:86)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:97)
+	at java.desktop/java.awt.EventQueue$5.run(EventQueue.java:746)
+	at java.desktop/java.awt.EventQueue$5.run(EventQueue.java:744)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:86)
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:743)
+	at src.fr.univrennes.istic.l2gen.exceptions.TraitementsExceptions$SafeEventQueue.dispatchEvent(TraitementsExceptions.java:263)
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
 --------------------------------------------------
 </pre>
 </details>
@@ -410,9 +468,22 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 4. **_À visiter_** :
    - Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur "Voir sur la carte".
 
-- Le bouton "Siteweb" permet d'aller sur le site web du musée
-- Le bouton "voir sur la carte" permet d'aller sur google maps grâce aux coordonnées GPS donner
-- Le bouton "Quitter" permet de fermer la carte identité
+<br>
+<div>
+  <img src="doc/images/Site_web_indisponible.png" alt="Site web indisponible"/>
+</div>
+
+- **Bouton "Site Web"** :  
+  Ce bouton permet d'accéder directement au site officiel du musée. Lors du chargement de la carte d'identité, le programme vérifie automatiquement la disponibilité du site web. Si le site est inaccessible, le bouton changera son texte pour en informer l'utilisateur. Notez que cette vérification peut entraîner un léger délai lors du chargement de la fenêtre.
+
+- **Bouton "Voir sur la carte"** :  
+  Ce bouton permet d'ouvrir Google Maps directement à l'emplacement du musée en utilisant les coordonnées GPS fournies. Cela facilite la planification de votre visite.
+
+- **Bouton "Quitter"** :  
+  Ce bouton permet de fermer la fenêtre de la carte d'identité du musée rapidement et simplement.
+
+> [!TIP]
+> La carte d'identité peut également être fermée en cliquant une seconde fois sur le musée sélectionné.
 
 ### F - Compatibilité
 
@@ -552,6 +623,8 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 <br>
 
 Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des membres de l'équipe dans le fichier. [CONTRIBUTING.md →](CONTRIBUTING.md)
+
+Nous avons également bénéficié de l'expertise d'un conseiller en design graphique, Labello, qui nous a apporté des recommandations précieuses sur la conception visuelle de l'interface utilisateur. Ses conseils ont porté sur des aspects tels que le choix des couleurs, l'alignement des éléments graphiques, la taille des polices et les choix artistiques globaux. Il est important de noter que son rôle s'est limité à des conseils artistiques et qu'il n'a en aucun cas contribué au développement ou à l'écriture du code source du projet.
 
 <br>
 

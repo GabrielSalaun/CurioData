@@ -25,6 +25,7 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * </p>
  *
  * @author CurioData
+ * @version 1.0
  */
 public class PanelTypeGraphique extends JPanel {
 

@@ -92,6 +92,7 @@ public class InterfaceUtilisateur extends JPanel {
         lancerPanels();
         lancerFrame();
         panelDroit.setJFrame(frame);
+        panelDescription.setJFrame(frame);
     }
 
     // ###########################################################################################################//

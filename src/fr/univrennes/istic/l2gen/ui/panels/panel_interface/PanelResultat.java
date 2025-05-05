@@ -32,7 +32,8 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * Elle hérite de {@code Scrollpane}.
  * </p>
  *
- * @author Groupe A
+ * @author CurioData
+ * @version 1.0
  */
 public class PanelResultat extends Scrollpane {
 
@@ -95,17 +96,17 @@ public class PanelResultat extends Scrollpane {
         this.sortingMethod = "nom";
 
         // Configuration des propriétés du panneau
-        setDoubleBuffered(true);
-        setFocusable(true);
+        setDoubleBuffered(true); // Active le double buffering pour améliorer le rendu
+        setFocusable(true); // Permet au panneau de recevoir le focus
 
         // Création et configuration du panneau interne
         panelFinal = new JPanel();
-        panelFinal.setBackground(backgroundColor);
+        panelFinal.setBackground(backgroundColor); // Définit la couleur de fond du panneau interne
 
         // Ajout du panneau interne au panneau principal
         add(panelFinal);
-        setViewportView(panelFinal);
-        setAlignmentY(LEFT_ALIGNMENT);
+        setViewportView(panelFinal); // Définit le panneau interne comme vue principale
+        setAlignmentY(LEFT_ALIGNMENT); // Aligne le panneau à gauche
     }
 
     /**
@@ -135,23 +136,23 @@ public class PanelResultat extends Scrollpane {
         diags.put(pathCreation, diagAgesMusees);
 
         // Configuration du layout du panneau interne
-        panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.Y_AXIS));
+        panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.Y_AXIS)); // Disposition verticale des composants
 
         // Fermeture du panneau de carte d'identité s'il est ouvert
         if (panelCI != null) {
-            panelCI.quitter();
+            panelCI.quitter(); // Ferme le panneau de carte d'identité
         }
 
         // Récupération des musées sélectionnés
         List<Musee> musees = new ArrayList<>();
-        musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes());
+        musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes()); // Ajoute les musées sélectionnés à la liste
 
         // Création du label de texte pour les liens des musées
         JLabel texte = new JLabel("Liens des musées correspondants à la sélection :\n");
-        texte.setFont(UIManagerConfigurateur.getTitreFont());
+        texte.setFont(UIManagerConfigurateur.getTitreFont()); // Définit la police du texte
 
         // Suppression de tous les composants du panneau interne
-        panelFinal.removeAll();
+        panelFinal.removeAll(); // Supprime tous les composants actuels du panneau interne
 
         // Attente de 500 ms (à revoir)
         double time = System.currentTimeMillis();
@@ -161,9 +162,9 @@ public class PanelResultat extends Scrollpane {
 
         // Création et ajout du titre du panneau
         JLabel titre = new JLabel("Résultat de la recherche :");
-        titre.setFont(UIManagerConfigurateur.getTitreFont());
-        panelFinal.add(titre);
-        panelFinal.add(new Placeholder());
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Définit la police du titre
+        panelFinal.add(titre); // Ajoute le titre au panneau
+        panelFinal.add(new Placeholder()); // Ajoute un espace réservé
 
         // Ajout des diagrammes au panneau
         for (Entry<String, IDataVisualiseur> entry : diags.entrySet()) {
@@ -197,7 +198,7 @@ public class PanelResultat extends Scrollpane {
 
                     // Création de l'image SVG si le chemin est résolu
                     if (resolvedPath != null) {
-                        image = new ImagePanel(resolvedPath, width, height);
+                        image = new ImagePanel(resolvedPath, width, height); // Crée une nouvelle image SVG
                     }
                 } catch (Exception e) {
                     throw new ErreurFatale(
@@ -207,8 +208,8 @@ public class PanelResultat extends Scrollpane {
                 }
 
                 // Ajout de l'image au panneau
-                panelFinal.add(image);
-                panelFinal.add(new Placeholder());
+                panelFinal.add(image); // Ajoute l'image au panneau
+                panelFinal.add(new Placeholder()); // Ajoute un espace réservé
             }
         }
 
@@ -219,25 +220,25 @@ public class PanelResultat extends Scrollpane {
 
         // Ajout des écouteurs d'action pour les boutons de tri
         sortButton1.addActionListener(e -> {
-            sortingMethod = "nom";
-            affichageResultats();
+            sortingMethod = "nom"; // Définit la méthode de tri par nom
+            affichageResultats(); // Met à jour l'affichage des résultats
         });
 
         sortButton2.addActionListener(e -> {
-            sortingMethod = "région";
-            affichageResultats();
+            sortingMethod = "région"; // Définit la méthode de tri par région
+            affichageResultats(); // Met à jour l'affichage des résultats
         });
 
         sortButton3.addActionListener(e -> {
-            sortingMethod = "département";
-            affichageResultats();
+            sortingMethod = "département"; // Définit la méthode de tri par département
+            affichageResultats(); // Met à jour l'affichage des résultats
         });
 
         // Ajout du label de texte et des boutons de tri au panneau
-        panelFinal.add(texte);
-        panelFinal.add(sortButton1);
-        panelFinal.add(sortButton2);
-        panelFinal.add(sortButton3);
+        panelFinal.add(texte); // Ajoute le label de texte au panneau
+        panelFinal.add(sortButton1); // Ajoute le bouton de tri par nom au panneau
+        panelFinal.add(sortButton2); // Ajoute le bouton de tri par région au panneau
+        panelFinal.add(sortButton3); // Ajoute le bouton de tri par département au panneau
 
         // Tri des musées en fonction de la méthode de tri sélectionnée
         switch (sortingMethod) {
@@ -245,7 +246,7 @@ public class PanelResultat extends Scrollpane {
                 musees.sort(new Comparator<Musee>() {
                     @Override
                     public int compare(Musee o1, Musee o2) {
-                        return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                        return o1.getNomOfficiel().compareTo(o2.getNomOfficiel()); // Tri par nom
                     }
                 });
             }
@@ -255,12 +256,12 @@ public class PanelResultat extends Scrollpane {
                     public int compare(Musee o1, Musee o2) {
                         if (o1.getRegion().compareTo(o2.getRegion()) == 0) {
                             if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
-                                return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                                return o1.getNomOfficiel().compareTo(o2.getNomOfficiel()); // Tri par nom si les régions et départements sont identiques
                             } else {
-                                return o1.getDepartement().compareTo(o2.getDepartement());
+                                return o1.getDepartement().compareTo(o2.getDepartement()); // Tri par département si les régions sont identiques
                             }
                         } else {
-                            return o1.getRegion().compareTo(o2.getRegion());
+                            return o1.getRegion().compareTo(o2.getRegion()); // Tri par région
                         }
                     }
                 });
@@ -270,9 +271,9 @@ public class PanelResultat extends Scrollpane {
                     @Override
                     public int compare(Musee o1, Musee o2) {
                         if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
-                            return o1.getNomOfficiel().compareTo(o2.getNomOfficiel());
+                            return o1.getNomOfficiel().compareTo(o2.getNomOfficiel()); // Tri par nom si les départements sont identiques
                         } else {
-                            return o1.getDepartement().compareTo(o2.getDepartement());
+                            return o1.getDepartement().compareTo(o2.getDepartement()); // Tri par département
                         }
                     }
                 });
@@ -281,12 +282,12 @@ public class PanelResultat extends Scrollpane {
 
         // Création des boutons pour afficher le panel de droite
         for (Musee m : musees) {
-            TexteBouton bouton = new TexteBouton(m);
-            panelFinal.add(bouton);
+            TexteBouton bouton = new TexteBouton(m); // Crée un nouveau bouton de texte pour chaque musée
+            panelFinal.add(bouton); // Ajoute le bouton au panneau
         }
 
         // Mise à jour de la vue du panneau
-        setViewportView(panelFinal);
+        setViewportView(panelFinal); // Met à jour la vue du panneau avec le panneau interne
     }
 
     /**
@@ -295,7 +296,7 @@ public class PanelResultat extends Scrollpane {
      * @param f Le JFrame parent.
      */
     public void setJFrame(JFrame f) {
-        frame = f;
+        frame = f; // Définit la fenêtre principale associée à ce panneau
     }
 
     /**
@@ -315,8 +316,8 @@ public class PanelResultat extends Scrollpane {
         public ImagePanel(String filename, int width, int height) {
             try {
                 // Création de l'icône SVG
-                FlatSVGIcon img = new FlatSVGIcon(filename, width, height);
-                setIcon(img);
+                FlatSVGIcon img = new FlatSVGIcon(filename, width, height); // Crée une nouvelle icône SVG
+                setIcon(img); // Définit l'icône du label
             } catch (Exception e) {
                 throw new ErreurFatale(
                         "Veuillez vérifier que le fichier " + filename + " existe bien dans le dossier data/diagramme",
@@ -340,16 +341,16 @@ public class PanelResultat extends Scrollpane {
          */
         public TexteBouton(Musee musee) {
             // Définition du texte du bouton
-            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement());
+            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement()); // Définit le texte du bouton
 
             // Ajout d'un écouteur de clic pour afficher les détails du musée
             addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e) {
                     if (panelCI != null) {
-                        panelCI.quitter();
+                        panelCI.quitter(); // Ferme le panneau de carte d'identité s'il est ouvert
                         if (musee.getNomOfficiel().equals(panelCI.getNom())) {
-                            panelCI = null;
+                            panelCI = null; // Réinitialise le panneau de carte d'identité
                             return;
                         }
                     }
@@ -369,7 +370,7 @@ public class PanelResultat extends Scrollpane {
                     l.add((musee.isProtected() == true ? "OUI" : "NON"));
                     l.add(musee.getUrl());
                     l.add(musee.getCoordonnees());
-                    panelCI = new PanelCarteIdentite(frame, l);
+                    panelCI = new PanelCarteIdentite(frame, l); // Crée un nouveau panneau de carte d'identité avec les informations du musée
                 }
             });
         }
@@ -387,9 +388,9 @@ public class PanelResultat extends Scrollpane {
          */
         public Placeholder() {
             // Définition du texte et des propriétés du placeholder
-            setText("PlaceHolder");
-            setFont(UIManagerConfigurateur.getTitreFont());
-            setForeground(UIManagerConfigurateur.getCouleurBackground1());
+            setText("PlaceHolder"); // Définit le texte du placeholder
+            setFont(UIManagerConfigurateur.getTitreFont()); // Définit la police du texte
+            setForeground(UIManagerConfigurateur.getCouleurBackground1()); // Définit la couleur du texte
         }
     }
 }

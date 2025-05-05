@@ -2,13 +2,22 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
+import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
@@ -21,7 +30,8 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * dynamiquement.
  * </p>
  *
- * @author Groupe A
+ * @author CurioData
+ * @version 1.0
  */
 public class PanelDescription extends JPanel {
 
@@ -70,8 +80,40 @@ public class PanelDescription extends JPanel {
      */
     private static Traitements donnees;
 
+    private JFrame frame;
+
+    private Boutons button;
+
+    private Boutons boutonQuitter;
+
+    private PanelDescription descriptionPanelDroit;
+
+
+
     /**
-     * Constructeur du panneau de description.
+     * Constructeur du panneau descritption exclusif au Panel Gauche 
+     * <p>
+     * Initialise une grille de 2 lignes et 1 colonne contenant le titre et un bouton pour accéder a
+     * un affichage détailler des choix utilisateur
+     * </p>
+     * @param frame
+     */
+    public PanelDescription(){
+        setLayout(new GridLayout(2, 1, 0, 0)); // Création d'une grille de 2 lignes avec 1 colonne
+        setPreferredSize(new Dimension(360, 100)); // Dimensions du panneau
+
+        JLabel titre = new JLabel("Description :", JLabel.CENTER); // Titre du panneau
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Fond du titre
+        button = new Boutons("Afficher Description"); // Création du boutton
+
+        initialisationValeursDescription();
+        actionListener();
+        add(titre); // Ajout du titre l.1 / c.1
+        add(button); // Ajout du bouton l.2 / c.1
+    }
+
+    /**
+     * Constructeur du panneau de description droit.
      * <p>
      * Initialise le panneau avec une grille de 5 lignes et 1 colonne, définit sa
      * taille et sa couleur de fond,
@@ -79,32 +121,45 @@ public class PanelDescription extends JPanel {
      * données.
      * </p>
      */
-    public PanelDescription() {
-        this.typeGraphique = "Diagramme Vertical";
-        setLayout(new GridLayout(5, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
-        setPreferredSize(new Dimension(360, 250)); // Dimensions du panneau
+    public PanelDescription(JFrame f) {
+        initialisationValeursDescription();
+        domaineThematiques = getDomainesSelectionnees();
+        departements = getDepartementsSelectionnees();
+        regions = getRegionsSelectionnees();
+        frame = f;
+
+        frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
+
+        setBounds(1180, 0, 400, 720); // Position + dimensions du JPanel
+        setLayout(new GridLayout(6, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
 
         JLabel titre = new JLabel("Description : ", SwingConstants.CENTER); // JLabel titre au centre
         titre.setFont(UIManagerConfigurateur.getTitreFont());
-        add(titre); // Ajout du titre à la ligne 1
+        this.add(titre); // Ajout du titre à la ligne 1
 
-        contenuPanelDescription(); // Initialisation des listes de données
+        contenuPanelDescription(); // Actualisation des éléments
+
+        boutonQuitter = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE);
+        add(boutonQuitter);
+        // Ajout du JPanel à l'application
+        frame.add(this, BorderLayout.EAST);
+        frame.revalidate();
+        frame.repaint();
     }
 
     /**
-     * Initialise les listes de données et les JLabels correspondants.
+     * Initialisation des valeurs de l'objet pour le bon fonctionnement avec les autres objets 
      * <p>
-     * Crée et initialise les listes de domaines thématiques, départements, régions
-     * et types de graphiques.
-     * Ajoute également les JLabels pour afficher ces listes et les ajoute au
-     * panneau.
+     * Initialisation des listes, ainsi que l'actualisation des tableaux 
      * </p>
      */
-    public void contenuPanelDescription() {
+    public void initialisationValeursDescription(){
         // Initialisation des listes
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
+
+        typeGraphique = "Diagramme Vertical";
 
         // Initialisation des JLabels
         descriptionDT = new JLabel();
@@ -121,12 +176,33 @@ public class PanelDescription extends JPanel {
         // Ajout du titre pour le type de graphique
         descriptionTypeGraphique = new JLabel();
         actualiseTypeGraphique();
+    }
+    /**
+     * Initialise les listes de données et les JLabels correspondants.
+     * <p>
+     * Crée et initialise les listes de domaines thématiques, départements, régions
+     * et types de graphiques.
+     * Ajoute également les JLabels pour afficher ces listes et les ajoute au
+     * panneau.
+     * </p>
+     */
+    public void contenuPanelDescription() {
+        actualiseDomaineThematique();
+        actualiseDepartement();
+        actualiseRegion();
+        actualiseTypeGraphique();
 
         // Ajout des JLabels au panneau
         add(descriptionDT); // Ligne 2
         add(descriptionDepart); // Ligne 3
         add(descriptionReg); // Ligne 4
         add(descriptionTypeGraphique); // Ligne 5
+    }
+
+    public void actualisationPanelGauche(){
+        if(descriptionPanelDroit != null){
+            descriptionPanelDroit.contenuPanelDescription();
+        }
     }
 
     /**
@@ -145,11 +221,7 @@ public class PanelDescription extends JPanel {
         typeGraphique = "Diagramme Vertical";
         InterfaceUtilisateur.getPanelTypeGraphique().initialisation();
 
-        // Mise à jour des JLabels
-        actualiseDomaineThematique();
-        actualiseDepartement();
-        actualiseRegion();
-        actualiseTypeGraphique();
+        actualisationPanelGauche(); 
     }
 
     /**
@@ -160,7 +232,7 @@ public class PanelDescription extends JPanel {
      */
     public void changeTypeGraphique(String nouveauGraphique) {
         typeGraphique = nouveauGraphique; // Mise à jour du type de graphique
-        actualiseTypeGraphique(); // Actualiser le type de graphique
+        actualisationPanelGauche(); // Actualiser le type de graphique
     }
 
     /**
@@ -171,7 +243,8 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseDomaineThematique() {
-        StringBuilder line = new StringBuilder("  Domaine thématique : "); // Création d'un StringBuilder pour stocker les éléments
+        StringBuilder line = new StringBuilder("  Domaine thématique : "); // Création d'un StringBuilder pour stocker
+                                                                           // les éléments
         for (int i = 0; i < domaineThematiques.size(); i++) {
             line.append(domaineThematiques.get(i));
             if (i < domaineThematiques.size() - 1) {
@@ -271,7 +344,7 @@ public class PanelDescription extends JPanel {
     public void ajoutDomaineThematique(String variableAjouter) {
         if (verificationDupli(domaineThematiques, variableAjouter)) { // Vérification de la duplication
             domaineThematiques.add(variableAjouter); // Ajout de l'élément à la liste
-            actualiseDomaineThematique(); // Synchronisation de la liste avec le JLabel
+            actualisationPanelGauche(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
     }
@@ -284,7 +357,7 @@ public class PanelDescription extends JPanel {
     public void ajoutDepartement(String variableAjouter) {
         if (verificationDupli(departements, variableAjouter)) { // Vérification de la duplication
             departements.add(variableAjouter); // Ajout de l'élément à la liste
-            actualiseDepartement(); // Synchronisation de la liste avec le JLabel
+            actualisationPanelGauche(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
     }
@@ -297,9 +370,25 @@ public class PanelDescription extends JPanel {
     public void ajoutRegion(String variableAjouter) {
         if (verificationDupli(regions, variableAjouter)) { // Vérification de la duplication
             regions.add(variableAjouter); // Ajout de l'élément à la liste
-            actualiseRegion(); // Synchronisation de la liste avec le JLabel
+            actualisationPanelGauche(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
+    }
+
+
+    public void actionListener(){
+        button.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if(descriptionPanelDroit == null){
+                    descriptionPanelDroit = new PanelDescription(frame);
+                }else{
+                    quitter();
+                }
+            }
+            
+        });
     }
 
     /**
@@ -359,4 +448,17 @@ public class PanelDescription extends JPanel {
     public void setTraitement(Traitements traitement) {
         donnees = traitement;
     }
+
+    public void setJFrame(JFrame frame){
+        this.frame = frame;
+    }
+
+    public void quitter(){
+        if(descriptionPanelDroit != null){
+            frame.remove(descriptionPanelDroit);
+            frame.setSize(1180, UIManagerConfigurateur.getApplicationHeight()); // Redimensionner la fenêtre
+            descriptionPanelDroit = null;
+        }
+    }
+
 }
