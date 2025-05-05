@@ -14,6 +14,7 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -25,7 +26,7 @@ public class PanelRechercheCriteres extends JPanel {
         private Object[][] data = new Object[][] {
                 { "France" },
                 { "Espagne" },
-                { "India" },
+                { "Inde" },
                 { "Chine" },
                 { "Europe" },
                 { "Allemagne" } };
@@ -86,9 +87,12 @@ public class PanelRechercheCriteres extends JPanel {
         });
 
         JPanel panel = new JPanel(new BorderLayout());
-        panel.add(new JLabel("Enter un critère:"), BorderLayout.WEST);
+        panel.add(new JLabel("Enter un critère: "), BorderLayout.WEST);
         panel.add(jtfFilter, BorderLayout.CENTER);
-        panel.setBackground(UIManagerConfigurateur.getCouleurBackground1());
+        panel.setBackground(UIManagerConfigurateur.getCouleurBackground3());
+
+        jtfFilter.setBackground(UIManagerConfigurateur.getCouleurBackground1());
+        jtfFilter.setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground3()));
 
         Scrollpane scrollpane = new Scrollpane(jTable);
 
