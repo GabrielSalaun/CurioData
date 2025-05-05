@@ -135,13 +135,17 @@ public class PanelDescription extends JPanel {
         this.add(titre); // Ajout du titre à la ligne 1
 
         contenuPanelDescription(); // Actualisation des éléments
+        ajouterElementAuJPanel();
 
         boutonQuitter = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE);
         add(boutonQuitter);
+
         // Ajout du JPanel à l'application
         frame.add(this, BorderLayout.EAST);
         frame.revalidate();
         frame.repaint();
+
+        actionListenerPanelDroit();
     }
 
     /**
@@ -189,11 +193,15 @@ public class PanelDescription extends JPanel {
         actualiseRegion();
         actualiseTypeGraphique();
 
+    }
+
+    public void ajouterElementAuJPanel(){
         // Ajout des JLabels au panneau
         add(descriptionDT); // Ligne 2
         add(descriptionDepart); // Ligne 3
         add(descriptionReg); // Ligne 4
         add(descriptionTypeGraphique); // Ligne 5
+
     }
 
     public void actualisationPanelGauche(){
@@ -294,8 +302,6 @@ public class PanelDescription extends JPanel {
      */
     public void actualiseTypeGraphique() {
         descriptionTypeGraphique.setText(" Type de graphique : " + typeGraphique);
-        System.out.println(descriptionTypeGraphique);
-        System.out.println(typeGraphique);
     }
 
     /**
@@ -400,6 +406,17 @@ public class PanelDescription extends JPanel {
         });
     }
 
+    public void actionListenerPanelDroit(){
+        boutonQuitter.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                quitter();
+            }
+            
+        });
+    }
+
     /**
      * Récupère la liste des domaines thématiques sélectionnés.
      * <p>
@@ -471,6 +488,8 @@ public class PanelDescription extends JPanel {
             frame.remove(descriptionPanelDroit);
             frame.setSize(1180, UIManagerConfigurateur.getApplicationHeight()); // Redimensionner la fenêtre
             descriptionPanelDroit = null;
+        }else if(button == null){
+            InterfaceUtilisateur.quitterFenetreDroit();
         }
     }
 

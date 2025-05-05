@@ -46,7 +46,7 @@ public class InterfaceUtilisateur extends JPanel {
     /**
      * Panneau de description pour afficher les détails des résultats.
      */
-    private PanelDescription panelDescription;
+    private static PanelDescription panelDescription;
 
     /**
      * Panneau de gauche contenant les panneaux de recherche, type graphique et
@@ -255,5 +255,9 @@ public class InterfaceUtilisateur extends JPanel {
      */
     public void setTraitement(Traitements traitement) {
         this.donnees = traitement;
+    }
+
+    public static void quitterFenetreDroit(){
+        panelDescription.quitter();
     }
 }
