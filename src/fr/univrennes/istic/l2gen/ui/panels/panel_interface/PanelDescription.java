@@ -396,11 +396,13 @@ public class PanelDescription extends JPanel {
 
             @Override
             public void actionPerformed(ActionEvent e) {
+                InterfaceUtilisateur.quitterFenetreDroit();
                 if(descriptionPanelDroit == null){
                     descriptionPanelDroit = new PanelDescription(frame);
                 }else{
                     quitter();
                 }
+                
             }
             
         });
@@ -481,6 +483,10 @@ public class PanelDescription extends JPanel {
 
     public void setJFrame(JFrame frame){
         this.frame = frame;
+    }
+
+    public boolean panelDroitActif(){
+        return descriptionPanelDroit != null;
     }
 
     public void quitter(){

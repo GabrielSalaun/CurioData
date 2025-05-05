@@ -258,6 +258,11 @@ public class InterfaceUtilisateur extends JPanel {
     }
 
     public static void quitterFenetreDroit(){
-        panelDescription.quitter();
+        if(panelDescription.panelDroitActif()){
+            panelDescription.quitter();
+        }
+        if(PanelResultat.panelDroitActif()){
+            PanelResultat.quitter();
+        }
     }
 }
