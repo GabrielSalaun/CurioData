@@ -72,7 +72,7 @@ public class PanelTypeGraphique extends JPanel {
         // Définir le type de diagramme par défaut
         typeDiagramme = DiagType.DIAGCOLONNES;
         // Initialiser le panneau graphique
-        initNewPanelGraphique();
+        initialisation();
     }
 
     /**
@@ -80,7 +80,7 @@ public class PanelTypeGraphique extends JPanel {
      * graphique souhaité. Le type de graphique par défaut est le diagramme en
      * colonnes.
      */
-    public void initNewPanelGraphique() {
+    public void initialisation() {
         // Supprimer tous les composants existants du panneau
         removeAll();
 
