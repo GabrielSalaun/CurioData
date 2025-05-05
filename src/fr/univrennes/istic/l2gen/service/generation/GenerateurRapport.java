@@ -241,7 +241,8 @@ public class GenerateurRapport {
         if (afficherAgesMusees) {
             String str = "<h2>Ages des musées sélectionnés :</h2><p>";
             Set<String> ages = donnees.getMuseesSelectionnes().stream()
-                    .map(x -> x.getAnneeDeCreation()).collect(Collectors.toSet());
+                    .map(x -> x.getAnneeDeCreation().equals("N/A") ? "non spécifié" : x.getAnneeDeCreation())
+                    .collect(Collectors.toSet());
             int anneActuelle = Year.now().getValue();
             int ageMoyen = 0;
             int nbMuseesAges = 0; // Nombre de musées ayant un âge valide
@@ -253,7 +254,7 @@ public class GenerateurRapport {
             }
             ageMoyen = (nbMuseesAges > 0 ? ageMoyen / nbMuseesAges : 0);
             if (ageMoyen <= 0) {
-                return str += ages.toString() + "<br>Age moyen des musées : [N/A]"
+                return str += ages.toString() + "<br>Age moyen des musées : non spécifié"
                         + "</p>";
             }
             return str += ages.toString() + "<br>Age moyen des musées : " + ageMoyen + " ans"
