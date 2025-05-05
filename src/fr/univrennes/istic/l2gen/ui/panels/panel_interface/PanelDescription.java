@@ -216,7 +216,7 @@ public class PanelDescription extends JPanel {
         departements.clear(); // Vider la liste
         regions.clear(); // Vider la liste
         typeGraphique = "Diagramme Vertical";
-        InterfaceUtilisateur.getPanelTypeGraphique().initNewPanelGraphique();
+        InterfaceUtilisateur.getPanelTypeGraphique().initialisation();
 
         actualisationPanelGauche(); 
     }
@@ -324,13 +324,23 @@ public class PanelDescription extends JPanel {
      */
     public void ajoutTypeGraphique() {
         DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Récupération de l'attribut statique
-        if (tGraphique.equals(DiagType.DIAGCAMEMBERTS)) {
-            changeTypeGraphique("Diagramme Camembert");
-        } else if (tGraphique.equals(DiagType.DIAGBARRES)) {
-            changeTypeGraphique("Diagramme Horizontal");
-        } else if (tGraphique.equals(DiagType.DIAGCOLONNES)) {
-            changeTypeGraphique("Diagramme Vertical");
+    
+        // Utilisation d'un switch pour déterminer le type de graphique
+        switch (tGraphique) {
+            case DIAGCAMEMBERTS:
+                changeTypeGraphique("Diagramme Camembert");
+                break;
+            case DIAGBARRES:
+                changeTypeGraphique("Diagramme Horizontal");
+                break;
+            case DIAGCOLONNES:
+                changeTypeGraphique("Diagramme Vertical");
+                break;
+            default:
+                // Gérer les cas inattendus ou non définis si nécessaire
+                break;
         }
+    
         // Mise à jour des musées correspondants
         donnees.museesCorrespondants();
     }

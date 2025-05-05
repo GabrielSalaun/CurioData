@@ -135,7 +135,7 @@ public class Traitements {
      * <li>Filtre les musées protégés et les stocke dans une liste dédiée.</li>
      * <li>Nettoie et harmonise les noms de thématiques (espaces,
      * capitalisation).</li>
-     * <li>Exclut les thématiques non valides (ex. : {@code "N/A"}).</li>
+     * <li>Exclut les thématiques non valides (ex. : {@code "non Spécifié"}).</li>
      * </ul>
      *
      * @see #convertiseurJsonEnCSV(String)
@@ -150,8 +150,8 @@ public class Traitements {
         listMuseesProtections = listMusees.stream().filter(x -> x.isProtected()).toList();
         // Supprime les espaces en trop et met la première lettre en majuscule.
         domaineThematique = domaineThematique.stream().map(str -> formatString(str)).collect(Collectors.toSet());
-        // Filtre le theme "N/A" de la liste des thématiques.
-        domaineThematique = domaineThematique.stream().filter(x -> !x.equals("N/A")).collect(Collectors.toSet());
+        // Filtre le theme "non Spécifié" de la liste des thématiques.
+        domaineThematique = domaineThematique.stream().filter(x -> !x.equals("non Spécifié")).collect(Collectors.toSet());
     }
 
     // ###########################################################################################################//
@@ -378,45 +378,45 @@ public class Traitements {
                 }
 
                 // Récupérer les données du musée
-                String nomOfficiel = musee.optString("nom_officiel", "N/A");
+                String nomOfficiel = musee.optString("nom_officiel", "non Spécifié").replace("N/A", "non Spécifié");
                 nomOfficiel = nomOfficiel.split(";")[0]; // prends le premier nom d'un musée si il en a plusieurs.
 
-                String region = musee.optString("region", "N/A");
+                String region = musee.optString("region", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String departement = musee.optString("departement", "N/A");
+                String departement = musee.optString("departement", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String domaineThematique = getDomaineThematique(musee);
+                String domaineThematique = getDomaineThematique(musee).replace("N/A", "non Spécifié");
 
-                String ville = musee.optString("ville", "N/A");
+                String ville = musee.optString("ville", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String adresse = musee.optString("adresse", "N/A");
+                String adresse = musee.optString("adresse", "non Spécifié").replace("N/A", "non Spécifié");
                 // remplace les points-virgules par des virgules pour éviter les confusions avec
                 // la séparation CSV.
                 adresse = adresse.replace(";", ",");
 
-                String anneeCreation = musee.optString("annee_creation", "N/A");
-                // Convertit les dates non conformes en "N/A".
+                String anneeCreation = musee.optString("annee_creation", "non Spécifié").replace("N/A", "non Spécifié");
+                // Convertit les dates non conformes en "non Spécifié".
                 try {
                     Integer.valueOf(anneeCreation);
                 } catch (NumberFormatException nfe) {
-                    anneeCreation = "N/A";
+                    anneeCreation = "non Spécifié";
                 }
 
-                String categorie = musee.optString("categorie", "N/A");
+                String categorie = musee.optString("categorie", "non Spécifié").replace("N/A", "non Spécifié");
                 categorie = categorie.replace(";", ",");
 
-                String histoire = musee.optString("histoire", "N/A");
+                String histoire = musee.optString("histoire", "non Spécifié").replace("N/A", "non Spécifié");
                 histoire = histoire.replace(";", ",");
 
-                String themes = musee.optString("themes", "N/A");
+                String themes = musee.optString("themes", "non Spécifié").replace("N/A", "non Spécifié");
                 themes = themes.replace(";", ","); // plusieurs thèmes sont séparés par des points virgules.
 
-                String protectionBatiment = musee.optString("protection_batiment", "N/A");
+                String protectionBatiment = musee.optString("protection_batiment", "non Spécifié").replace("N/A", "non Spécifié");
                 protectionBatiment = protectionBatiment.replace(";", ",");
 
-                String url = musee.optString("url", "N/A");
+                String url = musee.optString("url", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String coordonnes = musee.optString("coordonnees", "N/A");
+                String coordonnes = musee.optString("coordonnees", "non Spécifié").replace("N/A", "non Spécifié");
                 coordonnes = formatCoords(coordonnes);
 
                 // Écrire les données dans le fichier CSV
@@ -498,12 +498,12 @@ public class Traitements {
      * <p>
      * Si le champ {@code "domaine_thematique"} est présent et contient un tableau,
      * ses éléments sont concaténés en une chaîne, séparés par des virgules. Si ce
-     * champ est absent ou vide, la valeur {@code "N/A"} est retournée.
+     * champ est absent ou vide, la valeur {@code "non Spécifié"} est retournée.
      * </p>
      *
      * @param musee {@code JSONArray} l'objet JSON représentant un musée.
      * @return une chaîne représentant le ou les domaines thématiques, ou
-     *         {@code "N/A"} si absent.
+     *         {@code "non Spécifié"} si absent.
      */
     private static String getDomaineThematique(JSONObject musee) {
         // Récupérer le domaine thématique du musée
@@ -519,7 +519,7 @@ public class Traitements {
             // delimiter les éléments de la liste par des virgules
             return String.join(",", listeDomaines);
         } else {
-            return "N/A";
+            return "non Spécifié"; // Si le domaine thématique est null, retourner "non Spécifié"
         }
     }
 
@@ -627,7 +627,7 @@ public class Traitements {
 
                 boolean isProtected = false;
                 // Cherche si le musée est protégé ou non.
-                if (!(elements[10].trim().equals("N/A"))) {
+                if (!(elements[10].trim().equals("non Spécifié"))) {
                     isProtected = true;
                 }
 
