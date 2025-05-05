@@ -241,13 +241,13 @@ public class GenerateurRapport {
         if (afficherAgesMusees) {
             String str = "<h2>Ages des musées sélectionnés :</h2><p>";
             Set<String> ages = donnees.getMuseesSelectionnes().stream()
-                    .map(x -> x.getAnneeDeCreation().equals("N/A") ? "non spécifié" : x.getAnneeDeCreation())
+                    .map(x -> x.getAnneeDeCreation())
                     .collect(Collectors.toSet());
             int anneActuelle = Year.now().getValue();
             int ageMoyen = 0;
             int nbMuseesAges = 0; // Nombre de musées ayant un âge valide
             for (String age : ages) {
-                if (!age.equals("N/A")) {
+                if (!age.equals("non Spécifié")) {
                     ageMoyen += (anneActuelle - Integer.valueOf(age));
                     nbMuseesAges++;
                 }
