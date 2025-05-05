@@ -94,7 +94,7 @@ public class PanelConfigParametre extends JPanel {
         // Définit la taille préférée du panneau
         setPreferredSize(new Dimension(240, 180));
         // Appelle la méthode pour ajouter les composants au panneau
-        contenuPanel();
+        contenuConfigPanel();
         // Rend le panneau visible
         setVisible(true);
     }
@@ -105,7 +105,7 @@ public class PanelConfigParametre extends JPanel {
      * Ajoute des labels et des cases à cocher pour chaque option de statistiques.
      * </p>
      */
-    public void contenuPanel() {
+    public void contenuConfigPanel() {
         // Initialisation du label pour l'âge des musées
         ageMusee = new JLabel("  Âge des musées :");
         // Ajout du label au panneau
