@@ -378,23 +378,23 @@ public class Traitements {
                 }
 
                 // Récupérer les données du musée
-                String nomOfficiel = musee.optString("nom_officiel", "non Spécifié");
+                String nomOfficiel = musee.optString("nom_officiel", "non Spécifié").replace("N/A", "non Spécifié");
                 nomOfficiel = nomOfficiel.split(";")[0]; // prends le premier nom d'un musée si il en a plusieurs.
 
-                String region = musee.optString("region", "non Spécifié");
+                String region = musee.optString("region", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String departement = musee.optString("departement", "non Spécifié");
+                String departement = musee.optString("departement", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String domaineThematique = getDomaineThematique(musee);
+                String domaineThematique = getDomaineThematique(musee).replace("N/A", "non Spécifié");
 
-                String ville = musee.optString("ville", "non Spécifié");
+                String ville = musee.optString("ville", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String adresse = musee.optString("adresse", "non Spécifié");
+                String adresse = musee.optString("adresse", "non Spécifié").replace("N/A", "non Spécifié");
                 // remplace les points-virgules par des virgules pour éviter les confusions avec
                 // la séparation CSV.
                 adresse = adresse.replace(";", ",");
 
-                String anneeCreation = musee.optString("annee_creation", "non Spécifié");
+                String anneeCreation = musee.optString("annee_creation", "non Spécifié").replace("N/A", "non Spécifié");
                 // Convertit les dates non conformes en "non Spécifié".
                 try {
                     Integer.valueOf(anneeCreation);
@@ -402,21 +402,21 @@ public class Traitements {
                     anneeCreation = "non Spécifié";
                 }
 
-                String categorie = musee.optString("categorie", "non Spécifié");
+                String categorie = musee.optString("categorie", "non Spécifié").replace("N/A", "non Spécifié");
                 categorie = categorie.replace(";", ",");
 
-                String histoire = musee.optString("histoire", "non Spécifié");
+                String histoire = musee.optString("histoire", "non Spécifié").replace("N/A", "non Spécifié");
                 histoire = histoire.replace(";", ",");
 
-                String themes = musee.optString("themes", "non Spécifié");
+                String themes = musee.optString("themes", "non Spécifié").replace("N/A", "non Spécifié");
                 themes = themes.replace(";", ","); // plusieurs thèmes sont séparés par des points virgules.
 
-                String protectionBatiment = musee.optString("protection_batiment", "non Spécifié");
+                String protectionBatiment = musee.optString("protection_batiment", "non Spécifié").replace("N/A", "non Spécifié");
                 protectionBatiment = protectionBatiment.replace(";", ",");
 
-                String url = musee.optString("url", "non Spécifié");
+                String url = musee.optString("url", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String coordonnes = musee.optString("coordonnees", "non Spécifié");
+                String coordonnes = musee.optString("coordonnees", "non Spécifié").replace("N/A", "non Spécifié");
                 coordonnes = formatCoords(coordonnes);
 
                 // Écrire les données dans le fichier CSV
