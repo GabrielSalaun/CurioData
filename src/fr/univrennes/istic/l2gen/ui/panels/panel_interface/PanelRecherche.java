@@ -10,6 +10,7 @@ import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
+import src.fr.univrennes.istic.l2gen.ui.components.ComboBox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
 
 /**
@@ -41,6 +42,21 @@ public class PanelRecherche extends JPanel {
     private List<String> listRegions;
 
     /**
+     * Liste des domaines thématiques à afficher dans le JComboBox.
+     */
+    private ComboBox<String> comboDomaineThematique;
+
+    /**
+     * Liste des départements à afficher dans le JComboBox.
+     */
+    private ComboBox<String> comboDepartements;
+
+    /**
+     * Liste des régions à afficher dans le JComboBox.
+     */
+    private ComboBox<String> comboRegions;
+
+    /**
      * Bouton de réinitialisation.
      */
     private JButton resetButton;
@@ -59,6 +75,11 @@ public class PanelRecherche extends JPanel {
      * Panneau de description associé.
      */
     private PanelDescription panelDescription;
+
+    /**
+     * Booléen du reset.
+     */
+    private boolean resetting;
 
     private Traitements donnees;
 
@@ -79,11 +100,15 @@ public class PanelRecherche extends JPanel {
         // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
         // avec un espacement de 0 pixels entre les cellules
         // et un espacement de 0 pixels entre les lignes
-        setLayout(new GridLayout(2, 2, 0, 5));
+        setLayout(new GridLayout(5, 2, 0, 5));
         setPreferredSize(new Dimension(360, 180));
 
         initialisationPanel();
         contenuPanel();
+
+        // Initialisation des JComboBox avec les listes de thématiques, départements et
+        // régions
+        actualiseJcombobox();
         setActionListener();
     }
 
@@ -100,6 +125,11 @@ public class PanelRecherche extends JPanel {
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
 
+        // Initialisation des listes déroulantes
+        comboDomaineThematique = new ComboBox<>(6);
+        comboDepartements = new ComboBox<>(6);
+        comboRegions = new ComboBox<>(6);
+
         // Initialisation des listes de thématiques, départements et régions
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
@@ -115,7 +145,6 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void contenuPanel() {
-
         // Initialisation des boutons
         resetButton = new Boutons("Reset");
 
@@ -127,11 +156,81 @@ public class PanelRecherche extends JPanel {
         // Initialisation du bouton de protection du musée
         protectionMusee = new CustomToggleButton();
 
+        // Initialisation du panneau de recherche de musée
+        JLabel rechercheMusee = new JLabel("  Domaine Thématique");
+        add(rechercheMusee); // Ajout du label de recherche de musée
+        add(comboDomaineThematique); // Ajout de la JComboBox de domaine thématique
+
+        // Initialisation du panneau de département
+        JLabel rechercheDepartement = new JLabel("  Département");
+        add(rechercheDepartement); // Ajout du label de recherche de département
+        add(comboDepartements); // Ajout de la JComboBox de département
+
+        // Initialisation du panneau de région
+        JLabel rechercheRegion = new JLabel("  Région");
+        add(rechercheRegion); // Ajout du label de recherche de région
+        add(comboRegions); // Ajout de la JComboBox de région
+
         // Ajout des composants graphiques au panneau
         add(activerProtectionMusee);
         add(protectionMusee);
         add(resetButton);
         add(aleatoireButton);
+
+    }
+
+    /**
+     * Actualise les éléments de la JComboBox de domaine thématique.
+     * <p>
+     * Ajoute les éléments de la liste des thématiques à la JComboBox
+     * correspondante.
+     * </p>
+     */
+    public void initialiseJcomboxThematiques() {
+        comboDomaineThematique.removeAllItems();
+        for (int i = 0; i < listTheme.size(); i++) {
+            comboDomaineThematique.addItem(listTheme.get(i));
+        }
+    }
+
+    /**
+     * Actualise les éléments de la JComboBox des départements.
+     * <p>
+     * Ajoute les éléments de la liste des départements à la JComboBox
+     * correspondante.
+     * </p>
+     */
+    public void initialiseJcomboxDepartements() {
+        comboDepartements.removeAllItems();
+        for (int i = 0; i < listDepartements.size(); i++) {
+            comboDepartements.addItem(listDepartements.get(i));
+        }
+    }
+
+    /**
+     * Actualise les éléments de la JComboBox des régions.
+     * <p>
+     * Ajoute les éléments de la liste des régions à la JComboBox correspondante.
+     * </p>
+     */
+    public void initialiseJcomboxRegions() {
+        comboRegions.removeAllItems();
+        for (int i = 0; i < listRegions.size(); i++) {
+            comboRegions.addItem(listRegions.get(i));
+        }
+    }
+
+    /**
+     * Actualise toutes les JComboBox.
+     * <p>
+     * Appelle les méthodes d'initialisation pour les JComboBox des thématiques,
+     * des départements et des régions.
+     * </p>
+     */
+    public void actualiseJcombobox() {
+        initialiseJcomboxThematiques();
+        initialiseJcomboxDepartements();
+        initialiseJcomboxRegions();
     }
 
     /**
@@ -144,7 +243,30 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void setActionListener() {
-
+        // Ajout d'actions listeners pour le JComboBox de thématiques
+        comboDomaineThematique.addActionListener(e -> {
+            String s = (String) comboDomaineThematique.getSelectedItem();
+            if (!resetting) {
+                panelDescription.ajoutDomaineThematique(s);
+                comboDomaineThematique.removeItem(s);
+            }
+        });
+        // Ajout d'actions listeners pour le JComboBox de départements
+        comboDepartements.addActionListener(e -> {
+            String s = (String) comboDepartements.getSelectedItem();
+            if (!resetting) {
+                panelDescription.ajoutDepartement(s);
+                comboDepartements.removeItem(s);
+            }
+        });
+        // Ajout d'actions listeners pour le JComboBox de régions
+        comboRegions.addActionListener(e -> {
+            String s = (String) comboRegions.getSelectedItem();
+            if (!resetting) {
+                panelDescription.ajoutRegion(s);
+                comboRegions.removeItem(s);
+            }
+        });
         // Ajout d'actions listeners pour le boutons aléatoires
         aleatoireButton.addActionListener(e -> {
             resetButton.doClick();
