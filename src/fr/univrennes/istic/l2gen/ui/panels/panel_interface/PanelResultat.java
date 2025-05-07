@@ -403,6 +403,7 @@ public class PanelResultat extends Scrollpane {
     public static void quitter(){
         if(panelDroitActif()){
             panelCI.quitter();
+            panelCI = null;
         }
     }
 }

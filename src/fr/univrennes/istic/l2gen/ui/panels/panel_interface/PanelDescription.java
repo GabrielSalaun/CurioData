@@ -122,7 +122,15 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public PanelDescription(JFrame f) {
-        initialisationValeursDescription();
+        // Initialisation des JLabels
+        descriptionDT = new JLabel();
+        // Ajout du titre pour le département
+        descriptionDepart = new JLabel();
+        // Ajout du titre pour la région
+        descriptionReg = new JLabel();
+        // Ajout du titre pour le type de graphique
+        descriptionTypeGraphique = new JLabel();
+
         frame = f;
 
         frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
@@ -396,8 +404,8 @@ public class PanelDescription extends JPanel {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                InterfaceUtilisateur.quitterFenetreDroit();
                 if(descriptionPanelDroit == null){
+                    InterfaceUtilisateur.quitterFenetreDroit();
                     descriptionPanelDroit = new PanelDescription(frame);
                 }else{
                     quitter();
