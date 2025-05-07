@@ -92,12 +92,13 @@ public class PanelRecherche extends JPanel {
         setLayout(new GridLayout(5, 2, 0, 5));
         setPreferredSize(new Dimension(360, 180));
 
+        initialisationPanel();
+
         // Initialisation des listes de thématiques, départements et régions
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
 
-        initialisationPanel();
         contenuPanel();
 
         setActionListener();
