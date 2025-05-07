@@ -100,8 +100,8 @@ public class PanelRecherche extends JPanel {
         // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
         // avec un espacement de 0 pixels entre les cellules
         // et un espacement de 0 pixels entre les lignes
-        setLayout(new GridLayout(5, 2, 0, 5));
-        setPreferredSize(new Dimension(360, 180));
+        setLayout(new GridLayout(7, 2, 0, 5));
+        setPreferredSize(new Dimension(360, 250));
 
         initialisationPanel();
         contenuPanel();
@@ -145,17 +145,6 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void contenuPanel() {
-        // Initialisation des boutons
-        resetButton = new Boutons("Reset");
-
-        // Initialisation du bouton aléatoire
-        aleatoireButton = new Boutons("Aléatoire");
-
-        JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
-
-        // Initialisation du bouton de protection du musée
-        protectionMusee = new CustomToggleButton();
-
         // Initialisation du panneau de recherche de musée
         JLabel rechercheMusee = new JLabel("  Domaine Thématique");
         add(rechercheMusee); // Ajout du label de recherche de musée
@@ -171,9 +160,25 @@ public class PanelRecherche extends JPanel {
         add(rechercheRegion); // Ajout du label de recherche de région
         add(comboRegions); // Ajout de la JComboBox de région
 
-        // Ajout des composants graphiques au panneau
+        // Initialisation du panneau de ville
+        JLabel rechercheVille = new JLabel("  Ville");
+        add(rechercheVille); // Ajout du label de recherche de ville
+        add(new ComboBox<>(6)); // Ajout de la JComboBox de ville
+
+        // Initialisation du panneau de nom
+        JLabel rechercheNom = new JLabel("  Nom Officiel");
+        add(rechercheNom); // Ajout du label de recherche de nom
+        add(new ComboBox<>(6)); // Ajout de la JComboBox de nom
+
+        // Initialisation du bouton de protection du musée
+        JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
+        protectionMusee = new CustomToggleButton();
         add(activerProtectionMusee);
         add(protectionMusee);
+
+        // Initialisation des boutons
+        resetButton = new Boutons("Reset");
+        aleatoireButton = new Boutons("Aléatoire");
         add(resetButton);
         add(aleatoireButton);
 
