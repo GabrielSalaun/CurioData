@@ -2,8 +2,6 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JButton;
@@ -93,13 +91,14 @@ public class PanelRecherche extends JPanel {
         // et un espacement de 0 pixels entre les lignes
         setLayout(new GridLayout(5, 2, 0, 5));
         setPreferredSize(new Dimension(360, 180));
-        initialisationPanel();
-        contenuPanel();
 
         // Initialisation des listes de thématiques, départements et régions
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
+
+        initialisationPanel();
+        contenuPanel();
 
         setActionListener();
     }
@@ -117,7 +116,7 @@ public class PanelRecherche extends JPanel {
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
 
-        barreRecherche = new PanelRechercheCriteres();
+        barreRecherche = new PanelRechercheCriteres(listTheme);
 
         comboCriteres = new ComboBox<>(6);
 
@@ -178,9 +177,8 @@ public class PanelRecherche extends JPanel {
             if (!resetting) {
                 switch (s) {
                     case "Régions" -> barreRecherche.getTable().setModel(new CustomTableModel(listRegions));
-                    case "Dépatements" -> barreRecherche.getTable().setModel(new CustomTableModel(listDepartements));
-                    case "Domaines Thématiques" -> barreRecherche.getTable().setModel(
-                            new CustomTableModel(listTheme));
+                    case "Départements" -> barreRecherche.getTable().setModel(new CustomTableModel(listDepartements));
+                    case "Domaines Thématiques" -> barreRecherche.getTable().setModel(new CustomTableModel(listTheme));
                     default -> barreRecherche.getTable().setModel(new CustomTableModel(listTheme));
                 }
             }

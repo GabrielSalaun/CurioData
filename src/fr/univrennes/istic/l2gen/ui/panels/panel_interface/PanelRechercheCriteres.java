@@ -16,15 +16,19 @@ import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.List;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
 public class PanelRechercheCriteres extends JPanel {
 
-    private JTable jTable = new JTable(new CustomTableModel(new ArrayList<>()));
-    private TableRowSorter rowSorter = new TableRowSorter<>(jTable.getModel());
+    private JTable jTable;
+    private TableRowSorter rowSorter;
     private JTextField jtfFilter = new JTextField();
 
-    public PanelRechercheCriteres() {
+    public PanelRechercheCriteres(List<String> list) {
+
+        jTable = new JTable(new CustomTableModel(list));
+        rowSorter = new TableRowSorter<>(jTable.getModel());
 
         setOpaque(true);
         setPreferredSize(new Dimension(360, 100));
@@ -91,14 +95,5 @@ public class PanelRechercheCriteres extends JPanel {
 
     public JTable getTable() {
         return jTable;
-    }
-
-    public static void main(String[] args) {
-        JFrame frame = new JFrame();
-        frame.add(new PanelRechercheCriteres());
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.pack();
-        frame.setResizable(false);
-        frame.setVisible(true);
     }
 }
