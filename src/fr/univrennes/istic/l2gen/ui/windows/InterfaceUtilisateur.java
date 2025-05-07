@@ -1,16 +1,21 @@
 package src.fr.univrennes.istic.l2gen.ui.windows;
 
 import java.awt.BorderLayout;
+import java.awt.GridLayout;
+
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import java.awt.Image;
+import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
+import src.fr.univrennes.istic.l2gen.ui.components.ComboBox;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRechercheCriteres;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphique;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
@@ -88,7 +93,6 @@ public class InterfaceUtilisateur extends JPanel {
 
     public void initialisation() {
         // Configurer l'interface utilisateur
-
         lancerPanels();
         lancerFrame();
         panelDroit.setJFrame(frame);
@@ -213,7 +217,6 @@ public class InterfaceUtilisateur extends JPanel {
         panelRapport = new PanelFinition(panelDroit);
         panelGauche.add(panelRapport);
 
-
         panelRapport.setDonnees(donnees);
     }
 
@@ -257,11 +260,11 @@ public class InterfaceUtilisateur extends JPanel {
         this.donnees = traitement;
     }
 
-    public static void quitterFenetreDroit(){
-        if(panelDescription.panelDroitActif()){
+    public static void quitterFenetreDroit() {
+        if (panelDescription.panelDroitActif()) {
             panelDescription.quitter();
         }
-        if(PanelResultat.panelDroitActif()){
+        if (PanelResultat.panelDroitActif()) {
             PanelResultat.quitter();
         }
     }

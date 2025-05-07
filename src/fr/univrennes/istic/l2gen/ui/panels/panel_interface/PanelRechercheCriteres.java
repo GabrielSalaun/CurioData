@@ -4,72 +4,30 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.TableRowSorter;
-
-import javax.swing.table.AbstractTableModel;
 import javax.swing.table.JTableHeader;
 
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomTableCellRenderer;
+import src.fr.univrennes.istic.l2gen.ui.custom.CustomTableModel;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 
-@SuppressWarnings({ "rawtypes", "unchecked" })
+@SuppressWarnings({ "unchecked", "rawtypes" })
 public class PanelRechercheCriteres extends JPanel {
 
-    private class CriteresModel extends AbstractTableModel {
-
-        private String[] columnNames = { "Critères de sélection" };
-        private String[][] data = new String[][] {
-                { "France" },
-                { "Espagne" },
-                { "Inde" },
-                { "Chine" },
-                { "Europe" },
-                { "Allemagne" }
-        };
-
-        private final Class[] columnClass = new Class[] {
-                String.class
-        };
-
-        @Override
-        public String getColumnName(int column) {
-            return columnNames[column];
-        }
-
-        @Override
-        public Class<?> getColumnClass(int columnIndex) {
-            return columnClass[columnIndex];
-        }
-
-        @Override
-        public int getColumnCount() {
-            return columnNames.length;
-        }
-
-        @Override
-        public int getRowCount() {
-            return data.length;
-        }
-
-        @Override
-        public Object getValueAt(int rowIndex, int columnIndex) {
-            return data[rowIndex][columnIndex];
-        }
-    }
-
-    private JTable jTable = new JTable(new CriteresModel());
+    private JTable jTable = new JTable(new CustomTableModel(new ArrayList<>()));
     private TableRowSorter rowSorter = new TableRowSorter<>(jTable.getModel());
     private JTextField jtfFilter = new JTextField();
 
     public PanelRechercheCriteres() {
 
         setOpaque(true);
-        setPreferredSize(new Dimension(400, 100));
+        setPreferredSize(new Dimension(360, 100));
 
         jTable.setRowSorter(rowSorter);
         jTable.setDefaultRenderer(jTable.getColumnClass(0), new CustomTableCellRenderer());
@@ -129,6 +87,10 @@ public class PanelRechercheCriteres extends JPanel {
                 throw new UnsupportedOperationException("Not supported yet.");
             }
         });
+    }
+
+    public JTable getTable() {
+        return jTable;
     }
 
     public static void main(String[] args) {
