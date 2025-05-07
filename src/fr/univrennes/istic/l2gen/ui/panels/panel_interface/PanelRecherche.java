@@ -60,8 +60,6 @@ public class PanelRecherche extends JPanel {
      */
     private PanelDescription panelDescription;
 
-    private PanelRechercheCriteres barreRecherche;
-
     private Traitements donnees;
 
     /**
@@ -81,7 +79,7 @@ public class PanelRecherche extends JPanel {
         // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
         // avec un espacement de 0 pixels entre les cellules
         // et un espacement de 0 pixels entre les lignes
-        setLayout(new GridLayout(5, 2, 0, 5));
+        setLayout(new GridLayout(2, 2, 0, 5));
         setPreferredSize(new Dimension(360, 180));
 
         initialisationPanel();
@@ -106,18 +104,6 @@ public class PanelRecherche extends JPanel {
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
-
-        List<String> temp = new ArrayList<>();
-
-        System.out.println(temp.size());
-
-        temp.addAll(listTheme);
-        temp.addAll(listRegions);
-        temp.addAll(listDepartements);
-
-        System.out.println(temp.size());
-
-        barreRecherche = new PanelRechercheCriteres(temp);
     }
 
     /**
@@ -129,9 +115,6 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void contenuPanel() {
-
-        add(barreRecherche);
-        add(new JLabel(""));
 
         // Initialisation des boutons
         resetButton = new Boutons("Reset");

@@ -1,17 +1,17 @@
 package src.fr.univrennes.istic.l2gen.ui.windows;
 
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import java.awt.Image;
-import java.awt.LayoutManager;
 import java.awt.Toolkit;
+import java.util.ArrayList;
+import java.util.List;
+
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
-import src.fr.univrennes.istic.l2gen.ui.components.ComboBox;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
@@ -79,6 +79,8 @@ public class InterfaceUtilisateur extends JPanel {
      */
     private Traitements donnees;
 
+    private PanelRechercheCriteres barreRecherche;
+
     /**
      * Constructeur de l'interface utilisateur de l'application.
      * <p>
@@ -92,6 +94,15 @@ public class InterfaceUtilisateur extends JPanel {
     }
 
     public void initialisation() {
+
+        List<String> temp = new ArrayList<>();
+
+        temp.addAll(donnees.getDomaineThematique());
+        temp.addAll(donnees.getRegions());
+        temp.addAll(donnees.getDepartements());
+
+        barreRecherche = new PanelRechercheCriteres(temp);
+
         // Configurer l'interface utilisateur
         lancerPanels();
         lancerFrame();
@@ -190,6 +201,8 @@ public class InterfaceUtilisateur extends JPanel {
         // Définir la couleur de fond du JPanel
         panelDroit.setBackground(UIManagerConfigurateur.getCouleurBackground1());
         panelGauche.setBackground(UIManagerConfigurateur.getCouleurBackground2());
+
+        panelGauche.add(barreRecherche, JPanel.CENTER_ALIGNMENT);
 
         JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Définir la police du titre

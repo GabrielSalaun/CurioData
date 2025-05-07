@@ -15,7 +15,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import java.util.List;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -31,7 +30,8 @@ public class PanelRechercheCriteres extends JPanel {
         rowSorter = new TableRowSorter<>(jTable.getModel());
 
         setOpaque(true);
-        setPreferredSize(new Dimension(360, 100));
+        setPreferredSize(new Dimension(360, 60));
+        setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurElements()));
 
         jTable.setRowSorter(rowSorter);
         jTable.setDefaultRenderer(jTable.getColumnClass(0), new CustomTableCellRenderer());
