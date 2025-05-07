@@ -14,22 +14,23 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+@SuppressWarnings({ "rawtypes", "unchecked" })
 public class PanelRechercheCriteres extends JPanel {
 
     private class CriteresModel extends AbstractTableModel {
 
         private String[] columnNames = { "Critères de sélection" };
-        private Object[][] data = new Object[][] {
+        private String[][] data = new String[][] {
                 { "France" },
                 { "Espagne" },
                 { "Inde" },
                 { "Chine" },
                 { "Europe" },
-                { "Allemagne" } };
+                { "Allemagne" }
+        };
 
         private final Class[] columnClass = new Class[] {
                 String.class
@@ -80,8 +81,8 @@ public class PanelRechercheCriteres extends JPanel {
                 int col = jTable.columnAtPoint(e.getPoint());
                 if (row >= 0 && col >= 0) {
                     Object value = jTable.getValueAt(row, col);
-                    // Handle the click event here, for example, display the value in a dialog
-                    JOptionPane.showMessageDialog(null, "Value in the cell clicked: " + value);
+
+                    System.out.println(value);
                 }
             }
         });

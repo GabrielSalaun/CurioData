@@ -20,6 +20,7 @@ public class CustomTableCellRenderer extends JLabel implements TableCellRenderer
             boolean hasFocus, int row, int column) {
 
         setText(value.toString());
+
         if (hasFocus) {
             setBackground(UIManagerConfigurateur.getCouleurBackground1());
             setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground1()));
