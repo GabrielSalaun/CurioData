@@ -8,7 +8,8 @@ import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code PanelConfigParametre} représente un panneau de configuration des paramètres
+ * La classe {@code PanelConfigParametre} représente un panneau de configuration
+ * des paramètres
  * pour la génération d'un rapport personnalisé.
  * <p>
  * Ce panneau inclut des options pour sélectionner les statistiques à afficher
@@ -62,14 +63,34 @@ public class PanelConfigParametre extends JPanel {
     private CheckBox nbMuseeDepartementCheckBox;
 
     /**
-     * Label pour les graphiques.
+     * Label pour le graphique Domaine.
      */
-    private JLabel graphiques;
+    private JLabel graphiqueDomaine;
 
     /**
-     * Case à cocher pour les graphiques.
+     * Case à cocher pour le graphique Domaine.
      */
-    private CheckBox graphiquesCheckBox;
+    private CheckBox graphiqueDomaineCheckBox;
+
+    /**
+     * Label pour le graphique Critere.
+     */
+    private JLabel graphiqueCritere;
+
+    /**
+     * Case à cocher pour le graphique Critere.
+     */
+    private CheckBox graphiqueCritereCheckBox;
+
+    /**
+     * Label pour le graphique Age.
+     */
+    private JLabel graphiqueAge;
+
+    /**
+     * Case à cocher pour le graphique Age.
+     */
+    private CheckBox graphiqueAgeCheckBox;
 
     /**
      * Label pour la liste détaillée des musées.
@@ -89,7 +110,8 @@ public class PanelConfigParametre extends JPanel {
      * </p>
      */
     public PanelConfigParametre() {
-        // Définit la disposition du panneau en utilisant GridLayout avec 2 colonnes et un espacement vertical de 4
+        // Définit la disposition du panneau en utilisant GridLayout avec 2 colonnes et
+        // un espacement vertical de 4
         setLayout(new GridLayout(0, 2, 0, 4));
         // Définit la taille préférée du panneau
         setPreferredSize(new Dimension(240, 180));
@@ -111,7 +133,8 @@ public class PanelConfigParametre extends JPanel {
         // Ajout du label au panneau
         add(ageMusee);
 
-        // Initialisation de la case à cocher pour l'âge des musées avec des couleurs personnalisées
+        // Initialisation de la case à cocher pour l'âge des musées avec des couleurs
+        // personnalisées
         ageMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
         // Ajout de la case à cocher au panneau
@@ -122,7 +145,8 @@ public class PanelConfigParametre extends JPanel {
         // Ajout du label au panneau
         add(nbMuseeDomaine);
 
-        // Initialisation de la case à cocher pour le nombre de musées par domaine avec des couleurs personnalisées
+        // Initialisation de la case à cocher pour le nombre de musées par domaine avec
+        // des couleurs personnalisées
         nbMuseeDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
         // Ajout de la case à cocher au panneau
@@ -133,7 +157,8 @@ public class PanelConfigParametre extends JPanel {
         // Ajout du label au panneau
         add(nbMuseeRegion);
 
-        // Initialisation de la case à cocher pour le nombre de musées par région avec des couleurs personnalisées
+        // Initialisation de la case à cocher pour le nombre de musées par région avec
+        // des couleurs personnalisées
         nbMuseeRegionCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
         // Ajout de la case à cocher au panneau
@@ -144,29 +169,44 @@ public class PanelConfigParametre extends JPanel {
         // Ajout du label au panneau
         add(nbMuseeDepartement);
 
-        // Initialisation de la case à cocher pour le nombre de musées par département avec des couleurs personnalisées
+        // Initialisation de la case à cocher pour le nombre de musées par département
+        // avec des couleurs personnalisées
         nbMuseeDepartementCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
         // Ajout de la case à cocher au panneau
         add(nbMuseeDepartementCheckBox);
 
-        // Initialisation du label pour les graphiques
-        graphiques = new JLabel("  Graphique :");
-        // Ajout du label au panneau
-        add(graphiques);
+        // Initialisation des labels pour les graphiques
+        graphiqueDomaine = new JLabel("  Graphique Domaines:");
+        graphiqueCritere = new JLabel("  Graphique Critères:");
+        graphiqueAge = new JLabel("  Graphique Ages :");
 
-        // Initialisation de la case à cocher pour les graphiques avec des couleurs personnalisées
-        graphiquesCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+        // Initialisation des cases à cocher pour les graphiques avec des couleurs
+        // personnalisées
+        graphiqueDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        // Ajout de la case à cocher au panneau
-        add(graphiquesCheckBox);
+        graphiqueCritereCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+        graphiqueAgeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
+                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
+
+        // Ajout des cases et de leurs label au panneu
+        add(graphiqueDomaine);
+        add(graphiqueDomaineCheckBox);
+
+        add(graphiqueCritere);
+        add(graphiqueCritereCheckBox);
+
+        add(graphiqueAge);
+        add(graphiqueAgeCheckBox);
 
         // Initialisation du label pour la liste détaillée des musées
         listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
         // Ajout du label au panneau
         add(listeMusee);
 
-        // Initialisation de la case à cocher pour la liste détaillée des musées avec des couleurs personnalisées
+        // Initialisation de la case à cocher pour la liste détaillée des musées avec
+        // des couleurs personnalisées
         listeMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
         // Ajout de la case à cocher au panneau
@@ -210,12 +250,30 @@ public class PanelConfigParametre extends JPanel {
     }
 
     /**
-     * Retourne la case à cocher pour les graphiques.
+     * Retourne la case à cocher pour le graphique Domaine.
      *
-     * @return La case à cocher pour les graphiques.
+     * @return La case à cocher pour le graphique Domaine.
      */
-    public CheckBox getGraphiquesCheckBox() {
-        return graphiquesCheckBox;
+    public CheckBox getGraphiqueDomaineCheckBox() {
+        return graphiqueDomaineCheckBox;
+    }
+
+    /**
+     * Retourne la case à cocher pour le graphique Critere.
+     *
+     * @return La case à cocher pour le graphique Critere.
+     */
+    public CheckBox getGraphiqueCritereCheckBox() {
+        return graphiqueCritereCheckBox;
+    }
+
+    /**
+     * Retourne la case à cocher pour le graphique Age.
+     *
+     * @return La case à cocher pour le graphique Age.
+     */
+    public CheckBox getGraphiqueAgeCheckBox() {
+        return graphiqueAgeCheckBox;
     }
 
     /**

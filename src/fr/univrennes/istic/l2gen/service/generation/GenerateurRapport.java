@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.TimeZone;
-import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -30,7 +29,9 @@ public class GenerateurRapport {
     private boolean afficherNbMuseesDomaines;
     private boolean afficherNbMuseesRegions;
     private boolean afficherNbMuseesDepartements;
-    private boolean afficherGraphs;
+    private boolean afficherGraphDomaine;
+    private boolean afficherGraphCritere;
+    private boolean afficherGraphAge;
     private boolean afficherListeMusees;
     private Traitements donnees;
 
@@ -70,12 +71,28 @@ public class GenerateurRapport {
         this.afficherNbMuseesDepartements = afficherNbMuseesDepartements;
     }
 
-    public boolean isAfficherGraphs() {
-        return afficherGraphs;
+    public boolean isAfficherGraphDomaine() {
+        return afficherGraphDomaine;
     }
 
-    public void setAfficherGraphs(boolean afficherGraphs) {
-        this.afficherGraphs = afficherGraphs;
+    public boolean isAfficherGraphCritere() {
+        return afficherGraphCritere;
+    }
+
+    public boolean isAfficherGraphAge() {
+        return afficherGraphAge;
+    }
+
+    public void setAfficherGraphDomaine(boolean afficherGraph) {
+        this.afficherGraphDomaine = afficherGraph;
+    }
+
+    public void setAfficherGraphCritere(boolean afficherGraph) {
+        this.afficherGraphCritere = afficherGraph;
+    }
+
+    public void setAfficherGraphAge(boolean afficherGraph) {
+        this.afficherGraphAge = afficherGraph;
     }
 
     public boolean isAfficherListeMusees() {
@@ -134,7 +151,7 @@ public class GenerateurRapport {
                 (afficherNbMuseesRegions ? afficherNbMuseesRegions() : ""),
                 (afficherNbMuseesDepartements ? afficherNbMuseesDepartements() : ""),
                 (afficherAgesMusees ? afficherAgesMusees() : ""),
-                (afficherGraphs ? afficherGraphs() : ""),
+                (afficherGraphDomaine || afficherGraphCritere || afficherGraphAge ? afficherGraphs() : ""),
                 (afficherListeMusees ? afficherListeMusees() : ""));
 
         Document doc = Jsoup.parse(html);
@@ -265,44 +282,93 @@ public class GenerateurRapport {
     }
 
     private String afficherGraphs() {
-        if (afficherGraphs) {
-            String str = "<h2>Diagrammes :</h2><div id=\"diagrammes\">";
+        String str = "<h2>Diagrammes :</h2><div id=\"diagrammes\">";
 
-            for (Entry<String, IDataVisualiseur> diagramme : PanelResultat.diags.entrySet()) {
-                IDataVisualiseur diag = diagramme.getValue();
-                double scaleFactor = (1850 / diag.largeur());
+        if (isAfficherGraphDomaine()) {
+            IDataVisualiseur diag = PanelResultat.diagDomaines;
+            double scaleFactor = (1850 / diag.largeur());
+            String strDiag = "";
 
-                String strDiag = "";
-
-                try {
-                    File file = new File(diagramme.getKey());
-                    Scanner myReader = new Scanner(file);
-                    while (myReader.hasNextLine()) {
-                        strDiag += myReader.nextLine();
-                    }
-
-                    if (scaleFactor < 1) {
-                        strDiag = strDiag.replaceFirst("svg w",
-                                "svg transform=\"scale(" + scaleFactor + ")\" w");
-
-                    } else {
-                        strDiag = strDiag.replaceFirst("svg w",
-                                "svg transform=\"scale(" + 1 + ")\" w");
-                    }
-
-                    str += strDiag + "<br>";
-                    myReader.close();
-                } catch (FileNotFoundException e) {
-                    throw new ErreurCritique(
-                            "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
-                            GenerateurRapport.class,
-                            new FileNotFoundException("Le fichier n'a pas été trouvé"));
+            try {
+                File file = new File(
+                        Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique());
+                Scanner myReader = new Scanner(file);
+                while (myReader.hasNextLine()) {
+                    strDiag += myReader.nextLine();
                 }
+                if (scaleFactor < 1) {
+                    strDiag = strDiag.replaceFirst("svg w",
+                            "svg transform=\"scale(" + scaleFactor + ")\" w");
+                } else {
+                    strDiag = strDiag.replaceFirst("svg w",
+                            "svg transform=\"scale(" + 1 + ")\" w");
+                }
+                str += strDiag + "<br>";
+                myReader.close();
+            } catch (FileNotFoundException e) {
+                throw new ErreurCritique(
+                        "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
+                        GenerateurRapport.class,
+                        new FileNotFoundException("Le fichier n'a pas été trouvé"));
             }
-            return str + "</div>";
-        } else {
-            return "";
         }
+        if (isAfficherGraphCritere()) {
+            IDataVisualiseur diag = PanelResultat.diagCriteres;
+            double scaleFactor = (1850 / diag.largeur());
+            String strDiag = "";
+
+            try {
+                File file = new File(
+                        Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere());
+                Scanner myReader = new Scanner(file);
+                while (myReader.hasNextLine()) {
+                    strDiag += myReader.nextLine();
+                }
+                if (scaleFactor < 1) {
+                    strDiag = strDiag.replaceFirst("svg w",
+                            "svg transform=\"scale(" + scaleFactor + ")\" w");
+                } else {
+                    strDiag = strDiag.replaceFirst("svg w",
+                            "svg transform=\"scale(" + 1 + ")\" w");
+                }
+                str += strDiag + "<br>";
+                myReader.close();
+            } catch (FileNotFoundException e) {
+                throw new ErreurCritique(
+                        "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
+                        GenerateurRapport.class,
+                        new FileNotFoundException("Le fichier n'a pas été trouvé"));
+            }
+        }
+        if (isAfficherGraphAge()) {
+            IDataVisualiseur diag = PanelResultat.diagAgesMusees;
+            double scaleFactor = (1850 / diag.largeur());
+            String strDiag = "";
+
+            try {
+                File file = new File(
+                        Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation());
+                Scanner myReader = new Scanner(file);
+                while (myReader.hasNextLine()) {
+                    strDiag += myReader.nextLine();
+                }
+                if (scaleFactor < 1) {
+                    strDiag = strDiag.replaceFirst("svg w",
+                            "svg transform=\"scale(" + scaleFactor + ")\" w");
+                } else {
+                    strDiag = strDiag.replaceFirst("svg w",
+                            "svg transform=\"scale(" + 1 + ")\" w");
+                }
+                str += strDiag + "<br>";
+                myReader.close();
+            } catch (FileNotFoundException e) {
+                throw new ErreurCritique(
+                        "Veuillez vérifier que le fichier n'est pas ouvert dans un autre programme",
+                        GenerateurRapport.class,
+                        new FileNotFoundException("Le fichier n'a pas été trouvé"));
+            }
+        }
+        return str + "</div>";
     }
 
     private String afficherListeMusees() {

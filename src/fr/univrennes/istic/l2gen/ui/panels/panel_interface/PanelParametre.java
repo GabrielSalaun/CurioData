@@ -71,9 +71,9 @@ public class PanelParametre extends JPanel {
      * et appelle la méthode {@code contenuPanel()} pour ajouter les composants.
      * </p>
      *
-     * @param donnees Les données à utiliser pour le traitement.
+     * @param donnees    Les données à utiliser pour le traitement.
      * @param panelDroit Le panneau de résultat où les résultats seront affichés.
-     * @param frame La fenêtre principale de l'application.
+     * @param frame      La fenêtre principale de l'application.
      */
     public PanelParametre(Traitements donnees, PanelResultat panelDroit, JFrame frame) {
         this.donnees = donnees;
@@ -106,32 +106,47 @@ public class PanelParametre extends JPanel {
 
         // Ajout des listeners pour les cases à cocher
         panelInteraction.getAgeMuseeCheckBox().addActionListener(e -> {
-            // Met à jour l'option d'affichage de l'âge des musées dans le générateur de rapport
+            // Met à jour l'option d'affichage de l'âge des musées dans le générateur de
+            // rapport
             generateur.setAfficherAgesMusees(panelInteraction.getAgeMuseeCheckBox().isSelected());
         });
 
         panelInteraction.getNbMuseeDomaineCheckBox().addActionListener(e -> {
-            // Met à jour l'option d'affichage du nombre de musées par domaine dans le générateur de rapport
+            // Met à jour l'option d'affichage du nombre de musées par domaine dans le
+            // générateur de rapport
             generateur.setAfficherNbMuseesDomaines(panelInteraction.getNbMuseeDomaineCheckBox().isSelected());
         });
 
         panelInteraction.getNbMuseeRegionCheckBox().addActionListener(e -> {
-            // Met à jour l'option d'affichage du nombre de musées par région dans le générateur de rapport
+            // Met à jour l'option d'affichage du nombre de musées par région dans le
+            // générateur de rapport
             generateur.setAfficherNbMuseesRegions(panelInteraction.getNbMuseeRegionCheckBox().isSelected());
         });
 
         panelInteraction.getNbMuseeDepartementCheckBox().addActionListener(e -> {
-            // Met à jour l'option d'affichage du nombre de musées par département dans le générateur de rapport
+            // Met à jour l'option d'affichage du nombre de musées par département dans le
+            // générateur de rapport
             generateur.setAfficherNbMuseesDepartements(panelInteraction.getNbMuseeDepartementCheckBox().isSelected());
         });
 
-        panelInteraction.getGraphiquesCheckBox().addActionListener(e -> {
+        panelInteraction.getGraphiqueDomaineCheckBox().addActionListener(e -> {
             // Met à jour l'option d'affichage des graphiques dans le générateur de rapport
-            generateur.setAfficherGraphs(panelInteraction.getGraphiquesCheckBox().isSelected());
+            generateur.setAfficherGraphDomaine(panelInteraction.getGraphiqueDomaineCheckBox().isSelected());
+        });
+
+        panelInteraction.getGraphiqueCritereCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage des graphiques dans le générateur de rapport
+            generateur.setAfficherGraphCritere(panelInteraction.getGraphiqueCritereCheckBox().isSelected());
+        });
+
+        panelInteraction.getGraphiqueAgeCheckBox().addActionListener(e -> {
+            // Met à jour l'option d'affichage des graphiques dans le générateur de rapport
+            generateur.setAfficherGraphAge(panelInteraction.getGraphiqueAgeCheckBox().isSelected());
         });
 
         panelInteraction.getListeMuseeCheckBox().addActionListener(e -> {
-            // Met à jour l'option d'affichage de la liste détaillée des musées dans le générateur de rapport
+            // Met à jour l'option d'affichage de la liste détaillée des musées dans le
+            // générateur de rapport
             generateur.setAfficherListeMusees(panelInteraction.getListeMuseeCheckBox().isSelected());
         });
 
