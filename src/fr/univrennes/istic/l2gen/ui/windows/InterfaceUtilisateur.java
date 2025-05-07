@@ -194,6 +194,18 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche = new JPanel();
         panelDroit = new PanelResultat(UIManagerConfigurateur.getCouleurBackground1());
 
+        JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Définir la police du titre
+
+        // Composants du panneau de recherche
+        panelRecherche = new PanelRecherche(donnees);
+        // Composants du panneau de type graphique
+        panelTypeGraphique = new PanelTypeGraphique();
+        // Composants du panneau de description
+        panelDescription = new PanelDescription();
+        // Composants du panneau de rafraîchissement
+        panelRapport = new PanelFinition(panelDroit);
+
         // Spécifier la position et la taille du JPanel
         panelGauche.setBounds(0, 0, 360, 720);
         panelDroit.setBounds(360, 0, 820, 720);
@@ -203,34 +215,22 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche.setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
         panelGauche.add(barreRecherche, JPanel.CENTER_ALIGNMENT);
-
-        JLabel titre = new JLabel("Critères : ", JLabel.CENTER); // JLabel titre au centre
-        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Définir la police du titre
         panelGauche.add(titre); // Ajout du titre à la ligne supérieure du panneau
-
-        // Composants du panneau de recherche
-        panelRecherche = new PanelRecherche(donnees);
         panelGauche.add(panelRecherche);
-
-        // Composants du panneau de type graphique
-        panelTypeGraphique = new PanelTypeGraphique();
         panelGauche.add(panelTypeGraphique);
-
-        // Composants du panneau de description
-        panelDescription = new PanelDescription();
         panelGauche.add(panelDescription);
+        panelGauche.add(panelRapport);
+
+        // Ajouter les données dans les autres objets
+        panelRapport.setDonnees(donnees);
         panelDescription.setTraitement(donnees);
+        barreRecherche.setDonnees(donnees);
 
         // Ajouter l'objet description dans les autres objets pour récupérer les choix
         // utilisateurs
         panelTypeGraphique.getPanelDesc(panelDescription);
         panelRecherche.getPanelDesc(panelDescription);
-
-        // Composants du panneau de rafraîchissement
-        panelRapport = new PanelFinition(panelDroit);
-        panelGauche.add(panelRapport);
-
-        panelRapport.setDonnees(donnees);
+        barreRecherche.setPanelDesc(panelDescription);
     }
 
     /**
