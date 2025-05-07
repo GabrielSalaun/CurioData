@@ -10,8 +10,6 @@ import javax.swing.JPanel;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.service.gestion.Musee;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
-import src.fr.univrennes.istic.l2gen.ui.components.ComboBox;
-import src.fr.univrennes.istic.l2gen.ui.custom.CustomTableModel;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
 
 /**
@@ -62,17 +60,9 @@ public class PanelRecherche extends JPanel {
      */
     private PanelDescription panelDescription;
 
-    /**
-     * Booléen du reset.
-     */
-    private boolean resetting;
-
-    /**
-     * Liste des critères à afficher dans la barre de recherche.
-     */
-    private ComboBox<String> comboCriteres;
-
     private PanelRechercheCriteres barreRecherche;
+
+    private Traitements donnees;
 
     /**
      * Constructeur du panneau de recherche.
@@ -86,6 +76,8 @@ public class PanelRecherche extends JPanel {
      *                panneau.
      */
     public PanelRecherche(Traitements donnees) {
+        this.donnees = donnees;
+
         // Paramètres d'affichage du panneau avec une grille de 6 lignes et 2 colonnes
         // avec un espacement de 0 pixels entre les cellules
         // et un espacement de 0 pixels entre les lignes
@@ -93,14 +85,7 @@ public class PanelRecherche extends JPanel {
         setPreferredSize(new Dimension(360, 180));
 
         initialisationPanel();
-
-        // Initialisation des listes de thématiques, départements et régions
-        setThemes(donnees.getDomaineThematique());
-        setDepartements(donnees.getDepartements());
-        setRegions(donnees.getRegions());
-
         contenuPanel();
-
         setActionListener();
     }
 
@@ -117,13 +102,22 @@ public class PanelRecherche extends JPanel {
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
 
-        barreRecherche = new PanelRechercheCriteres(listTheme);
+        // Initialisation des listes de thématiques, départements et régions
+        setThemes(donnees.getDomaineThematique());
+        setDepartements(donnees.getDepartements());
+        setRegions(donnees.getRegions());
 
-        comboCriteres = new ComboBox<>(6);
+        List<String> temp = new ArrayList<>();
 
-        comboCriteres.addItem("Régions");
-        comboCriteres.addItem("Départements");
-        comboCriteres.addItem("Domaines Thématiques");
+        System.out.println(temp.size());
+
+        temp.addAll(listTheme);
+        temp.addAll(listRegions);
+        temp.addAll(listDepartements);
+
+        System.out.println(temp.size());
+
+        barreRecherche = new PanelRechercheCriteres(temp);
     }
 
     /**
@@ -135,10 +129,6 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void contenuPanel() {
-
-        JLabel rechercheCriteres = new JLabel("Recherche de critères");
-        add(rechercheCriteres); // Ajout du label de recherche de critères
-        add(comboCriteres); // Ajout de la JComboBox des critères
 
         add(barreRecherche);
         add(new JLabel(""));
@@ -171,19 +161,6 @@ public class PanelRecherche extends JPanel {
      * </p>
      */
     public void setActionListener() {
-
-        // Ajout d'actions listeners pour le JComboBox de critères
-        comboCriteres.addActionListener(e -> {
-            String s = (String) comboCriteres.getSelectedItem();
-            if (!resetting) {
-                switch (s) {
-                    case "Régions" -> barreRecherche.getTable().setModel(new CustomTableModel(listRegions));
-                    case "Départements" -> barreRecherche.getTable().setModel(new CustomTableModel(listDepartements));
-                    case "Domaines Thématiques" -> barreRecherche.getTable().setModel(new CustomTableModel(listTheme));
-                    default -> barreRecherche.getTable().setModel(new CustomTableModel(listTheme));
-                }
-            }
-        });
 
         // Ajout d'actions listeners pour le boutons aléatoires
         aleatoireButton.addActionListener(e -> {
