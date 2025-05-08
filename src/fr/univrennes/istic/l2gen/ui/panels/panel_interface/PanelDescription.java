@@ -88,17 +88,17 @@ public class PanelDescription extends JPanel {
 
     private PanelDescription descriptionPanelDroit;
 
-
-
     /**
-     * Constructeur du panneau descritption exclusif au Panel Gauche 
+     * Constructeur du panneau descritption exclusif au Panel Gauche
      * <p>
-     * Initialise une grille de 2 lignes et 1 colonne contenant le titre et un bouton pour accéder a
+     * Initialise une grille de 2 lignes et 1 colonne contenant le titre et un
+     * bouton pour accéder a
      * un affichage détailler des choix utilisateur
      * </p>
+     * 
      * @param frame
      */
-    public PanelDescription(){
+    public PanelDescription() {
         setLayout(new GridLayout(2, 1, 0, 0)); // Création d'une grille de 2 lignes avec 1 colonne
         setPreferredSize(new Dimension(360, 100)); // Dimensions du panneau
 
@@ -157,12 +157,13 @@ public class PanelDescription extends JPanel {
     }
 
     /**
-     * Initialisation des valeurs de l'objet pour le bon fonctionnement avec les autres objets 
+     * Initialisation des valeurs de l'objet pour le bon fonctionnement avec les
+     * autres objets
      * <p>
-     * Initialisation des listes, ainsi que l'actualisation des tableaux 
+     * Initialisation des listes, ainsi que l'actualisation des tableaux
      * </p>
      */
-    public void initialisationValeursDescription(){
+    public void initialisationValeursDescription() {
         // Initialisation des listes
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
@@ -186,6 +187,7 @@ public class PanelDescription extends JPanel {
         descriptionTypeGraphique = new JLabel();
         actualiseTypeGraphique();
     }
+
     /**
      * Initialise les listes de données et les JLabels correspondants.
      * <p>
@@ -203,7 +205,7 @@ public class PanelDescription extends JPanel {
 
     }
 
-    public void ajouterElementAuJPanel(){
+    public void ajouterElementAuJPanel() {
         // Ajout des JLabels au panneau
         add(descriptionDT); // Ligne 2
         add(descriptionDepart); // Ligne 3
@@ -212,8 +214,8 @@ public class PanelDescription extends JPanel {
 
     }
 
-    public void actualisationPanelDroit(){
-        if(descriptionPanelDroit != null){
+    public void actualisationPanelDroit() {
+        if (descriptionPanelDroit != null) {
             descriptionPanelDroit.contenuPanelDescription();
         }
     }
@@ -234,7 +236,7 @@ public class PanelDescription extends JPanel {
         typeGraphique = "Diagramme Vertical";
         InterfaceUtilisateur.getPanelTypeGraphique().initialisation();
 
-        actualisationPanelDroit(); 
+        actualisationPanelDroit();
     }
 
     /**
@@ -256,8 +258,11 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseDomaineThematique() {
-        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Domaine thématique </strong>: "); // Création d'un StringBuilder pour stocker
-                                                                           // les éléments
+        StringBuilder line = new StringBuilder(
+                "<html><div style ='width:300px'> &nbsp; <strong> Domaine thématique </strong>: "); // Création d'un
+                                                                                                    // StringBuilder
+                                                                                                    // pour stocker
+        // les éléments
         for (int i = 0; i < domaineThematiques.size(); i++) {
             line.append(domaineThematiques.get(i));
             if (i < domaineThematiques.size() - 1) {
@@ -276,7 +281,8 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseDepartement() {
-        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Département </strong>: ");
+        StringBuilder line = new StringBuilder(
+                "<html><div style ='width:300px'> &nbsp; <strong> Département </strong>: ");
         for (int i = 0; i < departements.size(); i++) {
             line.append(departements.get(i));
             if (i < departements.size() - 1) {
@@ -312,7 +318,8 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseTypeGraphique() {
-        descriptionTypeGraphique.setText("<html> <strong> Type de graphique </strong> : " + typeGraphique + "</html>");
+        descriptionTypeGraphique
+                .setText("<html> &nbsp; <strong>  Type de graphique</strong> : " + typeGraphique + "</html>");
     }
 
     /**
@@ -341,7 +348,7 @@ public class PanelDescription extends JPanel {
      */
     public void ajoutTypeGraphique() {
         DiagType tGraphique = PanelTypeGraphique.typeDiagramme; // Récupération de l'attribut statique
-    
+
         // Utilisation d'un switch pour déterminer le type de graphique
         switch (tGraphique) {
             case DIAGCAMEMBERTS:
@@ -357,7 +364,7 @@ public class PanelDescription extends JPanel {
                 // Gérer les cas inattendus ou non définis si nécessaire
                 break;
         }
-    
+
         // Mise à jour des musées correspondants
         donnees.museesCorrespondants();
     }
@@ -401,32 +408,31 @@ public class PanelDescription extends JPanel {
         }
     }
 
-
-    public void actionListener(){
+    public void actionListener() {
         button.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                if(descriptionPanelDroit == null){
+                if (descriptionPanelDroit == null) {
                     InterfaceUtilisateur.quitterFenetreDroit();
                     descriptionPanelDroit = new PanelDescription(frame);
-                }else{
+                } else {
                     quitter();
                 }
-                
+
             }
-            
+
         });
     }
 
-    public void actionListenerPanelDroit(){
+    public void actionListenerPanelDroit() {
         boutonQuitter.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
                 quitter();
             }
-            
+
         });
     }
 
@@ -466,7 +472,7 @@ public class PanelDescription extends JPanel {
         return regions;
     }
 
-    public static String getTypeGraphique(){
+    public static String getTypeGraphique() {
         return typeGraphique;
     }
 
@@ -492,20 +498,20 @@ public class PanelDescription extends JPanel {
         donnees = traitement;
     }
 
-    public void setJFrame(JFrame frame){
+    public void setJFrame(JFrame frame) {
         this.frame = frame;
     }
 
-    public boolean panelDroitActif(){
+    public boolean panelDroitActif() {
         return descriptionPanelDroit != null;
     }
 
-    public void quitter(){
-        if(descriptionPanelDroit != null){
+    public void quitter() {
+        if (descriptionPanelDroit != null) {
             frame.remove(descriptionPanelDroit);
             frame.setSize(1180, UIManagerConfigurateur.getApplicationHeight()); // Redimensionner la fenêtre
             descriptionPanelDroit = null;
-        }else if(button == null){
+        } else if (button == null) {
             InterfaceUtilisateur.quitterFenetreDroit();
         }
     }
