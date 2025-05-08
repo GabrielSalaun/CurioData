@@ -102,7 +102,7 @@ public class PanelDescription extends JPanel {
         setLayout(new GridLayout(2, 1, 0, 0)); // Création d'une grille de 2 lignes avec 1 colonne
         setPreferredSize(new Dimension(360, 100)); // Dimensions du panneau
 
-        JLabel titre = new JLabel("Description :", JLabel.CENTER); // Titre du panneau
+        JLabel titre = new JLabel("DESCRIPTION :", JLabel.CENTER); // Titre du panneau
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Fond du titre
         button = new Boutons("Afficher Critères selectionner"); // Création du boutton
 
@@ -138,7 +138,7 @@ public class PanelDescription extends JPanel {
         setBounds(1180, 0, 400, 720); // Position + dimensions du JPanel
         setLayout(new GridLayout(6, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
 
-        JLabel titre = new JLabel("Description : ", SwingConstants.CENTER); // JLabel titre au centre
+        JLabel titre = new JLabel("CRITERES SELECTIONNES : ", SwingConstants.CENTER); // JLabel titre au centre
         titre.setFont(UIManagerConfigurateur.getTitreFont());
         this.add(titre); // Ajout du titre à la ligne 1
 
@@ -212,7 +212,7 @@ public class PanelDescription extends JPanel {
 
     }
 
-    public void actualisationPanelGauche(){
+    public void actualisationPanelDroit(){
         if(descriptionPanelDroit != null){
             descriptionPanelDroit.contenuPanelDescription();
         }
@@ -234,7 +234,7 @@ public class PanelDescription extends JPanel {
         typeGraphique = "Diagramme Vertical";
         InterfaceUtilisateur.getPanelTypeGraphique().initialisation();
 
-        actualisationPanelGauche(); 
+        actualisationPanelDroit(); 
     }
 
     /**
@@ -245,7 +245,7 @@ public class PanelDescription extends JPanel {
      */
     public void changeTypeGraphique(String nouveauGraphique) {
         typeGraphique = nouveauGraphique; // Mise à jour du type de graphique
-        actualisationPanelGauche(); // Actualiser le type de graphique
+        actualisationPanelDroit(); // Actualiser le type de graphique
     }
 
     /**
@@ -256,7 +256,7 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseDomaineThematique() {
-        StringBuilder line = new StringBuilder("  Domaine thématique : "); // Création d'un StringBuilder pour stocker
+        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Domaine thématique </strong>: "); // Création d'un StringBuilder pour stocker
                                                                            // les éléments
         for (int i = 0; i < domaineThematiques.size(); i++) {
             line.append(domaineThematiques.get(i));
@@ -264,6 +264,7 @@ public class PanelDescription extends JPanel {
                 line.append(" , "); // Ajout d'une virgule entre les éléments
             }
         }
+        line.append("</div></html>");
         descriptionDT.setText(line.toString()); // Mise à jour du JLabel
     }
 
@@ -275,13 +276,14 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseDepartement() {
-        StringBuilder line = new StringBuilder("  Département : ");
+        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Département </strong>: ");
         for (int i = 0; i < departements.size(); i++) {
             line.append(departements.get(i));
             if (i < departements.size() - 1) {
                 line.append(" , "); // Ajout d'une virgule entre les éléments
             }
         }
+        line.append("</div></html>");
         descriptionDepart.setText(line.toString()); // Mise à jour du JLabel
     }
 
@@ -292,13 +294,14 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseRegion() {
-        StringBuilder line = new StringBuilder("  Région : ");
+        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Région </strong>: ");
         for (int i = 0; i < regions.size(); i++) {
             line.append(regions.get(i));
             if (i < regions.size() - 1) {
                 line.append(" , "); // Ajout d'une virgule entre les éléments
             }
         }
+        line.append("</div></html>");
         descriptionReg.setText(line.toString()); // Mise à jour du JLabel
     }
 
@@ -309,7 +312,7 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseTypeGraphique() {
-        descriptionTypeGraphique.setText(" Type de graphique : " + typeGraphique);
+        descriptionTypeGraphique.setText("<html> <strong> Type de graphique </strong> : " + typeGraphique + "</html>");
     }
 
     /**
@@ -367,7 +370,7 @@ public class PanelDescription extends JPanel {
     public void ajoutDomaineThematique(String variableAjouter) {
         if (verificationDupli(domaineThematiques, variableAjouter)) { // Vérification de la duplication
             domaineThematiques.add(variableAjouter); // Ajout de l'élément à la liste
-            actualisationPanelGauche(); // Synchronisation de la liste avec le JLabel
+            actualisationPanelDroit(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
     }
@@ -380,7 +383,7 @@ public class PanelDescription extends JPanel {
     public void ajoutDepartement(String variableAjouter) {
         if (verificationDupli(departements, variableAjouter)) { // Vérification de la duplication
             departements.add(variableAjouter); // Ajout de l'élément à la liste
-            actualisationPanelGauche(); // Synchronisation de la liste avec le JLabel
+            actualisationPanelDroit(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
     }
@@ -393,7 +396,7 @@ public class PanelDescription extends JPanel {
     public void ajoutRegion(String variableAjouter) {
         if (verificationDupli(regions, variableAjouter)) { // Vérification de la duplication
             regions.add(variableAjouter); // Ajout de l'élément à la liste
-            actualisationPanelGauche(); // Synchronisation de la liste avec le JLabel
+            actualisationPanelDroit(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
     }

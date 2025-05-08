@@ -293,6 +293,9 @@ public class PanelRecherche extends JPanel {
             panelDescription.ajoutDepartement(departement);
             panelDescription.ajoutRegion(region); // Ajoute une région aléatoire
         });
+        resetButton.addActionListener(e -> {
+            panelDescription.reset();
+        });
     }
 
     /**

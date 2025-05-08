@@ -20,7 +20,10 @@ import java.util.Set;
 import java.util.List;
 import java.util.HashSet;
 import java.util.ArrayList;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONException;
@@ -784,8 +787,8 @@ public class Traitements {
      * 
      * @param p Le PanelDescription Selectionné
      */
-    public void setPanelDescription(PanelDescription p) {
-        donneesSelectionnees = p; // TODO : à optimiser
+    public void setPanelDescription(PanelDescription panelDesc) {
+        donneesSelectionnees = panelDesc; 
     }
 
     public PanelDescription getDonnesSelectionner() {
@@ -833,6 +836,40 @@ public class Traitements {
                         && x.getDomainesThematiques().containsAll(themesSelec)
                         && (!x.isProtected() || x.isProtected() && rechercheMuseeProteges))
                 .toList();
+    }
+
+    // ###########################################################################################################//
+    // Méthode de restauration des listes lors d'un reset de selection de l'utilisateur //
+    // ###########################################################################################################//
+
+    public void restaurationListDomainesThematique(){
+        List<String> domainesThematiqueSelectionnes = PanelDescription.getDomainesSelectionnees();
+
+        domaineThematique = Stream.concat(domaineThematique.stream(), domainesThematiqueSelectionnes.stream())
+                                  .collect(Collectors.toSet());
+    }
+
+    public void restaurationListDepartements(){
+        List<String> departementsSelectionnes = PanelDescription.getDepartementsSelectionnees();
+
+        departements = Stream.concat(departements.stream(),departementsSelectionnes.stream())
+                             .collect(Collectors.toSet());
+    }
+
+    public void restaurationListRegions(){
+        List<String> regionsSelectionnes = PanelDescription.getRegionsSelectionnees();
+
+        this.regions = Stream.concat(regions.stream(), regionsSelectionnes.stream())
+                             .collect(Collectors.toSet());
+    }
+
+    public static List<String> restaurationDonnees(List<String> donneesA, List<String> donneesB){
+        List<String> donnees = new ArrayList<>();
+
+        donnees = Stream.concat(donneesA.stream(), donneesB.stream())
+                        .collect(Collectors.toList());
+        
+        return donnees;
     }
 
     // ###########################################################################################################//
