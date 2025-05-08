@@ -108,7 +108,7 @@ public class PanelRecherche extends JPanel {
 
         // Initialisation des JComboBox avec les listes de thématiques, départements et
         // régions
-        actualiseJcombobox();
+        actualiseJcomboBox();
         setActionListener();
     }
 
@@ -232,7 +232,7 @@ public class PanelRecherche extends JPanel {
      * des départements et des régions.
      * </p>
      */
-    public void actualiseJcombobox() {
+    public void actualiseJcomboBox() {
         initialiseJcomboxThematiques();
         initialiseJcomboxDepartements();
         initialiseJcomboxRegions();
@@ -294,7 +294,14 @@ public class PanelRecherche extends JPanel {
             panelDescription.ajoutRegion(region); // Ajoute une région aléatoire
         });
         resetButton.addActionListener(e -> {
-            panelDescription.reset();
+            panelDescription.reset(); // reset de la description
+
+            // Reactualise le panel recherche pour update les comboBox
+            removeAll();
+            initialisationPanel();
+            contenuPanel();
+            actualiseJcomboBox();
+            setActionListener();
         });
     }
 
