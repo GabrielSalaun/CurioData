@@ -1,23 +1,30 @@
 package src.fr.univrennes.istic.l2gen.exceptions;
 
 /**
- * Exception personnalisée représentant une erreur fatale empêchant la poursuite de l'exécution de l'application.
+ * Exception personnalisée représentant une erreur fatale empêchant la poursuite
+ * de l'exécution de l'application.
  *
  * <p>
- * L' {@code ErreurFatale} est levée lorsqu'un événement critique survient, tel qu'une corruption de données,
- * une perte irrémédiable d'informations, ou une erreur bloquante lors de l'initialisation.
+ * L' {@code ErreurFatale} est levée lorsqu'un événement critique survient, tel
+ * qu'une corruption de données,
+ * une perte irrémédiable d'informations, ou une erreur bloquante lors de
+ * l'initialisation.
  * </p>
  *
  * <p>
  * Lorsqu'une {@link #ErreurFatale(String, Class, Exception)} est déclenchée :
  * <ul>
- *   <li>Un message d'alerte est affiché à l'utilisateur via {@link TraitementsExceptions}.</li>
- *   <li>L'erreur est enregistrée dans un fichier de log pour analyse ultérieure.</li>
- *   <li>Le programme est arrêté immédiatement après le traitement de l'erreur.</li>
+ * <li>Un message d'alerte est affiché à l'utilisateur via
+ * {@link TraitementsExceptions}.</li>
+ * <li>L'erreur est enregistrée dans un fichier de log pour analyse
+ * ultérieure.</li>
+ * <li>Le programme est arrêté immédiatement après le traitement de
+ * l'erreur.</li>
  * </ul>
  * </p>
  *
  * <h3>Exemple d'utilisation :</h3>
+ * 
  * <pre>{@code
  * try {
  *     initialiserApplication();
@@ -37,6 +44,32 @@ package src.fr.univrennes.istic.l2gen.exceptions;
  * @version 1.0
  */
 public class ErreurFatale extends RuntimeException {
+
+    /**
+     * Etat de l'application : mode test ou mode normal.
+     * <p>
+     * Cette variable indique si l'application est en mode test ou non.
+     * Elle est utilisée pour déterminer le comportement de l'application
+     * lorsqu'une erreur fatale se produit.
+     * </p>
+     */
+    private static boolean modeTest = false; // Indicateur de mode test
+
+    /**
+     * Définit le mode de test de l'application.
+     * <p>
+     * Cette méthode permet de configurer l'application pour fonctionner en mode
+     * test. Cela permet de simuler des erreurs fatales sans arrêter l'application.
+     * En mode test, l'application ne se ferme pas après le traitement de l'erreur
+     * fatale.
+     * </p>
+     *
+     * @param modeTest {@code true} pour activer le mode test, {@code false} pour
+     *                 désactiver.
+     */
+    public static void setModeTest(boolean modeTest) {
+        ErreurFatale.modeTest = modeTest; // Mise à jour de l'état du mode test
+    }
 
     /**
      * Représente une erreur fatale nécessitant l'arrêt immédiat de l'application.
@@ -65,8 +98,7 @@ public class ErreurFatale extends RuntimeException {
      *     throw new ErreurFatale(
      *             "Veuillez vérifier la configuration de l'application.",
      *             MaClasse.class,
-     *             new Exception("Erreur de configuration")
-     *      );
+     *             new Exception("Erreur de configuration"));
      * }
      * }</pre>
      *
@@ -94,6 +126,10 @@ public class ErreurFatale extends RuntimeException {
         TraitementsExceptions.afficheException(message, origine, "FATALE");
         // Écriture de l'erreur dans un fichier de log
         TraitementsExceptions.ecritureException(message, origine, cause, "FATALE");
-        System.exit(1); // Arrêt de l'application
+
+        if (!modeTest) {
+            // Si le mode test n'est pas activé, on arrête l'application
+            System.exit(1); // Arrêt de l'application
+        }
     }
 }

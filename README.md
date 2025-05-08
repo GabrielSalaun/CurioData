@@ -492,7 +492,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 | **Système d'exploitation** | **Très bonne** | **Moyenne** | **Faible** |
 | -------------------------- | -------------- | ----------- | ---------- |
 | **Windows 11**             | ✔️             | ☐           | ☐          |
-| **Arch Linux Plasma 11**   | ☐              | ✔️          | ☐          |
+| **Arch Linux Plasma 11**   | ☐              | ☐           | ✔️         |
 | **Ubuntu**                 | ☐              | ✔️          | ☐          |
 | **Hyprland on Arch Linux** | ☐              | ✔️          | ☐          |
 | **MacOS**                  | ✔️             | ☐           | ☐          |
