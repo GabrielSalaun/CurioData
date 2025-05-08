@@ -1,5 +1,5 @@
 # Git ignore 
 .vscode
-data/rapport
+data/rapport/rapport.html
 data/diagramme
 bin
