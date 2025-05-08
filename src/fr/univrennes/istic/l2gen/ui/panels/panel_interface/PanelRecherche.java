@@ -289,9 +289,13 @@ public class PanelRecherche extends JPanel {
 
             // Ajoute un domaine thématique aléatoire
             panelDescription.ajoutDomaineThematique(theme);
+            comboDomaineThematique.removeItem(theme);
             // Ajoute un département aléatoire
             panelDescription.ajoutDepartement(departement);
-            panelDescription.ajoutRegion(region); // Ajoute une région aléatoire
+            comboDepartements.removeItem(departement);
+            // Ajoute une région aléatoire
+            panelDescription.ajoutRegion(region);
+            comboRegions.removeItem(region);
         });
         resetButton.addActionListener(e -> {
             panelDescription.reset(); // reset de la description
