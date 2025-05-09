@@ -40,7 +40,7 @@ public class UIManagerConfigurateur {
     /**
      * Largeur de l'application.
      */
-    private static final int APPLICATION_WIDTH = 1189;
+    private static final int APPLICATION_WIDTH = 1180;
 
     /**
      * Hauteur de l'application.

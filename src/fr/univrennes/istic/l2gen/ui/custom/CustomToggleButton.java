@@ -20,7 +20,8 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
  * un texte et un cercle qui se déplace pour indiquer l'état actuel du bouton.
  * </p>
  * 
- * @author Groupe A
+ * @author CurioData
+ * @version 1.0
  */
 public class CustomToggleButton extends JPanel {
 

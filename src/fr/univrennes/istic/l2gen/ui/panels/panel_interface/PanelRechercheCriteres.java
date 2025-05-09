@@ -1,17 +1,20 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.TableRowSorter;
 import javax.swing.table.JTableHeader;
-
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomTableCellRenderer;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomTableModel;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
-
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.MouseAdapter;

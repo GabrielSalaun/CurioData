@@ -17,8 +17,9 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 /**
  * Classe personnalisée pour l'interface utilisateur des combobox.
  * <p>
- * {@code CustomComboBoxUI} étend {@link BasicComboBoxUI} pour fournir une interface utilisateur personnalisée
- * pour les combobox, incluant des styles spécifiques pour les barres de défilement et les boutons de flèche.
+ * {@code CustomComboBoxUI} étend {@link BasicComboBoxUI} pour fournir une
+ * interface utilisateur personnalisée pour les combobox, incluant des styles
+ * spécifiques pour les barres de défilement et les boutons de flèche.
  * </p>
  */
 public class CustomComboBoxUI extends BasicComboBoxUI {
@@ -35,8 +36,10 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
      * </p>
      *
      * @param scrollWidth La largeur de la barre de défilement.
-     * @throws IllegalArgumentException Si la largeur de défilement est inférieure ou égale à 0.
-     * @throws ErreurCritique En cas d'erreur critique lors de l'initialisation.
+     * @throws IllegalArgumentException Si la largeur de défilement est inférieure
+     *                                  ou égale à 0.
+     * @throws ErreurCritique           En cas d'erreur critique lors de
+     *                                  l'initialisation.
      */
     public CustomComboBoxUI(int scrollWidth) {
         try {
@@ -58,8 +61,8 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
     /**
      * Crée et retourne le popup personnalisé pour la combobox.
      * <p>
-     * Cette méthode redéfinit la création du popup pour appliquer un style personnalisé
-     * à la barre de défilement verticale.
+     * Cette méthode redéfinit la création du popup pour appliquer un style
+     * personnalisé à la barre de défilement verticale.
      * </p>
      *
      * @return Le popup personnalisé pour la combobox.
@@ -80,7 +83,8 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
                 /**
                  * Crée et retourne le composant de défilement personnalisé pour le popup.
                  * <p>
-                 * Cette méthode applique un style personnalisé à la barre de défilement verticale.
+                 * Cette méthode applique un style personnalisé à la barre de défilement
+                 * verticale.
                  * </p>
                  *
                  * @return Le composant de défilement personnalisé.
@@ -122,7 +126,8 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
     /**
      * Crée et retourne le bouton de flèche personnalisé pour la combobox.
      * <p>
-     * Cette méthode redéfinit la création du bouton de flèche pour appliquer un style personnalisé.
+     * Cette méthode redéfinit la création du bouton de flèche pour appliquer un
+     * style personnalisé.
      * </p>
      *
      * @return Le bouton de flèche personnalisé.

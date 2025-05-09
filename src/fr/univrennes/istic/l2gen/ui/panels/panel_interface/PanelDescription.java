@@ -2,19 +2,16 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import fr.univrennes.istic.l2gen.visustats.DiagType;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
@@ -135,8 +132,8 @@ public class PanelDescription extends JPanel {
 
         frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
 
-        setBounds(1180, 0, 400, 720); // Position + dimensions du JPanel
-        setLayout(new GridLayout(6, 1, 0, 0)); // Création d'une grille de 5 lignes avec 1 colonne
+        setBounds(UIManagerConfigurateur.getApplicationWidth(), 0, 400, UIManagerConfigurateur.getApplicationHeight() - 40); // Position + dimensions du JPanel
+        setLayout(new GridLayout(6, 1, 0, 0)); // Création d'une grille de 6 lignes avec 1 colonne
 
         JLabel titre = new JLabel("CRITERES SELECTIONNES : ", SwingConstants.CENTER); // JLabel titre au centre
         titre.setFont(UIManagerConfigurateur.getTitreFont());
@@ -149,7 +146,7 @@ public class PanelDescription extends JPanel {
         add(boutonQuitter);
 
         // Ajout du JPanel à l'application
-        frame.add(this, BorderLayout.EAST);
+        frame.add(this);
         frame.revalidate();
         frame.repaint();
 
@@ -258,11 +255,9 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseDomaineThematique() {
+        // Création d'un StringBuilder pour stocker les éléments
         StringBuilder line = new StringBuilder(
-                "<html><div style ='width:300px'> &nbsp; <strong> Domaine thématique </strong>: "); // Création d'un
-                                                                                                    // StringBuilder
-                                                                                                    // pour stocker
-        // les éléments
+                "<html><div style ='width:300px'> &nbsp; <strong> Domaine thématique </strong>: ");
         for (int i = 0; i < domaineThematiques.size(); i++) {
             line.append(domaineThematiques.get(i));
             if (i < domaineThematiques.size() - 1) {

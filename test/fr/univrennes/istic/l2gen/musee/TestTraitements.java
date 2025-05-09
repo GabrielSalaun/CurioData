@@ -22,13 +22,6 @@ import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
  * et l'écriture de fichiers, la validation des chemins de fichiers, et la
  * récupération de données à partir de fichiers JSON et CSV.
  * </p>
- * <p>
- * WARNING : Pour les tests vérifiant l'exception {@link ErreurFatale}, il est
- * important de noter que ces tests provoquent l'arrêt des tests en raison de
- * l'appel à {@code System.exit(1)} dans l'exception. Pour éviter cela, les
- * tests
- * utilisant cette exception son en commentaires.
- * </p>
  */
 public class TestTraitements {
     /**

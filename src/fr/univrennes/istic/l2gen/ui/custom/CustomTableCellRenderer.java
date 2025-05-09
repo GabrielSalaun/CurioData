@@ -1,12 +1,10 @@
 package src.fr.univrennes.istic.l2gen.ui.custom;
 
 import java.awt.Component;
-
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.TableCellRenderer;
-
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 public class CustomTableCellRenderer extends JLabel implements TableCellRenderer {
