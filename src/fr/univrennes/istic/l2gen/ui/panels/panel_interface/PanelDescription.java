@@ -2,12 +2,13 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -85,6 +86,8 @@ public class PanelDescription extends JPanel {
 
     private PanelDescription descriptionPanelDroit;
 
+    private JPanel informationsJPanel;
+
     /**
      * Constructeur du panneau descritption exclusif au Panel Gauche
      * <p>
@@ -119,6 +122,7 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public PanelDescription(JFrame f) {
+
         // Initialisation des JLabels
         descriptionDT = new JLabel();
         // Ajout du titre pour le département
@@ -128,21 +132,35 @@ public class PanelDescription extends JPanel {
         // Ajout du titre pour le type de graphique
         descriptionTypeGraphique = new JLabel();
 
+        // Stocker la fenetre global f dans la variable d'objet frame
         frame = f;
 
+        // Redimensionner la fenetre global
         frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
 
+        // Définir la taille du JPanel qui affiche la description
         setBounds(UIManagerConfigurateur.getApplicationWidth(), 0, 400, UIManagerConfigurateur.getApplicationHeight() - 40); // Position + dimensions du JPanel
-        setLayout(new GridLayout(6, 1, 0, 0)); // Création d'une grille de 6 lignes avec 1 colonne
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS)); // Mise en place d'un layout vertical
 
-        JLabel titre = new JLabel("CRITERES SELECTIONNES : ", SwingConstants.CENTER); // JLabel titre au centre
-        titre.setFont(UIManagerConfigurateur.getTitreFont());
+        JLabel titre = new JLabel("CRITERES SELECTIONNES : "); // JLabel titre au centre
+        titre.setAlignmentX(Component.CENTER_ALIGNMENT);  // Aligner le titre au centre
+        titre.setHorizontalAlignment(SwingConstants.CENTER);  // Aligner le texte a l'intérieur du JLabel
+
+        titre.setFont(UIManagerConfigurateur.getTitreFont()); // Police d'écriture et taille pour le titre
         this.add(titre); // Ajout du titre à la ligne 1
+
+        informationsJPanel = new JPanel(); // Panel qui contient les éléments selectionnés par l'utilisateur 
+        informationsJPanel.setLayout(new GridLayout(4, 1, 0, 0)); // Le panel est une grille de 4 ligne et 1 colonne
 
         contenuPanelDescription(); // Actualisation des éléments
         ajouterElementAuJPanel();
 
+        // Bouton Pour quitter la fenetre description
         boutonQuitter = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE);
+
+        boutonQuitter.setAlignmentX(Component.CENTER_ALIGNMENT); // Aligner le bouton au centre
+        boutonQuitter.setMaximumSize(new Dimension(Integer.MAX_VALUE, boutonQuitter.getPreferredSize().height)); // Choisir la taille du bouton
+
         add(boutonQuitter);
 
         // Ajout du JPanel à l'application
@@ -150,6 +168,7 @@ public class PanelDescription extends JPanel {
         frame.revalidate();
         frame.repaint();
 
+        // Mise en place des Actions Listener du Jpanel
         actionListenerPanelDroit();
     }
 
@@ -202,15 +221,22 @@ public class PanelDescription extends JPanel {
 
     }
 
+    /**
+     * Structurer les éléments et les ajouter au JPanel
+     */
     public void ajouterElementAuJPanel() {
         // Ajout des JLabels au panneau
-        add(descriptionDT); // Ligne 2
-        add(descriptionDepart); // Ligne 3
-        add(descriptionReg); // Ligne 4
-        add(descriptionTypeGraphique); // Ligne 5
+        informationsJPanel.add(descriptionDT); // Ligne 2
+        informationsJPanel.add(descriptionDepart); // Ligne 3
+        informationsJPanel.add(descriptionReg); // Ligne 4
+        informationsJPanel.add(descriptionTypeGraphique); // Ligne 5
 
+        add(informationsJPanel); // Ajouter le Jpanel au Jpanel de l'objet
     }
 
+    /**
+     * Actualiser les éléments du Jpanel Droit lors de la modification d'une selection
+     */
     public void actualisationPanelDroit() {
         if (descriptionPanelDroit != null) {
             descriptionPanelDroit.contenuPanelDescription();
@@ -492,15 +518,39 @@ public class PanelDescription extends JPanel {
     public void setTraitement(Traitements traitement) {
         donnees = traitement;
     }
-
+    
+    /**
+     * Définit la fenetre global de l'application.
+     * <p>
+     * Permet d'ajouter l'objet de la fenetre global {@code JFrame} pour gérer 
+     * la fenetre
+     * </p>
+     * 
+     * @param frame L'objet de la classe {@code JFrame}
+     */
     public void setJFrame(JFrame frame) {
         this.frame = frame;
     }
 
+    /**
+     * Regarde si la fenetre description droite est active 
+     * <p>
+     * Permet de savoir si la fenêtre de description droit est active,
+     * renvoit le booléen vrai si c'est le cas, sinon faux
+     * </p>
+     * @return {@code boolean}
+     */
     public boolean panelDroitActif() {
         return descriptionPanelDroit != null;
     }
 
+    /**
+     * Quitte la fenêtre description droite 
+     * <p>
+     * Permet de quitter la fenêtre de description droite si elle 
+     * est active ainsi que redimensionner l'application
+     * </p>
+     */
     public void quitter() {
         if (descriptionPanelDroit != null) {
             frame.remove(descriptionPanelDroit);
