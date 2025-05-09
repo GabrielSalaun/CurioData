@@ -496,6 +496,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 | **Ubuntu**                 | ☐              | ✔️          | ☐          |
 | **Hyprland on Arch Linux** | ☐              | ✔️          | ☐          |
 | **MacOS**                  | ✔️             | ☐           | ☐          |
+| **Fedora**                 | ✔️             | ☐           | ☐          |
 
 > [!WARNING]
 > Actuellement, la meilleure version d'OS pour une expérience sans bug est Windows 11. La compatibilité n'est pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour garantir une expérience utilisateur optimale sur tous les systèmes d'exploitation.
