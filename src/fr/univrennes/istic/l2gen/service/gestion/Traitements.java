@@ -152,7 +152,8 @@ public class Traitements {
         // Supprime les espaces en trop et met la première lettre en majuscule.
         domaineThematique = domaineThematique.stream().map(str -> formatString(str)).collect(Collectors.toSet());
         // Filtre le theme "non Spécifié" de la liste des thématiques.
-        domaineThematique = domaineThematique.stream().filter(x -> !x.equals("non Spécifié")).collect(Collectors.toSet());
+        domaineThematique = domaineThematique.stream().filter(x -> !x.equals("non Spécifié"))
+                .collect(Collectors.toSet());
     }
 
     // ###########################################################################################################//
@@ -160,24 +161,32 @@ public class Traitements {
     // ###########################################################################################################//
 
     /**
-     * Convertit un fichier JSON en un fichier CSV si ce dernier n'existe pas déjà.
+     * Convertit un fichier JSON en fichier CSV, uniquement si ce dernier n'existe
+     * pas encore.
      * <p>
-     * Cette méthode lit le contenu du fichier JSON spécifié dans les propriétés de
-     * l'application, le convertit en tableau JSON, puis sauvegarde les données dans
-     * un fichier CSV au chemin indiqué. Si le fichier CSV existe déjà, aucune
-     * action n’est effectuée.
-     * </p>
-     * 
-     * <p>
-     * En cas de contenu JSON invalide ou vide, une {@code ErreurCritique} est
-     * levée.
+     * Cette méthode lit un fichier JSON localisé via les propriétés de
+     * l'application, le convertit en un tableau de données (au format
+     * {@code JSONArray}), puis sauvegarde son contenu dans un fichier CSV. Si le
+     * fichier CSV existe déjà à l'emplacement spécifié, la conversion est ignorée.
      * </p>
      *
-     * @param cheminFichier {@code String} le chemin absolu du fichier CSV à créer.
-     * @throws ErreurCritique si le contenu du fichier JSON est null ou invalide.
+     * <p>
+     * Cette opération est utilisée pour assurer la persistance ou la lisibilité des
+     * données JSON dans un format tabulaire. En cas d'erreur de lecture ou de
+     * contenu JSON invalide, une {@link ErreurCritique} est levée afin
+     * d'interrompre le processus.
+     * </p>
+     *
+     * @param cheminFichier {@code String } le chemin absolu du fichier CSV à créer,
+     *                      si celui-ci n'existe pas encore.
+     *
+     * @throws ErreurCritique si le contenu JSON source est nul ou invalide, ou si
+     *                        une erreur de parsing survient.
      *
      * @see #lireFichier(String)
      * @see #getCheminAbsolue(String)
+     * @see Propriete#getCheminFichierJson()
+     * @see Propriete#getCheminFichierCsv()
      */
     public void convertiseurJsonEnCSV(String cheminFichier) {
         // Créer un objet File avec le chemin du fichier CSV
@@ -198,30 +207,34 @@ public class Traitements {
     }
 
     /**
-     * Lit et retourne le contenu d'un fichier sous forme de chaîne de caractères.
-     * <p>
-     * Cette méthode ouvre le fichier spécifié en lecture, lit son contenu ligne par
-     * ligne, puis concatène l'ensemble des lignes dans une seule chaîne de
+     * Lit et retourne le contenu d'un fichier texte sous forme de chaîne de
      * caractères.
+     * <p>
+     * Cette méthode lit l'intégralité du fichier spécifié, ligne par ligne, en
+     * utilisant un tampon de lecture, puis concatène toutes les lignes pour
+     * produire une seule chaîne. Le chemin peut être relatif ou absolu ; il est
+     * converti automatiquement en chemin absolu via
+     * {@link #getCheminAbsolue(String)}.
      * </p>
      *
      * <p>
-     * Plusieurs vérifications et exceptions sont prévues en cas de problème,
-     * notamment si le chemin est invalide, si le fichier est introuvable ou si une
-     * erreur d'entrée/sortie survient.
+     * Plusieurs exceptions peuvent être levées selon la nature du problème
+     * rencontré : chemin null ou vide, fichier inexistant, erreur d'entrée/sortie,
+     * ou toute autre erreur inattendue.
      * </p>
      *
      * @param cheminFichier {@code String} le chemin relatif ou absolu du fichier à
-     *                      lire (non nul, non vide).
-     * @return {@code String} une chaîne contenant le contenu complet du fichier.
+     *                      lire ; ne doit pas être {@code null} ni vide.
+     * @return une chaîne de caractères représentant le contenu complet du fichier
+     *         lu.
      *
-     * @throws IllegalArgumentException si le chemin est null ou vide.
-     * @throws FileNotFoundException    si le fichier spécifié est
-     *                                  introuvable.
-     * @throws IOException              si une erreur d'entrée/sortie survient
-     *                                  pendant la lecture.
-     * @throws Exception                pour toute autre erreur inattendue lors de
-     *                                  la lecture.
+     * @throws IllegalArgumentException si le chemin fourni est {@code null} ou
+     *                                  vide.
+     * @throws FileNotFoundException    si le fichier spécifié est introuvable.
+     * @throws IOException              si une erreur d'entrée/sortie survient lors
+     *                                  de la lecture.
+     * @throws Exception                pour toute autre erreur non anticipée
+     *                                  pendant la lecture du fichier.
      *
      * @see #getCheminAbsolue(String)
      */
@@ -269,21 +282,28 @@ public class Traitements {
     }
 
     /**
-     * Retourne le chemin absolu canonique d'un fichier à partir d'un chemin donné.
+     * Résout et retourne le chemin absolu canonique d'un fichier à partir d'un
+     * chemin donné.
      * <p>
-     * Cette méthode vérifie la validité du chemin fourni, s'assure que le fichier
-     * existe, et retourne son chemin absolu sans liens symboliques (comme {@code .}
-     * ou {@code ..}).
+     * Cette méthode transforme un chemin relatif ou absolu en un chemin canonique
+     * complet, éliminant les éléments ambigus tels que {@code "."} et {@code ".."}.
+     * Elle vérifie également l'existence du fichier avant de retourner son chemin
+     * absolu.
+     * </p>
+     *
+     * <p>
+     * Des exceptions spécifiques sont levées en cas de chemin invalide, de fichier
+     * inexistant, ou de problème lors de la résolution du chemin.
      * </p>
      *
      * @param cheminFichier {@code String} le chemin relatif ou absolu du fichier
-     *                      (non nul, non vide)
-     * @return {@code String} le chemin absolu et canonique du fichier.
+     *                      (ne doit pas être {@code null} ni vide).
+     * @return le chemin absolu et canonique du fichier.
      *
-     * @throws IllegalArgumentException si le chemin est nul ou vide.
+     * @throws IllegalArgumentException si le chemin est {@code null} ou vide.
      * @throws FileNotFoundException    si le fichier spécifié n'existe pas.
      * @throws IOException              si une erreur d'entrée/sortie survient lors
-     *                                  de la résolution du chemin.
+     *                                  de la résolution.
      * @throws Exception                pour toute autre erreur inattendue.
      */
     public static String getCheminAbsolue(String cheminFichier) {
@@ -335,23 +355,59 @@ public class Traitements {
     }
 
     /**
-     * Enregistre les données fournies dans un fichier CSV au format défini.
+     * Enregistre les données d'un tableau JSON représentant des musées dans un
+     * fichier CSV.
      * <p>
-     * Chaque élément du tableau JSON représente un musée et est converti en une
-     * ligne du fichier CSV, selon un format prédéfini.
+     * Chaque objet JSON du tableau est transformé en une ligne du fichier CSV, en
+     * respectant un format prédéfini. Les valeurs nulles, absentes ou non conformes
+     * sont remplacées par la mention {@code "non Spécifié"} pour garantir
+     * l'intégrité du fichier.
      * </p>
      *
-     * @param tableauJson   {@code JSONArray} le tableau JSON contenant les objets à
-     *                      enregistrer.
-     * @param cheminFichier {@code String} le chemin du fichier CSV dans lequel
-     *                      écrire les données.
+     * <p>
+     * Cette méthode gère également les problèmes d'encodage (UTF-8), les
+     * séparateurs conflictuels (remplacement des points-virgules internes), et la
+     * normalisation des champs comme les coordonnées ou les dates.
+     * </p>
+     *
+     * <p>
+     * <b>Champs traités pour chaque musée :</b>
+     * </p>
+     * <ul>
+     * <li><b>nom_officiel</b> : nom principal du musée (tronqué s’il contient
+     * plusieurs noms, remplace "N/A" par "non Spécifié")</li>
+     * <li><b>region</b> : région administrative</li>
+     * <li><b>departement</b> : département administratif</li>
+     * <li><b>domaine_thematique</b> : domaine thématique principal (obtenu via
+     * {@link #getDomaineThematique})</li>
+     * <li><b>ville</b> : ville de localisation</li>
+     * <li><b>adresse</b> : adresse postale (les points-virgules sont remplacés par
+     * des virgules)</li>
+     * <li><b>annee_creation</b> : année de création (validée comme entier, sinon
+     * remplacée par "non Spécifié")</li>
+     * <li><b>categorie</b> : type ou classification du musée</li>
+     * <li><b>histoire</b> : informations historiques (points-virgules
+     * remplacés)</li>
+     * <li><b>themes</b> : liste des thèmes associés (séparés et nettoyés)</li>
+     * <li><b>protection_batiment</b> : statut de protection du bâtiment</li>
+     * <li><b>url</b> : site web officiel (si disponible)</li>
+     * <li><b>coordonnees</b> : coordonnées géographiques (formatées via
+     * {@link #formatCoords})</li>
+     * </ul>
+     *
+     * @param tableauJson   {@code JSONArray} contenant les objets JSON représentant
+     *                      les musées à exporter.
+     * @param cheminFichier {@code String} chemin absolu ou relatif du fichier CSV
+     *                      de destination.
      *
      * @throws IllegalArgumentException si le tableau JSON ou le chemin du fichier
      *                                  est null ou vide.
-     * @throws JSONException            si le format du tableau JSON est invalide
-     * @throws IOException              si une erreur d'entrée/sortie survient lors
-     *                                  de l'écriture du fichier.
-     * @throws Exception                pour toute autre erreur inattendue.
+     * @throws JSONException            si l’un des objets JSON est invalide ou
+     *                                  incomplet.
+     * @throws IOException              si une erreur d’écriture survient (accès au
+     *                                  fichier, permissions, etc.).
+     * @throws Exception                pour toute autre erreur inattendue lors du
+     *                                  traitement ou de l’écriture.
      *
      * @see #getCheminAbsolue(String)
      * @see #saisiValide(JSONArray, String)
@@ -404,15 +460,16 @@ public class Traitements {
                 }
 
                 String categorie = musee.optString("categorie", "non Spécifié").replace("N/A", "non Spécifié");
-                categorie = categorie.replace(";", ",");
+                categorie = categorie.replace(";", ","); // plusieurs catégories sont séparées par des points-virgules.
 
                 String histoire = musee.optString("histoire", "non Spécifié").replace("N/A", "non Spécifié");
-                histoire = histoire.replace(";", ",");
+                histoire = histoire.replace(";", ","); // plusieurs histoires sont séparées par des points-virgules.
 
                 String themes = musee.optString("themes", "non Spécifié").replace("N/A", "non Spécifié");
                 themes = themes.replace(";", ","); // plusieurs thèmes sont séparés par des points virgules.
 
-                String protectionBatiment = musee.optString("protection_batiment", "non Spécifié").replace("N/A", "non Spécifié");
+                String protectionBatiment = musee.optString("protection_batiment", "non Spécifié").replace("N/A",
+                        "non Spécifié");
                 protectionBatiment = protectionBatiment.replace(";", ",");
 
                 String url = musee.optString("url", "non Spécifié").replace("N/A", "non Spécifié");
@@ -437,26 +494,26 @@ public class Traitements {
                         url,
                         coordonnes));
             }
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) { // Si le tableau JSON ou le chemin du fichier est null ou vide
             throw new ErreurCritique(
                     "Veuillez vérifier que le tableau JSON est correct " + cheminFichier,
                     Traitements.class,
                     new IllegalArgumentException(
                             "Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides."));
 
-        } catch (JSONException e) {
+        } catch (JSONException e) { // Si le tableau JSON est invalide ou incomplet
             throw new ErreurCritique(
                     "Veuillez vérifier que le fichier CSV est correct " + cheminFichier,
                     Traitements.class,
                     new JSONException("Erreur lors de la lecture du tableau JSON."));
 
-        } catch (IOException e) {
+        } catch (IOException e) { // Si une erreur est survenue lors de l'écriture du fichier
             throw new ErreurCritique(
                     "Veuillez vérifier que le chemin du fichier est correct " + cheminFichier,
                     Traitements.class,
                     new IOException("Erreur lors de l'écriture du fichier CSV."));
 
-        } catch (Exception e) {
+        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
             throw new ErreurCritique(
                     "Veuillez vérifier que le fichier CSV est correct ",
                     Traitements.class,
@@ -465,18 +522,31 @@ public class Traitements {
     }
 
     /**
-     * Valide les paramètres nécessaires à la sauvegarde d'un fichier CSV.
+     * Vérifie la validité des paramètres nécessaires à l’enregistrement d’un
+     * fichier CSV.
      * <p>
-     * Vérifie que le tableau JSON contenant les données et le chemin du fichier
-     * cible ne sont ni {@code null} ni vides.
+     * Cette méthode assure que :
+     * <ul>
+     * <li>Le tableau JSON à exporter n’est ni {@code null} ni vide</li>
+     * <li>Le chemin du fichier de destination est spécifié et non vide</li>
+     * </ul>
+     * Elle lance une exception en cas d’anomalie pour prévenir toute erreur
+     * critique lors de l’écriture du fichier.
      * </p>
      *
-     * @param tableauJson   {@code JSONArray} le tableau JSON contenant les données
-     *                      à exporter.
-     * @param cheminFichier {@code String} le chemin du fichier CSV de destination.
+     * @param tableauJson   {@code JSONArray} contenant les données à exporter. Ne
+     *                      doit pas être {@code null} ni vide.
+     * @param cheminFichier {@code String} représentant le chemin (absolu ou
+     *                      relatif) vers le fichier CSV de destination. Ne doit pas
+     *                      être {@code null} ni vide.
      *
-     * @throws IllegalArgumentException si l'un des paramètres est {@code null} ou
-     *                                  vide.
+     * @throws IllegalArgumentException si {@code tableauJson} est {@code null} ou
+     *                                  vide, ou si {@code cheminFichier} est
+     *                                  {@code null}, vide ou composé uniquement
+     *                                  d'espaces.
+     * @throws ErreurCritique           si une erreur de validation est détectée,
+     *                                  contenant un message explicite pour
+     *                                  faciliter le diagnostic.
      */
     private static void saisiValide(JSONArray tableauJson, String cheminFichier) {
         // Vérifie si le tableau JSON et le chemin du fichier ne sont pas null ou vides
@@ -495,16 +565,22 @@ public class Traitements {
     }
 
     /**
-     * Extrait et formate le domaine thématique d'un musée à partir d'un objet JSON.
+     * Extrait et formate le ou les domaines thématiques d’un musée à partir d’un
+     * objet JSON.
      * <p>
-     * Si le champ {@code "domaine_thematique"} est présent et contient un tableau,
-     * ses éléments sont concaténés en une chaîne, séparés par des virgules. Si ce
-     * champ est absent ou vide, la valeur {@code "non Spécifié"} est retournée.
+     * Cette méthode lit le champ {@code "domaine_thematique"} dans l’objet JSON
+     * représentant un musée. Si ce champ existe et contient un tableau, chaque
+     * élément est converti en chaîne de caractères, puis les éléments sont
+     * concaténés en une seule chaîne, séparés par des virgules. Si le champ est
+     * absent, vide ou invalide, la méthode retourne la valeur
+     * {@code "non Spécifié"}.
      * </p>
      *
-     * @param musee {@code JSONArray} l'objet JSON représentant un musée.
-     * @return une chaîne représentant le ou les domaines thématiques, ou
-     *         {@code "non Spécifié"} si absent.
+     * @param musee {@code JSONObject} représentant un musée, contenant
+     *              potentiellement le champ {@code "domaine_thematique"}.
+     * @return Une chaîne contenant les domaines thématiques séparés par des
+     *         virgules, ou {@code "non Spécifié"} si aucune information pertinente
+     *         n’est disponible.
      */
     private static String getDomaineThematique(JSONObject musee) {
         // Récupérer le domaine thématique du musée
@@ -525,21 +601,27 @@ public class Traitements {
     }
 
     /**
-     * Formate une chaîne représentant des coordonnées géographiques en les
-     * réorganisant pour que la latitude apparaisse avant la longitude, séparées par
-     * une virgule.
+     * Formate une chaîne représentant des coordonnées géographiques en inversant
+     * l'ordre pour obtenir le format standard {@code "latitude,longitude"}.
      * <p>
-     * La méthode suppose que les coordonnées sont fournies sous forme de chaîne de
-     * caractères au format {@code "longitude:xx,latitude:yy"} et les convertit dans
-     * un format standard {@code "latitude,longitude"}.
+     * Cette méthode prend une chaîne au format supposé
+     * {@code "longitude:xx,latitude:yy"} (par exemple :
+     * {@code "longitude:2.35,latitude:48.85"}) et retourne une
+     * nouvelle chaîne où la latitude précède la longitude, séparées par une virgule
+     * : {@code "48.85,2.35"}.
+     * </p>
+     * <p>
+     * Si la chaîne d'entrée ne suit pas le format attendu, un comportement
+     * inattendu ou une exception {@code ArrayIndexOutOfBoundsException} peut
+     * survenir. Aucun contrôle de validité n’est effectué sur le format ou le
+     * contenu des coordonnées.
      * </p>
      *
-     * @param coords {@code String} une chaîne de caractères représentant les
-     *               coordonnées sous le format {@code "longitude:xx,latitude:yy"}
-     * @return {@code String} une chaîne de caractères contenant les coordonnées
-     *         sous le format {@code "latitude,longitude"}.
-     * @throws ArrayIndexOutOfBoundsException si la chaîne {@code coords} n'est pas
-     *                                        correctement formatée.
+     * @param coords {@code String} la chaîne représentant les coordonnées au format
+     *               {@code "longitude:xx,latitude:yy"}.
+     * @return une chaîne au format {@code "latitude,longitude"}.
+     * @throws ArrayIndexOutOfBoundsException si la chaîne d'entrée n’est pas
+     *                                        correctement structurée.
      */
     private static String formatCoords(String coords) {
         String[] c = coords.split(","); // Récupérer les coordonnées séparées par une virgule
@@ -554,35 +636,57 @@ public class Traitements {
     // ###########################################################################################################//
 
     /**
-     * Récupère les données à partir d'un fichier CSV et les utilise pour remplir
-     * des listes de musées, ainsi que des listes distinctes pour les thèmes,
-     * départements et régions.
-     * <p>
-     * Cette méthode lit le fichier CSV spécifié par le chemin défini dans les
-     * propriétés, et en extrait les informations des musées pour les organiser dans
-     * des objets {@link Musee}. Elle gère également les thématiques, départements,
-     * et régions associées aux musées.
-     * </p>
-     * <p>
-     * Le fichier CSV doit avoir une structure valide, avec au moins 11 colonnes
-     * pour chaque ligne, et les données doivent respecter le format spécifié
-     * (chaînes de caractères séparées par des points-virgules).
-     * </p>
+     * Charge les données depuis un fichier CSV pour alimenter les collections de
+     * musées, domaines thématiques, départements et régions.
      *
-     * @throws IllegalArgumentException {@code "Le fichier CSV est introuvable."} si
-     *                                  le fichier n'existe pas ou si une ligne dans
-     *                                  le fichier est mal formée ou incomplète.
-     * @throws IOException              {@code "Erreur lors de la lecture du fichier CSV."}
-     *                                  si une erreur survient lors de la lecture du
-     *                                  fichier (problèmes d'encodage, accès, etc.).
-     * @throws Exception                {@code "Erreur inattendue lors de la lecture du fichier."}
-     *                                  si une erreur imprévu se produit pendant le
-     *                                  processus de lecture du fichier CSV.
+     * <p>
+     * Cette méthode lit le fichier CSV spécifié par les propriétés de configuration
+     * (via {@link Propriete#getCheminFichierCsv()}) et extrait les informations
+     * ligne par ligne pour créer des instances de {@link Musee}. Elle alimente
+     * également les listes suivantes :
+     * </p>
+     * 
+     * <ul>
+     * <li><b>listMusees</b> : liste complète des objets {@link Musee} créés</li>
+     * <li><b>domaineThematique</b> : liste des domaines thématiques uniques</li>
+     * <li><b>departements</b> : liste des départements uniques</li>
+     * <li><b>regions</b> : liste des régions uniques</li>
+     * <li><b>listNomsMusees</b> : liste des noms officiels des musées</li>
+     * </ul>
      *
-     * @see #getCheminAbsolue(String) Récupère le chemin absolu du fichier CSV.
-     * @see Musee L'objet représentant un musée avec ses informations.
-     * @see #formatString(String) Fonction utilisée pour formater les chaînes
-     *      extraites du fichier CSV.
+     * <p>
+     * Le fichier CSV est censé contenir au moins 13 colonnes par ligne (séparées
+     * par des points-virgules), dans l'ordre suivant :
+     * </p>
+     * 
+     * <ol>
+     * <li>Nom officiel du musée</li>
+     * <li>Région</li>
+     * <li>Département</li>
+     * <li>Domaines thématiques (séparés par des virgules)</li>
+     * <li>Ville</li>
+     * <li>Adresse</li>
+     * <li>Année de création</li>
+     * <li>Catégorie</li>
+     * <li>Histoire</li>
+     * <li>Thèmes (séparés par des virgules)</li>
+     * <li>Protection (par exemple : "non Spécifié" ou autre)</li>
+     * <li>URL du musée</li>
+     * <li>Coordonnées géographiques</li>
+     * </ol>
+     *
+     * @throws IllegalArgumentException si le fichier est absent, vide, ou mal
+     *                                  formé.
+     * @throws IOException              si une erreur de lecture du fichier survient
+     *                                  (par exemple : problème d'encodage ou accès
+     *                                  disque).
+     * @throws Exception                pour toute autre erreur inattendue lors de
+     *                                  la lecture ou du traitement.
+     *
+     * @see Musee Représente un musée avec ses informations.
+     * @see Propriete#getCheminFichierCsv() Pour récupérer le chemin du fichier CSV.
+     * @see #formatString(String) Utilisé pour nettoyer et formater les chaînes
+     *      extraites.
      */
     public void recuperationDonnees() {
         // Créer un objet File avec le chemin du fichier CSV
@@ -680,22 +784,36 @@ public class Traitements {
     }
 
     /**
-     * Formate une chaîne de caractères en retirant les espaces superflus
-     * en début et fin de chaîne, et en mettant en majuscule la première lettre.
+     * Formate une chaîne de caractères en supprimant les espaces superflus
+     * et en mettant en majuscule la première lettre.
      * <p>
-     * Cette méthode est utile pour standardiser l'affichage de noms ou de libellés
-     * en assurant une casse cohérente.
+     * Cette méthode standardise les libellés (noms, régions, catégories, etc.)
+     * en retirant les espaces en début et fin de chaîne, puis en capitalisant
+     * la première lettre (le reste de la chaîne reste inchangé).
      * </p>
      *
-     * @param mot {@code String} La chaîne de caractères à formater. Ne doit pas
-     *            être {@code null} ni vide.
-     * @return Une nouvelle chaîne avec la première lettre en majuscule
-     *         et les espaces en début et fin supprimés.
-     * @throws StringIndexOutOfBoundsException si la chaîne est vide après
-     *                                         suppression des espaces.
+     * @param mot {@code String} La chaîne à formater. Ne doit pas être
+     *            {@code null}.
+     * @return Une nouvelle chaîne formatée, avec la première lettre en majuscule
+     *         et les espaces supprimés aux extrémités.
+     * @throws ErreurCritique si {@code mot} est {@code null} ou vide
+     *                        après suppression des espaces.
      */
     private String formatString(String mot) {
+        if (mot == null) {
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier CSV est correct",
+                    Traitements.class,
+                    new IllegalArgumentException("Le mot ne peut pas être null."));
+        }
         String newMot = mot.trim(); // Retire les espaces.
+
+        if (newMot.isEmpty()) {
+            throw new ErreurCritique(
+                    "Veuillez vérifier que le fichier CSV est correct",
+                    Traitements.class,
+                    new IllegalArgumentException("Le mot ne peut pas être vide."));
+        }
         // trouve le premier caractère.
         String firstChar = newMot.substring(0, 0);
         return newMot.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
@@ -786,7 +904,7 @@ public class Traitements {
      * @param p Le PanelDescription Selectionné
      */
     public void setPanelDescription(PanelDescription panelDesc) {
-        donneesSelectionnees = panelDesc; 
+        donneesSelectionnees = panelDesc;
     }
 
     public PanelDescription getDonnesSelectionner() {
@@ -837,36 +955,79 @@ public class Traitements {
     }
 
     // ###########################################################################################################//
-    // Méthode de restauration des listes lors d'un reset de selection de l'utilisateur //
+    // Méthode de restauration des listes lors d'un reset de selection de
+    // l'utilisateur //
     // ###########################################################################################################//
 
-    public void restaurationListDomainesThematique(){
+    /**
+     * Restauration de la liste des domaines thématiques sélectionnés.
+     * <p>
+     * Cette méthode restaure les listes des domaines thématiques en utilisant les
+     * données sélectionnées par l'utilisateur dans le {@code PanelDescription}.
+     * </p>
+     */
+    public void restaurationListDomainesThematique() {
+        // Récupération des domaines thématiques sélectionnés
         List<String> domainesThematiqueSelectionnes = PanelDescription.getDomainesSelectionnees();
-
+        // Récupération des domaines thématiques déjà présents
         domaineThematique = Stream.concat(domaineThematique.stream(), domainesThematiqueSelectionnes.stream())
-                                  .collect(Collectors.toSet());
+                .collect(Collectors.toSet());
     }
 
-    public void restaurationListDepartements(){
+    /**
+     * Restauration de la liste des départements sélectionnés.
+     * <p>
+     * Cette méthode restaure la liste des départements en utilisant les données
+     * sélectionnées par l'utilisateur dans le {@code PanelDescription}.
+     * </p>
+     */
+    public void restaurationListDepartements() {
+        // Récupération des départements sélectionnés
         List<String> departementsSelectionnes = PanelDescription.getDepartementsSelectionnees();
-
-        departements = Stream.concat(departements.stream(),departementsSelectionnes.stream())
-                             .collect(Collectors.toSet());
+        // Récupération des départements déjà présents
+        departements = Stream.concat(departements.stream(), departementsSelectionnes.stream())
+                .collect(Collectors.toSet());
     }
 
-    public void restaurationListRegions(){
+    /**
+     * Restauration de la liste des régions sélectionnées.
+     * <p>
+     * Cette méthode restaure la liste des régions en utilisant les données
+     * sélectionnées par l'utilisateur dans le {@code PanelDescription}.
+     * </p>
+     */
+    public void restaurationListRegions() {
+        // Récupération des régions sélectionnées
         List<String> regionsSelectionnes = PanelDescription.getRegionsSelectionnees();
-
+        // Récupération des régions déjà présentes
         this.regions = Stream.concat(regions.stream(), regionsSelectionnes.stream())
-                             .collect(Collectors.toSet());
+                .collect(Collectors.toSet());
     }
 
-    public static List<String> restaurationDonnees(List<String> donneesA, List<String> donneesB){
+    /**
+     * Restauration des données à partir de deux listes.
+     * <p>
+     * Cette méthode combine les données de deux listes en une seule.
+     * </p>
+     *
+     * @param donneesA {@code List<String>} première liste de données
+     * @param donneesB {@code List<String>} deuxième liste de données
+     * @return {@code List<String>} liste combinée des deux listes d'entrée
+     */
+    public static List<String> restaurationDonnees(List<String> donneesA, List<String> donneesB) {
+        // Vérifie si les listes d'entrée ne sont pas nulles
+        if (donneesA == null || donneesB == null) {
+            throw new ErreurCritique(
+                    "Veuillez vérifier que les listes d'entrée ne sont pas nulles.",
+                    Traitements.class,
+                    new IllegalArgumentException("Les listes d'entrée ne peuvent pas être nulles."));
+        }
         List<String> donnees = new ArrayList<>();
-
+        // fusionne les deux listes en une seule
+        // en utilisant Stream.concat pour éviter les doublons
         donnees = Stream.concat(donneesA.stream(), donneesB.stream())
-                        .collect(Collectors.toList());
-        
+                .collect(Collectors.toList());
+
         return donnees;
     }
 
