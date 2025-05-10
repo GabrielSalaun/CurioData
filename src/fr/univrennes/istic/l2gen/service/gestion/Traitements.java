@@ -442,7 +442,7 @@ public class Traitements {
 
                 String departement = musee.optString("departement", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String domaineThematique = getDomaineThematique(musee).replace("N/A", "non Spécifié");
+                String domaineThematique = getDomaineThematique(musee).replace("N/A", "non Spécifié").replace("Beaux-art", "Beaux-Art").replace("OCéanie","Océanie");
 
                 String ville = musee.optString("ville", "non Spécifié").replace("N/A", "non Spécifié");
 
