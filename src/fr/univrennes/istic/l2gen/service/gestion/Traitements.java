@@ -807,13 +807,6 @@ public class Traitements {
                     new IllegalArgumentException("Le mot ne peut pas être null."));
         }
         String newMot = mot.trim(); // Retire les espaces.
-
-        if (newMot.isEmpty()) {
-            throw new ErreurCritique(
-                    "Veuillez vérifier que le fichier CSV est correct",
-                    Traitements.class,
-                    new IllegalArgumentException("Le mot ne peut pas être vide."));
-        }
         // trouve le premier caractère.
         String firstChar = newMot.substring(0, 0);
         return newMot.replaceFirst(firstChar, firstChar.toUpperCase()); // Renvoie le String avec une majuscule.
