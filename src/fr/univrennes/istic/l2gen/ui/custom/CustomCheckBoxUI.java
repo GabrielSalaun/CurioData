@@ -21,8 +21,8 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * <p>
  * Un {@code CustomCheckBoxUI} est une classe qui étend {@link BasicCheckBoxUI}
  * pour créer une interface utilisateur personnalisée pour les cases à cocher.
- * Elle sert dans l'application pour customiser le rapport des musées
- * et les options de recherche.
+ * Elle sert dans l'application pour customiser le rapport des musée et les
+ * options de recherche.
  * </p>
  */
 public class CustomCheckBoxUI extends BasicCheckBoxUI {
@@ -53,8 +53,8 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
     private CheckBox checkBox;
 
     /**
-     * Constructeur de la classe {@code CustomCheckBoxUI} qui initialise les propriétés
-     * par défaut d'un {@code CheckBox}.
+     * Constructeur de la classe {@code CustomCheckBoxUI} qui initialise les
+     * propriétés par défaut d'un {@code CheckBox}.
      * <p>
      * Ce constructeur initialise la taille de la case à cocher, la couleur de fond,
      * la couleur de focus et la couleur de la case à cocher. Il crée également un
@@ -75,15 +75,15 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
     }
 
     /**
-     * Constructeur de la classe {@code CustomCheckBoxUI} qui initialise les propriétés
-     * personnalisées d'un {@code CheckBox}.
+     * Constructeur de la classe {@code CustomCheckBoxUI} qui initialise les
+     * propriétés personnalisées d'un {@code CheckBox}.
      * <p>
      * Ce constructeur initialise la taille de la case à cocher, la couleur de fond,
      * la couleur de focus et la couleur de la case à cocher. Il crée également un
      * écouteur de souris pour gérer les événements de clic sur la case à cocher.
      * </p>
      *
-     * @param c         La case à cocher à personnaliser.
+     * @param c          La case à cocher à personnaliser.
      * @param checkSize  La taille de la case à cocher.
      * @param bgColor    La couleur de fond de la case à cocher.
      * @param focusColor La couleur de focus de la case à cocher.
@@ -152,7 +152,8 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
             /**
              * Méthode appelée lorsque la souris entre dans la zone de la case à cocher.
              * <p>
-             * Change la couleur de fond lorsque la souris entre dans la zone de la case à cocher.
+             * Change la couleur de fond lorsque la souris entre dans la zone de la case à
+             * cocher.
              * </p>
              *
              * @param e L'événement de la souris.
@@ -165,7 +166,8 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
             /**
              * Méthode appelée lorsque la souris sort de la zone de la case à cocher.
              * <p>
-             * Réinitialise la couleur de fond lorsque la souris sort de la zone de la case à cocher.
+             * Réinitialise la couleur de fond lorsque la souris sort de la zone de la case
+             * à cocher.
              * </p>
              *
              * @param e L'événement de la souris.
@@ -197,8 +199,9 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * Méthode de création de l'icône de la case à cocher sélectionnée.
      * <p>
      * Cette méthode crée une icône personnalisée pour la case à cocher
-     * avec une image de checkmark. Elle utilise la classe {@code BufferedImage} pour
-     * charger l'image à partir d'un fichier et la dessine sur la case à cocher.
+     * avec une image de checkmark. Elle utilise la classe {@code BufferedImage}
+     * pour charger l'image à partir d'un fichier et la dessine sur la case à
+     * cocher.
      * </p>
      *
      * @return L'icône personnalisée pour la case à cocher sélectionnée.
