@@ -316,6 +316,22 @@ public class PanelRecherche extends JPanel {
                 comboRegions.removeItem(s);
             }
         });
+        //Ajout d'actions listeners pour le JCombobox de villes
+        comboVilles.addActionListener(e -> {
+            String s = (String) comboVilles.getSelectedItem();
+            if (!resetting){
+                panelDescription.ajoutVille(s);
+                comboVilles.removeItem(s);
+            }
+        });
+        //Ajout d'actions listeners pour le JCombobox des Noms 
+        comboNoms.addActionListener(e -> {
+            String s = (String) comboNoms.getSelectedItem();
+            if (!resetting){
+                panelDescription.ajoutNom(s);
+                comboNoms.removeItem(s);
+            }
+        });
         // Ajout d'actions listeners pour le boutons aléatoires
         aleatoireButton.addActionListener(e -> {
             resetButton.doClick();
