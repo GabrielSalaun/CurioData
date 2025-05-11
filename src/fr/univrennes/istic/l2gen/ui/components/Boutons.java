@@ -27,7 +27,13 @@ public class Boutons extends JButton {
      * <p>
      * Initialise un bouton avec un nom spécifié et des couleurs de fond et de texte par défaut.
      * </p>
-     *
+     * <ul>
+     *     <li>Définit la couleur de texte à celle obtenue via {@link UIManagerConfigurateur#getCouleurBackground1()}.</li>
+     *     <li>Définit la couleur de fond à celle obtenue via {@link UIManagerConfigurateur#getCouleurElements()}.</li>
+     *     <li>Configure le bouton avec un fond transparent et sans bordure visible.</li>
+     *     <li>Active le changement d'apparence au survol et autorise la focalisation.</li>
+     *     <li>Ajoute des écouteurs de souris pour gérer les interactions avec le bouton.</li>
+     * </ul>
      * @param name Le nom du bouton.
      */
     public Boutons(String name) {
@@ -56,7 +62,13 @@ public class Boutons extends JButton {
      * <p>
      * Initialise un bouton avec un nom spécifié et des couleurs de fond et de texte personnalisées.
      * </p>
-     *
+     * <ul>
+     *     <li>Définit la couleur de texte avec la couleur spécifiée dans {@code foreground}.</li>
+     *     <li>Définit la couleur de fond avec la couleur spécifiée dans {@code background}.</li>
+     *     <li>Configure le bouton avec un fond transparent et sans bordure visible.</li>
+     *     <li>Active le changement d'apparence au survol et autorise la focalisation.</li>
+     *     <li>Ajoute des écouteurs de souris pour gérer les interactions avec le bouton.</li>
+     * </ul>
      * @param name        Le nom du bouton.
      * @param background  La couleur de fond du bouton.
      * @param foreground  La couleur de texte du bouton.
@@ -85,6 +97,9 @@ public class Boutons extends JButton {
      * Méthode de dessin du composant.
      * <p>
      * Redéfinit la méthode {@code paintComponent} pour dessiner le bouton avec des coins arrondis et une couleur de fond.
+     * Cette méthode est appelée lors du rendu graphique du bouton. Elle permet de personnaliser l'apparence du bouton 
+     * en dessinant un rectangle aux coins arrondis avec la couleur de fond spécifiée. La méthode appelle ensuite la méthode 
+     * {@code paintComponent} de la superclasse pour dessiner tout autre contenu du bouton (comme le texte, etc.).
      * </p>
      *
      * @param g Le contexte graphique utilisé pour dessiner le bouton.
@@ -118,6 +133,11 @@ public class Boutons extends JButton {
      * Méthode pour ajouter des écouteurs de souris au bouton.
      * <p>
      * Ajoute des écouteurs pour gérer les événements de survol, de clic et de relâchement de la souris.
+     * <ul>
+     *     <li>Survol de la souris : change la couleur de fond du bouton lorsque la souris entre dans la zone du bouton.</li>
+     *     <li>Clic de la souris : change la couleur de fond lorsque le bouton est pressé.</li>
+     *     <li>Relâchement de la souris : rétablit la couleur de fond originale du bouton lorsque le bouton est relâché.</li>
+     * </ul>
      * </p>
      */
     public void listeners() {
