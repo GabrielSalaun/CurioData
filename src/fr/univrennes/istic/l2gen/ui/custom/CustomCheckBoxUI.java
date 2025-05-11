@@ -107,6 +107,11 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * constructeur et ajoute un écouteur de souris pour gérer les événements de
      * clic.
      * </p>
+     * <p>
+     * Lorsqu'un utilisateur interagit avec la case à cocher, cette méthode assure que l'icône
+     * change en fonction de l'état de sélection de la case et que la couleur de fond varie
+     * lors du survol de la souris.
+     * </p>
      */
     public void initialize() {
         // Définir la couleur de fond de la case à cocher
