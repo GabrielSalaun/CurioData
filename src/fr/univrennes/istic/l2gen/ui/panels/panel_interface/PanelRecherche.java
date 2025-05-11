@@ -4,6 +4,9 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -41,6 +44,8 @@ public class PanelRecherche extends JPanel {
      */
     private List<String> listRegions;
 
+    private List<String> listVilles;
+
     /**
      * Liste des domaines thématiques à afficher dans le JComboBox.
      */
@@ -55,6 +60,8 @@ public class PanelRecherche extends JPanel {
      * Liste des régions à afficher dans le JComboBox.
      */
     private ComboBox<String> comboRegions;
+
+    private ComboBox<String> comboVilles;
 
     /**
      * Bouton de réinitialisation.
@@ -124,16 +131,20 @@ public class PanelRecherche extends JPanel {
         listTheme = new ArrayList<>();
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
+        listVilles = new ArrayList<>();
 
         // Initialisation des listes déroulantes
         comboDomaineThematique = new ComboBox<>(6);
         comboDepartements = new ComboBox<>(6);
         comboRegions = new ComboBox<>(6);
+        comboVilles = new ComboBox<>(6);
+
 
         // Initialisation des listes de thématiques, départements et régions
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
+        setVilles(donnees.getMusees());
     }
 
     /**
@@ -163,7 +174,7 @@ public class PanelRecherche extends JPanel {
         // Initialisation du panneau de ville
         JLabel rechercheVille = new JLabel("  Ville");
         add(rechercheVille); // Ajout du label de recherche de ville
-        add(new ComboBox<>(6)); // Ajout de la JComboBox de ville
+        add(comboVilles); // Ajout de la JComboBox de ville
 
         // Initialisation du panneau de nom
         JLabel rechercheNom = new JLabel("  Nom Officiel");
@@ -223,6 +234,19 @@ public class PanelRecherche extends JPanel {
         for (int i = 0; i < listRegions.size(); i++) {
             comboRegions.addItem(listRegions.get(i));
         }
+    }    
+    
+    /**
+     * Actualise les éléments de la JComboBox des villes.
+     * <p>
+     * Ajoute les éléments de la liste des villes à la JComboBox correspondante.
+     * </p>
+     */
+    public void initialiseJcomboxVilles() {
+        comboVilles.removeAllItems();
+        for (int i = 0; i < listVilles.size(); i++) {
+            comboVilles.addItem(listVilles.get(i));
+        }
     }
 
     /**
@@ -236,6 +260,7 @@ public class PanelRecherche extends JPanel {
         initialiseJcomboxThematiques();
         initialiseJcomboxDepartements();
         initialiseJcomboxRegions();
+        initialiseJcomboxVilles();
     }
 
     /**
@@ -386,6 +411,15 @@ public class PanelRecherche extends JPanel {
      */
     public void setRegions(List<String> region) {
         listRegions = region;
+    }
+
+    public void setVilles(List<Musee> musees) {
+        for(int i = 0 ; i < musees.size(); i++){
+            listVilles.add(musees.get(i).getVille());
+        }
+
+        // Suppression des doublons + trie
+        listVilles = listVilles.stream().distinct().sorted().collect(Collectors.toList());
     }
 
     /**
