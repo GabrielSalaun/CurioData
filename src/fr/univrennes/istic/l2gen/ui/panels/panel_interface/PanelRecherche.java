@@ -4,7 +4,6 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import javax.swing.JButton;
@@ -46,6 +45,8 @@ public class PanelRecherche extends JPanel {
 
     private List<String> listVilles;
 
+    private List<String> listNoms;
+
     /**
      * Liste des domaines thématiques à afficher dans le JComboBox.
      */
@@ -62,6 +63,8 @@ public class PanelRecherche extends JPanel {
     private ComboBox<String> comboRegions;
 
     private ComboBox<String> comboVilles;
+
+    private ComboBox<String> comboNoms;
 
     /**
      * Bouton de réinitialisation.
@@ -132,19 +135,22 @@ public class PanelRecherche extends JPanel {
         listDepartements = new ArrayList<>();
         listRegions = new ArrayList<>();
         listVilles = new ArrayList<>();
+        listNoms = new ArrayList<>();
 
         // Initialisation des listes déroulantes
         comboDomaineThematique = new ComboBox<>(6);
         comboDepartements = new ComboBox<>(6);
         comboRegions = new ComboBox<>(6);
         comboVilles = new ComboBox<>(6);
+        comboNoms = new ComboBox<>(6);
 
 
-        // Initialisation des listes de thématiques, départements et régions
+        // Initialisation des listes de thématiques, départements et régions, villes et noms des musées
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
         setVilles(donnees.getMusees());
+        setNoms(donnees.getMusees());
     }
 
     /**
@@ -179,7 +185,7 @@ public class PanelRecherche extends JPanel {
         // Initialisation du panneau de nom
         JLabel rechercheNom = new JLabel("  Nom Officiel");
         add(rechercheNom); // Ajout du label de recherche de nom
-        add(new ComboBox<>(6)); // Ajout de la JComboBox de nom
+        add(comboNoms); // Ajout de la JComboBox de nom
 
         // Initialisation du bouton de protection du musée
         JLabel activerProtectionMusee = new JLabel("  Selection Musée historique");
@@ -248,6 +254,18 @@ public class PanelRecherche extends JPanel {
             comboVilles.addItem(listVilles.get(i));
         }
     }
+    /**
+     * Actualise les éléments de la JComboBox des Noms de musées.
+     * <p>
+     * Ajoute les éléments de la liste des noms à la JComboBox correspondante.
+     * </p>
+     */
+    public void initialiseJcomboxNoms(){
+        comboNoms.removeAllItems();
+        for(int i = 0; i < listNoms.size(); i++){
+            comboNoms.addItem(listNoms.get(i));
+        }
+    }
 
     /**
      * Actualise toutes les JComboBox.
@@ -261,6 +279,7 @@ public class PanelRecherche extends JPanel {
         initialiseJcomboxDepartements();
         initialiseJcomboxRegions();
         initialiseJcomboxVilles();
+        initialiseJcomboxNoms();
     }
 
     /**
@@ -413,6 +432,11 @@ public class PanelRecherche extends JPanel {
         listRegions = region;
     }
 
+    /**
+     * Définit la liste des villes
+     * 
+     * @param musees Une liste  de {List<Musee>} contenant tous les musées de la base de données
+     */
     public void setVilles(List<Musee> musees) {
         for(int i = 0 ; i < musees.size(); i++){
             listVilles.add(musees.get(i).getVille());
@@ -420,6 +444,19 @@ public class PanelRecherche extends JPanel {
 
         // Suppression des doublons + trie
         listVilles = listVilles.stream().distinct().sorted().collect(Collectors.toList());
+    }
+
+    /**
+     * Définit la liste des noms des musées
+     * 
+     * @param musees Une liste  de {List<Musee>} contenant tous les musées de la base de données
+     */
+    public void setNoms(List<Musee> musees){
+        for(int i = 0; i < musees.size(); i++){
+            listNoms.add(musees.get(i).getNomOfficiel());
+        }
+
+        listNoms = listNoms.stream().distinct().sorted().collect(Collectors.toList());
     }
 
     /**
