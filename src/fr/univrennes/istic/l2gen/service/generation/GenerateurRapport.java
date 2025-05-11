@@ -163,6 +163,19 @@ public class GenerateurRapport {
         return doc.toString();
     }
 
+    /**
+     * Génère une chaîne de caractères contenant des informations sur la sélection actuelle,
+     * y compris la date et l'heure actuelles, ainsi que les domaines, régions et départements
+     * sélectionnés.
+     * <p>
+     * La méthode récupère la date et l'heure actuelles en tenant compte du fuseau horaire de l'utilisateur.
+     * Elle ajoute ensuite les informations sur les domaines thématiques, les régions et les départements
+     * sélectionnés, si ces derniers ne sont pas vides.
+     * </p>
+     *
+     * @return Une chaîne HTML contenant la date, l'heure et les informations sur la sélection des domaines,
+     *         régions et départements, formatée pour être affichée dans un rapport HTML.
+     */
     private String afficherInfos() {
         Calendar cal = Calendar.getInstance();
         TimeZone tz = cal.getTimeZone();
@@ -189,10 +202,27 @@ public class GenerateurRapport {
                         : "");
     }
 
+    /**
+     * Affiche le nombre de musées sélectionnés et le nombre total de musées disponibles
+     * 
+     * @return Une chaîne de caractères indiquant le nombre de musées sélectionnés et le nombre total
+     *         de musées disponibles, sous la forme "X musées sélectionnés sur Y musées disponibles".
+     */
     private String afficherNbMusees() {
         return donnees.getMuseesSelectionnes().size() + " musées sélectionnés sur 1227 musées disponibles.";
     }
 
+    /**
+     * Affiche le nombre de musées sélectionnés pour chaque domaine thématique.
+     * <p>
+     * Cette méthode génère une liste HTML des domaines thématiques et du nombre de musées sélectionnés
+     * qui correspondent à chaque domaine. Elle affiche cette liste uniquement si des musées ont été sélectionnés
+     * et si l'option d'affichage des musées par domaine thématique est activée.
+     * </p>
+     *
+     * @return Une chaîne HTML contenant la liste des domaines thématiques et le nombre de musées associés,
+     *         ou une chaîne vide si aucune donnée n'est disponible ou si l'affichage est désactivé.
+     */
     private String afficherNbMuseesDomaines() {
         if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesDomaines) {
             String str = "<h2>Nombres de musées par domaine thématique :</h2><ul>";
@@ -237,6 +267,17 @@ public class GenerateurRapport {
         }
     }
 
+    /**
+     * Affiche le nombre de musées sélectionnés par région.
+     * <p>
+     * Cette méthode génère une liste HTML des régions et du nombre de musées sélectionnés
+     * dans chaque région. Elle affiche cette liste uniquement si des musées ont été sélectionnés
+     * et si l'option d'affichage des musées par région est activée.
+     * </p>
+     *
+     * @return Une chaîne HTML contenant la liste des régions et le nombre de musées associés,
+     *         ou une chaîne vide si aucune donnée n'est disponible ou si l'affichage est désactivé.
+     */
     private String afficherNbMuseesDepartements() {
         if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesDepartements) {
             String str = "<h2>Nombres de musées par département :</h2><ul>";
@@ -259,6 +300,19 @@ public class GenerateurRapport {
         }
     }
 
+    /**
+     * Affiche les âges des musées sélectionnés.
+     * <p>
+     * Cette méthode génère une section HTML qui liste les âges des musées sélectionnés,
+     * ainsi que l'âge moyen de ces musées. Les âges sont calculés à partir de l'année de 
+     * création des musées, et l'âge moyen est basé sur les musées dont l'âge est spécifié.
+     * La section est affichée uniquement si l'option d'affichage des âges des musées est activée.
+     * </p>
+     *
+     * @return Une chaîne HTML contenant les âges des musées sélectionnés ainsi que l'âge moyen
+     *         des musées, ou une chaîne vide si l'affichage est désactivé.
+     *         Si l'âge moyen ne peut être calculé, un message "non spécifié" est retourné.
+     */
     private String afficherAgesMusees() {
         if (afficherAgesMusees) {
             String str = "<h2>Ages des musées sélectionnés :</h2><p>";
@@ -286,6 +340,20 @@ public class GenerateurRapport {
         }
     }
 
+    /**
+     * Affiche les diagrammes générés dans le rapport.
+     * <p>
+     * Cette méthode vérifie les options d'affichage des diagrammes pour les différents critères (domaines thématiques,
+     * critères de sélection, âges des musées) et génère une section HTML contenant les diagrammes correspondants.
+     * Chaque diagramme est inséré dans un élément <div> avec un identifiant "diagrammes". Les fichiers SVG des diagrammes
+     * sont récupérés à partir du disque et intégrés dans le rapport. Si le fichier SVG n'est pas trouvé, une exception est lancée.
+     * Les diagrammes sont redimensionnés en fonction de l'échelle (en utilisant un facteur de mise à l'échelle).
+     * </p>
+     *
+     * @return Une chaîne de caractères HTML contenant les diagrammes (en format SVG) pour les critères sélectionnés.
+     *         Si aucun diagramme n'est sélectionné, une chaîne vide est retournée.
+     *         En cas d'erreur de lecture d'un fichier SVG, une exception est levée.
+     */
     private String afficherGraphs() {
         String str = "<h2>Diagrammes :</h2><div id=\"diagrammes\">";
 
@@ -376,6 +444,18 @@ public class GenerateurRapport {
         return str + "</div>";
     }
 
+    /**
+     * Affiche la liste des musées sélectionnés dans le rapport.
+     * <p>
+     * Cette méthode génère une liste HTML des musées sélectionnés. Chaque élément de la liste inclut le nom officiel,
+     * la ville et l'URL du musée sous forme de lien cliquable. La liste est structurée sous un élément <ul> avec des éléments
+     * <li> pour chaque musée. Si aucun musée n'a été sélectionné ou si l'option d'affichage de la liste des musées est désactivée,
+     * la méthode retourne une chaîne vide.
+     * </p>
+     *
+     * @return Une chaîne de caractères HTML contenant une liste des musées sélectionnés sous forme de balises <ul> et <li>.
+     *         Si aucun musée n'est sélectionné ou si l'option d'affichage est désactivée, une chaîne vide est retournée.
+     */
     private String afficherListeMusees() {
         if (!donnees.getMuseesSelectionnes().isEmpty() && afficherListeMusees) {
             String str = "<h2>Liste des musées sélectionnés :</h2><ul id=\"liste-musees\">";
@@ -403,6 +483,7 @@ public class GenerateurRapport {
      *
      * @param nomFichier Le nom du fichier dans lequel enregistrer le rapport.
      * @param contenu    Le contenu HTML à enregistrer.
+     * @throws ErreurCritique Si une erreur d'entrée/sortie survient lors de l'enregistrement du fichier, une exception est lancée.
      */
     public void enregistrerRapport(String contenu) {
         try (BufferedWriter writer = new BufferedWriter(
