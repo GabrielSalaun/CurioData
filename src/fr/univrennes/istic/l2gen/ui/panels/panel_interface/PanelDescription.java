@@ -48,6 +48,10 @@ public class PanelDescription extends JPanel {
      */
     private static List<String> departements;
 
+    private static List<String> villes;
+
+    private static List<String> noms;
+
     /**
      * Le type de graphique sélectionné par l'utilisateur.
      */
@@ -67,6 +71,10 @@ public class PanelDescription extends JPanel {
      * JLabel affichant la liste des régions.
      */
     private JLabel descriptionReg;
+
+    private JLabel descriptionVilles;
+
+    private JLabel descriptionNoms;
 
     /**
      * JLabel affichant le type de graphique sélectionné.
@@ -131,6 +139,8 @@ public class PanelDescription extends JPanel {
         descriptionReg = new JLabel();
         // Ajout du titre pour le type de graphique
         descriptionTypeGraphique = new JLabel();
+        descriptionVilles = new JLabel();
+        descriptionNoms = new JLabel();
 
         // Stocker la fenetre global f dans la variable d'objet frame
         frame = f;
@@ -150,7 +160,7 @@ public class PanelDescription extends JPanel {
         this.add(titre); // Ajout du titre à la ligne 1
 
         informationsJPanel = new JPanel(); // Panel qui contient les éléments selectionnés par l'utilisateur 
-        informationsJPanel.setLayout(new GridLayout(4, 1, 0, 0)); // Le panel est une grille de 4 ligne et 1 colonne
+        informationsJPanel.setLayout(new GridLayout(6, 1, 0, 0)); // Le panel est une grille de 6 lignes et 1 colonne
 
         contenuPanelDescription(); // Actualisation des éléments
         ajouterElementAuJPanel();
@@ -184,24 +194,11 @@ public class PanelDescription extends JPanel {
         domaineThematiques = new ArrayList<>();
         departements = new ArrayList<>();
         regions = new ArrayList<>();
+        villes = new ArrayList<>();
+        noms = new ArrayList<>();
 
         typeGraphique = "Diagramme Vertical";
 
-        // Initialisation des JLabels
-        descriptionDT = new JLabel();
-        actualiseDomaineThematique();
-
-        // Ajout du titre pour le département
-        descriptionDepart = new JLabel();
-        actualiseDepartement();
-
-        // Ajout du titre pour la région
-        descriptionReg = new JLabel();
-        actualiseRegion();
-
-        // Ajout du titre pour le type de graphique
-        descriptionTypeGraphique = new JLabel();
-        actualiseTypeGraphique();
     }
 
     /**
@@ -217,6 +214,8 @@ public class PanelDescription extends JPanel {
         actualiseDomaineThematique();
         actualiseDepartement();
         actualiseRegion();
+        actualiseVilles();
+        actualiseNoms();
         actualiseTypeGraphique();
 
     }
@@ -229,6 +228,8 @@ public class PanelDescription extends JPanel {
         informationsJPanel.add(descriptionDT); // Ligne 2
         informationsJPanel.add(descriptionDepart); // Ligne 3
         informationsJPanel.add(descriptionReg); // Ligne 4
+        informationsJPanel.add(descriptionVilles);
+        informationsJPanel.add(descriptionNoms);
         informationsJPanel.add(descriptionTypeGraphique); // Ligne 5
 
         add(informationsJPanel); // Ajouter le Jpanel au Jpanel de l'objet
@@ -333,6 +334,42 @@ public class PanelDescription extends JPanel {
     }
 
     /**
+     * Actualise l'affichage des régions.
+     * <p>
+     * Met à jour le JLabel pour afficher tous les éléments de la liste des régions.
+     * </p>
+     */
+    public void actualiseVilles() {
+        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Villes </strong>: ");
+        for (int i = 0; i < villes.size(); i++) {
+            line.append(villes.get(i));
+            if (i < villes.size() - 1) {
+                line.append(" , "); // Ajout d'une virgule entre les éléments
+            }
+        }
+        line.append("</div></html>");
+        descriptionVilles.setText(line.toString()); // Mise à jour du JLabel
+    }
+
+    /**
+     * Actualise l'affichage des régions.
+     * <p>
+     * Met à jour le JLabel pour afficher tous les éléments de la liste des régions.
+     * </p>
+     */
+    public void actualiseNoms() {
+        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Noms des Musées </strong>: ");
+        for (int i = 0; i < noms.size(); i++) {
+            line.append(noms.get(i));
+            if (i < noms.size() - 1) {
+                line.append(" , "); // Ajout d'une virgule entre les éléments
+            }
+        }
+        line.append("</div></html>");
+        descriptionNoms.setText(line.toString()); // Mise à jour du JLabel
+    }
+
+    /**
      * Actualise l'affichage du type de graphique.
      * <p>
      * Met à jour le JLabel pour afficher le type de graphique sélectionné.
@@ -411,6 +448,32 @@ public class PanelDescription extends JPanel {
     public void ajoutDepartement(String variableAjouter) {
         if (verificationDupli(departements, variableAjouter)) { // Vérification de la duplication
             departements.add(variableAjouter); // Ajout de l'élément à la liste
+            actualisationPanelDroit(); // Synchronisation de la liste avec le JLabel
+            donnees.museesCorrespondants(); // Mise à jour des musées correspondants
+        }
+    }
+
+    /**
+     * Ajoute une région sélectionnée par l'utilisateur à la description.
+     *
+     * @param variableAjouter {@code String} élément à ajouter.
+     */
+    public void ajoutVille(String variableAjouter) {
+        if (verificationDupli(villes, variableAjouter)) { // Vérification de la duplication
+            villes.add(variableAjouter); // Ajout de l'élément à la liste
+            actualisationPanelDroit(); // Synchronisation de la liste avec le JLabel
+            donnees.museesCorrespondants(); // Mise à jour des musées correspondants
+        }
+    }
+
+    /**
+     * Ajoute une région sélectionnée par l'utilisateur à la description.
+     *
+     * @param variableAjouter {@code String} élément à ajouter.
+     */
+    public void ajoutNom(String variableAjouter) {
+        if (verificationDupli(noms, variableAjouter)) { // Vérification de la duplication
+            noms.add(variableAjouter); // Ajout de l'élément à la liste
             actualisationPanelDroit(); // Synchronisation de la liste avec le JLabel
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
