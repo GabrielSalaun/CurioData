@@ -57,7 +57,20 @@ public class GenerateurDiagramme {
     }
 
     /**
-     * Genere les diagrammes du PanelResultat et du rapport.
+     *Génère l’ensemble des diagrammes à afficher dans le panel de résultats
+     * et à inclure dans le rapport, en fonction des critères de sélection.
+     * <p>
+     * Cette méthode initialise les granularités (régions et départements sélectionnés),
+     * récupère la liste des musées sélectionnés, puis appelle les méthodes de génération
+     * des diagrammes :
+     * <ul>
+     *     <li>{@link #creationDiagrammeDomainesThematiques(Traitements)}</li>
+     *     <li>{@link #creationDiagrammeCriteres()}</li>
+     *     <li>{@link #creationDiagrammeAgeMusees(Traitements)}</li>
+     * </ul>
+     * Si aucun musée ne correspond aux critères, elle déclenche une
+     * {@link ErreurFonctionnelle} pour signaler l’absence de données exploitables.
+     * </p>
      */
     public static void genererDiagrammes() {
         // Initilaisation des listes pour la generation.
@@ -94,7 +107,15 @@ public class GenerateurDiagramme {
     /**
      * Génère le diagramme "Nombres de musée pour chaque domaine thématique par
      * granularités".
-     * 
+     * <p>
+     * La méthode parcourt l'ensemble des musées fournis par {@code data.getMusees()} et
+     * compte, pour chaque domaine thématique, le nombre de musées correspondants dans
+     * chaque granularité sélectionnée. Les musées peuvent être filtrés selon leur statut
+     * de protection, en fonction du paramètre {@code PanelRecherche.getProtectionMusee()}.
+     * Le diagramme est ensuite généré dynamiquement selon le type spécifié dans
+     * {@link PanelTypeGraphique#typeDiagramme}, légendé, colorié, sauvegardé en SVG
+     * et assigné à {@link PanelResultat}.
+     * </p>
      * @param data une instance de {@code Traitements}
      */
     private static void creationDiagrammeDomainesThematiques(Traitements data) {
@@ -224,6 +245,14 @@ public class GenerateurDiagramme {
     /**
      * Génère le diagramme "Nombres de musée de chaque granularites correspondants
      * aux critères de sélection".
+     * <p>
+     * La méthode parcourt les musées sélectionnés via la variable globale
+     * {@code museesSelectionnees}, en comptant ceux correspondant aux
+     * granularités présentes dans la liste {@code granularites}. Les résultats
+     * sont ensuite visualisés dans un diagramme dont le type dépend de
+     * {@link PanelTypeGraphique#typeDiagramme}. Le diagramme est ensuite
+     * légendé, colorié, sauvegardé en SVG, et affiché via {@link PanelResultat}.
+     * </p>
      */
     private static void creationDiagrammeCriteres() {
         // Initialisation du titre du diagramme.
@@ -332,7 +361,14 @@ public class GenerateurDiagramme {
 
     /**
      * Génère le diagramme "Nombres de musée par année de création".
-     * 
+     * <p>
+     * Cette méthode récupère les données des musées sélectionnés via la variable
+     * globale {@code museesSelectionnees}, comptabilise le nombre de musées créés
+     * chaque année, puis génère un diagramme selon le type sélectionné dans
+     * {@link PanelTypeGraphique#typeDiagramme}. Les données sont ensuite ajoutées
+     * au diagramme, légendées, coloriées, puis sauvegardées en SVG et affichées
+     * dans {@link PanelResultat}.
+     * </p>
      * @param data une instance de {@code Traitements}
      */
     private static void creationDiagrammeAgeMusees(Traitements data) {
@@ -422,9 +458,16 @@ public class GenerateurDiagramme {
 
     /**
      * Génère un tableau de couleurs pour les diagrammes.
-     * 
+     * <p>
+     * Les couleurs sont attribuées selon un cycle fixe de 8 couleurs prédéfinies :
+     * {@code "red"}, {@code "orange"}, {@code "yellow"}, {@code "lime"},
+     * {@code "green"}, {@code "cyan"}, {@code "blue"} et {@code "magenta"}.
+     * Si {@code size} dépasse 8, les couleurs sont répétées dans le même ordre.
+     * </p>
      * @param size taille du tableau en {@code int}
      * @return tableau de couleurs en {@code String[]}
+     * @throws ErreurCritique si une erreur de génération inattendue survient
+     *                        (par exemple, une valeur de taille incohérente)
      */
     private static String[] genererCouleurs(int size) {
         String[] couleurs = new String[size];
@@ -449,10 +492,17 @@ public class GenerateurDiagramme {
 
     /**
      * Sauvegarde le contenu SVG dans un fichier pour l'affichage.
-     * 
+     * <p>
+     * Cette méthode crée un fichier SVG à partir des données fournies par une instance
+     * de {@link IDataVisualiseur}. Le fichier est enregistré dans le répertoire défini
+     * par la propriété {@code Propriete.getCheminDossierDiagramme()}. Le répertoire
+     * est créé s'il n'existe pas. Le contenu du fichier est encodé en UTF-8.
+     * </p>
      * @param nomFichier nom du fichier de sauvegarde en {@code String}
      * @param contenu    forme géométrique en {@code SVG}
      * @param chemin     chemin du fichier en {@code String}
+     * @throws ErreurCritique si une erreur survient lors de l’écriture dans le fichier
+     *                        ou si une exception inattendue est levée durant la sauvegarde
      */
     private static void sauvegarderSVG(String nomFichier, IDataVisualiseur diag) {
         File repertoire = new File(Propriete.getCheminDossierDiagramme()); // Crée un objet File pour le répertoire
