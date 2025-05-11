@@ -27,28 +27,49 @@ public class Musee {
     private String url;
     private String coordonnees;
 
-    // Création d'ArrayList pour les thèmes et pour les domaines thématiques du musée
+    /**
+     * Constructeur de la classe `Musee`.
+     * <p>
+     * Ce constructeur initialise les listes des thèmes et des domaines thématiques du musée comme des listes vides.
+     * </p>
+     */
     public Musee() {
         this.themes = new ArrayList<>();
         this.domainesThematiques = new ArrayList<>();
     }
 
-    // Récupère le nom officiel du musée
+    /**
+     * Récupère le nom officiel du musée.
+     * 
+     * @return Le nom officiel du musée.
+     */
     public String getNomOfficiel() {
         return nomOfficiel;
     }
 
-    // Récupère la région où se trouve le musée
+    /**
+     * Récupère la région où se trouve le musée.
+     * 
+     * @return La région où se trouve le musée.
+     */
     public String getRegion() {
         return region;
     }
 
-    // Récupère le département où se trouve le musée
+     /**
+     * Récupère le département où se trouve le musée.
+     * 
+     * @return Le département où se trouve le musée.
+     */
     public String getDepartement() {
         return departement;
     }
 
-    // Récupère la liste des domaines thématiques du musée
+    /**
+     * Ajoute un domaine thématique à la liste des domaines thématiques du musée.
+     * 
+     * @param domaineThematique Le domaine thématique à ajouter.
+     */
     public List<String> getDomainesThematiques() {
         return domainesThematiques;
     }
@@ -98,7 +119,11 @@ public class Musee {
         return coordonnees;
     }
 
-    // Modifie le nom officiel du musée
+    /**
+     * Modifie le nom officiel du musée.
+     * 
+     * @param nom Le nouveau nom officiel du musée.
+     */
     public void setNomOfficiel(String nom) {
         this.nomOfficiel = nom;
     }
