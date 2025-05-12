@@ -48,8 +48,14 @@ public class PanelDescription extends JPanel {
      */
     private static List<String> departements;
 
+    /**
+     * Liste contenant les villes sélectionnées par l'utilisateur.
+     */
     private static List<String> villes;
 
+    /**
+     * Liste contenant les noms de musées sélectionnés par l'utilisateur.
+     */
     private static List<String> noms;
 
     /**
@@ -72,8 +78,14 @@ public class PanelDescription extends JPanel {
      */
     private JLabel descriptionReg;
 
+    /**
+     * JLabel affichant la liste des villes.
+     */
     private JLabel descriptionVilles;
 
+    /**
+     * JLabel affichant la liste des noms de musées.
+     */
     private JLabel descriptionNoms;
 
     /**
@@ -86,15 +98,108 @@ public class PanelDescription extends JPanel {
      */
     private static Traitements donnees;
 
+    /**
+     * Fenêtre principale de l'application.
+     */
     private JFrame frame;
 
+    /**
+     * Bouton pour afficher la fenêtre de description.
+     */
     private Boutons button;
 
+    /**
+     * Bouton pour quitter la fenêtre de description.
+     */
     private Boutons boutonQuitter;
 
+    /**
+     * Panneau de description droit.
+     * <p>
+     * Panneau qui affiche les informations sélectionnées par l'utilisateur.
+     * </p>
+     */
     private PanelDescription descriptionPanelDroit;
 
+    /**
+     * JPanel contenant les informations sélectionnées par l'utilisateur.
+     */
     private JPanel informationsJPanel;
+
+    /**
+     * Récupère la liste des domaines thématiques sélectionnés.
+     * <p>
+     * Renvoie la liste des domaines thématiques sélectionnés par l'utilisateur.
+     * </p>
+     *
+     * @return {@code List<String>} Liste des domaines thématiques sélectionnés.
+     */
+    public static List<String> getDomainesSelectionnees() {
+        return domaineThematiques;
+    }
+
+    /**
+     * Récupère la liste des départements sélectionnés.
+     * <p>
+     * Renvoie la liste des départements sélectionnés par l'utilisateur.
+     * </p>
+     *
+     * @return {@code List<String>} Liste des départements sélectionnés.
+     */
+    public static List<String> getDepartementsSelectionnees() {
+        return departements;
+    }
+
+    /**
+     * Récupère la liste des régions sélectionnées.
+     * <p>
+     * Renvoie la liste des régions sélectionnées par l'utilisateur.
+     * </p>
+     *
+     * @return {@code List<String>} Liste des régions sélectionnées.
+     */
+    public static List<String> getRegionsSelectionnees() {
+        return regions;
+    }
+
+    public static String getTypeGraphique() {
+        return typeGraphique;
+    }
+
+    /**
+     * Récupère l'instance de {@code Traitements} utilisée pour gérer les données.
+     *
+     * @return {@code Traitements} Instance de la classe {@code Traitements}.
+     */
+    public static Traitements getDonnees() {
+        return donnees;
+    }
+
+    /**
+     * Définit les données à utiliser pour le traitement.
+     * <p>
+     * Permet de définir une instance de la classe {@code Traitements} pour gérer
+     * les données.
+     * </p>
+     *
+     * @param traitement Une instance de la classe {@code Traitements}.
+     */
+    public void setTraitement(Traitements traitement) {
+        donnees = traitement;
+    }
+    
+    /**
+     * Définit la fenetre global de l'application.
+     * <p>
+     * Permet d'ajouter l'objet de la fenetre global {@code JFrame} pour gérer 
+     * la fenetre
+     * </p>
+     * 
+     * @param frame L'objet de la classe {@code JFrame}
+     */
+    public void setJFrame(JFrame frame) {
+        this.frame = frame;
+    }
 
     /**
      * Constructeur du panneau descritption exclusif au Panel Gauche
@@ -521,81 +626,6 @@ public class PanelDescription extends JPanel {
             }
 
         });
-    }
-
-    /**
-     * Récupère la liste des domaines thématiques sélectionnés.
-     * <p>
-     * Renvoie la liste des domaines thématiques sélectionnés par l'utilisateur.
-     * </p>
-     *
-     * @return {@code List<String>} Liste des domaines thématiques sélectionnés.
-     */
-    public static List<String> getDomainesSelectionnees() {
-        return domaineThematiques;
-    }
-
-    /**
-     * Récupère la liste des départements sélectionnés.
-     * <p>
-     * Renvoie la liste des départements sélectionnés par l'utilisateur.
-     * </p>
-     *
-     * @return {@code List<String>} Liste des départements sélectionnés.
-     */
-    public static List<String> getDepartementsSelectionnees() {
-        return departements;
-    }
-
-    /**
-     * Récupère la liste des régions sélectionnées.
-     * <p>
-     * Renvoie la liste des régions sélectionnées par l'utilisateur.
-     * </p>
-     *
-     * @return {@code List<String>} Liste des régions sélectionnées.
-     */
-    public static List<String> getRegionsSelectionnees() {
-        return regions;
-    }
-
-    public static String getTypeGraphique() {
-        return typeGraphique;
-    }
-
-    /**
-     * Récupère l'instance de {@code Traitements} utilisée pour gérer les données.
-     *
-     * @return {@code Traitements} Instance de la classe {@code Traitements}.
-     */
-    public static Traitements getDonnees() {
-        return donnees;
-    }
-
-    /**
-     * Définit les données à utiliser pour le traitement.
-     * <p>
-     * Permet de définir une instance de la classe {@code Traitements} pour gérer
-     * les données.
-     * </p>
-     *
-     * @param traitement Une instance de la classe {@code Traitements}.
-     */
-    public void setTraitement(Traitements traitement) {
-        donnees = traitement;
-    }
-    
-    /**
-     * Définit la fenetre global de l'application.
-     * <p>
-     * Permet d'ajouter l'objet de la fenetre global {@code JFrame} pour gérer 
-     * la fenetre
-     * </p>
-     * 
-     * @param frame L'objet de la classe {@code JFrame}
-     */
-    public void setJFrame(JFrame frame) {
-        this.frame = frame;
     }
 
     /**

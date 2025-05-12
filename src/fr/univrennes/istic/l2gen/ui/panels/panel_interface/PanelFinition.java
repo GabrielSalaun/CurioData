@@ -52,6 +52,19 @@ public class PanelFinition extends JPanel {
     private PanelResultat panelDroit;
 
     /**
+     * Définit les données à utiliser pour le traitement.
+     * <p>
+     * Permet de définir une instance de la classe {@code Traitements} pour gérer
+     * les données.
+     * </p>
+     *
+     * @param donnee Une instance de la classe {@code Traitements}.
+     */
+    public void setDonnees(Traitements donnee) {
+        donnees = donnee;
+    }
+
+    /**
      * Constructeur du panneau de finition.
      * <p>
      * Initialise les listes de granulités et de critères, configure le panneau,
@@ -135,18 +148,5 @@ public class PanelFinition extends JPanel {
                 frame.setVisible(true);
             }
         });
-    }
-
-    /**
-     * Définit les données à utiliser pour le traitement.
-     * <p>
-     * Permet de définir une instance de la classe {@code Traitements} pour gérer
-     * les données.
-     * </p>
-     *
-     * @param donnee Une instance de la classe {@code Traitements}.
-     */
-    public void setDonnees(Traitements donnee) {
-        donnees = donnee;
     }
 }

@@ -1,7 +1,6 @@
 package src.fr.univrennes.istic.l2gen.exceptions;
 
 import java.awt.AWTEvent;
-import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -10,7 +9,6 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
 import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;

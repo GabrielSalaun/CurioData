@@ -1,11 +1,8 @@
 package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import javax.swing.JLabel;
-import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.BorderLayout;
@@ -31,33 +28,118 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * </p>
  *
  * @author CurioData
+ * @version 1.0
  */
 public class PanelParametre extends JPanel {
-
-    // Champs de PanelConfigParametre
-    private JLabel ageMusee;
+    /**
+     * Champ représentant la case à cocher pour afficher l'âge des musées.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si l'âge des musées
+     * doit être inclus dans le rapport généré.
+     * </p>
+     */
     private CheckBox ageMuseeCheckBox;
-    private JLabel nbMuseeDomaine;
+
+    /**
+     * Champ représentant la case à cocher pour afficher le nombre de musées
+     * par domaine.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si le nombre de musées
+     * par domaine doit être inclus dans le rapport généré.
+     * </p>
+     */
     private CheckBox nbMuseeDomaineCheckBox;
-    private JLabel nbMuseeRegion;
+
+    /**
+     * Champ représentant la case à cocher pour afficher le nombre de musées
+     * par région.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si le nombre de musées
+     * par région doit être inclus dans le rapport généré.
+     * </p>
+     */
     private CheckBox nbMuseeRegionCheckBox;
-    private JLabel nbMuseeDepartement;
+
+    /**
+     * Champ représentant la case à cocher pour afficher le nombre de musées
+     * par département.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si le nombre de musées
+     * par département doit être inclus dans le rapport généré.
+     * </p>
+     */
     private CheckBox nbMuseeDepartementCheckBox;
-    private JLabel graphiqueDomaine;
+
+    /**
+     * Champ représentant la case à cocher pour afficher les graphiques par domaine.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si les graphiques par domaine
+     * doivent être inclus dans le rapport généré.
+     * </p>
+     */
     private CheckBox graphiqueDomaineCheckBox;
-    private JLabel graphiqueCritere;
+
+    /**
+     * Champ représentant la case à cocher pour afficher les graphiques par critère.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si les graphiques par critère
+     * doivent être inclus dans le rapport généré.
+     * </p>
+     */
     private CheckBox graphiqueCritereCheckBox;
-    private JLabel graphiqueAge;
+
+    /**
+     * Champ représentant la case à cocher pour afficher les graphiques par âge.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si les graphiques par âge
+     * doivent être inclus dans le rapport généré.
+     * </p>
+     */
     private CheckBox graphiqueAgeCheckBox;
-    private JLabel listeMusee;
+
+    /**
+     * Champ représentant la case à cocher pour afficher la liste des musées.
+     * <p>
+     * Cette case permet à l'utilisateur de sélectionner si la liste des musées
+     * doit être incluse dans le rapport généré.
+     * </p>
+     */
     private CheckBox listeMuseeCheckBox;
 
-    // Champs de PanelParametre
-    private JButton rapport;
-    private JLabel statistiques;
+    /**
+     * Champ représentant les données à traiter.
+     * <p>
+     * Cette variable est utilisée pour stocker les données nécessaires au
+     * traitement et à la génération du rapport.
+     * </p>
+     */
     private Traitements donnees;
+
+    /**
+     * Champ représentant le panneau de résultat.
+     * <p>
+     * Ce panneau est utilisé pour afficher les résultats du traitement
+     * après la génération du rapport.
+     * </p>
+     */
     private PanelResultat panelDroit;
+
+    /**
+     * Champ représentant la fenêtre principale de l'application.
+     * <p>
+     * Cette variable est utilisée pour gérer la fenêtre de l'application
+     * et pour la fermer après la génération du rapport.
+     * </p>
+     */
     private JFrame frame;
+
+    /**
+     * Champ représentant le générateur de rapport.
+     * <p>
+     * Cette variable est utilisée pour générer le rapport HTML en fonction
+     * des options sélectionnées par l'utilisateur.
+     * </p>
+     */
     private GenerateurRapport generateur;
 
     /**
@@ -92,69 +174,73 @@ public class PanelParametre extends JPanel {
      * </p>
      */
     private void contenuConfigPanel() {
+        // Création d'un panneau avec une disposition en grille
+        // pour organiser les labels et les cases à cocher
         JPanel panelInteraction = new JPanel(new GridLayout(0, 2, 0, 4));
+        // Configuration de la taille préférée du panneau
         panelInteraction.setPreferredSize(new Dimension(240, 180));
 
-        ageMusee = new JLabel("  Âge des musées :");
+        // Ajout des labels et des cases à cocher pour chaque option
+        JLabel ageMusee = new JLabel("  Âge des musées :");
         ageMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(ageMusee);
-        panelInteraction.add(ageMuseeCheckBox);
+        panelInteraction.add(ageMusee); // Ajout du label
+        panelInteraction.add(ageMuseeCheckBox); // Ajout de la case à cocher
 
-        nbMuseeDomaine = new JLabel("  Nombre de musées par domaine :");
+        JLabel nbMuseeDomaine = new JLabel("  Nombre de musées par domaine :");
         nbMuseeDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(nbMuseeDomaine);
-        panelInteraction.add(nbMuseeDomaineCheckBox);
+        panelInteraction.add(nbMuseeDomaine); // Ajout du label
+        panelInteraction.add(nbMuseeDomaineCheckBox); // Ajout de la case à cocher
 
-        nbMuseeRegion = new JLabel("  Nombre de musées par région :");
+        JLabel nbMuseeRegion = new JLabel("  Nombre de musées par région :");
         nbMuseeRegionCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(nbMuseeRegion);
-        panelInteraction.add(nbMuseeRegionCheckBox);
+        panelInteraction.add(nbMuseeRegion); // Ajout du label
+        panelInteraction.add(nbMuseeRegionCheckBox); // Ajout de la case à cocher
 
-        nbMuseeDepartement = new JLabel("  Nombre de musées par département :");
+        JLabel nbMuseeDepartement = new JLabel("  Nombre de musées par département :");
         nbMuseeDepartementCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(nbMuseeDepartement);
-        panelInteraction.add(nbMuseeDepartementCheckBox);
+        panelInteraction.add(nbMuseeDepartement); // Ajout du label
+        panelInteraction.add(nbMuseeDepartementCheckBox); // Ajout de la case à cocher
 
-        graphiqueDomaine = new JLabel("  Graphique Domaines:");
+        JLabel graphiqueDomaine = new JLabel("  Graphique Domaines:");
         graphiqueDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(graphiqueDomaine);
-        panelInteraction.add(graphiqueDomaineCheckBox);
+        panelInteraction.add(graphiqueDomaine); // Ajout du label
+        panelInteraction.add(graphiqueDomaineCheckBox); // Ajout de la case à cocher
 
-        graphiqueCritere = new JLabel("  Graphique Critères:");
+        JLabel graphiqueCritere = new JLabel("  Graphique Critères:");
         graphiqueCritereCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(graphiqueCritere);
-        panelInteraction.add(graphiqueCritereCheckBox);
+        panelInteraction.add(graphiqueCritere); // Ajout du label
+        panelInteraction.add(graphiqueCritereCheckBox); // Ajout de la case à cocher
 
-        graphiqueAge = new JLabel("  Graphique Ages :");
+        JLabel graphiqueAge = new JLabel("  Graphique Ages :");
         graphiqueAgeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(graphiqueAge);
-        panelInteraction.add(graphiqueAgeCheckBox);
+        panelInteraction.add(graphiqueAge); // Ajout du label
+        panelInteraction.add(graphiqueAgeCheckBox); // Ajout de la case à cocher
 
-        listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
+        JLabel listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
         listeMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
                 UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(listeMusee);
-        panelInteraction.add(listeMuseeCheckBox);
+        panelInteraction.add(listeMusee); // Ajout du label
+        panelInteraction.add(listeMuseeCheckBox); // Ajout de la case à cocher
 
-        add(panelInteraction, BorderLayout.CENTER);
+        add(panelInteraction, BorderLayout.CENTER); // Ajout du panneau de configuration au panneau principal
     }
 
     /**
      * Méthode permettant d'ajouter les autres composants au panneau.
      */
     public void contenuPanel() {
-        statistiques = new JLabel("  Veuillez cocher les cases pour les faire apparaître dans le rapport :");
+        JLabel statistiques = new JLabel("  Veuillez cocher les cases pour les faire apparaître dans le rapport :");
         statistiques.setPreferredSize(new Dimension(300, 50));
         add(statistiques, BorderLayout.NORTH);
 
-        rapport = new Boutons("  Générer le rapport");
+        Boutons rapport = new Boutons("  Générer le rapport");
         rapport.setPreferredSize(new Dimension(300, 50));
         add(rapport, BorderLayout.SOUTH);
 
@@ -172,14 +258,45 @@ public class PanelParametre extends JPanel {
         rapport.addActionListener(e -> {
             String rapportHTML = generateur.genererRapportHTML("Rapport",
                     "Rapport de l'application CurioData, d'après vos critères.");
-            donnees.museesCorrespondants();
-            panelDroit.affichageResultats();
-            generateur.enregistrerRapport(rapportHTML);
+            donnees.museesCorrespondants(); // Appel de la méthode pour obtenir les musées correspondants
+            panelDroit.affichageResultats(); // Affichage des résultats dans le panneau de droite
+            generateur.enregistrerRapport(rapportHTML); // Enregistrement du rapport HTML
 
+            // Ouverture du fichier HTML généré dans le navigateur par défaut
             File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
             try {
-                Desktop.getDesktop().browse(htmlFile.toURI());
-            } catch (IOException ex) {
+                // Chemins d'accès aux navigateurs selon le système d'exploitation
+                String cheminFirefoxWindows = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
+                String cheminFirefoxLinux = "/usr/bin/firefox";
+                String cheminFirefoxMac = "/Applications/Firefox.app/Contents/MacOS/firefox-bin";
+
+                // Vérification du système d'exploitation
+                String os = System.getProperty("os.name").toLowerCase();
+                boolean firefoxLance = false; // Variable pour vérifier si Firefox a été lancé
+                
+                // Lancement de Firefox si disponible, sinon ouvrir avec le navigateur par défaut
+                // Si windows et que le chemin de Firefox existe
+                if (os.contains("win") && new File(cheminFirefoxWindows).exists()) { 
+                    Runtime.getRuntime().exec(new String[]{cheminFirefoxWindows, htmlFile.getAbsolutePath()});
+                    firefoxLance = true;
+
+                // Si Linux et que le chemin de Firefox existe
+                } else if (os.contains("linux") && new File(cheminFirefoxLinux).exists()) { // Linux
+                    Runtime.getRuntime().exec(new String[]{cheminFirefoxLinux, htmlFile.getAbsolutePath()});
+                    firefoxLance = true;
+
+                // Si Mac et que le chemin de Firefox existe
+                } else if (os.contains("mac") && new File(cheminFirefoxMac).exists()) { // Mac
+                    Runtime.getRuntime().exec(new String[]{cheminFirefoxMac, htmlFile.getAbsolutePath()});
+                    firefoxLance = true;
+                }
+
+                // Si Firefox n'est pas disponible, ouvrir avec le navigateur par défaut
+                if (!firefoxLance) {
+                    Desktop.getDesktop().browse(htmlFile.toURI());
+                }
+
+            } catch (IOException ex) { // TODO : Gérer l'exception, centraliser valeur
                 throw new ErreurCritique("Veuillez vérifier le code", PanelParametre.class,
                         new IOException("Erreur d'ouverture du fichier HTML"));
             } finally {
