@@ -620,10 +620,18 @@ public class PanelDescription extends JPanel {
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
     }
-
+    /**
+     * Action Listener pour afficher le panelDescriptionDroit
+     * 
+     * <p>
+     * Le bouton permet d'afficher le panelDescription, tout en 
+     * respectant une harmonie avec le panelCarteIdentité.
+     * De plus, un clique sur le bouton d'affichage alors que le panelDroit est affiché permet de le quitter 
+     * </p>
+     */
     public void actionListener() {
         button.addActionListener(new ActionListener() {
-
+            
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (descriptionPanelDroit == null) {
@@ -637,7 +645,14 @@ public class PanelDescription extends JPanel {
 
         });
     }
-
+    /**
+     * Action listener permettant de quitter le PanelDescriptionDroit
+     * 
+     * <p>
+     * Un clique de l'utilisateur sur le bouton quitter,
+     * permet de quitter l'affichage du panelDescriptionDroit
+     * </p>
+     */
     public void actionListenerPanelDroit() {
         boutonQuitter.addActionListener(new ActionListener() {
 
