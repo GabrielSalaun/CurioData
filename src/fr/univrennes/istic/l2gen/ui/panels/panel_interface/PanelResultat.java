@@ -26,12 +26,43 @@ import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code PanelResultat}.
+ * La classe {@code PanelResultat} représente un panneau d'affichage des
+ * résultats qui présente des diagrammes et des informations détaillées sur les
+ * musées en fonction des critères et des granularités sélectionnés par
+ * l'utilisateur.
  * <p>
- * Cette classe représente un panneau de résultats qui affiche des diagrammes et
- * des informations sur les musées en fonction des critères et granularités sélectionnés.
- * Elle hérite de {@code Scrollpane}.
+ * Cette classe hérite de {@code ScrollPane}, ce qui permet d'afficher
+ * dynamiquement un contenu potentiellement long ou volumineux dans une zone
+ * défilable, incluant des graphiques et des données de manière fluide. Les
+ * résultats sont présentés sous forme de visuels (comme des diagrammes) et de
+ * tableaux d'informations qui peuvent être personnalisés selon les besoins de
+ * l'utilisateur.
  * </p>
+ * <p>
+ * Les principaux objectifs de ce panneau sont :
+ * </p>
+ * <ul>
+ * <li>Afficher des diagrammes pour illustrer les statistiques relatives aux
+ * musées.</li>
+ * <li>Présenter des informations détaillées et organisées selon des critères
+ * tels que l'année de création, la région, ou le type de musée, entre
+ * autres.</li>
+ * <li>Permettre à l'utilisateur de visualiser les résultats sous différentes
+ * granularités et filtres.</li>
+ * </ul>
+ * <p>
+ * Le panneau s'adapte en fonction des interactions de l'utilisateur, permettant
+ * de personnaliser l'affichage des résultats, qu'il s'agisse de graphiques
+ * interactifs ou de données tabulaires.
+ * </p>
+ * <p>
+ * Exemple d'utilisation :
+ * </p>
+ * 
+ * <pre>{@code
+ * PanelResultat panel = new PanelResultat();
+ * panel.addResults(data, "diagrams");
+ * }</pre>
  *
  * @author CurioData
  * @version 1.0
@@ -69,17 +100,26 @@ public class PanelResultat extends Scrollpane {
     /**
      * Fenêtre principale associée à ce panneau.
      */
-    private JFrame frame;
+    private JFrame mainFrame;
 
     /**
      * Méthode de tri actuelle.
      */
-    private String sortingMethod;
+    private String methodeTri;
 
     /**
      * Panneau de carte d'identité pour afficher les détails d'un musée.
      */
-    private static PanelCarteIdentite panelCI;
+    private static PanelCarteIdentite panelCarteIdentite;
+
+    /**
+     * Définit le JFrame parent pour ce panneau.
+     *
+     * @param frame Le JFrame parent.
+     */
+    public void setJFrame(JFrame frame) {
+        this.mainFrame = frame; // Définit la fenêtre principale associée à ce panneau
+    }
 
     /**
      * Constructeur du panneau de résultats.
@@ -94,7 +134,7 @@ public class PanelResultat extends Scrollpane {
         // Initialisation de la liste des diagrammes
         PanelResultat.diags = new TreeMap<>();
         // Définition de la méthode de tri par défaut
-        this.sortingMethod = "nom";
+        this.methodeTri = "nom";
 
         // Configuration des propriétés du panneau
         setDoubleBuffered(true); // Active le double buffering pour améliorer le rendu
@@ -140,13 +180,14 @@ public class PanelResultat extends Scrollpane {
         panelFinal.setLayout(new BoxLayout(panelFinal, BoxLayout.Y_AXIS)); // Disposition verticale des composants
 
         // Fermeture du panneau de carte d'identité s'il est ouvert
-        if (panelCI != null) {
-            panelCI.quitter(); // Ferme le panneau de carte d'identité
+        if (panelCarteIdentite != null) {
+            panelCarteIdentite.quitter(); // Ferme le panneau de carte d'identité
         }
 
         // Récupération des musées sélectionnés
         List<Musee> musees = new ArrayList<>();
-        musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes()); // Ajoute les musées sélectionnés à la liste
+        musees.addAll(PanelDescription.getDonnees().getMuseesSelectionnes()); // Ajoute les musées sélectionnés à la
+                                                                              // liste
 
         // Création du label de texte pour les liens des musées
         JLabel texte = new JLabel("Liens des musées correspondants à la sélection :\n");
@@ -154,12 +195,6 @@ public class PanelResultat extends Scrollpane {
 
         // Suppression de tous les composants du panneau interne
         panelFinal.removeAll(); // Supprime tous les composants actuels du panneau interne
-
-        // Attente de 500 ms (à revoir)
-        double time = System.currentTimeMillis();
-        while (System.currentTimeMillis() - time < 500) {
-            // TODO : à revoir
-        }
 
         // Création et ajout du titre du panneau
         JLabel titre = new JLabel("Résultat de la recherche :");
@@ -189,11 +224,14 @@ public class PanelResultat extends Scrollpane {
                 try {
                     // Résolution du chemin du fichier de diagramme
                     String resolvedPath = null;
-                    if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
+                    if (path.equals(
+                            Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeDomaineThematique())) {
                         resolvedPath = pathDomaine;
-                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere())) {
+                    } else if (path
+                            .equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeCritere())) {
                         resolvedPath = pathCritere;
-                    } else if (path.equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation())) {
+                    } else if (path
+                            .equals(Propriete.getCheminDossierDiagramme() + Propriete.getNomDiagrammeAnneeCreation())) {
                         resolvedPath = pathCreation;
                     }
 
@@ -215,66 +253,76 @@ public class PanelResultat extends Scrollpane {
         }
 
         // Création des boutons de tri
-        JButton sortButton1 = new Boutons("Trier par Noms");
-        JButton sortButton2 = new Boutons("Trier par Régions");
-        JButton sortButton3 = new Boutons("Trier par Départements");
+        JButton sortButtonNom = new Boutons("Trier par Noms");
+        JButton sortButtonRegion = new Boutons("Trier par Régions");
+        JButton sortButtonDepartement = new Boutons("Trier par Départements");
 
         // Ajout des écouteurs d'action pour les boutons de tri
-        sortButton1.addActionListener(e -> {
-            sortingMethod = "nom"; // Définit la méthode de tri par nom
+        sortButtonNom.addActionListener(e -> {
+            methodeTri = "nom"; // Définit la méthode de tri par nom
             affichageResultats(); // Met à jour l'affichage des résultats
         });
 
-        sortButton2.addActionListener(e -> {
-            sortingMethod = "région"; // Définit la méthode de tri par région
+        sortButtonRegion.addActionListener(e -> {
+            methodeTri = "région"; // Définit la méthode de tri par région
             affichageResultats(); // Met à jour l'affichage des résultats
         });
 
-        sortButton3.addActionListener(e -> {
-            sortingMethod = "département"; // Définit la méthode de tri par département
+        sortButtonDepartement.addActionListener(e -> {
+            methodeTri = "département"; // Définit la méthode de tri par département
             affichageResultats(); // Met à jour l'affichage des résultats
         });
 
         // Ajout du label de texte et des boutons de tri au panneau
         panelFinal.add(texte); // Ajoute le label de texte au panneau
-        panelFinal.add(sortButton1); // Ajoute le bouton de tri par nom au panneau
-        panelFinal.add(sortButton2); // Ajoute le bouton de tri par région au panneau
-        panelFinal.add(sortButton3); // Ajoute le bouton de tri par département au panneau
+        panelFinal.add(sortButtonNom); // Ajoute le bouton de tri par nom au panneau
+        panelFinal.add(sortButtonRegion); // Ajoute le bouton de tri par région au panneau
+        panelFinal.add(sortButtonDepartement); // Ajoute le bouton de tri par département au panneau
 
         // Tri des musées en fonction de la méthode de tri sélectionnée
-        switch (sortingMethod) {
-            case "nom" -> {
+        switch (methodeTri) {
+            case "nom" -> { // tri en fonction du nom
                 musees.sort(new Comparator<Musee>() {
                     @Override
-                    public int compare(Musee o1, Musee o2) {
-                        return o1.getNomOfficiel().compareTo(o2.getNomOfficiel()); // Tri par nom
+                    public int compare(Musee museum1, Musee museum2) {
+                        // Tri par nom officiel des musées
+                        return museum1.getNomOfficiel().compareTo(museum2.getNomOfficiel());
                     }
                 });
             }
-            case "région" -> {
+            case "région" -> { // tri en fonction de la région
                 musees.sort(new Comparator<Musee>() {
                     @Override
-                    public int compare(Musee o1, Musee o2) {
-                        if (o1.getRegion().compareTo(o2.getRegion()) == 0) {
-                            if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
-                                return o1.getNomOfficiel().compareTo(o2.getNomOfficiel()); // Tri par nom si les régions et départements sont identiques
+                    public int compare(Musee museum1, Musee museum2) {
+                        if (museum1.getRegion().compareTo(museum2.getRegion()) == 0) {
+                            if (museum1.getDepartement().compareTo(museum2.getDepartement()) == 0) {
+                                return museum1.getNomOfficiel().compareTo(museum2.getNomOfficiel()); // Tri par nom si
+                                                                                                     // les régions et
+                                                                                                     // départements
+                                                                                                     // sont identiques
                             } else {
-                                return o1.getDepartement().compareTo(o2.getDepartement()); // Tri par département si les régions sont identiques
+                                return museum1.getDepartement().compareTo(museum2.getDepartement()); // Tri par
+                                                                                                     // département si
+                                                                                                     // les régions sont
+                                                                                                     // identiques
                             }
                         } else {
-                            return o1.getRegion().compareTo(o2.getRegion()); // Tri par région
+                            return museum1.getRegion().compareTo(museum2.getRegion()); // Tri par région
                         }
                     }
                 });
             }
-            case "département" -> {
+            case "département" -> { // tri en fonction du département
                 musees.sort(new Comparator<Musee>() {
                     @Override
-                    public int compare(Musee o1, Musee o2) {
-                        if (o1.getDepartement().compareTo(o2.getDepartement()) == 0) {
-                            return o1.getNomOfficiel().compareTo(o2.getNomOfficiel()); // Tri par nom si les départements sont identiques
+                    // Tri par département
+                    public int compare(Musee museum1, Musee museum2) {
+                        if (museum1.getDepartement().compareTo(museum2.getDepartement()) == 0) {
+                            return museum1.getNomOfficiel().compareTo(museum2.getNomOfficiel()); // Tri par nom si les
+                                                                                                 // départements sont
+                                                                                                 // identiques
                         } else {
-                            return o1.getDepartement().compareTo(o2.getDepartement()); // Tri par département
+                            return museum1.getDepartement().compareTo(museum2.getDepartement()); // Tri par département
                         }
                     }
                 });
@@ -289,15 +337,6 @@ public class PanelResultat extends Scrollpane {
 
         // Mise à jour de la vue du panneau
         setViewportView(panelFinal); // Met à jour la vue du panneau avec le panneau interne
-    }
-
-    /**
-     * Définit le JFrame parent pour ce panneau.
-     *
-     * @param f Le JFrame parent.
-     */
-    public void setJFrame(JFrame f) {
-        frame = f; // Définit la fenêtre principale associée à ce panneau
     }
 
     /**
@@ -331,7 +370,8 @@ public class PanelResultat extends Scrollpane {
     /**
      * Classe interne {@code TexteBouton} qui hérite de {@code JLabel}.
      * <p>
-     * Cette classe permet d'afficher un bouton de texte cliquable pour chaque musée.
+     * Cette classe permet d'afficher un bouton de texte cliquable pour chaque
+     * musée.
      * </p>
      */
     private class TexteBouton extends JLabel {
@@ -342,37 +382,41 @@ public class PanelResultat extends Scrollpane {
          */
         public TexteBouton(Musee musee) {
             // Définition du texte du bouton
-            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement()); // Définit le texte du bouton
+            setText(musee.getNomOfficiel() + " | " + musee.getRegion() + " ; " + musee.getDepartement()); // Définit le
+                                                                                                          // texte du
+                                                                                                          // bouton
 
             // Ajout d'un écouteur de clic pour afficher les détails du musée
             addMouseListener(new MouseAdapter() {
                 @Override
                 public void mouseClicked(MouseEvent e) {
-                    if (panelCI != null) {
-                        panelCI.quitter(); // Ferme le panneau de carte d'identité s'il est ouvert
-                        if (musee.getNomOfficiel().equals(panelCI.getNom())) {
-                            panelCI = null; // Réinitialise le panneau de carte d'identité
+                    if (panelCarteIdentite != null) {
+                        panelCarteIdentite.quitter(); // Ferme le panneau de carte d'identité s'il est ouvert
+                        if (musee.getNomOfficiel().equals(panelCarteIdentite.getNom())) {
+                            panelCarteIdentite = null; // Réinitialise le panneau de carte d'identité
                             return;
                         }
                     }
 
                     // Création de la liste des informations du musée
-                    List<String> l = new ArrayList<>();
-                    l.add(musee.getNomOfficiel());
-                    l.add(musee.getRegion());
-                    l.add(musee.getDepartement());
-                    l.add(musee.getDomainesThematiques().toString());
-                    l.add(musee.getVille());
-                    l.add(musee.getAdresse());
-                    l.add(musee.getAnneeDeCreation());
-                    l.add(musee.getCategorie());
-                    l.add(musee.getHistoire());
-                    l.add(musee.getThemes().toString());
-                    l.add((musee.isProtected() == true ? "OUI" : "NON"));
-                    l.add(musee.getUrl());
-                    l.add(musee.getCoordonnees());
+                    List<String> resultatListe = new ArrayList<>();
+                    resultatListe.add(musee.getNomOfficiel());
+                    resultatListe.add(musee.getRegion());
+                    resultatListe.add(musee.getDepartement());
+                    resultatListe.add(musee.getDomainesThematiques().toString());
+                    resultatListe.add(musee.getVille());
+                    resultatListe.add(musee.getAdresse());
+                    resultatListe.add(musee.getAnneeDeCreation());
+                    resultatListe.add(musee.getCategorie());
+                    resultatListe.add(musee.getHistoire());
+                    resultatListe.add(musee.getThemes().toString());
+                    resultatListe.add((musee.isProtected() == true ? "OUI" : "NON"));
+                    resultatListe.add(musee.getUrl());
+                    resultatListe.add(musee.getCoordonnees());
                     InterfaceUtilisateur.quitterFenetreDroit();
-                    panelCI = new PanelCarteIdentite(frame, l); // Crée un nouveau panneau de carte d'identité avec les informations du musée
+                    panelCarteIdentite = new PanelCarteIdentite(mainFrame, resultatListe); // Crée un nouveau panneau de
+                                                                                           // carte d'identité avec les
+                                                                                           // informations du musée
                 }
             });
         }
@@ -396,14 +440,28 @@ public class PanelResultat extends Scrollpane {
         }
     }
 
-    public static boolean panelDroitActif(){
-        return panelCI != null;
+    /**
+     * Vérifie si le panneau de carte d'identité est actif.
+     *
+     * @return {@code true} si le panneau de carte d'identité est actif,
+     *         {@code false} sinon.
+     */
+    public static boolean panelDroitActif() {
+        return panelCarteIdentite != null;
     }
 
-    public static void quitter(){
-        if(panelDroitActif()){
-            panelCI.quitter();
-            panelCI = null;
+    /**
+     * Ferme le panneau de carte d'identité s'il est actif.
+     * <p>
+     * Cette méthode est appelée lorsque l'utilisateur souhaite quitter le panneau
+     * de
+     * carte d'identité.
+     * </p>
+     */
+    public static void quitter() {
+        if (panelDroitActif()) {
+            panelCarteIdentite.quitter();
+            panelCarteIdentite = null;
         }
     }
 }

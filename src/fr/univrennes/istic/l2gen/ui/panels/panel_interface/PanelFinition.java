@@ -19,15 +19,28 @@ import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code PanelFinition}.
+ * La classe {@code PanelFinition} représente un panneau de finition contenant
+ * des boutons pour effectuer diverses actions liées à la finalisation des
+ * résultats.
  * <p>
- * Cette classe représente un panneau de finition qui contient des boutons
- * pour rafraîchir les résultats et générer un rapport. Elle hérite de
- * {@code JPanel}.
+ * Ce panneau est utilisé pour offrir à l'utilisateur des options telles que :
+ * </p>
+ * <ul>
+ * <li>Rafraîchir les résultats ou les données affichées dans
+ * l'application,</li>
+ * <li>Générer un rapport basé sur les informations actuelles disponibles.</li>
+ * </ul>
+ * <p>
+ * La classe hérite de {@code JPanel} et est conçue pour être facilement
+ * intégrée
+ * dans une interface graphique d'application Swing. Les boutons présents sur ce
+ * panneau sont configurés pour déclencher des actions spécifiques, permettant à
+ * l'utilisateur de mettre à jour ou d'exporter les données à tout moment.
  * </p>
  *
  * @author CurioData
  * @version 1.0
+ * @see javax.swing.JPanel
  */
 public class PanelFinition extends JPanel {
 
@@ -127,25 +140,27 @@ public class PanelFinition extends JPanel {
                         "Aucun musée ne correspond aux critères de sélection. Veuillez modifier les critères de recherche.",
                         PanelFinition.class);
             } else {
+                // Sinon, on ouvre une nouvelle fenêtre pour générer le rapport
                 JFrame frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
+                // Création d'un nouveau panneau de paramètres
                 frame.add(new PanelParametre(donnees, panelDroit, frame));
-                frame.setVisible(true);
 
-                frame.setLayout(new GridLayout());
+                frame.setLayout(new GridLayout()); // Mise en forme de la fenêtre
+                // Définition de la taille de la fenêtre
                 frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 frame.setSize(400, 600);
-                frame.setLocationRelativeTo(null);
+                frame.setLocationRelativeTo(null); // Centrer la fenêtre
 
                 // Chargement de l’icône
                 Image icone = Toolkit.getDefaultToolkit().getImage(UIManagerConfigurateur.getCheminIcone());
-                if (icone == null) {
+                if (icone == null) { // Vérification si l'icône est nulle
                     throw new ErreurFatale(
                             "Veuillez vérifier que le chemin de l'icône est correct.",
                             PanelFinition.class,
                             new NullPointerException("L'icône est nulle."));
                 }
                 frame.setIconImage(icone); // Définir l'icône de la fenêtre
-                frame.setVisible(true);
+                frame.setVisible(true); // Afficher la fenêtre
             }
         });
     }

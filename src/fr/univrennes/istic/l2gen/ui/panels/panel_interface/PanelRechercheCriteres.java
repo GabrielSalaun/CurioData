@@ -24,13 +24,35 @@ import src.fr.univrennes.istic.l2gen.ui.custom.CustomTableModel;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code PanelRechercheCriteres} est un panneau qui permet de
- * rechercher des critères dans une liste.
+ * La classe {@code PanelRechercheCriteres} représente un panneau d'interface
+ * utilisateur permettant de rechercher des critères spécifiques dans une liste.
  * <p>
- * Elle contient une table pour afficher les critères et un champ de texte pour
- * filtrer les résultats.
+ * Ce panneau hérite de {@code JPanel} et offre une interface graphique
+ * permettant aux utilisateurs de filtrer et rechercher des critères dans une
+ * table. Il comprend un champ de texte pour affiner les résultats de recherche
+ * en temps réel.
  * </p>
- *
+ * <p>
+ * Les utilisateurs peuvent :
+ * </p>
+ * <ul>
+ * <li>Filtrer une liste de critères en fonction de leur entrée dans un champ de
+ * texte,</li>
+ * <li>Visualiser les critères filtrés dans un tableau dynamique,</li>
+ * <li>Sélectionner un critère spécifique dans la liste filtrée pour effectuer
+ * des actions supplémentaires.</li>
+ * </ul>
+ * <p>
+ * Le panneau met à jour dynamiquement les résultats de recherche en fonction
+ * des critères saisis par l'utilisateur, facilitant ainsi une recherche rapide
+ * et efficace.
+ * </p>
+ * <p>
+ * Ce panneau peut être utilisé dans diverses situations, telles que la
+ * recherche de musées en fonction de leurs thématiques, départements ou
+ * régions, en affichant les critères correspondants dans une table.
+ * </p>
+ * 
  * @author CurioData
  * @version 1.0
  */
@@ -124,8 +146,10 @@ public class PanelRechercheCriteres extends JPanel {
      */
     public PanelRechercheCriteres(List<String> listeCritere) {
         zoneSaisiTexte = new JTextField(); // Champ de texte pour le filtre
-        tableVisualisationRecherche = new JTable(new CustomTableModel(listeCritere)); // Table pour afficher les critères
-        listeDynamiqueFiltrer = new TableRowSorter<>(tableVisualisationRecherche.getModel()); // Modèle de tri pour la table
+        tableVisualisationRecherche = new JTable(new CustomTableModel(listeCritere)); // Table pour afficher les
+                                                                                      // critères
+        listeDynamiqueFiltrer = new TableRowSorter<>(tableVisualisationRecherche.getModel()); // Modèle de tri pour la
+                                                                                              // table
 
         setOpaque(true); // Définit le panneau comme opaque
         setPreferredSize(new Dimension(360, 60)); // Définit la taille préférée du panneau
@@ -134,7 +158,8 @@ public class PanelRechercheCriteres extends JPanel {
 
         tableVisualisationRecherche.setRowSorter(listeDynamiqueFiltrer); // Applique le modèle de tri à la table
         // Définit par défaut la taille de la colonne 0
-        tableVisualisationRecherche.setDefaultRenderer(tableVisualisationRecherche.getColumnClass(0), new CustomTableCellRenderer());
+        tableVisualisationRecherche.setDefaultRenderer(tableVisualisationRecherche.getColumnClass(0),
+                new CustomTableCellRenderer());
 
         // Définit l'action à effectuer lors du clic sur une cellule de la table
         tableVisualisationRecherche.addMouseListener(new MouseAdapter() {
@@ -178,7 +203,8 @@ public class PanelRechercheCriteres extends JPanel {
         zoneSaisiTexte.setBackground(UIManagerConfigurateur.getCouleurBackground1());
         zoneSaisiTexte.setBorder(BorderFactory.createLineBorder(UIManagerConfigurateur.getCouleurBackground3()));
 
-        Scrollpane scrollpane = new Scrollpane(tableVisualisationRecherche); // Crée un panneau de défilement pour la table
+        Scrollpane scrollpane = new Scrollpane(tableVisualisationRecherche); // Crée un panneau de défilement pour la
+                                                                             // table
 
         setLayout(new BorderLayout()); // Définit le layout du panneau principal
         add(panel, BorderLayout.NORTH); // Ajoute le panneau de filtre au panneau principal

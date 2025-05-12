@@ -61,15 +61,15 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * écouteur de souris pour gérer les événements de clic sur la case à cocher.
      * </p>
      *
-     * @param c La case à cocher à personnaliser.
+     * @param checkBox La case à cocher à personnaliser.
      */
-    public CustomCheckBoxUI(CheckBox c) {
+    public CustomCheckBoxUI(CheckBox checkBox) {
         super();
         this.checkSize = 20;
         this.bgColor = UIManagerConfigurateur.getCouleurBackground3();
         this.focusColor = UIManagerConfigurateur.getCouleurBackground2();
         this.checkColor = UIManagerConfigurateur.getCouleurBackground1();
-        this.checkBox = c;
+        this.checkBox = checkBox;
 
         initialize();
     }
@@ -83,19 +83,19 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * écouteur de souris pour gérer les événements de clic sur la case à cocher.
      * </p>
      *
-     * @param c          La case à cocher à personnaliser.
+     * @param checkBox   La case à cocher à personnaliser.
      * @param checkSize  La taille de la case à cocher.
      * @param bgColor    La couleur de fond de la case à cocher.
      * @param focusColor La couleur de focus de la case à cocher.
      * @param checkColor La couleur de la case à cocher.
      */
-    public CustomCheckBoxUI(CheckBox c, int checkSize, Color bgColor, Color focusColor, Color checkColor) {
+    public CustomCheckBoxUI(CheckBox checkBox, int checkSize, Color bgColor, Color focusColor, Color checkColor) {
         super();
         this.checkSize = checkSize;
         this.bgColor = bgColor;
         this.focusColor = focusColor;
         this.checkColor = checkColor;
-        this.checkBox = c;
+        this.checkBox = checkBox;
 
         initialize();
     }
@@ -108,8 +108,10 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * clic.
      * </p>
      * <p>
-     * Lorsqu'un utilisateur interagit avec la case à cocher, cette méthode assure que l'icône
-     * change en fonction de l'état de sélection de la case et que la couleur de fond varie
+     * Lorsqu'un utilisateur interagit avec la case à cocher, cette méthode assure
+     * que l'icône
+     * change en fonction de l'état de sélection de la case et que la couleur de
+     * fond varie
      * lors du survol de la souris.
      * </p>
      */
@@ -283,29 +285,30 @@ public class CustomCheckBoxUI extends BasicCheckBoxUI {
      * @return L'icône personnalisée pour la case à cocher non sélectionnée.
      */
     private Icon unselectedIcon() {
+        // Crée une icône personnalisée pour la case à cocher non sélectionnée
         return new Icon() {
 
             /**
              * Dessine l'icône de la case à cocher non sélectionnée.
              *
-             * @param c Le composant sur lequel dessiner l'icône.
-             * @param g Le contexte graphique utilisé pour dessiner l'icône.
-             * @param x La coordonnée x de l'icône.
-             * @param y La coordonnée y de l'icône.
+             * @param component      Le composant sur lequel dessiner l'icône.
+             * @param graphicsObject Le contexte graphique utilisé pour dessiner l'icône.
+             * @param x              La coordonnée x de l'icône.
+             * @param y              La coordonnée y de l'icône.
              */
             @Override
-            public void paintIcon(Component c, Graphics g, int x, int y) {
+            public void paintIcon(Component component, Graphics graphicsObject, int x, int y) {
                 // Centrer l'icône dans la case à cocher
-                x = c.getWidth() / 2 - checkSize / 2;
-                y = c.getHeight() / 2 - checkSize / 2;
+                x = component.getWidth() / 2 - checkSize / 2;
+                y = component.getHeight() / 2 - checkSize / 2;
 
                 // Dessiner le fond de la case à cocher
-                g.setColor(checkColor);
-                g.fillRect(x, y, checkSize, checkSize);
+                graphicsObject.setColor(checkColor);
+                graphicsObject.fillRect(x, y, checkSize, checkSize);
 
                 // Dessiner la bordure de la case à cocher
-                g.setColor(UIManagerConfigurateur.getCouleurElements());
-                g.drawRect(x, y, checkSize, checkSize);
+                graphicsObject.setColor(UIManagerConfigurateur.getCouleurElements());
+                graphicsObject.drawRect(x, y, checkSize, checkSize);
             }
 
             /**

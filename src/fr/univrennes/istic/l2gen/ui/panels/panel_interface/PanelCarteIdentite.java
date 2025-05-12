@@ -26,8 +26,40 @@ import src.fr.univrennes.istic.l2gen.ui.components.Scrollpane;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * Classe représentant le panneau de la carte d'identité d'un musée dans
- * l'application.
+ * Représente un panneau d'affichage de la carte d'identité d'un musée au sein
+ * de l'application.
+ * <p>
+ * La classe {@code PanelCarteIdentite} centralise l'affichage des informations
+ * détaillées relatives à un musée, telles que son nom officiel, sa
+ * localisation, ses thématiques, sa catégorie, sa protection éventuelle, et
+ * permet également l'accès à des actions interactives comme l'ouverture de sa
+ * localisation sur une carte ou l'accès à son site web.
+ * </p>
+ *
+ * <h3>Caractéristiques principales :</h3>
+ * <ul>
+ * <li>Affichage structuré des données via plusieurs {@code JPanel} organisés en
+ * sections (informations de base, autres informations, à découvrir, à
+ * visiter).</li>
+ * <li>Intégration de composants interactifs personnalisés (boutons, zones
+ * défilantes, labels enrichis).</li>
+ * <li>Gestion des événements utilisateur (clics sur boutons) avec redirections
+ * vers des ressources externes (Google Maps, site Web).</li>
+ * <li>Utilisation de styles configurables via {@code UIManagerConfigurateur}
+ * pour harmoniser l'apparence graphique.</li>
+ * </ul>
+ *
+ * <h3>Utilisation :</h3>
+ * Cette classe est conçue pour être utilisée comme composant central dans une
+ * interface utilisateur Swing, représentant un musée sélectionné dans un
+ * catalogue ou une liste.
+ *
+ * @author CurioData
+ * @version 1.0
+ * @see javax.swing.JPanel
+ * @see java.awt.Desktop
+ * @see java.net.URI
+ * @see java.awt.event.ActionListener
  */
 public class PanelCarteIdentite {
 
@@ -860,9 +892,9 @@ public class PanelCarteIdentite {
                     // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
                     // pas supportée
                     // throw new ErreurCritique(
-                    //         "Veuillez vérifier l'URL fournie.",
-                    //         PanelCarteIdentite.class,
-                    //         new Exception("Erreur lors de l'ouverture du site web", ex));
+                    // "Veuillez vérifier l'URL fournie.",
+                    // PanelCarteIdentite.class,
+                    // new Exception("Erreur lors de l'ouverture du site web", ex));
                 }
             } else {
                 // L'exception est lancée si le site web n'est pas accessible ou si l'action

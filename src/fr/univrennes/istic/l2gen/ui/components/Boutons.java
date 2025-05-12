@@ -102,12 +102,12 @@ public class Boutons extends JButton {
      * {@code paintComponent} de la superclasse pour dessiner tout autre contenu du bouton (comme le texte, etc.).
      * </p>
      *
-     * @param g Le contexte graphique utilisé pour dessiner le bouton.
+     * @param graphics Le contexte graphique utilisé pour dessiner le bouton.
      */
     @Override
-    protected void paintComponent(Graphics g) {
+    protected void paintComponent(Graphics graphics) {
         // Convertir le contexte graphique en Graphics2D
-        Graphics2D g2 = (Graphics2D) g;
+        Graphics2D g2 = (Graphics2D) graphics;
 
         // Définir la marge autour du bouton
         int margin = 5;

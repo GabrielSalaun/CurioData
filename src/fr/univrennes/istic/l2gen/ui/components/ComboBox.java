@@ -30,11 +30,10 @@ public class ComboBox<T> extends JComboBox<T> {
      *
      * @param scrollWidth La largeur de défilement de la liste déroulante.
      */
-    @SuppressWarnings({ "rawtypes", "unchecked" })
     public ComboBox(int scrollWidth) {
         super();
         // Définir le modèle par défaut pour la liste déroulante
-        setModel(new DefaultComboBoxModel());
+        setModel(new DefaultComboBoxModel<>());
         // Définir le rendu personnalisé des éléments de la liste
         setRenderer(new CustomComboBoxRenderer());
         // Définir l'interface utilisateur personnalisée pour la liste déroulante
@@ -53,8 +52,7 @@ public class ComboBox<T> extends JComboBox<T> {
      * la couleur de fond, les bordures et le texte en fonction de l'état de sélection de chaque élément.
      * </p>
      */
-    @SuppressWarnings("rawtypes")
-    private class CustomComboBoxRenderer extends JLabel implements ListCellRenderer {
+    private class CustomComboBoxRenderer extends JLabel implements ListCellRenderer<T> {
 
         /**
          * Constructeur de la classe {@code CustomComboBoxRenderer}.

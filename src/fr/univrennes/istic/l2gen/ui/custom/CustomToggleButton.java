@@ -12,16 +12,38 @@ import java.awt.event.MouseEvent;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 
 /**
- * La classe {@code CustomToggleButton} représente un bouton à bascule
- * personnalisé.
+ * La classe {@code CustomToggleButton} représente un composant graphique
+ * personnalisé simulant un bouton à bascule (toggle).
  * <p>
- * Cette classe hérite de {@code JPanel} et permet de créer un bouton qui
- * change d'état (activé/désactivé) lorsqu'on clique dessus. Le bouton affiche
- * un texte et un cercle qui se déplace pour indiquer l'état actuel du bouton.
+ * Cette classe hérite de {@link JPanel} et offre une représentation visuelle
+ * intuitive d’un bouton activé/désactivé avec une animation fluide d’un curseur
+ * circulaire qui glisse horizontalement selon l’état du bouton. Elle permet
+ * également d’afficher un libellé associé à l’état et de notifier les auditeurs
+ * via un {@code ActionListener}.
  * </p>
+ *
+ * <h3>Fonctionnalités :</h3>
+ * <ul>
+ * <li>Affichage personnalisé (cercle glissant, texte, couleurs
+ * configurables).</li>
+ * <li>Changement d'état à chaque clic de souris (actif/inactif).</li>
+ * <li>Écouteurs d'action supportés pour capturer les changements d’état.</li>
+ * <li>Conçu pour une intégration facile dans des interfaces graphiques
+ * Swing.</li>
+ * </ul>
+ *
+ * <h3>Exemple d'utilisation :</h3>
  * 
+ * <pre>{@code
+ * CustomToggleButton toggle = new CustomToggleButton();
+ * toggle.addActionListener(e -> System.out.println("État changé : " + toggle.isSelected()));
+ * panel.add(toggle);
+ * }</pre>
+ *
  * @author CurioData
  * @version 1.0
+ * @see javax.swing.JPanel
+ * @see java.awt.event.ActionListener
  */
 public class CustomToggleButton extends JPanel {
 

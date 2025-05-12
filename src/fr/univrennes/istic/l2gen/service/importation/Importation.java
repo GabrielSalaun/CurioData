@@ -13,16 +13,30 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 /**
  * Classe utilitaire responsable de l'importation de données au format JSON.
  * <p>
- * La classe {@code Importation} fournit des méthodes pour télécharger un
- * fichier JSON à partir d'une URL spécifiée dans le fichier {@link Propriete},
- * puis l'enregistrer localement. Elle repose sur les API HTTP de Java pour
- * effectuer les requêtes et sur {@link Traitements} pour gérer l'analyse des
- * données.
+ * La classe {@code Importation} centralise les fonctionnalités nécessaires à la
+ * récupération de données JSON à partir d'une URL définie dans les propriétés
+ * de configuration. Elle permet de télécharger le contenu distant et de
+ * l'enregistrer localement pour un traitement ultérieur.
  * </p>
  *
- * @see Importation#telechargerJSON(String)
+ * <p>
+ * L'importation repose sur les API HTTP natives de Java pour effectuer les
+ * requêtes réseau, et délègue l’analyse des données récupérées à la classe
+ * {@link Traitements}. Les paramètres tels que l’URL source sont fournis via la
+ * classe {@link Propriete}.
+ * </p>
+ *
+ * <p>
+ * Cette classe est conçue pour être utilisée dans le cadre de processus
+ * automatisés de synchronisation de données ou lors de l’initialisation de
+ * l’application.
+ * </p>
+ *
  * @author CurioData
  * @version 1.0
+ * @see Importation#telechargerJSON(String)
+ * @see Propriete
+ * @see Traitements
  */
 public class Importation {
 

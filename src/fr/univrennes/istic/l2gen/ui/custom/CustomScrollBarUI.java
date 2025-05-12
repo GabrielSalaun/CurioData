@@ -141,14 +141,14 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
      * pour gérer les événements de clic.
      * </p>
      * 
-     * @param g           composant graphique
-     * @param c           piste de la barre de défilement
+     * @param graphics    composant graphique
+     * @param component   piste de la barre de défilement
      * @param thumbBounds rectangle de la barre de défilement
      * @throws ErreurCritique si le composant est null
      */
     @Override
-    public void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
-        if (thumbBounds == null) {
+    public void paintThumb(Graphics graphics, JComponent component, Rectangle thumbBounds) {
+        if (thumbBounds == null) { // Vérification si le rectangle est null
             throw new ErreurCritique(
                     "Le rectangle de la barre de défilement ne peut pas être null",
                     CustomScrollBarUI.class,
@@ -161,12 +161,12 @@ public class CustomScrollBarUI extends BasicScrollBarUI {
             setThumbBounds(thumbBounds.x, thumbBounds.y, (int) thumbBounds.getWidth(), width);
         }
 
-        super.paintThumb(g, c, getThumbBounds());
+        super.paintThumb(graphics, component, getThumbBounds());
         int tw = thumbBounds.width;
         int th = thumbBounds.height;
-        g.translate(thumbBounds.x, thumbBounds.y);
+        graphics.translate(thumbBounds.x, thumbBounds.y);
 
-        Graphics2D g2 = (Graphics2D) g;
+        Graphics2D g2 = (Graphics2D) graphics;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setColor(trackColor);
         g2.fillRect(0, 0, tw, th);

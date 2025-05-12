@@ -32,10 +32,10 @@ public class Scrollpane extends JScrollPane {
      * Initialise un panneau de défilement avec un composant spécifié et le style personnalisé.
      * </p>
      *
-     * @param c Composant {@code Component} à ajouter dans le panneau de défilement (peut être un JPanel, JLabel, etc.).
+     * @param component Composant {@code Component} à ajouter dans le panneau de défilement (peut être un JPanel, JLabel, etc.).
      */
-    public Scrollpane(Component c) {
-        super(c);
+    public Scrollpane(Component component) {
+        super(component);
         // Appliquer le style personnalisé aux barres de défilement
         setUIStyle();
     }
@@ -46,12 +46,12 @@ public class Scrollpane extends JScrollPane {
      * Initialise un panneau de défilement avec un composant spécifié et des paramètres de précision pour le comportement des barres de défilement.
      * </p>
      *
-     * @param c Composant {@code Component} à ajouter dans le panneau de défilement.
-     * @param a Paramètre de précision du comportement de la barre de défilement verticale.
-     * @param b Paramètre de précision du comportement de la barre de défilement horizontale.
+     * @param component Composant {@code Component} à ajouter dans le panneau de défilement.
+     * @param scrollPaneVertical Paramètre de précision du comportement de la barre de défilement verticale.
+     * @param scrollPaneHorizontal Paramètre de précision du comportement de la barre de défilement horizontale.
      */
-    public Scrollpane(Component c, int a, int b) {
-        super(c, a, b);
+    public Scrollpane(Component component, int scrollPaneVertical, int scrollPaneHorizontal) {
+        super(component, scrollPaneVertical, scrollPaneHorizontal);
         // Appliquer le style personnalisé aux barres de défilement
         setUIStyle();
     }

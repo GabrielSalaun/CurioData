@@ -20,16 +20,30 @@ import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code PanelDescription}.
+ * Représente un panneau de description dynamique utilisé dans l'application.
  * <p>
- * Cette classe représente un panneau de description qui affiche les domaines
- * thématiques, régions, départements et types de graphiques sélectionnés par
- * l'utilisateur. Elle permet également de mettre à jour ces informations
- * dynamiquement.
+ * La classe {@code PanelDescription} est un composant graphique Swing
+ * permettant d'afficher et de mettre à jour dynamiquement les informations
+ * sélectionnées par l'utilisateur, telles que :
+ * </p>
+ * <ul>
+ * <li>Les domaines thématiques associés à un musée ou à un ensemble de
+ * données,</li>
+ * <li>Les régions géographiques concernées,</li>
+ * <li>Les départements sélectionnés,</li>
+ * <li>Les types de graphiques choisis pour la visualisation des données.</li>
+ * </ul>
+ *
+ * <p>
+ * Ce panneau est conçu pour être intégré dans des interfaces utilisateur plus
+ * larges et fournir une synthèse des filtres ou paramètres appliqués par
+ * l'utilisateur. Il prend en charge la mise à jour des éléments affichés via
+ * des méthodes publiques accessibles à d'autres composants de l'application.
  * </p>
  *
  * @author CurioData
  * @version 1.0
+ * @see javax.swing.JPanel
  */
 public class PanelDescription extends JPanel {
 
@@ -187,11 +201,11 @@ public class PanelDescription extends JPanel {
     public void setTraitement(Traitements traitement) {
         donnees = traitement;
     }
-    
+
     /**
      * Définit la fenetre global de l'application.
      * <p>
-     * Permet d'ajouter l'objet de la fenetre global {@code JFrame} pour gérer 
+     * Permet d'ajouter l'objet de la fenetre global {@code JFrame} pour gérer
      * la fenetre
      * </p>
      * 
@@ -254,17 +268,18 @@ public class PanelDescription extends JPanel {
         frame.setSize(UIManagerConfigurateur.getCarteIdWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
 
         // Définir la taille du JPanel qui affiche la description
-        setBounds(UIManagerConfigurateur.getApplicationWidth(), 0, 400, UIManagerConfigurateur.getApplicationHeight() - 40); // Position + dimensions du JPanel
+        setBounds(UIManagerConfigurateur.getApplicationWidth(), 0, 400,
+                UIManagerConfigurateur.getApplicationHeight() - 40); // Position + dimensions du JPanel
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS)); // Mise en place d'un layout vertical
 
         JLabel titre = new JLabel("CRITERES SELECTIONNES : "); // JLabel titre au centre
-        titre.setAlignmentX(Component.CENTER_ALIGNMENT);  // Aligner le titre au centre
-        titre.setHorizontalAlignment(SwingConstants.CENTER);  // Aligner le texte a l'intérieur du JLabel
+        titre.setAlignmentX(Component.CENTER_ALIGNMENT); // Aligner le titre au centre
+        titre.setHorizontalAlignment(SwingConstants.CENTER); // Aligner le texte a l'intérieur du JLabel
 
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Police d'écriture et taille pour le titre
         this.add(titre); // Ajout du titre à la ligne 1
 
-        informationsJPanel = new JPanel(); // Panel qui contient les éléments selectionnés par l'utilisateur 
+        informationsJPanel = new JPanel(); // Panel qui contient les éléments selectionnés par l'utilisateur
         informationsJPanel.setLayout(new GridLayout(6, 1, 0, 0)); // Le panel est une grille de 6 lignes et 1 colonne
 
         contenuPanelDescription(); // Actualisation des éléments
@@ -275,7 +290,11 @@ public class PanelDescription extends JPanel {
         boutonQuitter.setPreferredSize(new Dimension(300, 30));
 
         boutonQuitter.setAlignmentX(Component.CENTER_ALIGNMENT); // Aligner le bouton au centre
-        boutonQuitter.setMaximumSize(new Dimension(Integer.MAX_VALUE, boutonQuitter.getPreferredSize().height)); // Choisir la taille du bouton
+        boutonQuitter.setMaximumSize(new Dimension(Integer.MAX_VALUE, boutonQuitter.getPreferredSize().height)); // Choisir
+                                                                                                                 // la
+                                                                                                                 // taille
+                                                                                                                 // du
+                                                                                                                 // bouton
 
         add(boutonQuitter);
 
@@ -336,13 +355,14 @@ public class PanelDescription extends JPanel {
         informationsJPanel.add(descriptionReg); // Ligne 4
         informationsJPanel.add(descriptionVilles); // Ligne 5
         informationsJPanel.add(descriptionNoms); // Ligne 6
-        informationsJPanel.add(descriptionTypeGraphique); // Ligne 7 
+        informationsJPanel.add(descriptionTypeGraphique); // Ligne 7
 
         add(informationsJPanel); // Ajouter le Jpanel au Jpanel de l'objet
     }
 
     /**
-     * Actualiser les éléments du Jpanel Droit lors de la modification d'une selection
+     * Actualiser les éléments du Jpanel Droit lors de la modification d'une
+     * selection
      */
     public void actualisationPanelDroit() {
         if (descriptionPanelDroit != null) {
@@ -466,7 +486,8 @@ public class PanelDescription extends JPanel {
      * </p>
      */
     public void actualiseNoms() {
-        StringBuilder line = new StringBuilder("<html><div style ='width:300px'> &nbsp; <strong> Noms des Musées </strong>: ");
+        StringBuilder line = new StringBuilder(
+                "<html><div style ='width:300px'> &nbsp; <strong> Noms des Musées </strong>: ");
         for (int i = 0; i < noms.size(); i++) {
             line.append(noms.get(i));
             if (i < noms.size() - 1) {
@@ -629,11 +650,12 @@ public class PanelDescription extends JPanel {
     }
 
     /**
-     * Regarde si la fenetre description droite est active 
+     * Regarde si la fenetre description droite est active
      * <p>
      * Permet de savoir si la fenêtre de description droit est active,
      * renvoit le booléen vrai si c'est le cas, sinon faux
      * </p>
+     * 
      * @return {@code boolean}
      */
     public boolean panelDroitActif() {
@@ -641,9 +663,9 @@ public class PanelDescription extends JPanel {
     }
 
     /**
-     * Quitte la fenêtre description droite 
+     * Quitte la fenêtre description droite
      * <p>
-     * Permet de quitter la fenêtre de description droite si elle 
+     * Permet de quitter la fenêtre de description droite si elle
      * est active ainsi que redimensionner l'application
      * </p>
      */
@@ -656,5 +678,4 @@ public class PanelDescription extends JPanel {
             InterfaceUtilisateur.quitterFenetreDroit();
         }
     }
-
 }

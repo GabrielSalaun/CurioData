@@ -32,29 +32,38 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
 
 /**
- * Fournit l'ensemble des traitements appliqués aux données des musées.
+ * Classe utilitaire centralisant l’ensemble des traitements appliqués aux
+ * données des musées.
  * <p>
- * La classe {@code Traitements} permet de gérer, filtrer et transformer les
- * données
- * des musées à partir de fichiers CSV et JSON. Elle prend en charge :
- * <ul>
- * <li>La récupération et le parsing des fichiers CSV contenant les informations
- * sur les musées</li>
- * <li>Le formatage de chaînes et de coordonnées géographiques</li>
- * <li>La vérification de l’accessibilité des sites web associés aux musées</li>
- * <li>Le filtrage dynamique des musées selon des critères régionaux,
- * départementaux ou thématiques</li>
- * <li>La validation et l’analyse des URLs</li>
- * </ul>
- * 
- * Cette classe est conçue pour une utilisation au sein d’une application de
- * visualisation
- * ou de gestion de musées.
+ * {@code Traitements} gère l’importation, la transformation, la validation et
+ * le filtrage des données relatives aux musées à partir de sources externes au
+ * format CSV ou JSON. Elle constitue le cœur du traitement métier de
+ * l’application.
  * </p>
- * 
+ *
+ * <p>
+ * Les principales fonctionnalités incluent :
+ * <ul>
+ * <li>La lecture et l’analyse de fichiers CSV contenant des métadonnées sur les
+ * musées</li>
+ * <li>Le nettoyage et le formatage de chaînes de caractères et de coordonnées
+ * géographiques</li>
+ * <li>La vérification de l’accessibilité des sites web associés</li>
+ * <li>Le filtrage dynamique des musées selon divers critères (région,
+ * département, thématique)</li>
+ * <li>La validation syntaxique des URLs fournies</li>
+ * </ul>
+ * </p>
+ *
+ * <p>
+ * Cette classe est destinée à être utilisée par les composants de l’interface
+ * utilisateur et les modules d’importation pour préparer les données à
+ * l’affichage ou à la génération de rapports.
+ * </p>
+ *
  * @author CurioData
  * @version 1.0
- * 
+ *
  * @see #recuperationDonnees()
  * @see #museesCorrespondants()
  * @see #formatCoords(String)
@@ -1067,7 +1076,7 @@ public class Traitements {
             HttpClient client = HttpClient.newBuilder()
                     .followRedirects(HttpClient.Redirect.ALWAYS) // Suivre les redirections
                     .build(); // Construire le client HTTP
-                    
+
             // Création de la requête sur le site demandé par l'utilisateur
             HttpRequest requete = HttpRequest.newBuilder()
                     .uri(URI.create(url)) // Créer l'URI à partir de l'URL

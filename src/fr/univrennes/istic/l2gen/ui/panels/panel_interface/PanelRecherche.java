@@ -2,7 +2,6 @@ package src.fr.univrennes.istic.l2gen.ui.panels.panel_interface;
 
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.Panel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,12 +15,34 @@ import src.fr.univrennes.istic.l2gen.ui.components.ComboBox;
 import src.fr.univrennes.istic.l2gen.ui.custom.CustomToggleButton;
 
 /**
- * La classe {@code PanelRecherche}.
+ * La classe {@code PanelRecherche} représente un panneau de recherche
+ * personnalisé permettant aux utilisateurs de rechercher des musées en fonction
+ * de plusieurs critères.
  * <p>
- * Cette classe permet de créer un panneau de recherche personnalisé qui hérite
- * de {@code JPanel}.
- * Elle gère les listes de thématiques, départements et régions, ainsi que les
- * interactions utilisateur.
+ * Ce panneau hérite de {@code JPanel} et offre une interface graphique pour
+ * filtrer et rechercher des musées selon des thématiques, des départements, et
+ * des régions. Il permet également de gérer les interactions utilisateur, comme
+ * la sélection de critères dans des listes déroulantes et l'activation des
+ * filtres de recherche.
+ * </p>
+ * <p>
+ * Les utilisateurs peuvent :
+ * </p>
+ * <ul>
+ * <li>Choisir une thématique parmi une liste de thématiques disponibles,</li>
+ * <li>Sélectionner un département ou une région spécifique pour affiner leur
+ * recherche,</li>
+ * <li>Afficher les résultats filtrés en fonction des critères
+ * sélectionnés.</li>
+ * </ul>
+ * <p>
+ * La classe gère l'affichage dynamique des résultats de recherche, en mettant à
+ * jour les options disponibles en fonction des choix effectués par
+ * l'utilisateur.
+ * </p>
+ * <p>
+ * Ce panneau est utilisé comme une partie intégrante de l'interface utilisateur
+ * pour permettre une recherche efficace et intuitive dans l'application.
  * </p>
  *
  * @author CurioData
@@ -43,8 +64,14 @@ public class PanelRecherche extends JPanel {
      */
     private List<String> listRegions;
 
+    /**
+     * Liste des villes.
+     */
     private List<String> listVilles;
 
+    /**
+     * Liste des noms des musées.
+     */
     private List<String> listNoms;
 
     /**
@@ -62,8 +89,14 @@ public class PanelRecherche extends JPanel {
      */
     private ComboBox<String> comboRegions;
 
+    /**
+     * Liste des villes à afficher dans le JComboBox.
+     */
     private ComboBox<String> comboVilles;
 
+    /**
+     * Liste des noms à afficher dans le JComboBox.
+     */
     private ComboBox<String> comboNoms;
 
     /**
@@ -91,7 +124,98 @@ public class PanelRecherche extends JPanel {
      */
     private boolean resetting;
 
+    /**
+     * Instance de {@code Traitements} pour gérer les données.
+     */
     private Traitements donnees;
+
+    /**
+     * Récupère le panneau de description.
+     * <p>
+     * Met à jour le panneau de description avec une nouvelle instance fournie.
+     * </p>
+     *
+     * @param thePanelDescription {@code PanelDescription} correspondant au nouveau
+     *                            panneau de description
+     */
+    public void setPanelDescription(PanelDescription thePanelDescription) {
+        panelDescription = thePanelDescription;
+    }
+
+    /**
+     * Récupère le bouton du musée historique.
+     */
+    public static CustomToggleButton getProtectionMusee() {
+        return protectionMusee;
+    }
+
+    /**
+     * Définit la liste des thématiques.
+     * <p>
+     * Met à jour la liste des thématiques avec une nouvelle liste fournie.
+     * </p>
+     *
+     * @param listeTheme {@code List<String>} correspondant à la nouvelle liste des
+     *                   thématiques
+     */
+    public void setThemes(List<String> listeTheme) {
+        listTheme = listeTheme;
+    }
+
+    /**
+     * Définit la liste des départements.
+     * <p>
+     * Met à jour la liste des départements avec une nouvelle liste fournie.
+     * </p>
+     *
+     * @param departement {@code List<String>} correspondant à la nouvelle liste des
+     *                    départements
+     */
+    public void setDepartements(List<String> departement) {
+        listDepartements = departement;
+    }
+
+    /**
+     * Définit la liste des régions.
+     * <p>
+     * Met à jour la liste des régions avec une nouvelle liste fournie.
+     * </p>
+     *
+     * @param region {@code List<String>} correspondant à la nouvelle liste des
+     *               régions
+     */
+    public void setRegions(List<String> region) {
+        listRegions = region;
+    }
+
+    /**
+     * Définit la liste des villes
+     * 
+     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
+     *               de données
+     */
+    public void setVilles(List<Musee> musees) {
+        for (int i = 0; i < musees.size(); i++) {
+            listVilles.add(musees.get(i).getVille());
+        }
+
+        // Suppression des doublons + trie
+        listVilles = listVilles.stream().distinct().sorted().collect(Collectors.toList());
+    }
+
+    /**
+     * Définit la liste des noms des musées
+     * 
+     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
+     *               de données
+     */
+    public void setNoms(List<Musee> musees) {
+        for (int i = 0; i < musees.size(); i++) {
+            listNoms.add(musees.get(i).getNomOfficiel());
+        }
+        // Suppression des doublons + trie
+        listNoms = listNoms.stream().distinct().sorted().collect(Collectors.toList());
+    }
 
     /**
      * Constructeur du panneau de recherche.
@@ -409,103 +533,15 @@ public class PanelRecherche extends JPanel {
      * retourne un élément aléatoire de la liste
      * </p>
      *
-     * @param list la liste de string
+     * @param elementsListe la liste de string
      * @return un élément aléatoire de la liste
      */
-    private String getRandomElement(List<String> list) {
+    private String getRandomElement(List<String> elementsListe) {
         // Vérifie si la liste est vide ou nulle
-        if (list == null || list.isEmpty()) {
+        if (elementsListe == null || elementsListe.isEmpty()) {
             return null;
         }
-        return list.get((int) (Math.random() * list.size())); // Renvoie un élément aléatoire de la liste
-    }
-
-    /**
-     * Définit la liste des thématiques.
-     * <p>
-     * Met à jour la liste des thématiques avec une nouvelle liste fournie.
-     * </p>
-     *
-     * @param theme {@code List<String>} correspondant à la nouvelle liste des
-     *              thématiques
-     */
-    public void setThemes(List<String> theme) {
-        listTheme = theme;
-    }
-
-    /**
-     * Définit la liste des départements.
-     * <p>
-     * Met à jour la liste des départements avec une nouvelle liste fournie.
-     * </p>
-     *
-     * @param departement {@code List<String>} correspondant à la nouvelle liste des
-     *                    départements
-     */
-    public void setDepartements(List<String> departement) {
-        listDepartements = departement;
-    }
-
-    /**
-     * Définit la liste des régions.
-     * <p>
-     * Met à jour la liste des régions avec une nouvelle liste fournie.
-     * </p>
-     *
-     * @param region {@code List<String>} correspondant à la nouvelle liste des
-     *               régions
-     */
-    public void setRegions(List<String> region) {
-        listRegions = region;
-    }
-
-    /**
-     * Définit la liste des villes
-     * 
-     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
-     *               de données
-     */
-    public void setVilles(List<Musee> musees) {
-        for (int i = 0; i < musees.size(); i++) {
-            listVilles.add(musees.get(i).getVille());
-        }
-
-        // Suppression des doublons + trie
-        listVilles = listVilles.stream().distinct().sorted().collect(Collectors.toList());
-    }
-
-    /**
-     * Définit la liste des noms des musées
-     * 
-     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
-     *               de données
-     */
-    public void setNoms(List<Musee> musees) {
-        for (int i = 0; i < musees.size(); i++) {
-            listNoms.add(musees.get(i).getNomOfficiel());
-        }
-
-        listNoms = listNoms.stream().distinct().sorted().collect(Collectors.toList());
-    }
-
-    /**
-     * Récupère le panneau de description.
-     * <p>
-     * Met à jour le panneau de description avec une nouvelle instance fournie.
-     * </p>
-     *
-     * @param p {@code PanelDescription} correspondant au nouveau panneau de
-     *          description
-     */
-    public void getPanelDesc(PanelDescription p) {
-        panelDescription = p;
-    }
-
-    /**
-     * Récupère le bouton du musée historique.
-     * <p>
-     */
-    public static CustomToggleButton getProtectionMusee() {
-        return protectionMusee;
+        return elementsListe.get((int) (Math.random() * elementsListe.size())); // Renvoie un élément aléatoire de la
+                                                                                // liste
     }
 }

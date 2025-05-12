@@ -17,17 +17,37 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 /**
  * Classe personnalisée pour l'interface utilisateur des combobox.
  * <p>
- * {@code CustomComboBoxUI} étend {@link BasicComboBoxUI} pour fournir une
- * interface utilisateur personnalisée pour les combobox, incluant des styles
- * spécifiques pour les barres de défilement et les boutons de flèche.
+ * La classe {@code CustomComboBoxUI} étend {@link BasicComboBoxUI} afin de
+ * fournir une interface utilisateur personnalisée pour les composants
+ * {@code JComboBox}.
  * </p>
+ * <p>
+ * Cette personnalisation inclut des styles spécifiques pour les éléments
+ * suivants :
+ * <ul>
+ * <li>Barres de défilement : personnalisation de l'apparence et du comportement
+ * des barres de défilement dans la liste déroulante.</li>
+ * <li>Boutons de flèche : personnalisation des boutons de navigation dans la
+ * combobox (flèches de sélection).</li>
+ * </ul>
+ * </p>
+ * <p>
+ * L'objectif de cette classe est d'améliorer l'expérience utilisateur en
+ * offrant des contrôles de style avancés pour les combobox, tout en conservant
+ * la fonctionnalité standard de ces composants.
+ * </p>
+ *
+ * @see BasicComboBoxUI
+ * @see JComboBox
+ * @author CurioData
+ * @version 1.0
  */
 public class CustomComboBoxUI extends BasicComboBoxUI {
 
     /**
      * Largeur de la barre de défilement.
      */
-    private int scrollWidth;
+    private int scrollLargeur;
 
     /**
      * Constructeur de la classe {@code CustomComboBoxUI}.
@@ -48,7 +68,7 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
                 throw new IllegalArgumentException("scrollWidth doit être supérieur à 0");
             }
             // Initialiser la largeur de défilement
-            this.scrollWidth = scrollWidth;
+            this.scrollLargeur = scrollWidth;
         } catch (IllegalArgumentException e) {
             // Gérer les erreurs d'argument invalide
             throw new ErreurCritique("Erreur dans CustomComboBoxUI", CustomComboBoxUI.class, e);
@@ -108,7 +128,7 @@ public class CustomComboBoxUI extends BasicComboBoxUI {
                     }
 
                     // Appliquer l'interface utilisateur personnalisée à la barre de défilement
-                    scrollBar.setUI(new CustomScrollBarUI(scrollBar, scrollWidth));
+                    scrollBar.setUI(new CustomScrollBarUI(scrollBar, scrollLargeur));
 
                     // Retourner le composant de défilement personnalisé
                     return scroller;

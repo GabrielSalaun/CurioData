@@ -16,14 +16,31 @@ import src.fr.univrennes.istic.l2gen.ui.components.Boutons;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code PanelTypeGraphique}.
+ * La classe {@code PanelTypeGraphique} représente un panneau de sélection
+ * permettant à l'utilisateur de choisir le type de graphique à afficher.
  * <p>
- * Cette classe permet de créer un panneau de sélection de type de graphique
- * personnalisé qui hérite de {@code JPanel}. Le panneau propose différents
- * types de graphiques (camembert, faisceau horizontal, faisceau vertical) que
- * l'utilisateur peut sélectionner via des boutons.
+ * Cette classe hérite de {@code JPanel} et fournit une interface permettant à
+ * l'utilisateur de sélectionner différents types de graphiques (par exemple :
+ * camembert, faisceau horizontal, faisceau vertical) via des boutons
+ * interactifs. Le panneau facilite ainsi l'intégration dynamique de ces choix
+ * pour une utilisation dans des rapports ou des visualisations de données.
  * </p>
- *
+ * <p>
+ * Les différents types de graphiques proposés sont les suivants :
+ * </p>
+ * <ul>
+ * <li><strong>Camembert</strong> : Un graphique circulaire pour représenter les
+ * proportions.</li>
+ * <li><strong>Faisceau horizontal</strong> : Un graphique à barres horizontales
+ * pour comparer des valeurs.</li>
+ * <li><strong>Faisceau vertical</strong> : Un graphique à barres verticales
+ * pour visualiser des distributions.</li>
+ * </ul>
+ * <p>
+ * Ce panneau permet ainsi de personnaliser l'affichage des graphiques selon les
+ * préférences de l'utilisateur en offrant une interface simple et intuitive.
+ * </p>
+ * 
  * @author CurioData
  * @version 1.0
  */
@@ -37,12 +54,12 @@ public class PanelTypeGraphique extends JPanel {
     /**
      * Bouton pour sélectionner le diagramme Faisceau Horizontal.
      */
-    private JButton fHorizontal;
+    private JButton faisceauHorizontal;
 
     /**
      * Bouton pour sélectionner le diagramme Faisceau Vertical.
      */
-    private JButton fVertical;
+    private JButton faisceauVertical;
 
     /**
      * Type de diagramme sélectionné.
@@ -61,6 +78,19 @@ public class PanelTypeGraphique extends JPanel {
      * </p>
      */
     private PanelDescription panelDescription;
+
+    /**
+     * Récupère le panneau de description.
+     * <p>
+     * Met à jour le panneau de description avec une nouvelle instance fournie.
+     * </p>
+     *
+     * @param newPanelDescription {@code PanelDescription} correspondant au nouveau
+     *                            panneau de description
+     */
+    public void getPanelDescription(PanelDescription newPanelDescription) {
+        panelDescription = newPanelDescription;
+    }
 
     /**
      * Constructeur du panneau de choix de type de graphique.
@@ -92,8 +122,8 @@ public class PanelTypeGraphique extends JPanel {
 
         // Créer les boutons pour chaque type de graphique
         camembert = new Boutons("Camembert");
-        fHorizontal = new Boutons("<html><div style='text-align: center'>Faisceau<br>Horizontal</div></html>");
-        fVertical = new Boutons("<html><div style='text-align: center'>Faisceau<br>Vertical</div></html>");
+        faisceauHorizontal = new Boutons("<html><div style='text-align: center'>Faisceau<br>Horizontal</div></html>");
+        faisceauVertical = new Boutons("<html><div style='text-align: center'>Faisceau<br>Vertical</div></html>");
 
         // Ajouter des actions listeners pour chaque bouton
         camembert.addActionListener(e -> {
@@ -104,7 +134,7 @@ public class PanelTypeGraphique extends JPanel {
             }
         });
 
-        fHorizontal.addActionListener(e -> {
+        faisceauHorizontal.addActionListener(e -> {
             // Mettre à jour le type de diagramme et le panneau de description
             typeDiagramme = DiagType.DIAGBARRES;
             if (panelDescription != null) {
@@ -112,7 +142,7 @@ public class PanelTypeGraphique extends JPanel {
             }
         });
 
-        fVertical.addActionListener(e -> {
+        faisceauVertical.addActionListener(e -> {
             // Mettre à jour le type de diagramme et le panneau de description
             typeDiagramme = DiagType.DIAGCOLONNES;
             if (panelDescription != null) {
@@ -158,12 +188,12 @@ public class PanelTypeGraphique extends JPanel {
             }
         });
 
-        fHorizontal.addMouseListener(new MouseAdapter() {
+        faisceauHorizontal.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
                 // Changer la couleur de fond lorsque la souris entre dans le bouton
                 if (typeDiagramme != DiagType.DIAGBARRES) {
-                    fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
+                    faisceauHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 }
             }
@@ -172,10 +202,10 @@ public class PanelTypeGraphique extends JPanel {
             public void mouseExited(MouseEvent e) {
                 // Réinitialiser la couleur de fond lorsque la souris sort du bouton
                 if (typeDiagramme != DiagType.DIAGBARRES) {
-                    fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
+                    faisceauHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 } else {
-                    fHorizontal.setBackground(UIManagerConfigurateur.getCouleurElements());
+                    faisceauHorizontal.setBackground(UIManagerConfigurateur.getCouleurElements());
                     repaint();
                 }
             }
@@ -183,24 +213,24 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mousePressed(MouseEvent e) {
                 // Changer la couleur de fond lorsque le bouton est pressé
-                fHorizontal.setBackground(UIManagerConfigurateur.getCouleurRouge());
+                faisceauHorizontal.setBackground(UIManagerConfigurateur.getCouleurRouge());
                 repaint();
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
                 // Réinitialiser la couleur de fond lorsque le bouton est relâché
-                fHorizontal.setBackground(UIManagerConfigurateur.getCouleurElements());
+                faisceauHorizontal.setBackground(UIManagerConfigurateur.getCouleurElements());
                 repaint();
             }
         });
 
-        fVertical.addMouseListener(new MouseAdapter() {
+        faisceauVertical.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
                 // Changer la couleur de fond lorsque la souris entre dans le bouton
                 if (typeDiagramme != DiagType.DIAGCOLONNES) {
-                    fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
+                    faisceauVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 }
             }
@@ -209,10 +239,10 @@ public class PanelTypeGraphique extends JPanel {
             public void mouseExited(MouseEvent e) {
                 // Réinitialiser la couleur de fond lorsque la souris sort du bouton
                 if (typeDiagramme != DiagType.DIAGCOLONNES) {
-                    fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
+                    faisceauVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
                     repaint();
                 } else {
-                    fVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
+                    faisceauVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
                     repaint();
                 }
             }
@@ -220,14 +250,14 @@ public class PanelTypeGraphique extends JPanel {
             @Override
             public void mousePressed(MouseEvent e) {
                 // Changer la couleur de fond lorsque le bouton est pressé
-                fVertical.setBackground(UIManagerConfigurateur.getCouleurRouge());
+                faisceauVertical.setBackground(UIManagerConfigurateur.getCouleurRouge());
                 repaint();
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
                 // Réinitialiser la couleur de fond lorsque le bouton est relâché
-                fVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
+                faisceauVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
                 repaint();
             }
         });
@@ -241,8 +271,8 @@ public class PanelTypeGraphique extends JPanel {
         JPanel boutons = new JPanel();
         boutons.setLayout(new GridLayout(1, 3));
         boutons.add(camembert);
-        boutons.add(fHorizontal);
-        boutons.add(fVertical);
+        boutons.add(faisceauHorizontal);
+        boutons.add(faisceauVertical);
 
         // Ajouter le panneau de boutons au panneau principal
         add(boutons);
@@ -250,40 +280,28 @@ public class PanelTypeGraphique extends JPanel {
         // Créer un groupe de boutons pour gérer la sélection unique
         ButtonGroup groupeBouton = new ButtonGroup();
         groupeBouton.add(camembert);
-        groupeBouton.add(fHorizontal);
-        groupeBouton.add(fVertical);
+        groupeBouton.add(faisceauHorizontal);
+        groupeBouton.add(faisceauVertical);
 
         // Ajouter un action listener pour les boutons
         ActionListener boutonListener = e -> {
             JButton source = (JButton) e.getSource(); // Récupérer le bouton cliqué
             // Réinitialiser la couleur de fond des boutons
             camembert.setBackground(UIManagerConfigurateur.getCouleurBackground3());
-            fHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
-            fVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
+            faisceauHorizontal.setBackground(UIManagerConfigurateur.getCouleurBackground3());
+            faisceauVertical.setBackground(UIManagerConfigurateur.getCouleurBackground3());
             // Changer la couleur de fond du bouton cliqué
             source.setBackground(Color.lightGray);
         };
 
         // Ajouter un action listener à chaque bouton
         camembert.addActionListener(boutonListener);
-        fHorizontal.addActionListener(boutonListener);
-        fVertical.addActionListener(boutonListener);
+        faisceauHorizontal.addActionListener(boutonListener);
+        faisceauVertical.addActionListener(boutonListener);
 
-        // Simuler un clic sur le bouton "Faisceau Vertical" pour le sélectionner par défaut
-        fVertical.doClick();
-        fVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
-    }
-
-    /**
-     * Récupère le panneau de description.
-     * <p>
-     * Met à jour le panneau de description avec une nouvelle instance fournie.
-     * </p>
-     *
-     * @param newPanelDescription {@code PanelDescription} correspondant au nouveau
-     *                            panneau de description
-     */
-    public void getPanelDesc(PanelDescription newPanelDescription) {
-        panelDescription = newPanelDescription;
+        // Simuler un clic sur le bouton "Faisceau Vertical" pour le sélectionner par
+        // défaut
+        faisceauVertical.doClick();
+        faisceauVertical.setBackground(UIManagerConfigurateur.getCouleurElements());
     }
 }

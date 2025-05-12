@@ -19,16 +19,34 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
  * La classe {@code PanelParametre} représente un panneau d'interface
- * utilisateur permettant de configurer et générer un rapport personnalisé.
+ * utilisateur permettant de configurer les paramètres et générer un rapport
+ * personnalisé.
  * <p>
- * Ce panneau inclut des options pour sélectionner les statistiques à afficher
- * dans le rapport, telles que l'âge des musées, le nombre de musées par
- * domaine, région, département, ainsi que des graphiques et une liste détaillée
- * des musées.
+ * Ce panneau offre à l'utilisateur une interface pour sélectionner les
+ * différentes options et critères à inclure dans le rapport final. Il permet de
+ * choisir les statistiques à afficher, telles que :
+ * </p>
+ * <ul>
+ * <li>L'âge des musées,</li>
+ * <li>Le nombre de musées par domaine,</li>
+ * <li>Le nombre de musées par région et département,</li>
+ * <li>Les types de graphiques à afficher (barres, secteurs, etc.),</li>
+ * <li>Une liste détaillée des musées répondant aux critères sélectionnés.</li>
+ * </ul>
+ * <p>
+ * Le panneau fournit une interface intuitive permettant à l'utilisateur de
+ * personnaliser son rapport en fonction de différents critères, avant de lancer
+ * la génération d'un rapport complet.
+ * </p>
+ * <p>
+ * La classe hérite de {@code JPanel} et utilise différents composants
+ * d'interface graphique pour permettre la sélection de paramètres (par exemple,
+ * des menus déroulants, des cases à cocher et des boutons).
  * </p>
  *
  * @author CurioData
  * @version 1.0
+ * @see javax.swing.JPanel
  */
 public class PanelParametre extends JPanel {
     /**
@@ -73,7 +91,8 @@ public class PanelParametre extends JPanel {
     /**
      * Champ représentant la case à cocher pour afficher les graphiques par domaine.
      * <p>
-     * Cette case permet à l'utilisateur de sélectionner si les graphiques par domaine
+     * Cette case permet à l'utilisateur de sélectionner si les graphiques par
+     * domaine
      * doivent être inclus dans le rapport généré.
      * </p>
      */
@@ -82,7 +101,8 @@ public class PanelParametre extends JPanel {
     /**
      * Champ représentant la case à cocher pour afficher les graphiques par critère.
      * <p>
-     * Cette case permet à l'utilisateur de sélectionner si les graphiques par critère
+     * Cette case permet à l'utilisateur de sélectionner si les graphiques par
+     * critère
      * doivent être inclus dans le rapport généré.
      * </p>
      */
@@ -163,7 +183,7 @@ public class PanelParametre extends JPanel {
         setLayout(new BorderLayout(5, 0));
         setPreferredSize(new Dimension(360, 360));
         contenuConfigPanel(); // Ajout des composants de configuration
-        contenuPanel();       // Ajout des autres composants
+        contenuPanel(); // Ajout des autres composants
         setVisible(true);
     }
 
@@ -246,11 +266,16 @@ public class PanelParametre extends JPanel {
 
         // Ajout des listeners pour les cases à cocher
         ageMuseeCheckBox.addActionListener(e -> generateur.setAfficherAgesMusees(ageMuseeCheckBox.isSelected()));
-        nbMuseeDomaineCheckBox.addActionListener(e -> generateur.setAfficherNbMuseesDomaines(nbMuseeDomaineCheckBox.isSelected()));
-        nbMuseeRegionCheckBox.addActionListener(e -> generateur.setAfficherNbMuseesRegions(nbMuseeRegionCheckBox.isSelected()));
-        nbMuseeDepartementCheckBox.addActionListener(e -> generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected()));
-        graphiqueDomaineCheckBox.addActionListener(e -> generateur.setAfficherGraphDomaine(graphiqueDomaineCheckBox.isSelected()));
-        graphiqueCritereCheckBox.addActionListener(e -> generateur.setAfficherGraphCritere(graphiqueCritereCheckBox.isSelected()));
+        nbMuseeDomaineCheckBox
+                .addActionListener(e -> generateur.setAfficherNbMuseesDomaines(nbMuseeDomaineCheckBox.isSelected()));
+        nbMuseeRegionCheckBox
+                .addActionListener(e -> generateur.setAfficherNbMuseesRegions(nbMuseeRegionCheckBox.isSelected()));
+        nbMuseeDepartementCheckBox.addActionListener(
+                e -> generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected()));
+        graphiqueDomaineCheckBox
+                .addActionListener(e -> generateur.setAfficherGraphDomaine(graphiqueDomaineCheckBox.isSelected()));
+        graphiqueCritereCheckBox
+                .addActionListener(e -> generateur.setAfficherGraphCritere(graphiqueCritereCheckBox.isSelected()));
         graphiqueAgeCheckBox.addActionListener(e -> generateur.setAfficherGraphAge(graphiqueAgeCheckBox.isSelected()));
         listeMuseeCheckBox.addActionListener(e -> generateur.setAfficherListeMusees(listeMuseeCheckBox.isSelected()));
 
@@ -273,21 +298,22 @@ public class PanelParametre extends JPanel {
                 // Vérification du système d'exploitation
                 String os = System.getProperty("os.name").toLowerCase();
                 boolean firefoxLance = false; // Variable pour vérifier si Firefox a été lancé
-                
-                // Lancement de Firefox si disponible, sinon ouvrir avec le navigateur par défaut
+
+                // Lancement de Firefox si disponible, sinon ouvrir avec le navigateur par
+                // défaut
                 // Si windows et que le chemin de Firefox existe
-                if (os.contains("win") && new File(cheminFirefoxWindows).exists()) { 
-                    Runtime.getRuntime().exec(new String[]{cheminFirefoxWindows, htmlFile.getAbsolutePath()});
+                if (os.contains("win") && new File(cheminFirefoxWindows).exists()) {
+                    Runtime.getRuntime().exec(new String[] { cheminFirefoxWindows, htmlFile.getAbsolutePath() });
                     firefoxLance = true;
 
-                // Si Linux et que le chemin de Firefox existe
+                    // Si Linux et que le chemin de Firefox existe
                 } else if (os.contains("linux") && new File(cheminFirefoxLinux).exists()) { // Linux
-                    Runtime.getRuntime().exec(new String[]{cheminFirefoxLinux, htmlFile.getAbsolutePath()});
+                    Runtime.getRuntime().exec(new String[] { cheminFirefoxLinux, htmlFile.getAbsolutePath() });
                     firefoxLance = true;
 
-                // Si Mac et que le chemin de Firefox existe
+                    // Si Mac et que le chemin de Firefox existe
                 } else if (os.contains("mac") && new File(cheminFirefoxMac).exists()) { // Mac
-                    Runtime.getRuntime().exec(new String[]{cheminFirefoxMac, htmlFile.getAbsolutePath()});
+                    Runtime.getRuntime().exec(new String[] { cheminFirefoxMac, htmlFile.getAbsolutePath() });
                     firefoxLance = true;
                 }
 
@@ -300,7 +326,7 @@ public class PanelParametre extends JPanel {
                 throw new ErreurCritique("Veuillez vérifier le code", PanelParametre.class,
                         new IOException("Erreur d'ouverture du fichier HTML"));
             } finally {
-                frame.dispose();
+                frame.dispose(); // Ferme la fenêtre après la génération du rapport
             }
         });
     }

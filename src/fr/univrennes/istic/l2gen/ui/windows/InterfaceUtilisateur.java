@@ -19,15 +19,40 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphiqu
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code InterfaceUtilisateur}.
+ * La classe {@code InterfaceUtilisateur} est responsable de la création et de
+ * la gestion de l'interface utilisateur de l'application. Elle regroupe
+ * plusieurs panneaux (ou composants) nécessaires à l'affichage de l'interface
+ * et gère leur positionnement, leur configuration ainsi que l'initialisation de
+ * la fenêtre principale de l'application.
  * <p>
- * Cette classe regroupe les panneaux pour créer l'interface utilisateur de
- * l'application.
- * Elle gère la création, le positionnement et la configuration des panneaux et
- * de la fenêtre principale.
+ * Cette classe hérite de {@code JPanel} et sert de conteneur pour les autres
+ * panneaux qui constituent l'interface de l'application. Elle prend en charge
+ * la mise en place des composants de l'interface tels que les boutons, les
+ * champs de saisie, les zones de texte, et la gestion des événements
+ * utilisateurs. Elle définit également la disposition et l'agencement des
+ * éléments au sein de la fenêtre principale.
  * </p>
- *
- * @author Groupe A
+ * <p>
+ * Les principales responsabilités de cette classe incluent :
+ * </p>
+ * <ul>
+ * <li><strong>Création des panneaux</strong> : Génère et configure les
+ * différents panneaux d'interface.</li>
+ * <li><strong>Positionnement des composants</strong> : Organise les composants
+ * de l'interface selon une disposition
+ * spécifique (par exemple, grille, bordure, etc.).</li>
+ * <li><strong>Configuration de la fenêtre principale</strong> : Configure la
+ * fenêtre principale (frame), y compris sa taille,
+ * son titre et son comportement de fermeture.</li>
+ * <li><strong>Gestion des événements utilisateurs</strong> : Associe les
+ * actions aux événements utilisateur (comme les clics de
+ * boutons) afin de permettre une interaction dynamique avec l'interface.</li>
+ * </ul>
+ * <p>
+ * 
+ * @author CurioData
+ * @see javax.swing.JPanel
+ * @version 1.0
  */
 public class InterfaceUtilisateur extends JPanel {
 
@@ -65,7 +90,7 @@ public class InterfaceUtilisateur extends JPanel {
     /**
      * Fenêtre principale de l'application.
      */
-    private JFrame frame;
+    private JFrame mainFrame;
 
     /**
      * Instance de la classe Traitements pour gérer les données et les traitements
@@ -77,40 +102,27 @@ public class InterfaceUtilisateur extends JPanel {
      */
     private Traitements donnees;
 
+    /**
+     * Panneau de recherche pour la sélection des critères de recherche.
+     * <p>
+     * Ce panneau est utilisé pour filtrer les résultats en fonction des critères
+     * sélectionnés par l'utilisateur.
+     * </p>
+     */
     private PanelRechercheCriteres barreRecherche;
 
     /**
-     * Constructeur de l'interface utilisateur de l'application.
-     * <p>
-     * Crée les panneaux, spécifie leurs positions et tailles, définit leurs
-     * couleurs de fond,
-     * les ajoute à la fenêtre principale, et configure et affiche cette fenêtre.
+     * Setter pour l'objet {@code Traitements}.
      * </p>
+     * Cette méthode permet d'associer un objet {@code Traitements} à cette
+     * instance de l'interface utilisateur.
+     * </p>
+     *
+     * @param traitement l'objet {@code Traitements} à associer à cette instance.
      */
-    public InterfaceUtilisateur() {
-        UIManagerConfigurateur.configurerUI();
+    public void setTraitement(Traitements traitement) {
+        this.donnees = traitement;
     }
-
-    public void initialisation() {
-
-        List<String> temp = new ArrayList<>();
-
-        temp.addAll(donnees.getDomaineThematique());
-        temp.addAll(donnees.getRegions());
-        temp.addAll(donnees.getDepartements());
-
-        barreRecherche = new PanelRechercheCriteres(temp);
-
-        // Configurer l'interface utilisateur
-        lancerPanels();
-        lancerFrame();
-        panelDroit.setJFrame(frame);
-        panelDescription.setJFrame(frame);
-    }
-
-    // ###########################################################################################################//
-    // Getters pour les tests //
-    // ###########################################################################################################//
 
     /**
      * Récupère le panneau de gauche.
@@ -176,6 +188,44 @@ public class InterfaceUtilisateur extends JPanel {
         return panelDescription;
     }
 
+    /**
+     * Constructeur de l'interface utilisateur de l'application.
+     * <p>
+     * Crée les panneaux, spécifie leurs positions et tailles, définit leurs
+     * couleurs de fond,
+     * les ajoute à la fenêtre principale, et configure et affiche cette fenêtre.
+     * </p>
+     */
+    public InterfaceUtilisateur() {
+        UIManagerConfigurateur.configurerUI();
+    }
+
+    /**
+     * Méthode d'initialisation de l'interface utilisateur.
+     * <p>
+     * Cette méthode est responsable de la création et de la configuration des
+     * panneaux, ainsi que de l'initialisation de la fenêtre principale.
+     * </p>
+     */
+    public void initialisation() {
+        // Créer le panneau de recherche avec les critères de recherche
+        List<String> listeBarreRecherche = new ArrayList<>();
+
+        // Ajouter les critères de recherche à la liste
+        listeBarreRecherche.addAll(donnees.getDomaineThematique());
+        listeBarreRecherche.addAll(donnees.getRegions());
+        listeBarreRecherche.addAll(donnees.getDepartements());
+
+        // Créer un élément de recherche avec la liste des critères
+        barreRecherche = new PanelRechercheCriteres(listeBarreRecherche);
+
+        // Configurer l'interface utilisateur
+        lancerPanels();
+        lancerFrame();
+        panelDroit.setJFrame(mainFrame);
+        panelDescription.setJFrame(mainFrame);
+    }    
+
     // ###########################################################################################################//
     // Méthode pour la fenêtre principale de l'interface graphique //
     // ###########################################################################################################//
@@ -226,8 +276,8 @@ public class InterfaceUtilisateur extends JPanel {
 
         // Ajouter l'objet description dans les autres objets pour récupérer les choix
         // utilisateurs
-        panelTypeGraphique.getPanelDesc(panelDescription);
-        panelRecherche.getPanelDesc(panelDescription);
+        panelTypeGraphique.getPanelDescription(panelDescription);
+        panelRecherche.setPanelDescription(panelDescription);
         barreRecherche.setPanelDesc(panelDescription);
     }
 
@@ -238,39 +288,32 @@ public class InterfaceUtilisateur extends JPanel {
      * </p>
      */
     public void lancerFrame() {
-        frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
-        frame.setLayout(null);
+        mainFrame = new JFrame(UIManagerConfigurateur.getApplicationNom());
+        mainFrame.setLayout(null);
 
         // Ajouter les panneaux à la fenêtre
-        frame.add(panelGauche, BorderLayout.WEST);
-        frame.add(panelDroit, BorderLayout.CENTER);
+        mainFrame.add(panelGauche, BorderLayout.WEST);
+        mainFrame.add(panelDroit, BorderLayout.CENTER);
 
         // Configurer et afficher la fenêtre
-        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        frame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight());
-        frame.setLocationRelativeTo(null); // Centrer la fenêtre sur l'écran
+        mainFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        mainFrame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight());
+        mainFrame.setLocationRelativeTo(null); // Centrer la fenêtre sur l'écran
 
         // Chargement de l’icône
         Image icone = Toolkit.getDefaultToolkit().getImage(UIManagerConfigurateur.getCheminIcone());
-        frame.setIconImage(icone); // Définir l'icône de la fenêtre
+        mainFrame.setIconImage(icone); // Définir l'icône de la fenêtre
 
-        frame.setVisible(true);
-        frame.setResizable(false); // Bloquer le plein écran
+        mainFrame.setVisible(true);
+        mainFrame.setResizable(false); // Bloquer le plein écran
     }
 
     /**
-     * Setter pour l'objet {@code Traitements}.
+     * Quitte la fenêtre de droite.
+     * <p>
+     * Cette méthode ferme la fenêtre de droite si elle est active.
      * </p>
-     * Cette méthode permet d'associer un objet {@code Traitements} à cette
-     * instance de l'interface utilisateur.
-     * </p>
-     *
-     * @param traitement l'objet {@code Traitements} à associer à cette instance.
      */
-    public void setTraitement(Traitements traitement) {
-        this.donnees = traitement;
-    }
-
     public static void quitterFenetreDroit() {
         if (panelDescription.panelDroitActif()) {
             panelDescription.quitter();
