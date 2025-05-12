@@ -412,7 +412,7 @@ public class GenerateurRapport {
         // domaine est activé
         if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesDomaines) {
             // Initialise une chaîne pour stocker le contenu HTML
-            StringBuilder museesDomaineHtml = new StringBuilder("<h2>Nombres de musées par domaine thématique :</h2><ul>");
+            String museesDomaineHtml = "<h2>Nombres de musées par domaine thématique :</h2><ul>";
             List<String> nbMusees = new ArrayList<>();
             // Parcourt chaque domaine thématique
             for (String domaine : donnees.getDomaineThematique()) {
@@ -426,11 +426,11 @@ public class GenerateurRapport {
             }
             // Construit la chaîne HTML avec les domaines et le nombre de musées
             for (String s : nbMusees) {
-                museesDomaineHtml.append("<li>").append(s).append("</li>");
+                museesDomaineHtml += "<li>" + s + "</li>";
             }
             // Retourne la chaîne HTML complète
             // Ferme la liste non ordonnée
-            return museesDomaineHtml.append("</ul>").toString();
+            return museesDomaineHtml + "</ul>";
         } else {
             return ""; // Retourne une chaîne vide si aucune donnée n'est disponible ou si
             // l'affichage est désactivé
@@ -442,7 +442,7 @@ public class GenerateurRapport {
         // région est activé
         if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesRegions) {
             // Initialise une chaîne pour stocker le contenu HTML
-            StringBuilder museesRegionsHtml = new StringBuilder("<h2>Nombres de musées par région :</h2><ul>");
+            String museesRegionsHtml = "<h2>Nombres de musées par région :</h2><ul>";
             // Crée une liste pour stocker le nombre de musées par région
             List<String> nbMusees = new ArrayList<>();
 
@@ -460,11 +460,11 @@ public class GenerateurRapport {
             }
             // Construit la chaîne HTML avec les régions et le nombre de musées
             for (String s : nbMusees) {
-                museesRegionsHtml.append("<li>").append(s).append("</li>");
+                museesRegionsHtml += "<li>" + s + "</li>";
             }
             // Retourne la chaîne HTML complète
 
-            return museesRegionsHtml.append("</ul>").toString();
+            return museesRegionsHtml + "</ul>";
         } else {
             return "";
         }
@@ -488,7 +488,7 @@ public class GenerateurRapport {
         // département est activé
         if (!donnees.getMuseesSelectionnes().isEmpty() && afficherNbMuseesDepartements) {
             // Initialise une chaîne pour stocker le contenu HTML
-            StringBuilder museesDepartementsHtml = new StringBuilder("<h2>Nombres de musées par département :</h2><ul>");
+            String museesDepartementsHtml = "<h2>Nombres de musées par département :</h2><ul>";
             // Crée une liste pour stocker le nombre de musées par département
             List<String> nbMusees = new ArrayList<>();
 
@@ -510,11 +510,11 @@ public class GenerateurRapport {
             // chaîne HTML
             for (String s : nbMusees) {
                 // Ajoute chaque département et le nombre de musées à la chaîne HTML
-                museesDepartementsHtml.append("<li>").append(s).append("</li>");
+                museesDepartementsHtml += "<li>" + s + "</li>";
             }
 
             // Retourne la chaîne HTML complète
-            return museesDepartementsHtml.append("</ul>").toString();
+            return museesDepartementsHtml + "</ul>";
         } else { // Retourne une chaîne vide si aucune donnée n'est disponible ou si
             // l'affichage est désactivé
             return "";
@@ -553,7 +553,7 @@ public class GenerateurRapport {
             int ageMoyen = 0; // Âge moyen des musées
             int nbMuseesAges = 0; // Nombre de musées ayant un âge valide
             for (String age : ages) { // Parcourt les âges uniques
-                if (!age.equals("non Specifie")) { // Vérifie si l'âge est spécifié
+                if (!age.equals("non specifie")) { // Vérifie si l'âge est spécifié
                     ageMoyen += (anneActuelle - Integer.valueOf(age)); // Calcule l'âge
                     nbMuseesAges++; // Incrémente le nombre de musées ayant un âge valide
                 }

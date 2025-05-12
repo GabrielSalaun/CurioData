@@ -15,8 +15,10 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
 import java.time.Duration;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.List;
 import java.util.HashSet;
 import java.util.ArrayList;
@@ -24,6 +26,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.json.JSONArray;
 import org.json.JSONObject;
+
+import com.formdev.flatlaf.util.StringUtils;
+
 import org.json.JSONException;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
@@ -423,113 +428,115 @@ public class Traitements {
      * @see #getDomaineThematique(JSONObject)
      */
     public static void sauvegardeCsv(JSONArray tableauJson, String cheminFichier) {
-        // Vérifier si le tableau JSON et le chemin du fichier ne sont pas null ou vides
-        saisiValide(tableauJson, cheminFichier);
-        // Écrire les données dans le fichier CSV
-        try (BufferedWriter fichierCSV = new BufferedWriter(
-                new OutputStreamWriter( // Écrire dans le fichier CSV
-                        // Créer un FileOutputStream pour écrire dans le fichier CSV
-                        // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
-                        new FileOutputStream(cheminFichier), StandardCharsets.UTF_8))) {
-            // Écrire les en-têtes du fichier CSV
-            fichierCSV.write(Propriete.getEnteteFichierCsv());
-            // Itérer sur le tableau JSON
-            for (int i = 0; i < tableauJson.length(); i++) {
-                // Récupérer chaque objet JSON du tableau
-                JSONObject musee = tableauJson.getJSONObject(i);
-                if (musee == null) { // Si l'objet JSON est null
-                    throw new ErreurCritique("Veuillez vérifier que le tableau JSON est correct ",
-                            Traitements.class,
-                            new JSONException("Un des objets JSON est null."));
-                }
+    // Vérifier si le tableau JSON et le chemin du fichier ne sont pas null ou vides
+    saisiValide(tableauJson, cheminFichier);
+    // Écrire les données dans le fichier CSV
+    try (BufferedWriter fichierCSV = new BufferedWriter(
+            new OutputStreamWriter( // Écrire dans le fichier CSV
+                    // Créer un FileOutputStream pour écrire dans le fichier CSV
+                    // utilisation de l'encodage UTF-8 pour éviter les problèmes d'accents
+                    new FileOutputStream(cheminFichier), StandardCharsets.UTF_8))) {
+        
+        // Écrire les en-têtes du fichier CSV
+        fichierCSV.write(Propriete.getEnteteFichierCsv());
 
-                // Récupérer les données du musée
-                String nomOfficiel = musee.optString("nom_officiel", "non specifie").replace("N/A", "non specifie");
-                nomOfficiel = nomOfficiel.split(";")[0]; // prends le premier nom d'un musée si il en a plusieurs.
-
-                String region = musee.optString("region", "non specifie").replace("N/A", "non specifie");
-
-                String departement = musee.optString("departement", "non specifie").replace("N/A", "non specifie");
-
-                String domaineThematique = getDomaineThematique(musee).replace("N/A", "non specifie")
-                        .replace("Beaux-art", "Beaux-Art").replace("OCéanie", "Océanie");
-
-                String ville = musee.optString("ville", "non specifie").replace("N/A", "non specifie");
-
-                String adresse = musee.optString("adresse", "non specifie").replace("N/A", "non specifie");
-                // remplace les points-virgules par des virgules pour éviter les confusions avec
-                // la séparation CSV.
-                adresse = adresse.replace(";", ",");
-
-                String anneeCreation = musee.optString("annee_creation", "non specifie").replace("N/A", "non specifie");
-                // Convertit les dates non conformes en "non specifie".
-                try {
-                    Integer.valueOf(anneeCreation);
-                } catch (NumberFormatException nfe) {
-                    anneeCreation = "non specifie";
-                }
-
-                String categorie = musee.optString("categorie", "non specifie").replace("N/A", "non specifie");
-                categorie = categorie.replace(";", ","); // plusieurs catégories sont séparées par des points-virgules.
-
-                String histoire = musee.optString("histoire", "non specifie").replace("N/A", "non specifie");
-                histoire = histoire.replace(";", ","); // plusieurs histoires sont séparées par des points-virgules.
-
-                String themes = musee.optString("themes", "non specifie").replace("N/A", "non specifie");
-                themes = themes.replace(";", ","); // plusieurs thèmes sont séparés par des points virgules.
-
-                String protectionBatiment = musee.optString("protection_batiment", "non specifie").replace("N/A",
-                        "non specifie");
-                protectionBatiment = protectionBatiment.replace(";", ",");
-
-                String url = musee.optString("url", "non specifie").replace("N/A", "non specifie");
-
-                String coordonnes = musee.optString("coordonnees", "non specifie").replace("N/A", "non specifie");
-                coordonnes = formatCoords(coordonnes);
-
-                // Écrire les données dans le fichier CSV
-                // %s = chaîne de caractères et %n = saut de ligne
-                fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%n",
-                        nomOfficiel,
-                        region,
-                        departement,
-                        domaineThematique,
-                        ville,
-                        adresse,
-                        anneeCreation,
-                        categorie,
-                        histoire,
-                        themes,
-                        protectionBatiment,
-                        url,
-                        coordonnes));
+        // Itérer sur le tableau JSON
+        for (int i = 0; i < tableauJson.length(); i++) {
+            // Récupérer chaque objet JSON du tableau
+            JSONObject musee = tableauJson.getJSONObject(i);
+            if (musee == null) { // Si l'objet JSON est null
+                throw new ErreurCritique("Veuillez vérifier que le tableau JSON est correct ",
+                        Traitements.class,
+                        new JSONException("Un des objets JSON est null."));
             }
-        } catch (IllegalArgumentException e) { // Si le tableau JSON ou le chemin du fichier est null ou vide
-            throw new ErreurCritique(
-                    "Veuillez vérifier que le tableau JSON est correct " + cheminFichier,
-                    Traitements.class,
-                    new IllegalArgumentException(
-                            "Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides."));
 
-        } catch (JSONException e) { // Si le tableau JSON est invalide ou incomplet
-            throw new ErreurCritique(
-                    "Veuillez vérifier que le fichier CSV est correct " + cheminFichier,
-                    Traitements.class,
-                    new JSONException("Erreur lors de la lecture du tableau JSON."));
+            // Récupérer les données du musée et enlever les accents
+            String nomOfficiel = enleverAccents(musee.optString("nom_officiel", "non specifie").replace("N/A", "non specifie"));
+            nomOfficiel = nomOfficiel.split(";")[0]; // prends le premier nom d'un musée si il en a plusieurs.
 
-        } catch (IOException e) { // Si une erreur est survenue lors de l'écriture du fichier
-            throw new ErreurCritique(
-                    "Veuillez vérifier que le chemin du fichier est correct " + cheminFichier,
-                    Traitements.class,
-                    new IOException("Erreur lors de l'écriture du fichier CSV."));
+            String region = enleverAccents(musee.optString("region", "non specifie").replace("N/A", "non specifie"));
 
-        } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
-            throw new ErreurCritique(
-                    "Veuillez vérifier que le fichier CSV est correct ",
-                    Traitements.class,
-                    new Exception("Erreur inattendue lors de la lecture du fichier CSV."));
+            String departement = enleverAccents(musee.optString("departement", "non specifie").replace("N/A", "non specifie"));
+
+            String domaineThematique = enleverAccents(getDomaineThematique(musee).replace("N/A", "non specifie")
+                    .replace("Beaux-art", "Beaux-Art").replace("OCéanie", "Océanie"));
+
+            String ville = enleverAccents(musee.optString("ville", "non specifie").replace("N/A", "non specifie"));
+
+            String adresse = enleverAccents(musee.optString("adresse", "non specifie").replace("N/A", "non specifie"));
+            // remplace les points-virgules par des virgules pour éviter les confusions avec
+            // la séparation CSV.
+            adresse = adresse.replace(";", ",");
+
+            String anneeCreation = musee.optString("annee_creation", "non specifie").replace("N/A", "non specifie");
+            // Convertit les dates non conformes en "non specifie".
+            try {
+                Integer.valueOf(anneeCreation);
+            } catch (NumberFormatException nfe) {
+                anneeCreation = "non specifie";
+            }
+
+            String categorie = enleverAccents(musee.optString("categorie", "non specifie").replace("N/A", "non specifie"));
+            categorie = categorie.replace(";", ","); // plusieurs catégories sont séparées par des points-virgules.
+
+            String histoire = enleverAccents(musee.optString("histoire", "non specifie").replace("N/A", "non specifie"));
+            histoire = histoire.replace(";", ","); // plusieurs histoires sont séparées par des points-virgules.
+
+            String themes = enleverAccents(musee.optString("themes", "non specifie").replace("N/A", "non specifie"));
+            themes = themes.replace(";", ","); // plusieurs thèmes sont séparés par des points virgules.
+
+            String protectionBatiment = enleverAccents(musee.optString("protection_batiment", "non specifie").replace("N/A",
+                    "non specifie"));
+            protectionBatiment = protectionBatiment.replace(";", ",");
+
+            String url = enleverAccents(musee.optString("url", "non specifie").replace("N/A", "non specifie"));
+
+            String coordonnes = enleverAccents(musee.optString("coordonnees", "non specifie").replace("N/A", "non specifie"));
+            coordonnes = formatCoords(coordonnes);
+
+            // Écrire les données dans le fichier CSV
+            // %s = chaîne de caractères et %n = saut de ligne
+            fichierCSV.write(String.format("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%n",
+                    nomOfficiel,
+                    region,
+                    departement,
+                    domaineThematique,
+                    ville,
+                    adresse,
+                    anneeCreation,
+                    categorie,
+                    histoire,
+                    themes,
+                    protectionBatiment,
+                    url,
+                    coordonnes));
         }
+    } catch (IllegalArgumentException e) { // Si le tableau JSON ou le chemin du fichier est null ou vide
+        throw new ErreurCritique(
+                "Veuillez vérifier que le tableau JSON est correct " + cheminFichier,
+                Traitements.class,
+                new IllegalArgumentException(
+                        "Le tableau JSON ou le chemin du fichier ne peuvent pas être null ou vides."));
+
+    } catch (JSONException e) { // Si le tableau JSON est invalide ou incomplet
+        throw new ErreurCritique(
+                "Veuillez vérifier que le fichier CSV est correct " + cheminFichier,
+                Traitements.class,
+                new JSONException("Erreur lors de la lecture du tableau JSON."));
+
+    } catch (IOException e) { // Si une erreur est survenue lors de l'écriture du fichier
+        throw new ErreurCritique(
+                "Veuillez vérifier que le chemin du fichier est correct " + cheminFichier,
+                Traitements.class,
+                new IOException("Erreur lors de l'écriture du fichier CSV."));
+
+    } catch (Exception e) { // Si une erreur inattendue est survenue lors de la lecture du fichier
+        throw new ErreurCritique(
+                "Veuillez vérifier que le fichier CSV est correct ",
+                Traitements.class,
+                new Exception("Erreur inattendue lors de la lecture du fichier CSV."));
     }
+}
 
     /**
      * Vérifie la validité des paramètres nécessaires à l’enregistrement d’un
@@ -572,6 +579,19 @@ public class Traitements {
                     Traitements.class,
                     new IllegalArgumentException("Le tableau JSON ne peut pas être null ou vide."));
         }
+    }
+
+    public static String enleverAccents(String str) {
+        if (str == null) {
+            return null;
+        }
+
+        // Normalisation de la chaîne pour enlever les accents (forme décomposée)
+        String normalise = Normalizer.normalize(str, Normalizer.Form.NFD);
+
+        // Suppression des caractères diacritiques (accents, tilde, etc.)
+        Pattern pattern = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
+        return pattern.matcher(normalise).replaceAll("");
     }
 
     /**

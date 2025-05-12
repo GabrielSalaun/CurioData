@@ -148,7 +148,7 @@ public class PanelFinition extends JPanel {
                 frame.setLayout(new GridLayout()); // Mise en forme de la fenêtre
                 // Définition de la taille de la fenêtre
                 frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                frame.setSize(400, 600);
+                frame.setSize(500, 600);
                 frame.setLocationRelativeTo(null); // Centrer la fenêtre
 
                 // Chargement de l’icône

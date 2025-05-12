@@ -181,7 +181,7 @@ public class PanelParametre extends JPanel {
 
         // Utilisation de BorderLayout pour organiser les composants
         setLayout(new BorderLayout(5, 0));
-        setPreferredSize(new Dimension(360, 360));
+        setPreferredSize(new Dimension(400, 360));
         contenuConfigPanel(); // Ajout des composants de configuration
         contenuPanel(); // Ajout des autres composants
         setVisible(true);
@@ -198,7 +198,7 @@ public class PanelParametre extends JPanel {
         // pour organiser les labels et les cases à cocher
         JPanel panelInteraction = new JPanel(new GridLayout(0, 2, 0, 4));
         // Configuration de la taille préférée du panneau
-        panelInteraction.setPreferredSize(new Dimension(240, 180));
+        panelInteraction.setPreferredSize(new Dimension(340, 180));
 
         // Ajout des labels et des cases à cocher pour chaque option
         JLabel ageMusee = new JLabel("  Âge des musées :");
