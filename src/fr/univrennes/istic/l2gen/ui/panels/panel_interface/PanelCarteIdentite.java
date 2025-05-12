@@ -859,10 +859,10 @@ public class PanelCarteIdentite {
                 } catch (Exception ex) {
                     // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
                     // pas supportée
-                    throw new ErreurCritique(
-                            "Veuillez vérifier l'URL fournie.",
-                            PanelCarteIdentite.class,
-                            new Exception("Erreur lors de l'ouverture du site web", ex));
+                    // throw new ErreurCritique(
+                    //         "Veuillez vérifier l'URL fournie.",
+                    //         PanelCarteIdentite.class,
+                    //         new Exception("Erreur lors de l'ouverture du site web", ex));
                 }
             } else {
                 // L'exception est lancée si le site web n'est pas accessible ou si l'action

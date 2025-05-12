@@ -144,8 +144,8 @@ public class PanelRecherche extends JPanel {
         comboVilles = new ComboBox<>(6);
         comboNoms = new ComboBox<>(6);
 
-
-        // Initialisation des listes de thématiques, départements et régions, villes et noms des musées
+        // Initialisation des listes de thématiques, départements et régions, villes et
+        // noms des musées
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
@@ -240,8 +240,8 @@ public class PanelRecherche extends JPanel {
         for (int i = 0; i < listRegions.size(); i++) {
             comboRegions.addItem(listRegions.get(i));
         }
-    }    
-    
+    }
+
     /**
      * Actualise les éléments de la JComboBox des villes.
      * <p>
@@ -254,15 +254,16 @@ public class PanelRecherche extends JPanel {
             comboVilles.addItem(listVilles.get(i));
         }
     }
+
     /**
      * Actualise les éléments de la JComboBox des Noms de musées.
      * <p>
      * Ajoute les éléments de la liste des noms à la JComboBox correspondante.
      * </p>
      */
-    public void initialiseJcomboxNoms(){
+    public void initialiseJcomboxNoms() {
         comboNoms.removeAllItems();
-        for(int i = 0; i < listNoms.size(); i++){
+        for (int i = 0; i < listNoms.size(); i++) {
             comboNoms.addItem(listNoms.get(i));
         }
     }
@@ -316,18 +317,18 @@ public class PanelRecherche extends JPanel {
                 comboRegions.removeItem(s);
             }
         });
-        //Ajout d'actions listeners pour le JCombobox de villes
+        // Ajout d'actions listeners pour le JCombobox de villes
         comboVilles.addActionListener(e -> {
             String s = (String) comboVilles.getSelectedItem();
-            if (!resetting){
+            if (!resetting) {
                 panelDescription.ajoutVille(s);
                 comboVilles.removeItem(s);
             }
         });
-        //Ajout d'actions listeners pour le JCombobox des Noms 
+        // Ajout d'actions listeners pour le JCombobox des Noms
         comboNoms.addActionListener(e -> {
             String s = (String) comboNoms.getSelectedItem();
-            if (!resetting){
+            if (!resetting) {
                 panelDescription.ajoutNom(s);
                 comboNoms.removeItem(s);
             }
@@ -348,8 +349,8 @@ public class PanelRecherche extends JPanel {
                 ville = getRandomElement(listVilles); // Récupération d'une ville aléatoire
                 nom = getRandomElement(listNoms); // Récupération d'un nom aléatoire
             } while (!museeExiste(
-                theme, departement, region, ville, listeMusee
-                )); // Vérification de l'existence d'un musée avec les critères donnés
+                    theme, departement, region, ville, listeMusee)); // Vérification de l'existence d'un musée avec les
+                                                                     // critères donnés
 
             // Ajoute un domaine thématique aléatoire
             panelDescription.ajoutDomaineThematique(theme);
@@ -393,8 +394,9 @@ public class PanelRecherche extends JPanel {
         for (Musee musee : listeMusee) { // Parcourt la liste des musées
             // Vérifie si le musée a le domaine thématiqueet une ville ainsi qu'un
             // département ou une région correspondants
-            if ((musee.getDomainesThematiques().contains(theme) && musee.getDepartement().contains(ville))
-                    && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region))) {
+            if (musee.getDomainesThematiques().contains(theme)
+                    && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region)
+                            || musee.getVille().contains(ville))) {
                 return true; // Un musée a été trouvé avec les critères donnés
             }
         }
@@ -411,6 +413,7 @@ public class PanelRecherche extends JPanel {
      * @return un élément aléatoire de la liste
      */
     private String getRandomElement(List<String> list) {
+        // Vérifie si la liste est vide ou nulle
         if (list == null || list.isEmpty()) {
             return null;
         }
@@ -459,10 +462,11 @@ public class PanelRecherche extends JPanel {
     /**
      * Définit la liste des villes
      * 
-     * @param musees Une liste  de {List<Musee>} contenant tous les musées de la base de données
+     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
+     *               de données
      */
     public void setVilles(List<Musee> musees) {
-        for(int i = 0 ; i < musees.size(); i++){
+        for (int i = 0; i < musees.size(); i++) {
             listVilles.add(musees.get(i).getVille());
         }
 
@@ -473,10 +477,11 @@ public class PanelRecherche extends JPanel {
     /**
      * Définit la liste des noms des musées
      * 
-     * @param musees Une liste  de {List<Musee>} contenant tous les musées de la base de données
+     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
+     *               de données
      */
-    public void setNoms(List<Musee> musees){
-        for(int i = 0; i < musees.size(); i++){
+    public void setNoms(List<Musee> musees) {
+        for (int i = 0; i < musees.size(); i++) {
             listNoms.add(musees.get(i).getNomOfficiel());
         }
 

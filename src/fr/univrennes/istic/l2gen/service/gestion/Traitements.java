@@ -442,7 +442,8 @@ public class Traitements {
 
                 String departement = musee.optString("departement", "non Spécifié").replace("N/A", "non Spécifié");
 
-                String domaineThematique = getDomaineThematique(musee).replace("N/A", "non Spécifié").replace("Beaux-art", "Beaux-Art").replace("OCéanie","Océanie");
+                String domaineThematique = getDomaineThematique(musee).replace("N/A", "non Spécifié")
+                        .replace("Beaux-art", "Beaux-Art").replace("OCéanie", "Océanie");
 
                 String ville = musee.optString("ville", "non Spécifié").replace("N/A", "non Spécifié");
 
@@ -928,18 +929,19 @@ public class Traitements {
      * @see PanelDescription#getRegionsSelectionnees()
      * @see PanelRecherche#getProtectionMusee()
      */
-
     public void museesCorrespondants() {
         // Importe les données sélectionnées.
         List<String> departementsSelec = PanelDescription.getDepartementsSelectionnees();
         List<String> themesSelec = PanelDescription.getDomainesSelectionnees();
         List<String> regionsSelec = PanelDescription.getRegionsSelectionnees();
+        // List<String> villesSelec = PanelDescription.getVillesSelectionnees();
+        // TODO : ajouter ville
         boolean rechercheMuseeProteges = PanelRecherche.getProtectionMusee().isActive();
 
         // Filtre les musées qui correspondent aux critères de sélection, soit par
         // région, soit par département, soit par thème.
         // Si la liste des thèmes est vide, on ne filtre pas par thème.
-        museesSelectionnes = listMusees.stream()
+        museesSelectionnes = listMusees.stream() // TODO : à faire
                 .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement())
                         || (regionsSelec.isEmpty() && departementsSelec.isEmpty() && !themesSelec.isEmpty()))
                         && x.getDomainesThematiques().containsAll(themesSelec)
@@ -997,6 +999,9 @@ public class Traitements {
                 .collect(Collectors.toSet());
     }
 
+    // TODO : restaurationListVilles
+    // TODO : restaurationListNom
+
     /**
      * Restauration des données à partir de deux listes.
      * <p>
@@ -1053,36 +1058,37 @@ public class Traitements {
      * @see java.net.http.HttpResponse pour la gestion des réponses HTTP
      */
     public static boolean checkWebSite(String url) {
+        if ("non Spécifié".equals(url)) {
+            return false; // Si l'URL est "non Spécifié", le site n'est pas accessible
+        }
+
         try {
             // Créer un nouvel objet HttpClient pour effectuer des requêtes
-            HttpClient client = HttpClient.newHttpClient();
-
+            HttpClient client = HttpClient.newBuilder()
+                    .followRedirects(HttpClient.Redirect.ALWAYS) // Suivre les redirections
+                    .build(); // Construire le client HTTP
+                    
             // Création de la requête sur le site demandé par l'utilisateur
             HttpRequest requete = HttpRequest.newBuilder()
                     .uri(URI.create(url)) // Créer l'URI à partir de l'URL
-                    .timeout(Duration.ofSeconds(2)) // Définir le délai d'attente à 2 secondes
+                    .timeout(Duration.ofSeconds(5)) // Définir le délai d'attente à 5 secondes
+                    .header("User-Agent", "Mozilla/5.0") // Définir l'agent utilisateur
                     .GET() // Méthode GET pour récupérer les données
                     .build(); // Construire la requête
 
             // Essayer d'envoyer la requête
             HttpResponse<String> reponse = client.send(requete, HttpResponse.BodyHandlers.ofString());
             int status = reponse.statusCode(); // Récupérer le statut du site dans la réponse
-            return status == 200; // Si le code de statut du site est 200, alors il est accessible
+            return status >= 200 && status < 400 || status == 403; // Vérifier si le statut est 200 ou 403
 
-        } catch (IllegalArgumentException e) { // Si l'URL est invalide
-            throw new ErreurCritique(
-                    "Veuillez vérifier la syntaxe de l'URL.",
-                    Traitements.class,
-                    new IllegalArgumentException("L'URL fournie est invalide : " + url));
+        } catch (IllegalArgumentException | IOException e) { // Si l'URL est invalide
+            return false;
 
         } catch (SecurityException e) { // Si l'accès à l'URL est refusé
             throw new ErreurCritique(
                     "Vérifiez les permissions ou les restrictions de sécurité.",
                     Traitements.class,
                     new SecurityException("Accès refusé à l'URL : " + url));
-
-        } catch (IOException e) {
-            return false; // Si une erreur d'entrée/sortie se produit, le site n'est pas accessible
 
         } catch (InterruptedException e) { // Si le thread est interrompu pendant l'attente de la réponse
             Thread.currentThread().interrupt();
