@@ -20,7 +20,7 @@ public class Boutons extends JButton {
     /**
      * Couleur de base du bouton.
      */
-    private Color baseColor;
+    private Color couleurBase;
 
     /**
      * Constructeur de la classe {@code Boutons}.
@@ -34,17 +34,17 @@ public class Boutons extends JButton {
      *     <li>Active le changement d'apparence au survol et autorise la focalisation.</li>
      *     <li>Ajoute des écouteurs de souris pour gérer les interactions avec le bouton.</li>
      * </ul>
-     * @param name Le nom du bouton.
+     * @param nom Le nom du bouton.
      */
-    public Boutons(String name) {
-        super(name);
+    public Boutons(String nom) {
+        super(nom);
         // Définir la couleur de texte
         setForeground(UIManagerConfigurateur.getCouleurBackground1());
         // Définir la couleur de fond
         setBackground(UIManagerConfigurateur.getCouleurElements());
 
         // Initialiser la couleur de base de l'objet
-        baseColor = UIManagerConfigurateur.getCouleurElements();
+        couleurBase = UIManagerConfigurateur.getCouleurElements();
 
         // Rendre le fond transparent
         setContentAreaFilled(false);
@@ -78,9 +78,9 @@ public class Boutons extends JButton {
         // Définir la couleur de texte
         setForeground(foreground);
         // Initialiser la couleur de base de l'objet
-        baseColor = background;
+        couleurBase = background;
         // Définir la couleur de fond
-        setBackground(baseColor);
+        setBackground(couleurBase);
 
         // Rendre le fond transparent
         setContentAreaFilled(false);
@@ -170,7 +170,7 @@ public class Boutons extends JButton {
             @Override
             public void mouseExited(MouseEvent e) {
                 // Réinitialiser la couleur de fond lorsque la souris sort de la zone du bouton
-                setBackground(baseColor);
+                setBackground(couleurBase);
                 // Redessiner le bouton
                 repaint();
             }
@@ -202,7 +202,7 @@ public class Boutons extends JButton {
             @Override
             public void mouseReleased(MouseEvent e) {
                 // Réinitialiser la couleur de fond lorsque le bouton est relâché
-                setBackground(baseColor);
+                setBackground(couleurBase);
                 // Redessiner le bouton
                 repaint();
             }
