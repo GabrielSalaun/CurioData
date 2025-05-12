@@ -9,11 +9,27 @@ import javax.swing.JButton;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code Boutons} étend {@code JButton} pour créer des boutons personnalisés avec des effets visuels.
+ * La classe {@code Boutons} étend {@link javax.swing.JButton} pour créer des
+ * boutons personnalisés avec des effets visuels interactifs.
  * <p>
- * Cette classe permet de créer des boutons avec des couleurs de fond et de texte personnalisées, ainsi que des effets visuels
- * lors des interactions de la souris (survol, clic, relâchement).
+ * Cette classe permet de créer des boutons avec des couleurs de fond et de
+ * texte personnalisées, tout en ajoutant des effets visuels lors des
+ * interactions avec la souris (survol, clic, relâchement). Les effets visuels
+ * peuvent inclure des changements de couleur, des surlignages ou d'autres
+ * animations pour améliorer l'expérience utilisateur.
  * </p>
+ *
+ * <p>
+ * Exemple d'utilisation :
+ * 
+ * <pre>
+ * Boutons bouton = new Boutons("Cliquez moi");
+ * bouton.setCouleurFond(Color.RED);
+ * bouton.setCouleurTexte(Color.WHITE);
+ * </pre>
+ * </p>
+ * 
+ * @see javax.swing.JButton
  */
 public class Boutons extends JButton {
 
@@ -25,15 +41,22 @@ public class Boutons extends JButton {
     /**
      * Constructeur de la classe {@code Boutons}.
      * <p>
-     * Initialise un bouton avec un nom spécifié et des couleurs de fond et de texte par défaut.
+     * Initialise un bouton avec un nom spécifié et des couleurs de fond et de texte
+     * par défaut.
      * </p>
      * <ul>
-     *     <li>Définit la couleur de texte à celle obtenue via {@link UIManagerConfigurateur#getCouleurBackground1()}.</li>
-     *     <li>Définit la couleur de fond à celle obtenue via {@link UIManagerConfigurateur#getCouleurElements()}.</li>
-     *     <li>Configure le bouton avec un fond transparent et sans bordure visible.</li>
-     *     <li>Active le changement d'apparence au survol et autorise la focalisation.</li>
-     *     <li>Ajoute des écouteurs de souris pour gérer les interactions avec le bouton.</li>
+     * <li>Définit la couleur de texte à celle obtenue via
+     * {@link UIManagerConfigurateur#getCouleurBackground1()}.</li>
+     * <li>Définit la couleur de fond à celle obtenue via
+     * {@link UIManagerConfigurateur#getCouleurElements()}.</li>
+     * <li>Configure le bouton avec un fond transparent et sans bordure
+     * visible.</li>
+     * <li>Active le changement d'apparence au survol et autorise la
+     * focalisation.</li>
+     * <li>Ajoute des écouteurs de souris pour gérer les interactions avec le
+     * bouton.</li>
      * </ul>
+     * 
      * @param nom Le nom du bouton.
      */
     public Boutons(String nom) {
@@ -60,18 +83,25 @@ public class Boutons extends JButton {
     /**
      * Constructeur de la classe {@code Boutons} avec des couleurs personnalisées.
      * <p>
-     * Initialise un bouton avec un nom spécifié et des couleurs de fond et de texte personnalisées.
+     * Initialise un bouton avec un nom spécifié et des couleurs de fond et de texte
+     * personnalisées.
      * </p>
      * <ul>
-     *     <li>Définit la couleur de texte avec la couleur spécifiée dans {@code foreground}.</li>
-     *     <li>Définit la couleur de fond avec la couleur spécifiée dans {@code background}.</li>
-     *     <li>Configure le bouton avec un fond transparent et sans bordure visible.</li>
-     *     <li>Active le changement d'apparence au survol et autorise la focalisation.</li>
-     *     <li>Ajoute des écouteurs de souris pour gérer les interactions avec le bouton.</li>
+     * <li>Définit la couleur de texte avec la couleur spécifiée dans
+     * {@code foreground}.</li>
+     * <li>Définit la couleur de fond avec la couleur spécifiée dans
+     * {@code background}.</li>
+     * <li>Configure le bouton avec un fond transparent et sans bordure
+     * visible.</li>
+     * <li>Active le changement d'apparence au survol et autorise la
+     * focalisation.</li>
+     * <li>Ajoute des écouteurs de souris pour gérer les interactions avec le
+     * bouton.</li>
      * </ul>
-     * @param name        Le nom du bouton.
-     * @param background  La couleur de fond du bouton.
-     * @param foreground  La couleur de texte du bouton.
+     * 
+     * @param name       Le nom du bouton.
+     * @param background La couleur de fond du bouton.
+     * @param foreground La couleur de texte du bouton.
      */
     public Boutons(String name, Color background, Color foreground) {
         super(name);
@@ -96,10 +126,14 @@ public class Boutons extends JButton {
     /**
      * Méthode de dessin du composant.
      * <p>
-     * Redéfinit la méthode {@code paintComponent} pour dessiner le bouton avec des coins arrondis et une couleur de fond.
-     * Cette méthode est appelée lors du rendu graphique du bouton. Elle permet de personnaliser l'apparence du bouton 
-     * en dessinant un rectangle aux coins arrondis avec la couleur de fond spécifiée. La méthode appelle ensuite la méthode 
-     * {@code paintComponent} de la superclasse pour dessiner tout autre contenu du bouton (comme le texte, etc.).
+     * Redéfinit la méthode {@code paintComponent} pour dessiner le bouton avec des
+     * coins arrondis et une couleur de fond.
+     * Cette méthode est appelée lors du rendu graphique du bouton. Elle permet de
+     * personnaliser l'apparence du bouton
+     * en dessinant un rectangle aux coins arrondis avec la couleur de fond
+     * spécifiée. La méthode appelle ensuite la méthode
+     * {@code paintComponent} de la superclasse pour dessiner tout autre contenu du
+     * bouton (comme le texte, etc.).
      * </p>
      *
      * @param graphics Le contexte graphique utilisé pour dessiner le bouton.
@@ -132,11 +166,15 @@ public class Boutons extends JButton {
     /**
      * Méthode pour ajouter des écouteurs de souris au bouton.
      * <p>
-     * Ajoute des écouteurs pour gérer les événements de survol, de clic et de relâchement de la souris.
+     * Ajoute des écouteurs pour gérer les événements de survol, de clic et de
+     * relâchement de la souris.
      * <ul>
-     *     <li>Survol de la souris : change la couleur de fond du bouton lorsque la souris entre dans la zone du bouton.</li>
-     *     <li>Clic de la souris : change la couleur de fond lorsque le bouton est pressé.</li>
-     *     <li>Relâchement de la souris : rétablit la couleur de fond originale du bouton lorsque le bouton est relâché.</li>
+     * <li>Survol de la souris : change la couleur de fond du bouton lorsque la
+     * souris entre dans la zone du bouton.</li>
+     * <li>Clic de la souris : change la couleur de fond lorsque le bouton est
+     * pressé.</li>
+     * <li>Relâchement de la souris : rétablit la couleur de fond originale du
+     * bouton lorsque le bouton est relâché.</li>
      * </ul>
      * </p>
      */
@@ -146,7 +184,8 @@ public class Boutons extends JButton {
             /**
              * Méthode appelée lorsque la souris entre dans la zone du bouton.
              * <p>
-             * Change la couleur de fond du bouton lorsque la souris entre dans la zone du bouton.
+             * Change la couleur de fond du bouton lorsque la souris entre dans la zone du
+             * bouton.
              * </p>
              *
              * @param e L'événement de la souris.
@@ -162,7 +201,8 @@ public class Boutons extends JButton {
             /**
              * Méthode appelée lorsque la souris sort de la zone du bouton.
              * <p>
-             * Réinitialise la couleur de fond du bouton lorsque la souris sort de la zone du bouton.
+             * Réinitialise la couleur de fond du bouton lorsque la souris sort de la zone
+             * du bouton.
              * </p>
              *
              * @param e L'événement de la souris.

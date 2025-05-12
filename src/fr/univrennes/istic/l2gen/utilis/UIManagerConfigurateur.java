@@ -10,20 +10,38 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
  * La classe {@code UIManagerConfigurateur} est responsable de la configuration
  * centralisée de l'interface utilisateur de l'application.
  * <p>
- * Elle contient des paramètres statiques définissant les caractéristiques
- * visuelles de l'interface, telles que les couleurs, les polices de texte, les
- * dimensions de l'application et de la carte d'identité, ainsi que le chemin de
- * l'icône de l'application. Ces paramètres sont utilisés à travers toute
- * l'application pour garantir une interface cohérente et uniforme.
+ * Cette classe contient des paramètres statiques définissant les
+ * caractéristiques visuelles de l'interface, telles que les couleurs, les
+ * polices de texte, les dimensions des composants de l'application, ainsi que
+ * le chemin de l'icône de l'application. Ces paramètres sont utilisés de
+ * manière cohérente et uniforme à travers toute l'application pour garantir une
+ * interface graphique homogène.
  * </p>
  * <p>
- * Cette classe ne doit pas être instanciée car elle contient uniquement des
- * méthodes statiques pour fournir des configurations centralisées.
+ * L'objectif principal de cette classe est de centraliser et d'uniformiser les
+ * paramètres visuels de l'interface utilisateur pour que les développeurs
+ * puissent facilement ajuster les paramètres de style sans avoir à modifier
+ * chaque composant individuellement.
+ * </p>
+ * <p>
+ * Cette classe est uniquement destinée à être utilisée pour sa configuration
+ * statique et ne doit pas être instanciée. Elle contient des méthodes statiques
+ * permettant de récupérer les configurations définies.
+ * </p>
+ *
+ * <p>
+ * Exemple d'utilisation :
+ * 
+ * <pre>
+ * // Configurer la couleur de fond de l'application
+ * UIManagerConfigurateur.setBackgroundColor(Color.WHITE);
+ * </pre>
  * </p>
  *
  * @author CurioData
  * @version 1.0
  * @see UIManager
+ * @see javax.swing.UIManager
  */
 public class UIManagerConfigurateur {
 

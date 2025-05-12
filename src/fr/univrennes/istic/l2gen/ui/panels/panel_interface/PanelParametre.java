@@ -273,10 +273,10 @@ public class PanelParametre extends JPanel {
         nbMuseeDepartementCheckBox.addActionListener(
                 e -> generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected()));
         graphiqueDomaineCheckBox
-                .addActionListener(e -> generateur.setAfficherGraphDomaine(graphiqueDomaineCheckBox.isSelected()));
+                .addActionListener(e -> generateur.setAfficherGraphiqueDomaine(graphiqueDomaineCheckBox.isSelected()));
         graphiqueCritereCheckBox
-                .addActionListener(e -> generateur.setAfficherGraphCritere(graphiqueCritereCheckBox.isSelected()));
-        graphiqueAgeCheckBox.addActionListener(e -> generateur.setAfficherGraphAge(graphiqueAgeCheckBox.isSelected()));
+                .addActionListener(e -> generateur.setAfficherGraphiqueCritere(graphiqueCritereCheckBox.isSelected()));
+        graphiqueAgeCheckBox.addActionListener(e -> generateur.setAfficherGraphiqueAge(graphiqueAgeCheckBox.isSelected()));
         listeMuseeCheckBox.addActionListener(e -> generateur.setAfficherListeMusees(listeMuseeCheckBox.isSelected()));
 
         // Listener pour le bouton de génération de rapport

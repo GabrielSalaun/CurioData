@@ -15,19 +15,51 @@ import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * creation d'une barre de défilement personnalisée pour l'interface graphique
- * du projet
+ * La classe {@code CustomScrollBarUI} étend
+ * {@link javax.swing.plaf.basic.BasicScrollBarUI} pour personnaliser
+ * l'apparence et le comportement des barres de défilement dans l'interface
+ * graphique.
+ * <p>
+ * Cette classe permet de créer des barres de défilement entièrement
+ * personnalisées, avec des couleurs, des bordures et des animations
+ * spécifiques. Elle peut être utilisée pour modifier l'apparence des barres de
+ * défilement verticales et horizontales dans les composants de l'interface
+ * utilisateur comme {@link JScrollPane}.
+ * </p>
  * 
  * <p>
- * Un {@code CustomScrollBarUI} est une classe qui étend
- * {@link BasicScrollBarUI} pour créer une interface utilisateur personnalisée
- * pour les barres de défilement.
+ * Exemple d'utilisation :
+ * 
+ * <pre>
+ * CustomScrollBarUI customScrollBarUI = new CustomScrollBarUI();
+ * JScrollPane scrollPane = new JScrollPane();
+ * scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+ * scrollPane.getVerticalScrollBar().setUI(customScrollBarUI); // Application du style personnalisé
+ * </pre>
  * </p>
+ * 
+ * @see javax.swing.plaf.basic.BasicScrollBarUI
  */
 public class CustomScrollBarUI extends BasicScrollBarUI {
+
+    /**
+     * Couleur de la barre de défilement.
+     */
     private Color thumbColor;
+
+    /**
+     * Couleur de la piste de la barre de défilement.
+     */
     private Color trackColor;
+
+    /**
+     * Largeur de la barre de défilement.
+     */
     private int width;
+
+    /**
+     * Barre de défilement.
+     */
     private JScrollBar bar;
 
     /**

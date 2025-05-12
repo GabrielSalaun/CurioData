@@ -17,13 +17,28 @@ import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * Création d'un checkBox personnalisé pour l'interface graphique du projet.
+ * La classe {@code CustomCheckBoxUI} étend
+ * {@link javax.swing.plaf.basic.BasicCheckBoxUI} pour créer une interface
+ * utilisateur personnalisée pour les cases à cocher.
  * <p>
- * Un {@code CustomCheckBoxUI} est une classe qui étend {@link BasicCheckBoxUI}
- * pour créer une interface utilisateur personnalisée pour les cases à cocher.
- * Elle sert dans l'application pour customiser le rapport des musée et les
- * options de recherche.
+ * Cette classe permet de personnaliser l'apparence des cases à cocher utilisées
+ * dans l'application, notamment pour la création des rapports de musées et la
+ * gestion des options de recherche. Elle permet d'ajuster la couleur, la forme,
+ * l'animation au survol, et autres propriétés visuelles des cases à cocher,
+ * offrant ainsi une meilleure expérience utilisateur.
  * </p>
+ * 
+ * <p>
+ * Exemple d'utilisation :
+ * 
+ * <pre>
+ * CustomCheckBoxUI customCheckBoxUI = new CustomCheckBoxUI();
+ * JCheckBox checkBox = new JCheckBox("Option de rapport");
+ * checkBox.setUI(customCheckBoxUI); // Application du style personnalisé
+ * </pre>
+ * </p>
+ * 
+ * @see javax.swing.plaf.basic.BasicCheckBoxUI
  */
 public class CustomCheckBoxUI extends BasicCheckBoxUI {
 

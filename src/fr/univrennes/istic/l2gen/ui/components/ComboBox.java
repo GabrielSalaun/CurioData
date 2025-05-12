@@ -11,21 +11,45 @@ import src.fr.univrennes.istic.l2gen.ui.custom.CustomComboBoxUI;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code Combobox} étend {@code JComboBox} pour créer des listes déroulantes personnalisées.
+ * La classe {@code ComboBox} étend {@link javax.swing.JComboBox} pour créer des
+ * listes déroulantes personnalisées.
  * <p>
- * Cette classe permet de créer des listes déroulantes avec une interface utilisateur personnalisée,
- * des couleurs et des bordures spécifiques, ainsi qu'un rendu personnalisé des éléments de la liste.
+ * Cette classe permet de créer des listes déroulantes avec une interface
+ * utilisateur personnalisée, incluant des couleurs de fond et de texte, des
+ * bordures spécifiques, ainsi qu'un rendu personnalisé des éléments de la
+ * liste. Elle peut être utilisée pour améliorer l'interaction utilisateur dans
+ * les interfaces graphiques en offrant un contrôle plus complet sur l'apparence
+ * et le comportement de la {@link javax.swing.JComboBox}.
  * </p>
  *
- * @param <T> Le type des éléments contenus dans la liste déroulante.
+ * <p>
+ * Exemple d'utilisation :
+ * 
+ * <pre>
+ * ComboBox<String> combo = new ComboBox<>();
+ * combo.addItem("Option 1");
+ * combo.addItem("Option 2");
+ * combo.setCouleurFond(Color.LIGHT_GRAY);
+ * combo.setCouleurTexte(Color.BLACK);
+ * </pre>
+ * </p>
+ *
+ * @param <T> Le type des éléments contenus dans la liste déroulante. Cela
+ *            permet de créer des {@code ComboBox} avec n'importe quel type
+ *            d'éléments (par exemple, {@code String}, {@code Integer}, ou des
+ *            objets personnalisés).
+ * 
+ * @see javax.swing.JComboBox
  */
 public class ComboBox<T> extends JComboBox<T> {
 
     /**
-     * Constructeur de la classe {@code Combobox}.
+     * Constructeur de la classe {@code ComboBox}.
      * <p>
-     * Initialise une liste déroulante avec une largeur de défilement spécifiée, un modèle par défaut,
-     * un rendu personnalisé des éléments et une interface utilisateur personnalisée.
+     * Initialise une liste déroulante avec une largeur de défilement spécifiée, un
+     * modèle par défaut,
+     * un rendu personnalisé des éléments et une interface utilisateur
+     * personnalisée.
      * </p>
      *
      * @param scrollWidth La largeur de défilement de la liste déroulante.
@@ -46,10 +70,13 @@ public class ComboBox<T> extends JComboBox<T> {
     }
 
     /**
-     * Classe interne pour le rendu personnalisé des éléments de la liste déroulante.
+     * Classe interne pour le rendu personnalisé des éléments de la liste
+     * déroulante.
      * <p>
-     * Cette classe permet de personnaliser l'apparence des éléments de la liste déroulante, en modifiant 
-     * la couleur de fond, les bordures et le texte en fonction de l'état de sélection de chaque élément.
+     * Cette classe permet de personnaliser l'apparence des éléments de la liste
+     * déroulante, en modifiant
+     * la couleur de fond, les bordures et le texte en fonction de l'état de
+     * sélection de chaque élément.
      * </p>
      */
     private class CustomComboBoxRenderer extends JLabel implements ListCellRenderer<T> {
@@ -68,7 +95,8 @@ public class ComboBox<T> extends JComboBox<T> {
         /**
          * Méthode de rendu des cellules de la liste déroulante.
          * <p>
-         * Définit l'apparence des cellules de la liste déroulante en fonction de leur état (sélectionné ou non).
+         * Définit l'apparence des cellules de la liste déroulante en fonction de leur
+         * état (sélectionné ou non).
          * </p>
          *
          * @param list         La liste contenant les éléments.

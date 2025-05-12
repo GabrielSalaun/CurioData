@@ -27,15 +27,36 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphique;
 
 /**
- * Classe {@code DiagrammeGenerator}.
+ * Classe utilitaire responsable de la génération de diagrammes SVG à partir des
+ * données muséales sélectionnées.
  * <p>
- * Cette classe génère des diagrammes des données choisies en fonctions des
- * granularites, des domaines thematiques et de la forme de diagramme voulu.
- * Le contenu SVG est sauvegardé sur un fichier pour être affiché.
+ * La classe {@code GenerateurDiagramme} permet de produire différents types de
+ * représentations graphiques (par exemple, diagrammes circulaires ou
+ * histogrammes) à partir de données filtrées selon des critères tels que la
+ * granularité géographique (région, département), les domaines thématiques, ou
+ * d'autres dimensions définies par l’utilisateur.
  * </p>
- * 
+ *
+ * <h3>Fonctionnalités principales :</h3>
+ * <ul>
+ * <li>Génération de fichiers SVG représentant les données agrégées</li>
+ * <li>Support de plusieurs types de diagrammes (camembert, faisceaux
+ * horizontaux ou verticaux, etc.)</li>
+ * <li>Possibilité d’adapter le rendu graphique selon les options sélectionnées
+ * dans l’interface utilisateur</li>
+ * <li>Export automatique des fichiers dans un répertoire temporaire ou
+ * spécifique pour affichage ou génération de rapports</li>
+ * </ul>
+ *
+ * <p>
+ * Les fichiers SVG générés peuvent être intégrés dans une interface graphique,
+ * insérés dans un rapport HTML,
+ * ou exportés pour une utilisation externe.
+ * </p>
+ *
+ * @author CurioData
+ * @version 1.0
  */
-
 public class GenerateurDiagramme {
 
     /**
@@ -57,16 +78,16 @@ public class GenerateurDiagramme {
     }
 
     /**
-     *Génère l’ensemble des diagrammes à afficher dans le panel de résultats
+     * Génère l’ensemble des diagrammes à afficher dans le panel de résultats
      * et à inclure dans le rapport, en fonction des critères de sélection.
      * <p>
-     * Cette méthode initialise les granularités (régions et départements sélectionnés),
-     * récupère la liste des musées sélectionnés, puis appelle les méthodes de génération
-     * des diagrammes :
+     * Cette méthode initialise les granularités (régions et départements
+     * sélectionnés), récupère la liste des musées sélectionnés, puis appelle les
+     * méthodes de génération des diagrammes :
      * <ul>
-     *     <li>{@link #creationDiagrammeDomainesThematiques(Traitements)}</li>
-     *     <li>{@link #creationDiagrammeCriteres()}</li>
-     *     <li>{@link #creationDiagrammeAgeMusees(Traitements)}</li>
+     * <li>{@link #creationDiagrammeDomainesThematiques(Traitements)}</li>
+     * <li>{@link #creationDiagrammeCriteres()}</li>
+     * <li>{@link #creationDiagrammeAgeMusees(Traitements)}</li>
      * </ul>
      * Si aucun musée ne correspond aux critères, elle déclenche une
      * {@link ErreurFonctionnelle} pour signaler l’absence de données exploitables.
@@ -105,18 +126,36 @@ public class GenerateurDiagramme {
     }
 
     /**
-     * Génère le diagramme "Nombres de musée pour chaque domaine thématique par
-     * granularités".
+     * Génère un diagramme représentant le nombre de musées pour chaque domaine
+     * thématique, répartis par granularité géographique.
      * <p>
-     * La méthode parcourt l'ensemble des musées fournis par {@code data.getMusees()} et
-     * compte, pour chaque domaine thématique, le nombre de musées correspondants dans
-     * chaque granularité sélectionnée. Les musées peuvent être filtrés selon leur statut
-     * de protection, en fonction du paramètre {@code PanelRecherche.getProtectionMusee()}.
-     * Le diagramme est ensuite généré dynamiquement selon le type spécifié dans
-     * {@link PanelTypeGraphique#typeDiagramme}, légendé, colorié, sauvegardé en SVG
-     * et assigné à {@link PanelResultat}.
+     * Cette méthode agrège les données issues des musées disponibles dans l'objet
+     * {@link Traitements} en fonction des domaines thématiques et des granularités
+     * sélectionnées (ex : régions, départements). Elle applique également un filtre
+     * optionnel basé sur la protection des musées si l'option est activée dans
+     * {@link PanelRecherche#getProtectionMusee()}.
      * </p>
-     * @param data une instance de {@code Traitements}
+     *
+     * <p>
+     * Le type de diagramme (camembert, barres horizontales ou verticales) est
+     * déterminé dynamiquement à partir de la valeur sélectionnée dans
+     * {@link PanelTypeGraphique#typeDiagramme}. Le diagramme final est ensuite :
+     * </p>
+     * <ul>
+     * <li>Construit dynamiquement à partir des données agrégées</li>
+     * <li>Colorié à l’aide d’une palette générée automatiquement</li>
+     * <li>Légendé avec les noms des granularités sélectionnées</li>
+     * <li>Sauvegardé au format SVG sous un nom défini dans
+     * {@link Propriete#getNomDiagrammeDomaineThematique()}</li>
+     * <li>Assigné au panneau de résultats {@link PanelResultat#diagDomaines}</li>
+     * </ul>
+     *
+     * <p>
+     * <b>Exemples de granularités prises en charge :</b> régions, départements.
+     * </p>
+     *
+     * @param data L'objet {@link Traitements} contenant les musées et les critères
+     *             sélectionnés pour la génération du graphique.
      */
     private static void creationDiagrammeDomainesThematiques(Traitements data) {
         // Initialisation du titre du diagramme.
@@ -243,16 +282,36 @@ public class GenerateurDiagramme {
     }
 
     /**
-     * Génère le diagramme "Nombres de musée de chaque granularites correspondants
-     * aux critères de sélection".
+     * Génère un diagramme illustrant le nombre de musées correspondant à chaque
+     * granularité sélectionnée.
      * <p>
-     * La méthode parcourt les musées sélectionnés via la variable globale
-     * {@code museesSelectionnees}, en comptant ceux correspondant aux
-     * granularités présentes dans la liste {@code granularites}. Les résultats
-     * sont ensuite visualisés dans un diagramme dont le type dépend de
-     * {@link PanelTypeGraphique#typeDiagramme}. Le diagramme est ensuite
-     * légendé, colorié, sauvegardé en SVG, et affiché via {@link PanelResultat}.
+     * Cette méthode parcourt la liste des musées sélectionnés
+     * ({@code museesSelectionnees}) et comptabilise, pour chaque élément de la
+     * liste {@code granularites}, le nombre de musées situés dans cette région ou
+     * ce département. Le résultat est visualisé sous forme de diagramme, dont le
+     * type est défini par {@link PanelTypeGraphique#typeDiagramme}.
      * </p>
+     *
+     * <p>
+     * Le diagramme généré est ensuite :
+     * </p>
+     * <ul>
+     * <li>Légendé avec les noms des granularités sélectionnées</li>
+     * <li>Colorié dynamiquement à l'aide d'une palette générée</li>
+     * <li>Sauvegardé au format SVG avec un nom défini dans
+     * {@link Propriete#getNomDiagrammeCritere()}</li>
+     * <li>Assigné à {@link PanelResultat#diagCriteres} pour affichage dans
+     * l'interface</li>
+     * </ul>
+     *
+     * <p>
+     * Cette méthode prend en compte à la fois les régions et les départements
+     * définis comme granularités. Si un musée correspond à plusieurs granularités,
+     * il sera comptabilisé une seule fois pour celle rencontrée en premier.
+     * </p>
+     *
+     * @implNote La méthode trie les granularités pour garantir un ordre d'affichage
+     *           cohérent dans la légende du graphique.
      */
     private static void creationDiagrammeCriteres() {
         // Initialisation du titre du diagramme.
@@ -360,16 +419,35 @@ public class GenerateurDiagramme {
     }
 
     /**
-     * Génère le diagramme "Nombres de musée par année de création".
+     * Génère un diagramme représentant le nombre de musées créés par année.
      * <p>
-     * Cette méthode récupère les données des musées sélectionnés via la variable
-     * globale {@code museesSelectionnees}, comptabilise le nombre de musées créés
-     * chaque année, puis génère un diagramme selon le type sélectionné dans
-     * {@link PanelTypeGraphique#typeDiagramme}. Les données sont ensuite ajoutées
-     * au diagramme, légendées, coloriées, puis sauvegardées en SVG et affichées
-     * dans {@link PanelResultat}.
+     * Cette méthode parcourt la liste des musées sélectionnés dans la variable
+     * globale {@code museesSelectionnees}, extrait leur année de création, et
+     * compte le nombre d'occurrences par année. Les résultats sont ensuite
+     * représentés visuellement dans un diagramme, dont le type est défini par
+     * {@link PanelTypeGraphique#typeDiagramme}.
      * </p>
-     * @param data une instance de {@code Traitements}
+     *
+     * <p>
+     * Le diagramme final est ensuite :
+     * </p>
+     * <ul>
+     * <li>Légendé à l’aide des années triées</li>
+     * <li>Colorié dynamiquement selon le nombre de catégories</li>
+     * <li>Sauvegardé au format SVG à l’aide de
+     * {@link Propriete#getNomDiagrammeAnneeCreation()}</li>
+     * <li>Assigné à {@link PanelResultat#diagAgesMusees} pour affichage dans
+     * l’interface</li>
+     * </ul>
+     *
+     * @param data une instance de {@code Traitements}, actuellement inutilisée dans
+     *             cette méthode mais requise pour compatibilité.
+     *
+     * @implNote La méthode trie les années avant d’en faire des légendes pour
+     *           assurer un affichage cohérent dans le graphique.
+     * @implSpec Si un musée ne possède pas d'année de création valide (null ou
+     *           vide), il sera pris en compte tel quel. Un filtrage pourrait être
+     *           envisagé.
      */
     private static void creationDiagrammeAgeMusees(Traitements data) {
         // Initialisation du titre du diagramme.
@@ -457,17 +535,26 @@ public class GenerateurDiagramme {
     }
 
     /**
-     * Génère un tableau de couleurs pour les diagrammes.
+     * Génère un tableau cyclique de couleurs prédéfinies pour la représentation
+     * graphique.
      * <p>
-     * Les couleurs sont attribuées selon un cycle fixe de 8 couleurs prédéfinies :
+     * Les couleurs sont sélectionnées parmi une liste fixe de 8 teintes :
      * {@code "red"}, {@code "orange"}, {@code "yellow"}, {@code "lime"},
-     * {@code "green"}, {@code "cyan"}, {@code "blue"} et {@code "magenta"}.
-     * Si {@code size} dépasse 8, les couleurs sont répétées dans le même ordre.
+     * {@code "green"}, {@code "cyan"}, {@code "blue"} et {@code "magenta"}. Si le
+     * paramètre {@code size} est supérieur à 8, les couleurs sont répétées dans
+     * l'ordre défini.
      * </p>
-     * @param size taille du tableau en {@code int}
-     * @return tableau de couleurs en {@code String[]}
-     * @throws ErreurCritique si une erreur de génération inattendue survient
-     *                        (par exemple, une valeur de taille incohérente)
+     *
+     * @param size le nombre total de couleurs à générer ; doit être strictement
+     *             positif
+     * @return un tableau de {@code String} contenant les couleurs générées
+     * @throws ErreurCritique si {@code size} est négatif ou si une anomalie
+     *                        survient lors de la génération
+     *
+     * @implNote Cette méthode utilise l'opérateur {@code switch (i % 8)} pour
+     *           assurer une répartition circulaire des couleurs.
+     * @see ErreurCritique pour la gestion des erreurs critiques dans le module
+     *      graphique
      */
     private static String[] genererCouleurs(int size) {
         String[] couleurs = new String[size];
@@ -491,18 +578,26 @@ public class GenerateurDiagramme {
     }
 
     /**
-     * Sauvegarde le contenu SVG dans un fichier pour l'affichage.
+     * Sauvegarde le contenu SVG généré par un visualiseur dans un fichier local.
      * <p>
-     * Cette méthode crée un fichier SVG à partir des données fournies par une instance
-     * de {@link IDataVisualiseur}. Le fichier est enregistré dans le répertoire défini
-     * par la propriété {@code Propriete.getCheminDossierDiagramme()}. Le répertoire
-     * est créé s'il n'existe pas. Le contenu du fichier est encodé en UTF-8.
+     * Cette méthode encode et enregistre une représentation SVG dans un fichier,
+     * à l'emplacement défini par {@link Propriete#getCheminDossierDiagramme()}.
+     * Si le dossier de destination n'existe pas, il est automatiquement créé.
+     * Le fichier est écrit en UTF-8, avec les balises d'ouverture et de fermeture
+     * SVG conformes à la norme XML.
      * </p>
-     * @param nomFichier nom du fichier de sauvegarde en {@code String}
-     * @param contenu    forme géométrique en {@code SVG}
-     * @param chemin     chemin du fichier en {@code String}
-     * @throws ErreurCritique si une erreur survient lors de l’écriture dans le fichier
-     *                        ou si une exception inattendue est levée durant la sauvegarde
+     *
+     * @param nomFichier le nom du fichier de sortie, sans le chemin
+     * @param diag       une instance de {@link IDataVisualiseur} contenant les
+     *                   données SVG
+     *
+     * @throws ErreurCritique si une erreur d'entrée/sortie survient lors de
+     *                        l’écriture ou si une exception imprévue est levée
+     *                        durant la sauvegarde
+     *
+     * @implNote Le fichier est suffixé avec l'extension par le code appelant si
+     *           nécessaire.
+     * @see IDataVisualiseur#enSVG()
      */
     private static void sauvegarderSVG(String nomFichier, IDataVisualiseur diag) {
         File repertoire = new File(Propriete.getCheminDossierDiagramme()); // Crée un objet File pour le répertoire
@@ -524,18 +619,19 @@ public class GenerateurDiagramme {
             ecriture.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
             ecriture.write("<svg width=\"" + diag.largeur() + "px\" height=\"" + (diag.hauteur() + 100)
                     + "px\" xmlns=\"http://www.w3.org/2000/svg\">\n");
-            ecriture.write(diag.enSVG());
+            ecriture.write(diag.enSVG()); // Écrit le contenu SVG généré par le visualiseur
+            // Ajoute une balise de fermeture pour le SVG
             ecriture.write("\n</svg>");
         } catch (IOException e) {
             throw new ErreurCritique(
-                "Veuillez choisir un nom de fichier valide",
-                GenerateurDiagramme.class, 
-                new IOException("Erreur d'écriture dans le fichier"));
+                    "Veuillez choisir un nom de fichier valide",
+                    GenerateurDiagramme.class,
+                    new IOException("Erreur d'écriture dans le fichier"));
         } catch (Exception e) {
             throw new ErreurCritique(
-                "Veuillez vérifier le code de votre diagramme",
-                GenerateurDiagramme.class, 
-                new Exception("Erreur inattendue lors de la sauvegarde du fichier SVG"));
+                    "Veuillez vérifier le code de votre diagramme",
+                    GenerateurDiagramme.class,
+                    new Exception("Erreur inattendue lors de la sauvegarde du fichier SVG"));
         }
     }
 }
