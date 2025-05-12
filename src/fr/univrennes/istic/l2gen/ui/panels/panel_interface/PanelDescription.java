@@ -167,6 +167,7 @@ public class PanelDescription extends JPanel {
 
         // Bouton Pour quitter la fenetre description
         boutonQuitter = new Boutons("Quitter", UIManagerConfigurateur.getCouleurRouge(), Color.WHITE);
+        boutonQuitter.setPreferredSize(new Dimension(300, 30));
 
         boutonQuitter.setAlignmentX(Component.CENTER_ALIGNMENT); // Aligner le bouton au centre
         boutonQuitter.setMaximumSize(new Dimension(Integer.MAX_VALUE, boutonQuitter.getPreferredSize().height)); // Choisir la taille du bouton
@@ -228,9 +229,9 @@ public class PanelDescription extends JPanel {
         informationsJPanel.add(descriptionDT); // Ligne 2
         informationsJPanel.add(descriptionDepart); // Ligne 3
         informationsJPanel.add(descriptionReg); // Ligne 4
-        informationsJPanel.add(descriptionVilles);
-        informationsJPanel.add(descriptionNoms);
-        informationsJPanel.add(descriptionTypeGraphique); // Ligne 5
+        informationsJPanel.add(descriptionVilles); // Ligne 5
+        informationsJPanel.add(descriptionNoms); // Ligne 6
+        informationsJPanel.add(descriptionTypeGraphique); // Ligne 7 
 
         add(informationsJPanel); // Ajouter le Jpanel au Jpanel de l'objet
     }

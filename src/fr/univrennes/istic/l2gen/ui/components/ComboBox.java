@@ -48,7 +48,7 @@ public class ComboBox<T> extends JComboBox<T> {
 
     /**
      * Classe interne pour le rendu personnalisé des éléments de la liste déroulante.
-     * * <p>
+     * <p>
      * Cette classe permet de personnaliser l'apparence des éléments de la liste déroulante, en modifiant 
      * la couleur de fond, les bordures et le texte en fonction de l'état de sélection de chaque élément.
      * </p>

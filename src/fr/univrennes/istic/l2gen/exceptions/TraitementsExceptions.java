@@ -1,6 +1,7 @@
 package src.fr.univrennes.istic.l2gen.exceptions;
 
 import java.awt.AWTEvent;
+import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.io.FileOutputStream;
 import java.io.IOException;
