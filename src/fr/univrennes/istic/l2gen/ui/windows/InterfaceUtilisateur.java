@@ -215,6 +215,8 @@ public class InterfaceUtilisateur extends JPanel {
         listeBarreRecherche.addAll(donnees.getDomaineThematique());
         listeBarreRecherche.addAll(donnees.getRegions());
         listeBarreRecherche.addAll(donnees.getDepartements());
+        listeBarreRecherche.addAll(donnees.getVilles());
+        listeBarreRecherche.addAll(donnees.getNoms());
 
         // Créer un élément de recherche avec la liste des critères
         barreRecherche = new PanelRechercheCriteres(listeBarreRecherche);
@@ -224,7 +226,7 @@ public class InterfaceUtilisateur extends JPanel {
         lancerFrame();
         panelDroit.setJFrame(mainFrame);
         panelDescription.setJFrame(mainFrame);
-    }    
+    }
 
     // ###########################################################################################################//
     // Méthode pour la fenêtre principale de l'interface graphique //

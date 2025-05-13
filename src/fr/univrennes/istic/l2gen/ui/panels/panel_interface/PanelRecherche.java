@@ -188,33 +188,12 @@ public class PanelRecherche extends JPanel {
         listRegions = region;
     }
 
-    /**
-     * Définit la liste des villes
-     * 
-     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
-     *               de données
-     */
-    public void setVilles(List<Musee> musees) {
-        for (int i = 0; i < musees.size(); i++) {
-            listVilles.add(musees.get(i).getVille());
-        }
-
-        // Suppression des doublons + trie
-        listVilles = listVilles.stream().distinct().sorted().collect(Collectors.toList());
+    public void setVilles(List<String> villes) {
+        listVilles = villes;
     }
 
-    /**
-     * Définit la liste des noms des musées
-     * 
-     * @param musees Une liste de {List<Musee>} contenant tous les musées de la base
-     *               de données
-     */
-    public void setNoms(List<Musee> musees) {
-        for (int i = 0; i < musees.size(); i++) {
-            listNoms.add(musees.get(i).getNomOfficiel());
-        }
-        // Suppression des doublons + trie
-        listNoms = listNoms.stream().distinct().sorted().collect(Collectors.toList());
+    public void setNoms(List<String> noms) {
+        listNoms = noms;
     }
 
     /**
@@ -273,8 +252,8 @@ public class PanelRecherche extends JPanel {
         setThemes(donnees.getDomaineThematique());
         setDepartements(donnees.getDepartements());
         setRegions(donnees.getRegions());
-        setVilles(donnees.getMusees());
-        setNoms(donnees.getMusees());
+        setVilles(donnees.getVilles());
+        setNoms(donnees.getNoms());
     }
 
     /**
