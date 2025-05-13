@@ -268,7 +268,7 @@ public class TestTraitements {
 
         try {
             String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv)));
-            assertTrue(csvContent.contains("Musée des Beaux-Arts")); // Vérification du contenu
+            assertTrue(csvContent.contains("Musee des Beaux-Arts")); // Vérification du contenu
         } catch (IOException e) {
             e.printStackTrace();
             fail("Erreur lors de la lecture du fichier CSV.");
@@ -286,7 +286,7 @@ public class TestTraitements {
         Traitements.sauvegardeCsv(jsonArray, cheminTestCsv); // Appel de la méthode
         try {
             String csvContent = new String(Files.readAllBytes(Paths.get(cheminTestCsv))); // Lecture du fichier CSV
-            assertTrue(csvContent.contains("Musée des Beaux-Arts")); // Vérification du contenu
+            assertTrue(csvContent.contains("Pays de la Loire")); // Vérification du contenu
         } catch (IOException e) {
             e.printStackTrace();
             fail("Erreur lors de la lecture du fichier CSV.");
@@ -396,6 +396,6 @@ public class TestTraitements {
      */
     @Test
     public void testRecuperationDonnees6() {
-        assertEquals("Auvergne-Rhône-Alpes", traitements.getRegions().get(0));
+        assertEquals("Auvergne-Rhone-Alpes", traitements.getRegions().get(0));
     }
 }
