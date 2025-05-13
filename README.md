@@ -2,7 +2,6 @@
 <div align="center">
   <img src="ressources/image/Logo.png" alt="Logo"/>
 </div>
-<p align="center" style="color:red; font-size:24px;">La curiosité d'explorer</p>
 
 <br>
 
@@ -53,7 +52,7 @@
     - [➤ Section gauche : Configuration des paramètres](#1---section-gauche--configuration-des-paramètres)
     - [➤ Section droite : Résultats](#2---section-droite--résultats)
   - [➤ Rapport](#b---rapport)
-    - [➤ Menu de configuration](#1---menu-de-configuration)
+    - [➤ Parametre du rapport](#1---parametre-pour-le-rapport)
     - [➤ Visualisation du rapport](#2---visualisation-du-rapport)
 - [➤ Fonctionnalités supplémentaires](#iii---fonctionnalités-supplémentaires)
   - [➤ Personnalisation de l'interface graphique](#a---personnalisation-de-linterface-graphique)
@@ -94,7 +93,7 @@ L'interface graphique est divisée en deux sections principales, nous allons com
   <img src="doc/images/Section_gauche.png" alt="Section de gauche"/>
 </div>
 
-- **Recherche par barre de filtrage** : Une barre de recherche intelligente permet de filtrer rapidement tous les critères disponibles (domaine thématique, département, région, ville) en saisissant simplement quelques lettres.
+- **Recherche par barre de filtrage** : Une barre de recherche permet de filtrer rapidement tous les critères disponibles (domaine thématique, département, région, ville) en saisissant simplement quelques lettres.
 
 - **Critères de filtrage de base** : Nous pouvons, par exemple, dans cette partie, sélectionner des critères spécifiques pour affiner la recherche des musées.
 
