@@ -24,10 +24,10 @@
     <td><img src="https://img.shields.io/badge/Made_with-Java-a?style=flat-square&logo=python&logoColor=white"/></td>
   </tr>
   <tr>
-    <td><img src="https://img.shields.io/badge/Documentation-en_cours-orange?style=flat-square&logo=github&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Documentation-passing-%7C?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
-    <td><img src="https://img.shields.io/badge/Latest-v05.03-black?style=flat-square&logo=github&logoColor=white"/></td>
+    <td><img src="https://img.shields.io/badge/Latest-v05.15-black?style=flat-square&logo=github&logoColor=white"/></td>
   </tr>
   <tr>
     <td><img src="https://img.shields.io/badge/Build-passing-a?style=flat-square&logo=github&logoColor=white"/></td>
@@ -71,9 +71,10 @@
 
 ## I - Installation et Démarrage
 
-Avant de commencer à utiliser l'application, vous devez l'installer et l'exécuter. Suivez ces étapes simples :
+Avant de commencer à utiliser l'application, vous devez l'installer et l'exécuter. Vous pouvez le télécharger par
+téléchargez le [fichiers JAR]().<!-- REDIRECTION A FAIRE--> Ou suivez ces étapes simples :
 
-1. Clonez le dépôt ou téléchargez le [fichiers JAR]().<!-- REDIRECTION A FAIRE-->
+1. Clonez le dépôt
 2. Ouvrez le fichier `src\fr\univrennes\istic\l2gen\Main.java` dans votre environnement de développement préféré.
 3. Compilez et exécutez le fichier pour lancer l'application.
 
@@ -93,10 +94,12 @@ L'interface graphique est divisée en deux sections principales, nous allons com
   <img src="doc/images/Section_gauche.png" alt="Section de gauche"/>
 </div>
 
-- **Critères de filtrage des musées** : Nous pouvons, par exemple, dans cette partie, sélectionner des critères spécifiques pour affiner la recherche des musées.
+- **Recherche par barre de filtrage** : Une barre de recherche intelligente permet de filtrer rapidement tous les critères disponibles (domaine thématique, département, région, ville) en saisissant simplement quelques lettres.
+
+- **Critères de filtrage de base** : Nous pouvons, par exemple, dans cette partie, sélectionner des critères spécifiques pour affiner la recherche des musées.
 
   - Sélectionnez parmi une liste de domaines thématiques.
-  - Filtrez par département et/ou région.
+  - Filtrez par département, région ou ville.
   - Activez le **bouton à bascule** pour inclure uniquement les musées historiques ou pour inclure tous les musées.
   - Deux boutons sont disponibles :
     - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.
@@ -106,8 +109,26 @@ L'interface graphique est divisée en deux sections principales, nous allons com
   - Diagramme en camembert.
   - Diagramme en barres horizontales.
   - Diagramme en barres verticales.
-  - **Résumé des critères sélectionnés** : Cette section affiche un récapitulatif clair et concis des critères choisis, permettant à l'utilisateur de vérifier rapidement les paramètres appliqués avant de générer les résultats.
-  - Affiche un récapitulatif clair des critères choisis.
+
+<br>
+<div align="center">
+  <img src="doc/images/Criteres_selectionner.png" alt="Critere selectionner"/>
+</div>
+<br>
+  
+- **Résumé des critères sélectionnés** :  
+  Un menu déroulant affiche un récapitulatif clair et dynamique des critères actuellement appliqués (domaines thématiques, régions, départements, villes, etc.). Ce résumé permet à l'utilisateur de visualiser en un coup d'œil l'ensemble des filtres actifs et de les modifier facilement si besoin.  
+  <details>
+    <summary>Voir les critères sélectionnés</summary>
+    <ul>
+      <li><strong>Domaines thématiques :</strong> <em>Exemple : Beaux-Arts, Histoire</em></li>
+      <li><strong>Régions :</strong> <em>Exemple : Bretagne, Île-de-France</em></li>
+      <li><strong>Départements :</strong> <em>Exemple : Ille-et-Vilaine, Paris</em></li>
+      <li><strong>Villes :</strong> <em>Exemple : Rennes, Paris</em></li>
+      <li><strong>Musées protégés uniquement :</strong> <em>Oui / Non</em></li>
+      <li><strong>Type de graphique :</strong> <em>Camembert, Barres horizontales, Barres verticales</em></li>
+    </ul>
+  </details>
 
 #### 2 - Section droite : Résultats
 
@@ -142,27 +163,32 @@ Cette section affiche les musées correspondant aux critères sélectionnés, of
     
     - Une légende explicative pour chaque diagramme.
 
-- **Liste des musées** : Cette liste affiche directement les musées correspondant aux critères sélectionnés.
-  - Cliquez sur un musée pour avoir plus d'information sur le musée en ouvrant sa "carte d'identité"
-  - Chaque musée est accompagné de son URL cliquable dans la "carte d'identité"
+- **Liste des musées** :  
+  La liste présente tous les musées correspondant aux critères sélectionnés, sous le format :  
+  `Nom du musée, Département, Région`.
+
+  - Cliquez sur un musée pour afficher sa **carte d'identité** détaillée, qui fournit des informations complètes sur l'établissement.
+  - Dans la carte d'identité, chaque musée dispose d'un **lien URL cliquable** menant directement à son site officiel (si disponible).
+  - Cette fonctionnalité permet d'explorer rapidement les musées filtrés, d'accéder à leurs coordonnées et d'obtenir des détails en un seul clic.
 
 ### B - Rapport
 
 ![---](ressources/image/rainbow.png)
 
-#### 1 - Menu de configuration
+#### 1 - Parametre pour le rapport
 
 Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, le menu de personnalisation offre une flexibilité en permettant de sélectionner les rubriques à inclure dans le rapport via des cases à cocher. Les options disponibles incluent :
 
 - **Âge des musées** : Affiche l'âge moyen des musées sélectionnés, basé sur leur année de création.
 - **Nombre de musées par domaine thématique** : Présente une répartition des musées selon leurs domaines thématiques.
 - **Nombre de musées par région** : Fournit une analyse des musées regroupés par région géographique.
-- **Nombre de musées par département** : Ventile les musées selon les départements sélectionnés.
-- **Graphiques** : Inclut des diagrammes interactifs pour une visualisation claire des données.
+- **Graphique Domaine thématique** : Affiche la répartition des musées selon leurs domaines thématiques sélectionnés.
+- **Graphique Critères de sélection** : Visualise le nombre de musées correspondant à chaque critère appliqué (région, département, etc.).
+- **Graphique Âge des musées** : Présente la distribution des musées en fonction de leur année de création, permettant d'analyser leur ancienneté.
 - **Liste détaillée des musées** : Affiche une liste complète des musées avec leur nom officiel et un lien URL cliquable vers leur site web.
 
 <div align="center">
-    <img src="doc/images/Parametre_Rapport.png" alt="Menu de configuration"/>
+    <img src="doc/images/Parametre_rapport.png" alt="Parametre pour le rapport"/>
 </div>
 
 #### 2 - Visualisation du rapport
@@ -242,9 +268,6 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
 - **Ville** : La localisation géographique du musée.
 - **URL du site web** : Un lien cliquable vers le site officiel du musée, si disponible.
 
-> [!NOTE]
-> Si certaines informations, comme l'URL, sont manquantes dans la base de données, l'application affichera "N/A" à la place.
-
 > [!WARNING]
 > Actuellement, le rapport s'affiche correctement uniquement avec Mozilla Firefox. Les navigateurs basés sur Chromium, tels que Google Chrome ou Microsoft Edge, présentent des problèmes d'affichage pour le diagramme. Nous recommandons donc d'utiliser Mozilla Firefox pour une expérience optimale.
 
@@ -282,8 +305,8 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
   - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
 
 ![JCheckBox](doc/gifs/JCheckBox.gif)
-  
-  - Remplacement du `CheckBox` pour changer l'apparence par défaut (taille, couleur, forme)
+
+- Remplacement du `CheckBox` pour changer l'apparence par défaut (taille, couleur, forme)
 
 ### B - Critères de filtrage avancés
 
@@ -318,14 +341,15 @@ Ces options de tri offrent un éventail de choix pour naviguer dans la liste des
 
 #### 1 - Journaux et Fenêtres d'Alerte
 
-- **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier `data\erreur` et suivent une convention de nommage explicite : `log_erreur_<Mois>_<Jour>.log`. Par exemple, un fichier généré le 25 mars sera nommé `log_erreur_03_25.log`.  
+- **Journaux détaillés** : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier `data\erreur` et suivent une convention de nommage explicite : `log_erreur_<Mois>_<Jour>.log`. Par exemple, un fichier généré le 25 mars sera nommé `log_erreur_03_25.log`.
 
-Chaque fichier journal est structuré de la même manière pour une lecture et une analyse simplifiées :  
-1. **Niveau de gravité** : Indique la sévérité de l'erreur (par exemple, `CRITIQUE` dans l'exemple ci-dessous).  
-2. **Message descriptif** : Fournit des informations claires sur l'erreur et des pistes pour la résoudre, incluant la classe et le fichier concernés.  
-3. **Horodatage** : Affiche la date et l'heure précises de l'erreur.  
-4. **Exception levée** : Contient le type d'exception et son message associé.  
-5. **Trace de la pile** : Fournit un pavé détaillé des appels de méthode ayant conduit à l'erreur pour faciliter l'identification de la source du problème.  
+Chaque fichier journal est structuré de la même manière pour une lecture et une analyse simplifiées :
+
+1. **Niveau de gravité** : Indique la sévérité de l'erreur (par exemple, `CRITIQUE` dans l'exemple ci-dessous).
+2. **Message descriptif** : Fournit des informations claires sur l'erreur et des pistes pour la résoudre, incluant la classe et le fichier concernés.
+3. **Horodatage** : Affiche la date et l'heure précises de l'erreur.
+4. **Exception levée** : Contient le type d'exception et son message associé.
+5. **Trace de la pile** : Fournit un pavé détaillé des appels de méthode ayant conduit à l'erreur pour faciliter l'identification de la source du problème.
 
 <br>
 <details>
@@ -404,8 +428,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
   <img src="doc/images/Erreur_Fonctionnelle.png" alt="Message d'erreur Fonctionnelle"/>
 </div>
 </details>
-<br> 
-
+<br>
 
 2. **_Erreur Critique_** :
 
@@ -423,7 +446,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
   <img src="doc/images/Erreur_Critique.png" alt="Message d'erreur Critique"/>
 </div>
 </details>
-<br> 
+<br>
 
 3. **_Erreur Fatale_** :
    - **Description** : Erreurs graves empêchant l'application de fonctionner correctement.
@@ -441,7 +464,7 @@ Les erreurs sont classées en trois catégories principales, chacune avec des ac
   <img src="doc/images/Erreur_Fatale.png" alt="Message d'erreur Fatale"/>
 </div>
 </details>
-<br> 
+<br>
 
 ### E - Carte d'identité des musées
 
@@ -526,6 +549,17 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 - **Amélioration de la présentation dans les JComboBox** :
   - **Ordre alphabétique** : Les éléments affichés dans les `JComboBox` sont désormais triés par ordre alphabétique, facilitant la recherche et la sélection des options.
   - **Découpage des domaines thématiques multiples** : Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
+- **Détection automatique du système d'exploitation pour lancer Firefox** :
+  L'application détecte automatiquement le système d'exploitation utilisé (Windows, macOS ou Linux) afin de lancer Mozilla Firefox pour l'affichage du rapport. Cette détection garantit une expérience utilisateur cohérente, quel que soit l'environnement.
+
+  - **Windows**
+  - **macOS**
+  - **Linux**
+
+  Si Firefox n'est pas installé ou détecté, le navigateur web par défaut de l'ordinateur est lancé.
+
+  > [!TIP]
+  > Cette détection automatique permet d'assurer la compatibilité du rapport avec le navigateur recommandé, sans intervention manuelle de l'utilisateur.
 
 <!-- BIBLIOTHEQUES UTILISEES -->
 
