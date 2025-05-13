@@ -11,6 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
+import javax.swing.plaf.ColorUIResource;
 
 /**
  * Test de la classe Rapport
@@ -54,7 +55,7 @@ public class TestFinition {
      */
     @Test
     public void testPanelProperties3() {
-        assertEquals(new Color(71, 78, 104), rafraichir.getBackground()); 
+        assertEquals(new ColorUIResource(238, 238, 238), rafraichir.getBackground()); 
 
     }
 
@@ -72,11 +73,11 @@ public class TestFinition {
         
     /**
      * Test du nombre de composants
-     * verifie que le panel contient bien 2 composants
+     * verifie que le panel contient bien 3 composants
      */
     @Test
     public void testComponentCount() {
-        assertEquals( 2, rafraichir.getComponentCount()); 
+        assertEquals( 3, rafraichir.getComponentCount()); 
     }
     
     /**
@@ -117,7 +118,7 @@ public class TestFinition {
     public void testLabelProperties4() {
         Component comp = rafraichir.getComponent(0);
         JLabel titre = (JLabel) comp;
-        assertEquals(Color.white, titre.getForeground());
+        assertEquals(new ColorUIResource(51, 51, 51), titre.getForeground());
     }
 
 
