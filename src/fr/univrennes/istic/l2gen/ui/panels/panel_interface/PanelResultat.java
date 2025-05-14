@@ -16,15 +16,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
-
 import org.apache.batik.transcoder.TranscoderException;
 import org.apache.batik.transcoder.TranscoderInput;
 import org.apache.batik.transcoder.TranscoderOutput;
 import org.apache.batik.transcoder.image.ImageTranscoder;
 import org.apache.batik.transcoder.image.TIFFTranscoder;
-
-import com.formdev.flatlaf.extras.FlatSVGIcon;
-import fr.univrennes.istic.l2gen.visustats.*;
+import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
 import src.fr.univrennes.istic.l2gen.service.generation.GenerateurDiagramme;

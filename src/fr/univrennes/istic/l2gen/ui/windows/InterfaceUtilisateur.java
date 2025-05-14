@@ -2,7 +2,6 @@ package src.fr.univrennes.istic.l2gen.ui.windows;
 
 import java.awt.BorderLayout;
 import java.awt.Desktop;
-
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -18,7 +17,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
+import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
@@ -270,11 +269,19 @@ public class InterfaceUtilisateur extends JPanel {
         JButton helpButton = new JButton();
         BufferedImage img = null;
         try {
-            img = ImageIO.read(new File("ressources/graphisms/helpIcon.png"));
+            img = ImageIO.read(new File(Propriete.getCheminFichierHelp()));
         } catch (IOException e) {
             e.printStackTrace();
         }
-        helpButton.setIcon(new ImageIcon(img.getScaledInstance(40, 40, 0)));
+        if (img != null) {
+            helpButton.setIcon(new ImageIcon(img.getScaledInstance(40, 40, 0)));
+        } else {
+            throw new ErreurCritique(
+                    "Veuillez vérifier le chemin d'accès à l'icône d'aide.",
+                    InterfaceUtilisateur.class,
+                    new IOException("Erreur lors du chargement de l'icône d'aide"));
+        }
+
         helpButton.setBorder(BorderFactory.createEmptyBorder());
         helpButton.setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
@@ -285,7 +292,7 @@ public class InterfaceUtilisateur extends JPanel {
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                 try {
                     desktop.browse(new File("readme.html").toURI());
-                } catch (Exception ex) {
+                } catch (Exception e1) {
                     // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
                     // pas supportée
                     throw new ErreurCritique(
@@ -310,7 +317,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelDroit.setBackground(UIManagerConfigurateur.getCouleurBackground1());
         panelGauche.setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
-        panelGauche.add(barreRecherche, JPanel.CENTER_ALIGNMENT);
+        panelGauche.add(barreRecherche, java.awt.Component.CENTER_ALIGNMENT);
         panelGauche.add(titre); // Ajout du titre à la ligne supérieure du panneau
         panelGauche.add(panelRecherche);
         panelGauche.add(panelTypeGraphique);

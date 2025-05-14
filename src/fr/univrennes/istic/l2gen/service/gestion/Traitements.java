@@ -26,9 +26,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
-import com.formdev.flatlaf.util.StringUtils;
-
 import org.json.JSONException;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;

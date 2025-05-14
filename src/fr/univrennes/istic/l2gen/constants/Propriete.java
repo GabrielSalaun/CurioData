@@ -70,6 +70,11 @@ public class Propriete {
     private static final String CHEMIN_FICHIER_CHECKMARK = "ressources/graphisms/Checkmark.png";
 
     /**
+     * Chemin du fichier d'aide.
+     */
+    private static final String CHEMIN_FICHIER_HELP = "ressources/graphisms/helpIcon.png";
+
+    /**
      * Chemin du fichier de croix.
      */
     private static final String CHEMIN_FICHIER_CROIX = "ressources/graphisms/Erreur.png";
@@ -88,6 +93,21 @@ public class Propriete {
      * Chemin du fichier du log d'erreur.
      */
     private static final String CHEMIN_FICHIER_ERREUR = "data/erreur/log_erreur_";
+
+    /**
+     * Chemin du fichier de Firefox pour Linux.
+     */
+    private static final String CHEMIN_FICHIER_FIREFOX_LINUX = "/usr/bin/firefox";
+
+    /**
+     * Chemin du fichier de Firefox pour Mac.
+     */
+    private static final String CHEMIN_FICHIER_FIREFOX_MAC = "/Applications/Firefox.app/Contents/MacOS/firefox";
+
+    /**
+     * Chemin du fichier de Firefox pour Windows.
+     */
+    private static final String CHEMIN_FICHIER_FIREFOX_WIN = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
 
     /**
      * Chemin du fichier de rapport HTML.
@@ -176,6 +196,15 @@ public class Propriete {
     }
 
     /**
+     * Retourne le chemin du fichier d'aide.
+     *
+     * @return {@code String} : Chemin du fichier d'aide.
+     */
+    public static String getCheminFichierHelp() {
+        return CHEMIN_FICHIER_HELP;
+    }
+
+    /**
      * Retourne le chemin du fichier de croix.
      *
      * @return {@code String} : Chemin du fichier de croix.
@@ -209,6 +238,33 @@ public class Propriete {
      */
     public static String getCheminFichierErreur() {
         return CHEMIN_FICHIER_ERREUR;
+    }
+
+    /**
+     * Retourne le chemin du fichier de Firefox pour Linux.
+     *
+     * @return {@code String} : Chemin du fichier de Firefox pour Linux.
+     */
+    public static String getCheminFichierFirefoxLinux() {
+        return CHEMIN_FICHIER_FIREFOX_LINUX;
+    }
+
+    /**
+     * Retourne le chemin du fichier de Firefox pour Mac.
+     *
+     * @return {@code String} : Chemin du fichier de Firefox pour Mac.
+     */
+    public static String getCheminFichierFirefoxMac() {
+        return CHEMIN_FICHIER_FIREFOX_MAC;
+    }
+
+    /**
+     * Retourne le chemin du fichier de Firefox pour Windows.
+     *
+     * @return {@code String} : Chemin du fichier de Firefox pour Windows.
+     */
+    public static String getCheminFichierFirefoxWindows() {
+        return CHEMIN_FICHIER_FIREFOX_WIN;
     }
 
     /**

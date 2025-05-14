@@ -290,10 +290,6 @@ public class PanelParametre extends JPanel {
             // Ouverture du fichier HTML généré dans le navigateur par défaut
             File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
             try {
-                // Chemins d'accès aux navigateurs selon le système d'exploitation
-                String cheminFirefoxWindows = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
-                String cheminFirefoxLinux = "/usr/bin/firefox";
-                String cheminFirefoxMac = "/Applications/Firefox.app/Contents/MacOS/firefox-bin";
 
                 // Vérification du système d'exploitation
                 String os = System.getProperty("os.name").toLowerCase();
@@ -302,18 +298,18 @@ public class PanelParametre extends JPanel {
                 // Lancement de Firefox si disponible, sinon ouvrir avec le navigateur par
                 // défaut
                 // Si windows et que le chemin de Firefox existe
-                if (os.contains("win") && new File(cheminFirefoxWindows).exists()) {
-                    Runtime.getRuntime().exec(new String[] { cheminFirefoxWindows, htmlFile.getAbsolutePath() });
+                if (os.contains("win") && new File(Propriete.getCheminFichierFirefoxWindows()).exists()) {
+                    Runtime.getRuntime().exec(new String[] { Propriete.getCheminFichierFirefoxWindows(), htmlFile.getAbsolutePath() });
                     firefoxLance = true;
 
                     // Si Linux et que le chemin de Firefox existe
-                } else if (os.contains("linux") && new File(cheminFirefoxLinux).exists()) { // Linux
-                    Runtime.getRuntime().exec(new String[] { cheminFirefoxLinux, htmlFile.getAbsolutePath() });
+                } else if (os.contains("linux") && new File(Propriete.getCheminFichierFirefoxLinux()).exists()) { // Linux
+                    Runtime.getRuntime().exec(new String[] { Propriete.getCheminFichierFirefoxLinux(), htmlFile.getAbsolutePath() });
                     firefoxLance = true;
 
                     // Si Mac et que le chemin de Firefox existe
-                } else if (os.contains("mac") && new File(cheminFirefoxMac).exists()) { // Mac
-                    Runtime.getRuntime().exec(new String[] { cheminFirefoxMac, htmlFile.getAbsolutePath() });
+                } else if (os.contains("mac") && new File(Propriete.getCheminFichierFirefoxMac()).exists()) { // Mac
+                    Runtime.getRuntime().exec(new String[] { Propriete.getCheminFichierFirefoxMac(), htmlFile.getAbsolutePath() });
                     firefoxLance = true;
                 }
 
@@ -322,9 +318,12 @@ public class PanelParametre extends JPanel {
                     Desktop.getDesktop().browse(htmlFile.toURI());
                 }
 
-            } catch (IOException ex) { // TODO : Gérer l'exception, centraliser valeur
+            } catch (IOException ex) {
                 throw new ErreurCritique("Veuillez vérifier le code", PanelParametre.class,
                         new IOException("Erreur d'ouverture du fichier HTML"));
+            } catch (Exception ex) {
+                throw new ErreurCritique("Veuillez vérifier le code", PanelParametre.class,
+                        new IOException("Erreur inattendue lors de l'ouverture du fichier HTML"));
             } finally {
                 frame.dispose(); // Ferme la fenêtre après la génération du rapport
             }
