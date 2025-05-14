@@ -66,6 +66,9 @@ public class GenerateurDiagramme {
      */
     private static Set<String> granularites;
 
+    /**
+     * Instance de {@link Traitements} contenant les données muséales à traiter.
+     */
     private static Traitements donnees;
 
     /**
@@ -131,6 +134,14 @@ public class GenerateurDiagramme {
         }
     }
 
+    /**
+     * Génère la liste des granularités à partir des musées sélectionnés.
+     * <p>
+     * Cette méthode extrait les départements et régions des musées sélectionnés
+     * et les ajoute à la liste {@code granularites}. Elle utilise un ensemble pour
+     * éviter les doublons.
+     * </p>
+     */
     private static void generateGranularite() {
         Set<String> departements = donnees.getMuseesSelectionnes().stream().map(x -> x.getDepartement())
                 .collect(Collectors.toSet());

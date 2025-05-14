@@ -1,2 +1,11 @@
-src.fr.univrennes.istic.l2gen.musee
-src.fr.univrennes.istic.l2gen.ressource
+src.fr.univrennes.istic.l2gen
+src.fr.univrennes.istic.l2gen.constants
+src.fr.univrennes.istic.l2gen.exceptions
+src.fr.univrennes.istic.l2gen.service.generation
+src.fr.univrennes.istic.l2gen.service.gestion
+src.fr.univrennes.istic.l2gen.service.importation
+src.fr.univrennes.istic.l2gen.ui.components
+src.fr.univrennes.istic.l2gen.ui.custom
+src.fr.univrennes.istic.l2gen.ui.panels.panel_interface
+src.fr.univrennes.istic.l2gen.ui.windows
+src.fr.univrennes.istic.l2gen.utilis
