@@ -64,6 +64,8 @@ public class GenerateurDiagramme {
      */
     private static List<String> granularites;
 
+    private static Traitements donnees;
+
     /**
      * Liste des musées sélectionnées.
      */
@@ -97,7 +99,7 @@ public class GenerateurDiagramme {
         // Initilaisation des listes pour la generation.
         granularites = new ArrayList<>();
 
-        Traitements donnees = PanelDescription.getDonnees();
+        donnees = PanelDescription.getDonnees();
 
         // Ajoute toutes les regions et départements à granularités.
         granularites.addAll(PanelDescription.getRegionsSelectionnees());
@@ -108,9 +110,9 @@ public class GenerateurDiagramme {
 
         // Appel les méthodes de creation de diagramme.
         if (!museesSelectionnees.isEmpty()) {
-            creationDiagrammeDomainesThematiques(donnees);
+            creationDiagrammeDomainesThematiques();
             creationDiagrammeCriteres();
-            creationDiagrammeAgeMusees(donnees);
+            creationDiagrammeAgeMusees();
         } else {
             PanelResultat.diagDomaines = null;
             PanelResultat.diagAgesMusees = null;
@@ -153,11 +155,8 @@ public class GenerateurDiagramme {
      * <p>
      * <b>Exemples de granularités prises en charge :</b> régions, départements.
      * </p>
-     *
-     * @param data L'objet {@link Traitements} contenant les musées et les critères
-     *             sélectionnés pour la génération du graphique.
      */
-    private static void creationDiagrammeDomainesThematiques(Traitements data) {
+    private static void creationDiagrammeDomainesThematiques() {
         // Initialisation du titre du diagramme.
         String title = "Nombres de musee pour chaque domaine thematique par granulitees";
 
@@ -196,7 +195,7 @@ public class GenerateurDiagramme {
          * #########################################################################
          */
 
-        for (Musee musee : data.getMusees()) {
+        for (Musee musee : donnees.getMusees()) {
             // Pour toute les granularités on actualise museesParThematiques.
             for (String granulite : granularites) {
                 // Si la region ou le departement d'un musée est l'une des granularités
@@ -440,16 +439,13 @@ public class GenerateurDiagramme {
      * l’interface</li>
      * </ul>
      *
-     * @param data une instance de {@code Traitements}, actuellement inutilisée dans
-     *             cette méthode mais requise pour compatibilité.
-     *
      * @implNote La méthode trie les années avant d’en faire des légendes pour
      *           assurer un affichage cohérent dans le graphique.
      * @implSpec Si un musée ne possède pas d'année de création valide (null ou
      *           vide), il sera pris en compte tel quel. Un filtrage pourrait être
      *           envisagé.
      */
-    private static void creationDiagrammeAgeMusees(Traitements data) {
+    private static void creationDiagrammeAgeMusees() {
         // Initialisation du titre du diagramme.
         String title = "Nombres de musee par annee de creation";
 

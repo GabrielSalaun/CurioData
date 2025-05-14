@@ -24,7 +24,7 @@ import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
-import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRechercheCriteres;
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelBarreRecherche;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphique;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
@@ -120,7 +120,7 @@ public class InterfaceUtilisateur extends JPanel {
      * sélectionnés par l'utilisateur.
      * </p>
      */
-    private PanelRechercheCriteres barreRecherche;
+    private PanelBarreRecherche barreRecherche;
 
     /**
      * Setter pour l'objet {@code Traitements}.
@@ -230,7 +230,7 @@ public class InterfaceUtilisateur extends JPanel {
         listeBarreRecherche.addAll(donnees.getNoms());
 
         // Créer un élément de recherche avec la liste des critères
-        barreRecherche = new PanelRechercheCriteres(listeBarreRecherche);
+        barreRecherche = new PanelBarreRecherche(listeBarreRecherche);
 
         // Configurer l'interface utilisateur
         lancerPanels();
