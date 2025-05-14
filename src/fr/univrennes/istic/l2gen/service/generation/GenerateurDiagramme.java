@@ -382,8 +382,8 @@ public class GenerateurDiagramme {
                     // On ajoute 1 au nombre de musées de la région dans la map.
                     nbMuseesPresents.put(r, nbMuseesPresents.get(r) + 1);
                 }
-            } // Si la listes des granularités ne contient pas la région du musée.
-            else if (granularites.contains(d)) {
+            }
+            if (granularites.contains(d)) {
                 // Si le département n'existe dans la map.
                 if (nbMuseesPresents.get(d) == null) {
                     // On ajoute le département à la map.
