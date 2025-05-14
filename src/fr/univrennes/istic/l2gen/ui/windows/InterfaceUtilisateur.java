@@ -1,14 +1,25 @@
 package src.fr.univrennes.istic.l2gen.ui.windows;
 
 import java.awt.BorderLayout;
+import java.awt.Desktop;
+
+import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelFinition;
@@ -256,6 +267,41 @@ public class InterfaceUtilisateur extends JPanel {
         // Composants du panneau de rafraîchissement
         panelRapport = new PanelFinition(panelDroit);
 
+        JButton helpButton = new JButton();
+        BufferedImage img = null;
+        try {
+            img = ImageIO.read(new File("ressources/graphisms/helpIcon.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        helpButton.setIcon(new ImageIcon(img.getScaledInstance(40, 40, 0)));
+        helpButton.setBorder(BorderFactory.createEmptyBorder());
+        helpButton.setBackground(UIManagerConfigurateur.getCouleurBackground2());
+
+        helpButton.addActionListener(e -> {
+            // Vérifie si le desktop est supporté et si l'action BROWSE est supportée
+            // par le système d'exploitation
+            Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
+            if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
+                try {
+                    desktop.browse(new File("README.md").toURI());
+                } catch (Exception ex) {
+                    // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
+                    // pas supportée
+                    throw new ErreurCritique(
+                            "Veuillez vérifier les coordonnées fournies.",
+                            InterfaceUtilisateur.class,
+                            new Exception("Erreur lors de l'ouverture du README"));
+                }
+            } else {
+                // L'exception est lancée si l'action BROWSE n'est pas supportée
+                throw new ErreurCritique(
+                        "L'action BROWSE n'est pas supportée sur ce système",
+                        InterfaceUtilisateur.class,
+                        new IllegalArgumentException("Erreur lors de l'ouverture du README"));
+            }
+        });
+
         // Spécifier la position et la taille du JPanel
         panelGauche.setBounds(0, 0, 360, 720);
         panelDroit.setBounds(360, 0, 820, 720);
@@ -270,6 +316,7 @@ public class InterfaceUtilisateur extends JPanel {
         panelGauche.add(panelTypeGraphique);
         panelGauche.add(panelDescription);
         panelGauche.add(panelRapport);
+        panelGauche.add(helpButton);
 
         // Ajouter les données dans les autres objets
         panelRapport.setDonnees(donnees);
