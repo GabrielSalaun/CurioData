@@ -115,7 +115,7 @@ L'interface graphique est divisée en deux sections principales, nous allons com
 </div>
 <br>
   
-- **Résumé des critères sélectionnés** :  
+- **Afficher Critères selectionner** :  
   Un menu déroulant affiche un récapitulatif clair et dynamique des critères actuellement appliqués (domaines thématiques, régions, départements, villes, etc.). Ce résumé permet à l'utilisateur de visualiser en un coup d'œil l'ensemble des filtres actifs et de les modifier facilement si besoin.  
   <details>
     <summary>Voir les critères sélectionnés</summary>
@@ -131,7 +131,7 @@ L'interface graphique est divisée en deux sections principales, nous allons com
 
 #### 2 - Section droite : Résultats
 
-Cette section affiche les musées correspondant aux critères sélectionnés, offrant une vue détaillée et interactive. Vous pouvez explorer les résultats sous forme de liste ou de diagrammes.
+Cette section affiche les musées correspondant aux critères sélectionnés, offrant une vue détaillée et interactive. Vous pouvez explorer les résultats sous forme de liste ou de diagrammes. Tous ceci en cliquant sur le bouton `Visualiser les résultats`.
 
 - **Visualisation des données** :
 
@@ -303,15 +303,20 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
   - Personnalisation de la `ScrollBar` pour une apparence unique (couleur et forme).
   - Remplacement du `ToggleButton` pour une apparence personnaliser (forme, animation).
 
-![JCheckBox](doc/gifs/JCheckBox.gif)
+    ![JCheckBox](doc/gifs/JCheckBox.gif)
 
-- Remplacement du `CheckBox` pour changer l'apparence par défaut (taille, couleur, forme)
+  - Remplacement du `CheckBox` pour changer l'apparence par défaut (taille, couleur, forme)
+
+    ![Barre de recherche](doc/gifs/BarreRecherche.gif)
+
+- **Utilisation d'une barre de recherche** :  
+    La barre de recherche intégrée permet de filtrer dynamiquement les critères disponibles (domaines thématiques, départements, régions, villes) dès la saisie de texte. Grâce à l'autocomplétion et à la mise à jour instantanée des résultats, l'utilisateur peut rapidement trouver et sélectionner les options pertinentes sans parcourir de longues listes. Cette fonctionnalité améliore considérablement l'expérience utilisateur en rendant la recherche plus rapide, intuitive et efficace.
 
 ### B - Critères de filtrage avancés
 
 ![---](ressources/image/rainbow.png)
 
-- Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.
+- Ajout de critères comme les musées protégés et ville pour une recherche plus précise dans la section droite.
 
 ### C - Triage de la listes musées
 
@@ -548,6 +553,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 - **Amélioration de la présentation dans les JComboBox** :
   - **Ordre alphabétique** : Les éléments affichés dans les `JComboBox` sont désormais triés par ordre alphabétique, facilitant la recherche et la sélection des options.
   - **Découpage des domaines thématiques multiples** : Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
+
 - **Détection automatique du système d'exploitation pour lancer Firefox** :
   L'application détecte automatiquement le système d'exploitation utilisé (Windows, macOS ou Linux) afin de lancer Mozilla Firefox pour l'affichage du rapport. Cette détection garantit une expérience utilisateur cohérente, quel que soit l'environnement.
 
@@ -574,9 +580,13 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 
 ![---](ressources/image/rainbow.png)
 
-- [jsvg-1.7.0.jar](https://github.com/weisJ/jsvg) : Permet la création de diagrammes au format SVG.
-- [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne pour l'interface graphique.
-- [flatlaf-extras-3.5.4.jar](https://github.com/JFormDesigner/FlatLaf) : Extensions supplémentaires pour FlatLaf.
+- [flatlaf-3.5.4.jar](https://mvnrepository.com/artifact/com.formdev/flatlaf) : Fournit un thème moderne, élégant et personnalisable pour l'interface graphique Java Swing, assurant une expérience utilisateur cohérente sur tous les systèmes d'exploitation.
+- [flatlaf-extras-3.5.4.jar](https://github.com/JFormDesigner/FlatLaf) : Propose des extensions et utilitaires supplémentaires pour FlatLaf, facilitant la personnalisation avancée de l'apparence de l'application.
+- [batik-all-1.19.jar](https://mvnrepository.com/artifact/org.apache.xmlgraphics/batik-all/1.19) : Bibliothèque complète pour la gestion, la génération et le rendu de graphiques vectoriels SVG, utilisée pour afficher dynamiquement les diagrammes dans l'application.
+- [batik-svg-dom-1.19.jar](https://xmlgraphics.apache.org/batik/) : Fournit un modèle objet de document (DOM) spécifique au SVG, permettant la manipulation et l'intégration avancée de graphiques SVG dans l'interface.
+- [xml-apis-1.4.01.jar](https://mvnrepository.com/artifact/xml-apis/xml-apis/1.4.01) : Offre les interfaces standard pour le traitement des fichiers XML, nécessaires au bon fonctionnement des bibliothèques de gestion SVG.
+- [xml-apis-ext-1.3.04.jar](https://mvnrepository.com/artifact/xml-apis/xml-apis-ext/1.3.04) : Extensions complémentaires pour la gestion avancée des API XML, améliorant la compatibilité et la robustesse du traitement SVG.
+- [xmlgraphics-commons-2.11.jar](https://github.com/apache/xmlgraphics-commons) : Fournit des utilitaires partagés pour les bibliothèques de traitement graphique XML, assurant la cohérence et la performance lors de la génération des diagrammes SVG.
 
 ### C - Tests unitaires
 
@@ -694,7 +704,7 @@ Pour toute question ou assistance supplémentaire, nous vous invitons à consult
 <br>
 
 > [!IMPORTANT]
-> N'oubliez pas de consulter la documentation pour une meilleure compréhension des fonctionnalités et une résolution efficace des problèmes, pensez et appliquez le RTFM ("Read The Fine Manual").
+> N'oubliez pas de consulter la documentation pour une meilleure compréhension des fonctionnalités et une résolution efficace des problèmes, pensez et appliquez le RTFM ("Read The Fine Manual"). De plus un bouton d'aide est également disponible sur l'interface graphique.
 
 <div align="center">
   <a href="#sommaire">
