@@ -9,11 +9,20 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+
+import org.apache.batik.transcoder.TranscoderException;
+import org.apache.batik.transcoder.TranscoderInput;
+import org.apache.batik.transcoder.TranscoderOutput;
+import org.apache.batik.transcoder.image.ImageTranscoder;
+import org.apache.batik.transcoder.image.TIFFTranscoder;
+
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import fr.univrennes.istic.l2gen.visustats.*;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
@@ -360,15 +369,61 @@ public class PanelResultat extends Scrollpane {
          */
         public ImagePanel(String filename, int width, int height) {
             try {
-                // Création de l'icône SVG
-                FlatSVGIcon img = new FlatSVGIcon(filename, width, height); // Crée une nouvelle icône SVG
-                setIcon(img); // Définit l'icône du label
+                BufferedImage img = convertFromSvg(filename, width, height);
+                ImageIcon icon = new ImageIcon(img);
+                setIcon(icon); // Définit l'icône du label
             } catch (Exception e) {
                 throw new ErreurFatale(
                         "Veuillez vérifier que le fichier " + filename + " existe bien dans le dossier data/diagramme",
                         PanelResultat.class,
                         new Exception("Erreur lors de la création de l'icône SVG"));
             }
+        }
+
+        /**
+         * An image transcoder which allows to retrieve an {@link BufferedImage}.
+         */
+        private static class BufferedImageTranscoder extends ImageTranscoder {
+
+            private BufferedImage img = null;
+
+            @Override
+            public BufferedImage createImage(final int w, final int h) {
+                BufferedImage bi = new BufferedImage(w, h,
+                        BufferedImage.TYPE_INT_ARGB);
+                return bi;
+            }
+
+            @Override
+            public void writeImage(final BufferedImage image, final TranscoderOutput output) {
+                this.img = image;
+            }
+
+            public BufferedImage getBufferedImage() {
+                return this.img;
+            }
+        }
+
+        /**
+         * Renders an SVG image into a {@link BufferedImage}.
+         *
+         * @param filename filename
+         * @param width    the width
+         * @param height   the height
+         * @return a buffered image
+         * @throws TranscoderException
+         */
+        public static BufferedImage convertFromSvg(final String filename, final int width, final int height)
+                throws TranscoderException {
+            BufferedImageTranscoder imageTranscoder = new BufferedImageTranscoder();
+
+            imageTranscoder.addTranscodingHint(TIFFTranscoder.KEY_WIDTH, (float) width);
+            imageTranscoder.addTranscodingHint(TIFFTranscoder.KEY_HEIGHT, (float) height);
+
+            TranscoderInput input = new TranscoderInput(filename);
+            imageTranscoder.transcode(input, null);
+
+            return imageTranscoder.getBufferedImage();
         }
     }
 
