@@ -176,6 +176,30 @@ public class PanelDescription extends JPanel {
         return regions;
     }
 
+    /**
+     * Récupère la liste des villes sélectionnées.
+     * <p>
+     * Renvoie la liste des villes sélectionnées par l'utilisateur.
+     * </p>
+     *
+     * @return {@code List<String>} Liste des villes sélectionnées.
+     */
+    public static List<String> getVillesSelectionnees() {
+        return villes;
+    }
+
+    /**
+     * Récupère la liste des noms sélectionnés.
+     * <p>
+     * Renvoie la liste des noms sélectionnés par l'utilisateur.
+     * </p>
+     *
+     * @return {@code List<String>} Liste des noms sélectionnés.
+     */
+    public static List<String> getNomsSelectionnees() {
+        return noms;
+    }
+
     public static String getTypeGraphique() {
         return typeGraphique;
     }
@@ -620,18 +644,20 @@ public class PanelDescription extends JPanel {
             donnees.museesCorrespondants(); // Mise à jour des musées correspondants
         }
     }
+
     /**
      * Action Listener pour afficher le panelDescriptionDroit
      * 
      * <p>
-     * Le bouton permet d'afficher le panelDescription, tout en 
+     * Le bouton permet d'afficher le panelDescription, tout en
      * respectant une harmonie avec le panelCarteIdentité.
-     * De plus, un clique sur le bouton d'affichage alors que le panelDroit est affiché permet de le quitter 
+     * De plus, un clique sur le bouton d'affichage alors que le panelDroit est
+     * affiché permet de le quitter
      * </p>
      */
     public void actionListener() {
         button.addActionListener(new ActionListener() {
-            
+
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (descriptionPanelDroit == null) {
@@ -645,6 +671,7 @@ public class PanelDescription extends JPanel {
 
         });
     }
+
     /**
      * Action listener permettant de quitter le PanelDescriptionDroit
      * 

@@ -987,16 +987,18 @@ public class Traitements {
         List<String> departementsSelec = PanelDescription.getDepartementsSelectionnees();
         List<String> themesSelec = PanelDescription.getDomainesSelectionnees();
         List<String> regionsSelec = PanelDescription.getRegionsSelectionnees();
-        // List<String> villesSelec = PanelDescription.getVillesSelectionnees();
-        // TODO : ajouter ville
+        List<String> villesSelec = PanelDescription.getVillesSelectionnees();
+        List<String> nomsSelec = PanelDescription.getNomsSelectionnees();
         boolean rechercheMuseeProteges = PanelRecherche.getProtectionMusee().isActive();
 
         // Filtre les musées qui correspondent aux critères de sélection, soit par
         // région, soit par département, soit par thème.
         // Si la liste des thèmes est vide, on ne filtre pas par thème.
-        museesSelectionnes = listMusees.stream() // TODO : à faire
+        museesSelectionnes = listMusees.stream()
                 .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement())
-                        || (regionsSelec.isEmpty() && departementsSelec.isEmpty() && !themesSelec.isEmpty()))
+                        || villesSelec.contains(x.getVille()) || nomsSelec.contains(x.getNomOfficiel())
+                        || (regionsSelec.isEmpty() && departementsSelec.isEmpty() && villesSelec.isEmpty()
+                                && nomsSelec.isEmpty() && !themesSelec.isEmpty()))
                         && x.getDomainesThematiques().containsAll(themesSelec)
                         && (!x.isProtected() || x.isProtected() && rechercheMuseeProteges))
                 .toList();
@@ -1052,8 +1054,35 @@ public class Traitements {
                 .collect(Collectors.toSet());
     }
 
-    // TODO : restaurationListVilles
-    // TODO : restaurationListNom
+    /**
+     * Restauration de la liste des villes sélectionnés.
+     * <p>
+     * Cette méthode restaure la liste des villes en utilisant les données
+     * sélectionnées par l'utilisateur dans le {@code PanelDescription}.
+     * </p>
+     */
+    public void restaurationListVilles() {
+        // Récupération des villes sélectionnées
+        List<String> villesSelectionnes = PanelDescription.getVillesSelectionnees();
+        // Récupération des villes déjà présentes
+        villes = Stream.concat(villes.stream(), villesSelectionnes.stream())
+                .collect(Collectors.toSet());
+    }
+
+    /**
+     * Restauration de la liste des noms sélectionnés.
+     * <p>
+     * Cette méthode restaure la liste des noms en utilisant les données
+     * sélectionnées par l'utilisateur dans le {@code PanelDescription}.
+     * </p>
+     */
+    public void restaurationListnoms() {
+        // Récupération des noms sélectionnés
+        List<String> nomsSelectionnes = PanelDescription.getNomsSelectionnees();
+        // Récupération des noms déjà présents
+        this.noms = Stream.concat(noms.stream(), nomsSelectionnes.stream())
+                .collect(Collectors.toSet());
+    }
 
     /**
      * Restauration des données à partir de deux listes.
