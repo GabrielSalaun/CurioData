@@ -284,7 +284,7 @@ public class InterfaceUtilisateur extends JPanel {
             Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                 try {
-                    desktop.browse(new File("data/readme/readme.html").toURI());
+                    desktop.browse(new File("readme.html").toURI());
                 } catch (Exception ex) {
                     // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
                     // pas supportée

@@ -187,7 +187,7 @@ Pour garantir que le rapport répond parfaitement aux besoins de l'utilisateur, 
 - **Liste détaillée des musées** : Affiche une liste complète des musées avec leur nom officiel et un lien URL cliquable vers leur site web.
 
 <div align="center">
-    <img src="doc/images/Parametre_rapport.png" alt="Parametre pour le rapport"/>
+    <img src="doc/images/Parametre_Rapport.png" alt="Parametre pour le rapport"/>
 </div>
 
 #### 2 - Visualisation du rapport
