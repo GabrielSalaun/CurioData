@@ -11,7 +11,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.stream.Collectors;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
+
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
@@ -60,9 +64,9 @@ import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphiqu
 public class GenerateurDiagramme {
 
     /**
-     * Liste des granularites sélectionnées.
+     * Set des granularites sélectionnées.
      */
-    private static List<String> granularites;
+    private static Set<String> granularites;
 
     private static Traitements donnees;
 
@@ -97,17 +101,19 @@ public class GenerateurDiagramme {
      */
     public static void genererDiagrammes() {
         // Initilaisation des listes pour la generation.
-        granularites = new ArrayList<>();
+        granularites = new TreeSet<>();
 
         donnees = PanelDescription.getDonnees();
 
         // Ajoute toutes les regions et départements à granularités.
-        granularites.addAll(PanelDescription.getRegionsSelectionnees());
-        granularites.addAll(PanelDescription.getDepartementsSelectionnees());
+        generateGranularite();
 
         // Récupère les musées de la sélection.
         museesSelectionnees = donnees.getMuseesSelectionnes();
 
+        donnees.getDonnesSelectionner();
+        donnees
+                .getDonnesSelectionner();
         // Appel les méthodes de creation de diagramme.
         if (!museesSelectionnees.isEmpty()) {
             creationDiagrammeDomainesThematiques();
@@ -125,6 +131,16 @@ public class GenerateurDiagramme {
                     GenerateurDiagramme.class,
                     null);
         }
+    }
+
+    private static void generateGranularite() {
+        Set<String> departements = donnees.getMuseesSelectionnes().stream().map(x -> x.getDepartement())
+                .collect(Collectors.toSet());
+        Set<String> regions = donnees.getMuseesSelectionnes().stream().map(x -> x.getRegion())
+                .collect(Collectors.toSet());
+
+        granularites.addAll(departements);
+        granularites.addAll(regions);
     }
 
     /**
