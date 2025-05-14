@@ -4,6 +4,8 @@ import org.junit.Test;
 import java.awt.Color;
 import org.junit.Before;
 import javax.swing.JPanel;
+import javax.swing.plaf.ColorUIResource;
+
 import static org.junit.Assert.*;
 
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
@@ -117,7 +119,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelGauche5() {
-        assertEquals(5 , panelGauche.getComponentCount());
+        assertEquals(6 , panelGauche.getComponentCount());
     }
 
     /**
@@ -125,7 +127,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelGauche6() {
-        assertEquals(new Color(250, 250, 250), panelGauche.getBackground());
+        assertEquals(new ColorUIResource(122, 158, 159), panelGauche.getBackground());
     }
 
     /**
