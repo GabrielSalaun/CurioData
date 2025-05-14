@@ -211,11 +211,6 @@ public class PanelResultat extends Scrollpane {
         panelFinal.add(titre); // Ajoute le titre au panneau
         panelFinal.add(new Placeholder()); // Ajoute un espace réservé
 
-        double time = System.currentTimeMillis();
-
-        while (System.currentTimeMillis() - time < 500) {
-        }
-
         // Ajout des diagrammes au panneau
         for (Entry<String, IDataVisualiseur> entry : diags.entrySet()) {
             IDataVisualiseur diag = entry.getValue();
