@@ -71,7 +71,7 @@
 ## I - Installation et Démarrage
 
 Avant de commencer à utiliser l'application, vous devez l'installer et l'exécuter. Vous pouvez le télécharger par
-téléchargez le [fichiers JAR]().<!-- REDIRECTION A FAIRE--> Ou suivez ces étapes simples :
+téléchargez le [fichiers JAR](projetmusee.jar). Ou suivez ces étapes simples :
 
 1. Clonez le dépôt
 2. Ouvrez le fichier `src\fr\univrennes\istic\l2gen\Main.java` dans votre environnement de développement préféré.
