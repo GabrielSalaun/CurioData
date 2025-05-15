@@ -833,7 +833,7 @@ public class PanelCarteIdentite {
      * </p>
      */
     private void actionListenerButtonQuit() {
-        quit.addActionListener(_ -> quitter());
+        quit.addActionListener(e -> quitter());
     }
 
     /**
@@ -848,7 +848,9 @@ public class PanelCarteIdentite {
      */
     public void quitter() {
         mainFrame.remove(elementCarteIdentite); // Enlever la carte d'identité de l'affichage global
-        mainFrame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner la fenêtre
+        mainFrame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
+                                                                                                                        // la
+                                                                                                                        // fenêtre
     }
 
     /**
