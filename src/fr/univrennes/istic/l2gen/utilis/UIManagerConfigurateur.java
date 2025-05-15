@@ -90,7 +90,7 @@ public class UIManagerConfigurateur {
      * Définit la largeur de la carte d'identité dans l'interface utilisateur.
      * </p>
      */
-    private static final int CARTE_ID_WIDTH = 1600;
+    private static final int CARTE_ID_WIDTH = 1615;
 
     /**
      * Police utilisée pour les titres dans l'interface.
