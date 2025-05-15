@@ -451,8 +451,8 @@ public class PanelRecherche extends JPanel {
                 ville = getRandomElement(listVilles); // Récupération d'une ville aléatoire
                 nom = getRandomElement(listNoms); // Récupération d'un nom aléatoire
             } while (!museeExiste(
-                    theme, departement, region, ville, listeMusee)); // Vérification de l'existence d'un musée avec les
-                                                                     // critères donnés
+                    theme, departement, region, ville, nom, listeMusee)); // Vérification de l'existence d'un musée avec
+                                                                          // les critères donnés
 
             // Ajoute un domaine thématique aléatoire
             panelDescription.ajoutDomaineThematique(theme);
@@ -466,6 +466,10 @@ public class PanelRecherche extends JPanel {
             // Ajoute une ville aléatoire
             panelDescription.ajoutVille(ville);
             comboVilles.removeItem(ville);
+
+            // Ajoute une ville aléatoire
+            panelDescription.ajoutNom(nom);
+            comboNoms.removeItem(nom);
         });
         resetButton.addActionListener(e -> {
             panelDescription.reset(); // reset de la description
@@ -492,13 +496,15 @@ public class PanelRecherche extends JPanel {
      * @return {@code true} si un musée existe avec les critères donnés,
      *         {@code false} sinon
      */
-    private boolean museeExiste(String theme, String departement, String region, String ville, List<Musee> listeMusee) {
+    private boolean museeExiste(String theme, String departement, String region, String ville, String nom,
+            List<Musee> listeMusee) {
         for (Musee musee : listeMusee) { // Parcourt la liste des musées
-            // Vérifie si le musée a le domaine thématiqueet une ville ainsi qu'un
-            // département ou une région correspondants
-            if (musee.getDomainesThematiques().contains(theme)
-                    && (musee.getDepartement().contains(departement) || musee.getRegion().contains(region)
-                            || musee.getVille().contains(ville))) {
+            // Vérifie si le musée a le domaine thématique et une ville ainsi qu'un
+            // département, nom ou une région correspondants
+            if (musee.getDomainesThematiques().contains(theme) && (!musee.isProtected() || musee.isProtected()
+                    && protectionMusee.isActive())
+                    && (musee.getDepartement().equals(departement) || musee.getRegion().equals(region)
+                            || musee.getVille().equals(ville) || musee.getNomOfficiel().equals(nom))) {
                 return true; // Un musée a été trouvé avec les critères donnés
             }
         }

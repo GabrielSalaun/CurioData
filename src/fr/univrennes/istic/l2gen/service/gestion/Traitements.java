@@ -994,7 +994,7 @@ public class Traitements {
         museesSelectionnes = listMusees.stream()
                 .filter(x -> (regionsSelec.contains(x.getRegion()) || departementsSelec.contains(x.getDepartement())
                         || villesSelec.contains(x.getVille()) || nomsSelec.contains(x.getNomOfficiel())
-                        || (regionsSelec.isEmpty() && departementsSelec.isEmpty() && villesSelec.isEmpty()
+                        || (departementsSelec.isEmpty() && regionsSelec.isEmpty() && villesSelec.isEmpty()
                                 && nomsSelec.isEmpty() && !themesSelec.isEmpty()))
                         && x.getDomainesThematiques().containsAll(themesSelec)
                         && (!x.isProtected() || x.isProtected() && rechercheMuseeProteges))
