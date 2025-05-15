@@ -408,23 +408,18 @@ public class GenerateurDiagramme {
         // la bouble ci-dessous.
         int x = 0;
 
-        switch (PanelTypeGraphique.typeDiagramme) {
-
-            default -> {
-                // initialisation des donéées à ajoutées au diagramme.
-                double[] donnees = new double[nbMuseesPresents.size()];
-                // Pour chaque entrées de la Map nbMuseesPresents.
-                for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
-                    // Met la valeur qui correspond au compte dans données au nombre de musée de la
-                    // granularité.
-                    donnees[x] = e.getValue();
-                    // Actualise le compte.
-                    x++;
-                }
-                // Ajoute les données initialisées au diagramme avec leurs granularité.
-                diag.ajouterDonnees("", donnees);
-            }
+        // initialisation des donéées à ajoutées au diagramme.
+        double[] donnees = new double[nbMuseesPresents.size()];
+        // Pour chaque entrées de la Map nbMuseesPresents.
+        for (Entry<String, Integer> e : nbMuseesPresents.entrySet()) {
+            // Met la valeur qui correspond au compte dans données au nombre de musée de la
+            // granularité.
+            donnees[x] = e.getValue();
+            // Actualise le compte.
+            x++;
         }
+        // Ajoute les données initialisées au diagramme avec leurs granularité.
+        diag.ajouterDonnees("", donnees);
 
         /*
          * #########################################################################
@@ -512,26 +507,21 @@ public class GenerateurDiagramme {
             }
         });
 
-        switch (PanelTypeGraphique.typeDiagramme) {
-
-            default -> {
-                // Initialisation d'une variable pour garder le compte du nombre d'itération de
-                // la bouble ci-dessous.
-                int x = 0;
-                // initialisation des donéées à ajoutées au diagramme.
-                double[] donnees = new double[nbMuseesParAnnees.size()];
-                // Pour chaque entrées de la Map nbMuseesParAnnees.
-                for (Entry<String, Integer> e : nbMuseesParAnnees.entrySet()) {
-                    // Met la valeur qui correspond au compte dans données au nombre de musée de la
-                    // granularité.
-                    donnees[x] = e.getValue();
-                    // Actualise le compte.
-                    x++;
-                }
-                // Ajoute les données initialisées au diagramme avec leur année.
-                diag.ajouterDonnees("", donnees);
-            }
+        // Initialisation d'une variable pour garder le compte du nombre d'itération de
+        // la bouble ci-dessous.
+        int x = 0;
+        // initialisation des donéées à ajoutées au diagramme.
+        double[] donnees = new double[nbMuseesParAnnees.size()];
+        // Pour chaque entrées de la Map nbMuseesParAnnees.
+        for (Entry<String, Integer> e : nbMuseesParAnnees.entrySet()) {
+            // Met la valeur qui correspond au compte dans données au nombre de musée de la
+            // granularité.
+            donnees[x] = e.getValue();
+            // Actualise le compte.
+            x++;
         }
+        // Ajoute les données initialisées au diagramme avec leur année.
+        diag.ajouterDonnees("", donnees);
 
         /*
          * #########################################################################
