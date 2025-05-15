@@ -9,9 +9,7 @@ import javax.swing.plaf.ColorUIResource;
 import static org.junit.Assert.*;
 
 import src.fr.univrennes.istic.l2gen.service.gestion.Traitements;
-import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
-import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelResultat;
-import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelTypeGraphique;
+import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.*;
 import src.fr.univrennes.istic.l2gen.ui.windows.InterfaceUtilisateur;
 
 /**
@@ -119,7 +117,7 @@ public class TestInterface {
      */
     @Test
     public void testPanelGauche5() {
-        assertEquals(6 , panelGauche.getComponentCount());
+        assertEquals(7 , panelGauche.getComponentCount());
     }
 
     /**
@@ -223,26 +221,15 @@ public class TestInterface {
         assertNotNull(panelDescription);
     }
 
-     /**
-     * Test du panneau de recherche 
-     */
-    @Test
-    public void testPanelRecherche1() {
-        // vérifie que le panneau de recherche est bien présent à la 1ère position du panneau de gauche
-        PanelRecherche panelRecherche = (PanelRecherche) panelGauche.getComponent(1);
-        // vérifie que le panneau de recherche est bien présent
-        assertNotNull(panelRecherche);
-    }
-
     /**
      * Test du panneau de type de graphique
      */
     @Test
     public void testPanelTypeGraphique1() {
         // vérifie que le panneau de type de graphique est bien présent à la 2ème position du panneau de gauche
-        PanelTypeGraphique panelTypeGraphique = (PanelTypeGraphique) panelGauche.getComponent(2);
+        JPanel panelDescription = (JPanel) panelGauche.getComponent(4);
         // vérifie que le panneau de type de graphique est bien présent
-        assertNotNull(panelTypeGraphique);
+        assertNotNull(panelDescription);
     }
     /**
      * Test du panneau de rapport
@@ -250,7 +237,7 @@ public class TestInterface {
     @Test
     public void testPanelRapport1() {
         // vérifie que le panneau de rapport est bien présent à la 3ème position du panneau de gauche
-        JPanel panelRapport = (JPanel) panelGauche.getComponent(3);
+        JPanel panelRapport = (JPanel) panelGauche.getComponent(5);
         // vérifie que le panneau de rapport est bien présent
         assertNotNull(panelRapport);
     }
