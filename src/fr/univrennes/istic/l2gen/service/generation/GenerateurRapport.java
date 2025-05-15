@@ -436,7 +436,19 @@ public class GenerateurRapport {
             // l'affichage est désactivé
         }
     }
-
+    /**
+     * Affiche le nombre de musées sélectionnés par région.
+     * <p>
+     * Cette méthode génère une liste HTML des régions et du nombre de musées
+     * sélectionnés dans chaque région. Elle affiche cette liste uniquement si des
+     * musées ont été sélectionnés et si l'option d'affichage des musées par région
+     * est activée.
+     * </p>
+     *
+     * @return Une chaîne HTML contenant la liste des régions et le nombre de musées
+     *         associés, ou une chaîne vide si aucune donnée n'est disponible ou si
+     *         l'affichage est désactivé.
+     */
     private String afficherNbMuseesRegions() {
         // Vérifie si des musées sont sélectionnés et si l'affichage des musées par
         // région est activé

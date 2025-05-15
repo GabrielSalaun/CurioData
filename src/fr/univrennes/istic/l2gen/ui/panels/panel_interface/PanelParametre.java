@@ -191,6 +191,8 @@ public class PanelParametre extends JPanel {
      * Méthode permettant d'ajouter les composants de configuration au panneau.
      * <p>
      * Ajoute des labels et des cases à cocher pour chaque option de statistiques.
+     * selon les critères sélectionnés par l'utilisateur , le rapport sera
+     * généré en conséquence.
      * </p>
      */
     private void contenuConfigPanel() {
@@ -254,6 +256,11 @@ public class PanelParametre extends JPanel {
 
     /**
      * Méthode permettant d'ajouter les autres composants au panneau.
+     * <p>
+     * Ajoute un label d'instructions et un bouton pour générer le rapport.
+     * Verifie le sistem d'exploitation de l'utilisateur et ouvre le rapport HTML
+     * généré dans le navigateur par défaut.
+     * </p>
      */
     public void contenuPanel() {
         JLabel statistiques = new JLabel("  Veuillez cocher les cases pour les faire apparaître dans le rapport :");
