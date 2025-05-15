@@ -23,6 +23,11 @@ package src.fr.univrennes.istic.l2gen.constants;
  * JSON.</li>
  * <li>CHEMIN_TEST_TRAITEMENT_CSV : Chemin du fichier de test de traitement
  * CSV.</li>
+ * <li>CHEMIN_FICHIER_FIREFOX_LINUX : CHein du fichier de Firefox pour
+ * Linux.</li>
+ * <li>CHEMIN_FICHIER_FIREFOX_MAC : Chemin du fichier de Firefox pour Mac.</li>
+ * <li>CHEMIN_FICHIER_FIREFOX_WIN : Chemin du fichier de Firefox pour
+ * Windows.</li>
  * <li>ENTETE_FICHIER_CSV : En-tête du fichier CSV.</li>
  * <li>NOM_DIAGRAMME_DOMAINE_THEMATIQUE : Nom du diagramme pour le domaine
  * thématique.</li>
