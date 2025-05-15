@@ -554,6 +554,9 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
   - **Ordre alphabétique** : Les éléments affichés dans les `JComboBox` sont désormais triés par ordre alphabétique, facilitant la recherche et la sélection des options.
   - **Découpage des domaines thématiques multiples** : Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
 
+- **Bouton Help** :
+    Un bouton dédié permet de générer et d’ouvrir automatiquement une version HTML du README, accessible sans connexion Internet.
+
 - **Détection automatique du système d'exploitation pour lancer Firefox** :
   L'application détecte automatiquement le système d'exploitation utilisé (Windows, macOS ou Linux) afin de lancer Mozilla Firefox pour l'affichage du rapport. Cette détection garantit une expérience utilisateur cohérente, quel que soit l'environnement.
 

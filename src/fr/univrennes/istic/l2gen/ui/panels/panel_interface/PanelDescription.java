@@ -253,9 +253,9 @@ public class PanelDescription extends JPanel {
         setLayout(new GridLayout(2, 1, 0, 0)); // Création d'une grille de 2 lignes avec 1 colonne
         setPreferredSize(new Dimension(360, 100)); // Dimensions du panneau
 
-        JLabel titre = new JLabel("DESCRIPTION :", JLabel.CENTER); // Titre du panneau
+        JLabel titre = new JLabel("Description :", SwingConstants.CENTER); // Titre du panneau
         titre.setFont(UIManagerConfigurateur.getTitreFont()); // Fond du titre
-        button = new Boutons("Afficher Critères selectionner"); // Création du boutton
+        button = new Boutons("Afficher Critères sélectionnés"); // Création du boutton
 
         initialisationValeursDescription();
         actionListener();
