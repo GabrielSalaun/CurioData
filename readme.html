@@ -18,457 +18,358 @@
 </style>
 
 <body class="markdown-body">
-  <!-- LOGO DU PROJET-->
-  <div align="center">
-    <img src="ressources/image/Logo.png" alt="Logo" />
-  </div>
 
-  <br>
+<!-- LOGO DU PROJET-->
+<div align="center">
+  <img src="ressources/image/Logo.png" alt="Logo"/>
+</div>
 
-  <!--
+<br>
+
+<!--
 *** format d'un badge avec img.shields
 *** https://img.shields.io/badge/ partie_gris - partie_colorier - couleur ? ajout d'élément
 -->
+<div align="center">
+  <tr>
+    <td><img src="https://img.shields.io/badge/Platform-windows_%7C_linux_%7C_macos-a?style=flat-square&logo=linux&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Last_commit-may-a?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/All_contributors-6-red?style=rectangle-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Made_with-Java-a?style=flat-square&logo=python&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Documentation-passing-%7C?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Latest-v05.15-black?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+  <tr>
+    <td><img src="https://img.shields.io/badge/Build-passing-a?style=flat-square&logo=github&logoColor=white"/></td>
+  </tr>
+</div>
+
+<br>
+
+<p align="center">
+  <em>CurioData est une application Java permettant de découvrir des musées adaptés aux critères de l'utilisateur. Grâce à une interface intuitive et des fonctionnalités avancées, explorez des lieux culturels uniques selon vos critères personnalisés.</em>
+</p>
+
+<br>
+<br>
+
+<!-- TABLE DES MATIERES-->
+
+<h2 id="sommaire">Sommaire</h2>
+<ul>
+<li><a href="#i---installation">➤ Installation</a></li>
+<li><a href="#ii---utilisation-de-lapplication">➤ Utilisation de l&#39;application</a><ul>
+<li><a href="#a---interface-utilisateur">➤ Interface Utilisateur</a><ul>
+<li><a href="#1---section-gauche--configuration-des-param%C3%A8tres">➤ Section gauche : Configuration des paramètres</a></li>
+<li><a href="#2---section-droite--r%C3%A9sultats">➤ Section droite : Résultats</a></li>
+</ul>
+</li>
+<li><a href="#b---rapport">➤ Rapport</a><ul>
+<li><a href="#1---parametre-pour-le-rapport">➤ Parametre du rapport</a></li>
+<li><a href="#2---visualisation-du-rapport">➤ Visualisation du rapport</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#iii---fonctionnalit%C3%A9s-suppl%C3%A9mentaires">➤ Fonctionnalités supplémentaires</a><ul>
+<li><a href="#a---personnalisation-de-linterface-graphique">➤ Personnalisation de l&#39;interface graphique</a></li>
+<li><a href="#b---crit%C3%A8res-de-filtrage-avanc%C3%A9s">➤ Critères de filtrage avancés</a></li>
+<li><a href="#c---triage-de-la-listes">➤ Triage de la listes musées</a></li>
+<li><a href="#d---gestion-des-erreurs-">➤ Gestion des erreurs</a></li>
+<li><a href="#e---carte-didentit%C3%A9-des-mus%C3%A9es">➤ Carte d&#39;identité des musées</a></li>
+<li><a href="#f---compatibilit%C3%A9">➤ Compatibilité</a></li>
+<li><a href="#g---autres-fonctionnalit%C3%A9s">➤ Autres Fonctionnalités</a></li>
+</ul>
+</li>
+<li><a href="#iv---biblioth%C3%A8ques-utilis%C3%A9es">➤ Bibliothèques utilisées</a></li>
+<li><a href="#v---contribution">➤ Contributions</a></li>
+<li><a href="#vi---remarques">➤ Remarques</a></li>
+</ul>
+<!-- INSTALLATION ET DEMARRAGE -->
+
+<h2 id="i---installation-et-démarrage">I - Installation et Démarrage</h2>
+<p>Avant de commencer à utiliser l&#39;application, vous devez l&#39;installer et l&#39;exécuter. Vous pouvez le télécharger par
+téléchargez le <a href="">fichiers JAR</a>.<!-- REDIRECTION A FAIRE--> Ou suivez ces étapes simples :</p>
+<ol>
+<li>Clonez le dépôt</li>
+<li>Ouvrez le fichier <code>src\fr\univrennes\istic\l2gen\Main.java</code> dans votre environnement de développement préféré.</li>
+<li>Compilez et exécutez le fichier pour lancer l&#39;application.</li>
+</ol>
+<!-- UTILISATION -->
+
+<h2 id="ii---utilisation-de-lapplication">II - Utilisation de l&#39;application</h2>
+<h3 id="a---interface-utilisateur">A - Interface Utilisateur</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<p>L&#39;interface graphique est divisée en deux sections principales, nous allons commencer par la partie de gauche :</p>
+<h4 id="1---section-gauche--configuration-des-paramètres">1 - Section gauche : Configuration des paramètres</h4>
+<div align="center">
+  <img src="doc/images/Section_gauche.png" alt="Section de gauche"/>
+</div>
+
+<ul>
+<li><p><strong>Recherche par barre de filtrage</strong> : Une barre de recherche permet de filtrer rapidement tous les critères disponibles (domaine thématique, département, région, ville) en saisissant simplement quelques lettres.</p>
+</li>
+<li><p><strong>Critères de filtrage de base</strong> : Nous pouvons, par exemple, dans cette partie, sélectionner des critères spécifiques pour affiner la recherche des musées.</p>
+<ul>
+<li>Sélectionnez parmi une liste de domaines thématiques.</li>
+<li>Filtrez par département, région ou ville.</li>
+<li>Activez le <strong>bouton à bascule</strong> pour inclure uniquement les musées historiques ou pour inclure tous les musées.</li>
+<li>Deux boutons sont disponibles :<ul>
+<li><strong>Réinitialiser</strong> : Réinitialise tous les critères sélectionnés pour revenir à l&#39;état par défaut.</li>
+<li><strong>Générer aléatoirement</strong> : Propose des critères aléatoires garantissant au moins un musée correspondant.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Type de graphique à afficher</strong> : Ensuite, nous pouvons modifier le type de graphique qu&#39;on va afficher dans la partie Résultat à droite et le rapport.</p>
+<ul>
+<li>Diagramme en camembert.</li>
+<li>Diagramme en barres horizontales.</li>
+<li>Diagramme en barres verticales.</li>
+</ul>
+</li>
+</ul>
+<br>
+<div align="center">
+  <img src="doc/images/Criteres_selectionner.png" alt="Critere selectionner"/>
+</div>
+<br>
+  
+<ul>
+<li><strong>Afficher Critères selectionner</strong> :<br>Un menu déroulant affiche un récapitulatif clair et dynamique des critères actuellement appliqués (domaines thématiques, régions, départements, villes, etc.). Ce résumé permet à l&#39;utilisateur de visualiser en un coup d&#39;œil l&#39;ensemble des filtres actifs et de les modifier facilement si besoin.  <details>
+  <summary>Voir les critères sélectionnés</summary>
+  <ul>
+    <li><strong>Domaines thématiques :</strong> <em>Exemple : Beaux-Arts, Histoire</em></li>
+    <li><strong>Régions :</strong> <em>Exemple : Bretagne, Île-de-France</em></li>
+    <li><strong>Départements :</strong> <em>Exemple : Ille-et-Vilaine, Paris</em></li>
+    <li><strong>Villes :</strong> <em>Exemple : Rennes, Paris</em></li>
+    <li><strong>Musées protégés uniquement :</strong> <em>Oui / Non</em></li>
+    <li><strong>Type de graphique :</strong> <em>Camembert, Barres horizontales, Barres verticales</em></li>
+  </ul>
+</details></li>
+</ul>
+<h4 id="2---section-droite--résultats">2 - Section droite : Résultats</h4>
+<p>Cette section affiche les musées correspondant aux critères sélectionnés, offrant une vue détaillée et interactive. Vous pouvez explorer les résultats sous forme de liste ou de diagrammes. Tous ceci en cliquant sur le bouton <code>Visualiser les résultats</code>.</p>
+<ul>
+<li><p><strong>Visualisation des données</strong> :</p>
+<ul>
+<li>Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.</li>
+</ul>
+<!-- Menu déroulant -->
+<details>
+  <!-- Résumer de se menu déroulant -->
+  <summary>Nombres de musée par année de création</summary>
   <div align="center">
-    <tr>
-      <td><img
-          src="https://img.shields.io/badge/Platform-windows_%7C_linux_%7C_macos-a?style=flat-square&logo=linux&logoColor=white" />
-      </td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/Last_commit-may-a?style=flat-square&logo=github&logoColor=white" />
-      </td>
-    </tr>
-    <tr>
-      <td><img
-          src="https://img.shields.io/badge/All_contributors-6-red?style=rectangle-square&logo=github&logoColor=white" />
-      </td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/Made_with-Java-a?style=flat-square&logo=python&logoColor=white" /></td>
-    </tr>
-    <tr>
-      <td><img
-          src="https://img.shields.io/badge/Documentation-passing-%7C?style=flat-square&logo=github&logoColor=white" />
-      </td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/Latest-v05.15-black?style=flat-square&logo=github&logoColor=white" />
-      </td>
-    </tr>
-    <tr>
-      <td><img src="https://img.shields.io/badge/Build-passing-a?style=flat-square&logo=github&logoColor=white" /></td>
-    </tr>
+    <img src="doc/images/Diagramme_1.png" alt="Diagramme par rapport années"/>
   </div>
-
-  <br>
-
-  <p align="center">
-    <em>CurioData est une application Java permettant de découvrir des musées adaptés aux critères de l'utilisateur.
-      Grâce
-      à une interface intuitive et des fonctionnalités avancées, explorez des lieux culturels uniques selon vos critères
-      personnalisés.</em>
-  </p>
-
-  <br>
-  <br>
-
-  <!-- TABLE DES MATIERES-->
-
-  <h2 id="sommaire">Sommaire</h2>
-  <ul>
-    <li><a href="#i---installation">➤ Installation</a></li>
-    <li><a href="#ii---utilisation-de-lapplication">➤ Utilisation de l&#39;application</a>
-      <ul>
-        <li><a href="#a---interface-utilisateur">➤ Interface Utilisateur</a>
-          <ul>
-            <li><a href="#1---section-gauche--configuration-des-param%C3%A8tres">➤ Section gauche : Configuration des
-                paramètres</a></li>
-            <li><a href="#2---section-droite--r%C3%A9sultats">➤ Section droite : Résultats</a></li>
-          </ul>
-        </li>
-        <li><a href="#b---rapport">➤ Rapport</a>
-          <ul>
-            <li><a href="#1---parametre-pour-le-rapport">➤ Parametre du rapport</a></li>
-            <li><a href="#2---visualisation-du-rapport">➤ Visualisation du rapport</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-    <li><a href="#iii---fonctionnalit%C3%A9s-suppl%C3%A9mentaires">➤ Fonctionnalités supplémentaires</a>
-      <ul>
-        <li><a href="#a---personnalisation-de-linterface-graphique">➤ Personnalisation de l&#39;interface graphique</a>
-        </li>
-        <li><a href="#b---crit%C3%A8res-de-filtrage-avanc%C3%A9s">➤ Critères de filtrage avancés</a></li>
-        <li><a href="#c---triage-de-la-listes">➤ Triage de la listes musées</a></li>
-        <li><a href="#d---gestion-des-erreurs-">➤ Gestion des erreurs</a></li>
-        <li><a href="#e---carte-didentit%C3%A9-des-mus%C3%A9es">➤ Carte d&#39;identité des musées</a></li>
-        <li><a href="#f---compatibilit%C3%A9">➤ Compatibilité</a></li>
-        <li><a href="#g---autres-fonctionnalit%C3%A9s">➤ Autres Fonctionnalités</a></li>
-      </ul>
-    </li>
-    <li><a href="#iv---biblioth%C3%A8ques-utilis%C3%A9es">➤ Bibliothèques utilisées</a></li>
-    <li><a href="#v---contribution">➤ Contributions</a></li>
-    <li><a href="#vi---remarques">➤ Remarques</a></li>
-  </ul>
-  <!-- INSTALLATION ET DEMARRAGE -->
-
-  <h2 id="i---installation-et-démarrage">I - Installation et Démarrage</h2>
-  <p>Avant de commencer à utiliser l&#39;application, vous devez l&#39;installer et l&#39;exécuter. Vous pouvez le
-    télécharger par
-    téléchargez le <a href="">fichiers JAR</a>.<!-- REDIRECTION A FAIRE--> Ou suivez ces étapes simples :</p>
-  <ol>
-    <li>Clonez le dépôt</li>
-    <li>Ouvrez le fichier <code>src\fr\univrennes\istic\l2gen\Main.java</code> dans votre environnement de développement
-      préféré.</li>
-    <li>Compilez et exécutez le fichier pour lancer l&#39;application.</li>
-  </ol>
-  <!-- UTILISATION -->
-
-  <h2 id="ii---utilisation-de-lapplication">II - Utilisation de l&#39;application</h2>
-  <h3 id="a---interface-utilisateur">A - Interface Utilisateur</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <p>L&#39;interface graphique est divisée en deux sections principales, nous allons commencer par la partie de gauche :
-  </p>
-  <h4 id="1---section-gauche--configuration-des-paramètres">1 - Section gauche : Configuration des paramètres</h4>
+</details>
+<details>
+  <summary>Nombres de musée par critères de sélection</summary>
   <div align="center">
-    <img src="doc/images/Section_gauche.png" alt="Section de gauche" />
+    <img src="doc/images/Diagramme_2.png" alt="Diagramme par rapport critères"/>
   </div>
-
-  <ul>
-    <li>
-      <p><strong>Recherche par barre de filtrage</strong> : Une barre de recherche permet de filtrer rapidement tous les
-        critères disponibles (domaine thématique, département, région, ville) en saisissant simplement quelques lettres.
-      </p>
-    </li>
-    <li>
-      <p><strong>Critères de filtrage de base</strong> : Nous pouvons, par exemple, dans cette partie, sélectionner des
-        critères spécifiques pour affiner la recherche des musées.</p>
-      <ul>
-        <li>Sélectionnez parmi une liste de domaines thématiques.</li>
-        <li>Filtrez par département, région ou ville.</li>
-        <li>Activez le <strong>bouton à bascule</strong> pour inclure uniquement les musées historiques ou pour inclure
-          tous les musées.</li>
-        <li>Deux boutons sont disponibles :<ul>
-            <li><strong>Réinitialiser</strong> : Réinitialise tous les critères sélectionnés pour revenir à l&#39;état
-              par
-              défaut.</li>
-            <li><strong>Générer aléatoirement</strong> : Propose des critères aléatoires garantissant au moins un musée
-              correspondant.</li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-    <li>
-      <p><strong>Type de graphique à afficher</strong> : Ensuite, nous pouvons modifier le type de graphique qu&#39;on
-        va
-        afficher dans la partie Résultat à droite et le rapport.</p>
-      <ul>
-        <li>Diagramme en camembert.</li>
-        <li>Diagramme en barres horizontales.</li>
-        <li>Diagramme en barres verticales.</li>
-      </ul>
-    </li>
-  </ul>
-  <br>
+</details>
+<details>
+  <summary>Nombres de musée par domaines thématiques</summary>
   <div align="center">
-    <img src="doc/images/Criteres_selectionner.png" alt="Critere selectionner" />
+    <img src="doc/images/Diagramme_3.png" alt="Diagramme par rapport domaines thématiques"/>
   </div>
-  <br>
+</details>    
+<!-- Saut de Ligne avec br -->
+<br>
+  
+<ul>
+<li>Une légende explicative pour chaque diagramme.</li>
+</ul>
+</li>
+<li><p><strong>Liste des musées</strong> :<br>La liste présente tous les musées correspondant aux critères sélectionnés, sous le format :<br><code>Nom du musée, Département, Région</code>.</p>
+<ul>
+<li>Cliquez sur un musée pour afficher sa <strong>carte d&#39;identité</strong> détaillée, qui fournit des informations complètes sur l&#39;établissement.</li>
+<li>Dans la carte d&#39;identité, chaque musée dispose d&#39;un <strong>lien URL cliquable</strong> menant directement à son site officiel (si disponible).</li>
+<li>Cette fonctionnalité permet d&#39;explorer rapidement les musées filtrés, d&#39;accéder à leurs coordonnées et d&#39;obtenir des détails en un seul clic.</li>
+</ul>
+</li>
+</ul>
+<h3 id="b---rapport">B - Rapport</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<h4 id="1---parametre-pour-le-rapport">1 - Parametre pour le rapport</h4>
+<p>Pour garantir que le rapport répond parfaitement aux besoins de l&#39;utilisateur, le menu de personnalisation offre une flexibilité en permettant de sélectionner les rubriques à inclure dans le rapport via des cases à cocher. Les options disponibles incluent :</p>
+<ul>
+<li><strong>Âge des musées</strong> : Affiche l&#39;âge moyen des musées sélectionnés, basé sur leur année de création.</li>
+<li><strong>Nombre de musées par domaine thématique</strong> : Présente une répartition des musées selon leurs domaines thématiques.</li>
+<li><strong>Nombre de musées par région</strong> : Fournit une analyse des musées regroupés par région géographique.</li>
+<li><strong>Graphique Domaine thématique</strong> : Affiche la répartition des musées selon leurs domaines thématiques sélectionnés.</li>
+<li><strong>Graphique Critères de sélection</strong> : Visualise le nombre de musées correspondant à chaque critère appliqué (région, département, etc.).</li>
+<li><strong>Graphique Âge des musées</strong> : Présente la distribution des musées en fonction de leur année de création, permettant d&#39;analyser leur ancienneté.</li>
+<li><strong>Liste détaillée des musées</strong> : Affiche une liste complète des musées avec leur nom officiel et un lien URL cliquable vers leur site web.</li>
+</ul>
+<div align="center">
+    <img src="doc/images/Parametre_Rapport.png" alt="Parametre pour le rapport"/>
+</div>
 
-  <ul>
-    <li><strong>Résumé des critères sélectionnés</strong> :<br>Un menu déroulant affiche un récapitulatif clair et
-      dynamique des critères actuellement appliqués (domaines thématiques, régions, départements, villes, etc.). Ce
-      résumé
-      permet à l&#39;utilisateur de visualiser en un coup d&#39;œil l&#39;ensemble des filtres actifs et de les modifier
-      facilement si besoin. <details>
-        <summary>Voir les critères sélectionnés</summary>
-        <ul>
-          <li><strong>Domaines thématiques :</strong> <em>Exemple : Beaux-Arts, Histoire</em></li>
-          <li><strong>Régions :</strong> <em>Exemple : Bretagne, Île-de-France</em></li>
-          <li><strong>Départements :</strong> <em>Exemple : Ille-et-Vilaine, Paris</em></li>
-          <li><strong>Villes :</strong> <em>Exemple : Rennes, Paris</em></li>
-          <li><strong>Musées protégés uniquement :</strong> <em>Oui / Non</em></li>
-          <li><strong>Type de graphique :</strong> <em>Camembert, Barres horizontales, Barres verticales</em></li>
-        </ul>
-      </details>
-    </li>
-  </ul>
-  <h4 id="2---section-droite--résultats">2 - Section droite : Résultats</h4>
-  <p>Cette section affiche les musées correspondant aux critères sélectionnés, offrant une vue détaillée et interactive.
-    Vous pouvez explorer les résultats sous forme de liste ou de diagrammes.</p>
-  <ul>
-    <li>
-      <p><strong>Visualisation des données</strong> :</p>
-      <ul>
-        <li>Trois diagrammes interactifs représentant les statistiques basées sur les critères sélectionnés.</li>
-      </ul>
-      <!-- Menu déroulant -->
-      <details>
-        <!-- Résumer de se menu déroulant -->
-        <summary>Nombres de musée par année de création</summary>
-        <div align="center">
-          <img src="doc/images/Diagramme_1.png" alt="Diagramme par rapport années" />
-        </div>
-      </details>
-      <details>
-        <summary>Nombres de musée par critères de sélection</summary>
-        <div align="center">
-          <img src="doc/images/Diagramme_2.png" alt="Diagramme par rapport critères" />
-        </div>
-      </details>
-      <details>
-        <summary>Nombres de musée par domaines thématiques</summary>
-        <div align="center">
-          <img src="doc/images/Diagramme_3.png" alt="Diagramme par rapport domaines thématiques" />
-        </div>
-      </details>
-      <!-- Saut de Ligne avec br -->
-      <br>
-
-      <ul>
-        <li>Une légende explicative pour chaque diagramme.</li>
-      </ul>
-    </li>
-    <li>
-      <p><strong>Liste des musées</strong> :<br>La liste présente tous les musées correspondant aux critères
-        sélectionnés,
-        sous le format :<br><code>Nom du musée, Département, Région</code>.</p>
-      <ul>
-        <li>Cliquez sur un musée pour afficher sa <strong>carte d&#39;identité</strong> détaillée, qui fournit des
-          informations complètes sur l&#39;établissement.</li>
-        <li>Dans la carte d&#39;identité, chaque musée dispose d&#39;un <strong>lien URL cliquable</strong> menant
-          directement à son site officiel (si disponible).</li>
-        <li>Cette fonctionnalité permet d&#39;explorer rapidement les musées filtrés, d&#39;accéder à leurs coordonnées
-          et
-          d&#39;obtenir des détails en un seul clic.</li>
-      </ul>
-    </li>
-  </ul>
-  <h3 id="b---rapport">B - Rapport</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <h4 id="1---parametre-pour-le-rapport">1 - Parametre pour le rapport</h4>
-  <p>Pour garantir que le rapport répond parfaitement aux besoins de l&#39;utilisateur, le menu de personnalisation
-    offre
-    une flexibilité en permettant de sélectionner les rubriques à inclure dans le rapport via des cases à cocher. Les
-    options disponibles incluent :</p>
-  <ul>
-    <li><strong>Âge des musées</strong> : Affiche l&#39;âge moyen des musées sélectionnés, basé sur leur année de
-      création.</li>
-    <li><strong>Nombre de musées par domaine thématique</strong> : Présente une répartition des musées selon leurs
-      domaines thématiques.</li>
-    <li><strong>Nombre de musées par région</strong> : Fournit une analyse des musées regroupés par région géographique.
-    </li>
-    <li><strong>Graphique Domaine thématique</strong> : Affiche la répartition des musées selon leurs domaines
-      thématiques
-      sélectionnés.</li>
-    <li><strong>Graphique Critères de sélection</strong> : Visualise le nombre de musées correspondant à chaque critère
-      appliqué (région, département, etc.).</li>
-    <li><strong>Graphique Âge des musées</strong> : Présente la distribution des musées en fonction de leur année de
-      création, permettant d&#39;analyser leur ancienneté.</li>
-    <li><strong>Liste détaillée des musées</strong> : Affiche une liste complète des musées avec leur nom officiel et un
-      lien URL cliquable vers leur site web.</li>
-  </ul>
+<h4 id="2---visualisation-du-rapport">2 - Visualisation du rapport</h4>
+<!-- PREMIERE PAGE DU RAPPORT -->
+<br>
+<details>
+  <summary>Première page du rapport</summary>
   <div align="center">
-    <img src="doc/images/Parametre_Rapport.png" alt="Parametre pour le rapport" />
+    <img src="doc/images/Rapport_1.png" alt="Page 1 du rapport"/>
   </div>
+</details> 
+<br>
 
-  <h4 id="2---visualisation-du-rapport">2 - Visualisation du rapport</h4>
-  <!-- PREMIERE PAGE DU RAPPORT -->
-  <br>
-  <details>
-    <summary>Première page du rapport</summary>
-    <div align="center">
-      <img src="doc/images/Rapport_1.png" alt="Page 1 du rapport" />
-    </div>
-  </details>
-  <br>
+<p>Le rapport récapitule tous les musées avec leurs données détaillées, offrant une vue complète et organisée des informations pertinentes.</p>
+<ul>
+<li><p><strong>Date de génération du rapport</strong> :<br>La date à laquelle le rapport a été généré est automatiquement incluse pour référence.</p>
+</li>
+<li><p><strong>Critères de sélection appliqués</strong> :</p>
+<ul>
+<li><strong>Domaines thématiques sélectionnés</strong> : Liste des thèmes choisis pour filtrer les musées.</li>
+<li><strong>Régions sélectionnées</strong> : Régions géographiques incluses dans la recherche.</li>
+<li><strong>Départements sélectionnés</strong> : Départements spécifiques pris en compte.</li>
+</ul>
+</li>
+<li><p><strong>Nombre total de musées sélectionnés</strong> :<br>Le total des musées correspondant aux critères appliqués.</p>
+</li>
+<li><p><strong>Répartition des musées par domaine thématique</strong> :<br>Une vue d&#39;ensemble du nombre de musées pour chaque domaine thématique.</p>
+</li>
+<li><p><strong>Répartition des musées par région</strong> :<br>Une analyse du nombre de musées regroupés par région géographique.</p>
+</li>
+<li><p><strong>Répartition des musées par département</strong> :<br>Une ventilation des musées selon les départements sélectionnés.</p>
+</li>
+<li><p><strong>Âge moyen des musées sélectionnés</strong> :<br>Calcul de l&#39;âge moyen des musées inclus dans la sélection, basé sur leur année de création.</p>
+</li>
+</ul>
+<br>
 
-  <p>Le rapport récapitule tous les musées avec leurs données détaillées, offrant une vue complète et organisée des
-    informations pertinentes.</p>
-  <ul>
-    <li>
-      <p><strong>Date de génération du rapport</strong> :<br>La date à laquelle le rapport a été généré est
-        automatiquement incluse pour référence.</p>
-    </li>
-    <li>
-      <p><strong>Critères de sélection appliqués</strong> :</p>
-      <ul>
-        <li><strong>Domaines thématiques sélectionnés</strong> : Liste des thèmes choisis pour filtrer les musées.</li>
-        <li><strong>Régions sélectionnées</strong> : Régions géographiques incluses dans la recherche.</li>
-        <li><strong>Départements sélectionnés</strong> : Départements spécifiques pris en compte.</li>
-      </ul>
-    </li>
-    <li>
-      <p><strong>Nombre total de musées sélectionnés</strong> :<br>Le total des musées correspondant aux critères
-        appliqués.</p>
-    </li>
-    <li>
-      <p><strong>Répartition des musées par domaine thématique</strong> :<br>Une vue d&#39;ensemble du nombre de musées
-        pour chaque domaine thématique.</p>
-    </li>
-    <li>
-      <p><strong>Répartition des musées par région</strong> :<br>Une analyse du nombre de musées regroupés par région
-        géographique.</p>
-    </li>
-    <li>
-      <p><strong>Répartition des musées par département</strong> :<br>Une ventilation des musées selon les départements
-        sélectionnés.</p>
-    </li>
-    <li>
-      <p><strong>Âge moyen des musées sélectionnés</strong> :<br>Calcul de l&#39;âge moyen des musées inclus dans la
-        sélection, basé sur leur année de création.</p>
-    </li>
-  </ul>
-  <br>
-
-  <!-- DEUXIEME PAGE DU RAPPORT -->
-  <details>
-    <summary>Deuxième page du rapport</summary>
-    <div align="center">
-      <img src="doc/images/Rapport_2.png" alt="Page 2 du rapport" />
-    </div>
-  </details>
-  <br>
-
-  <p>Les trois diagrammes permettent une visualisation claire :</p>
-  <ol>
-    <li>
-      <p><strong>Répartition des musées par année de création</strong> :<br>Ce diagramme montre le nombre de musées
-        créés
-        au fil des années, offrant une perspective historique.</p>
-    </li>
-    <li>
-      <p><strong>Répartition des musées par domaine thématique</strong> :<br>Visualisez la diversité des musées selon
-        leurs domaines thématiques.</p>
-    </li>
-    <li>
-      <p><strong>Répartition des musées par critères de sélection</strong> :<br>Analysez les musées correspondant aux
-        critères personnalisés définis par l&#39;utilisateur.</p>
-    </li>
-  </ol>
-  <p>La liste des musées regroupe les résultats correspondant aux critères de recherche. Pour chaque musée, les
-    informations suivantes sont affichées :</p>
-  <br>
-
-  <!-- TROISIEME PAGE DU RAPPORT -->
-  <details>
-    <summary>Troisième page du rapport</summary>
-    <div align="center">
-      <img src="doc/images/Rapport_3.png" alt="Page 3 du rapport" />
-    </div>
-  </details>
-  <br>
-
-  <ul>
-    <li><strong>Nom officiel</strong> : Le nom complet du musée.</li>
-    <li><strong>Ville</strong> : La localisation géographique du musée.</li>
-    <li><strong>URL du site web</strong> : Un lien cliquable vers le site officiel du musée, si disponible.</li>
-  </ul>
-  <blockquote>
-    <p>[!WARNING]
-      Actuellement, le rapport s&#39;affiche correctement uniquement avec Mozilla Firefox. Les navigateurs basés sur
-      Chromium, tels que Google Chrome ou Microsoft Edge, présentent des problèmes d&#39;affichage pour le diagramme.
-      Nous
-      recommandons donc d&#39;utiliser Mozilla Firefox pour une expérience optimale.</p>
-  </blockquote>
-  <!-- FONCTIONNALITES SUPPLEMENTAIRES -->
-
-  <h2 id="iii---fonctionnalités-supplémentaires">III - Fonctionnalités supplémentaires</h2>
-  <h3 id="a---personnalisation-de-linterface-graphique-">A - Personnalisation de l&#39;interface graphique :</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <ul>
-    <li>
-      <p><strong>Ajout de couleurs variées pour l&#39;arrière-plan</strong> :</p>
-    </li>
-    <li>
-      <p><strong>Boutons personnalisés</strong> :</p>
-      <p><img src="doc/gifs/JBouton.gif" alt="Bouton"></p>
-      <ul>
-        <li>Remplacement des <code>JButton</code> standards par des versions personnalisées avec des formes et couleurs
-          spécifiques, ainsi qu&#39;un espacement ajusté entre les boutons.</li>
-        <li>Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.</li>
-        <li>Changement de couleur en rouge lors d&#39;un clic sur un bouton.</li>
-        <li>Animation pour les trois boutons de sélection du &quot;type de graphique&quot; : lorsqu&#39;un bouton est
-          cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.</li>
-      </ul>
-      <p><img src="doc/gifs/ToggleButton.gif" alt="ToggleButton"></p>
-      <ul>
-        <li>Animation du bouton <code>JToggleButton</code> &quot;Musées protégés&quot;, avec un changement de couleur
-          dynamique (vert à rouge) et inversement.</li>
-      </ul>
-      <br>
-    </li>
-    <li>
-      <p><strong>Composants personnalisés</strong> :</p>
-      <p><img src="doc/gifs/JComboBox.gif" alt="JComboBox"></p>
-      <ul>
-        <li>Remplacement des <code>JComboBox</code> standards par des versions personnalisées avec des formes et
-          couleurs
-          adaptées.</li>
-        <li>Personnalisation de la <code>ScrollBar</code> pour une apparence unique (couleur et forme).</li>
-        <li>Remplacement du <code>ToggleButton</code> pour une apparence personnaliser (forme, animation).</li>
-      </ul>
-    </li>
-  </ul>
-  <p><img src="doc/gifs/JCheckBox.gif" alt="JCheckBox"></p>
-  <ul>
-    <li>Remplacement du <code>CheckBox</code> pour changer l&#39;apparence par défaut (taille, couleur, forme)</li>
-  </ul>
-  <h3 id="b---critères-de-filtrage-avancés">B - Critères de filtrage avancés</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <ul>
-    <li>Ajout de critères comme les musées protégés pour une recherche plus précise dans la section droite.</li>
-  </ul>
-  <h3 id="c---triage-de-la-listes-musées">C - Triage de la listes musées</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
+<!-- DEUXIEME PAGE DU RAPPORT -->
+<details>
+  <summary>Deuxième page du rapport</summary>
   <div align="center">
-    <img src="doc/gifs/Liste_musee.gif" alt="Liste des musées" />
+    <img src="doc/images/Rapport_2.png" alt="Page 2 du rapport"/>
   </div>
+</details>
+<br>
 
-  <p>La liste des musées peut être triée selon trois critères principaux :</p>
-  <ol>
-    <li>
-      <p><strong>Tri par le nom officiel du musée</strong> :<br>Les musées sont classés par ordre alphabétique en
-        fonction
-        de leur nom officiel.</p>
-    </li>
-    <li>
-      <p><strong>Tri par région</strong> :<br>Les musées sont regroupés et triés par région géographique, facilitant la
-        recherche par zone.</p>
-    </li>
-    <li>
-      <p><strong>Tri par département</strong> :<br>Les musées sont organisés par département, permettant une exploration
-        plus locale.</p>
-    </li>
-  </ol>
-  <p>Ces options de tri offrent un éventail de choix pour naviguer dans la liste des musées et trouver rapidement les
-    informations souhaitées.</p>
-  <h3 id="d---gestion-des-erreurs">D - Gestion des erreurs</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <h4 id="1---journaux-et-fenêtres-dalerte">1 - Journaux et Fenêtres d&#39;Alerte</h4>
-  <ul>
-    <li><strong>Journaux détaillés</strong> : Toutes les erreurs sont enregistrées dans des fichiers journaux pour
-      faciliter le débogage. Ces fichiers sont situés dans le dossier <code>data\erreur</code> et suivent une convention
-      de nommage explicite : <code>log_erreur_&lt;Mois&gt;_&lt;Jour&gt;.log</code>. Par exemple, un fichier généré le 25
-      mars sera nommé <code>log_erreur_03_25.log</code>.</li>
-  </ul>
-  <p>Chaque fichier journal est structuré de la même manière pour une lecture et une analyse simplifiées :</p>
-  <ol>
-    <li><strong>Niveau de gravité</strong> : Indique la sévérité de l&#39;erreur (par exemple, <code>CRITIQUE</code>
-      dans
-      l&#39;exemple ci-dessous).</li>
-    <li><strong>Message descriptif</strong> : Fournit des informations claires sur l&#39;erreur et des pistes pour la
-      résoudre, incluant la classe et le fichier concernés.</li>
-    <li><strong>Horodatage</strong> : Affiche la date et l&#39;heure précises de l&#39;erreur.</li>
-    <li><strong>Exception levée</strong> : Contient le type d&#39;exception et son message associé.</li>
-    <li><strong>Trace de la pile</strong> : Fournit un pavé détaillé des appels de méthode ayant conduit à l&#39;erreur
-      pour faciliter l&#39;identification de la source du problème.</li>
-  </ol>
-  <br>
-  <details>
-    <summary>Exemple de message d'erreurs dans le fichier "log_erreur_04_29" :</summary>
-    <pre>
+<p>Les trois diagrammes permettent une visualisation claire :</p>
+<ol>
+<li><p><strong>Répartition des musées par année de création</strong> :<br>Ce diagramme montre le nombre de musées créés au fil des années, offrant une perspective historique.</p>
+</li>
+<li><p><strong>Répartition des musées par domaine thématique</strong> :<br>Visualisez la diversité des musées selon leurs domaines thématiques.</p>
+</li>
+<li><p><strong>Répartition des musées par critères de sélection</strong> :<br>Analysez les musées correspondant aux critères personnalisés définis par l&#39;utilisateur.</p>
+</li>
+</ol>
+<p>La liste des musées regroupe les résultats correspondant aux critères de recherche. Pour chaque musée, les informations suivantes sont affichées :</p>
+<br>
+
+<!-- TROISIEME PAGE DU RAPPORT -->
+<details>
+  <summary>Troisième page du rapport</summary>
+  <div align="center">
+    <img src="doc/images/Rapport_3.png" alt="Page 3 du rapport"/>
+  </div>
+</details>
+<br>
+
+<ul>
+<li><strong>Nom officiel</strong> : Le nom complet du musée.</li>
+<li><strong>Ville</strong> : La localisation géographique du musée.</li>
+<li><strong>URL du site web</strong> : Un lien cliquable vers le site officiel du musée, si disponible.</li>
+</ul>
+<blockquote>
+<p>[!WARNING]
+Actuellement, le rapport s&#39;affiche correctement uniquement avec Mozilla Firefox. Les navigateurs basés sur Chromium, tels que Google Chrome ou Microsoft Edge, présentent des problèmes d&#39;affichage pour le diagramme. Nous recommandons donc d&#39;utiliser Mozilla Firefox pour une expérience optimale.</p>
+</blockquote>
+<!-- FONCTIONNALITES SUPPLEMENTAIRES -->
+
+<h2 id="iii---fonctionnalités-supplémentaires">III - Fonctionnalités supplémentaires</h2>
+<h3 id="a---personnalisation-de-linterface-graphique-">A - Personnalisation de l&#39;interface graphique :</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<ul>
+<li><p><strong>Ajout de couleurs variées pour l&#39;arrière-plan</strong> :</p>
+</li>
+<li><p><strong>Boutons personnalisés</strong> :</p>
+<p><img src="doc/gifs/JBouton.gif" alt="Bouton"></p>
+<ul>
+<li>Remplacement des <code>JButton</code> standards par des versions personnalisées avec des formes et couleurs spécifiques, ainsi qu&#39;un espacement ajusté entre les boutons.</li>
+<li>Effet visuel : changement de couleur des boutons lorsque la souris survole la zone.</li>
+<li>Changement de couleur en rouge lors d&#39;un clic sur un bouton.</li>
+<li>Animation pour les trois boutons de sélection du &quot;type de graphique&quot; : lorsqu&#39;un bouton est cliqué, il devient plus foncé tandis que les autres reviennent à leur état par défaut.</li>
+</ul>
+<p><img src="doc/gifs/ToggleButton.gif" alt="ToggleButton"></p>
+<ul>
+<li>Animation du bouton <code>JToggleButton</code> &quot;Musées protégés&quot;, avec un changement de couleur dynamique (vert à rouge) et inversement.</li>
+</ul>
+<br>
+</li>
+<li><p><strong>Composants personnalisés</strong> :</p>
+<p><img src="doc/gifs/JComboBox.gif" alt="JComboBox"></p>
+<ul>
+<li><p>Remplacement des <code>JComboBox</code> standards par des versions personnalisées avec des formes et couleurs adaptées.</p>
+</li>
+<li><p>Personnalisation de la <code>ScrollBar</code> pour une apparence unique (couleur et forme).</p>
+</li>
+<li><p>Remplacement du <code>ToggleButton</code> pour une apparence personnaliser (forme, animation).</p>
+<p><img src="doc/gifs/JCheckBox.gif" alt="JCheckBox"></p>
+</li>
+<li><p>Remplacement du <code>CheckBox</code> pour changer l&#39;apparence par défaut (taille, couleur, forme)</p>
+<p><img src="doc/gifs/BarreRecherche.gif" alt="Barre de recherche"></p>
+</li>
+</ul>
+</li>
+<li><p><strong>Utilisation d&#39;une barre de recherche</strong> :<br>  La barre de recherche intégrée permet de filtrer dynamiquement les critères disponibles (domaines thématiques, départements, régions, villes) dès la saisie de texte. Grâce à l&#39;autocomplétion et à la mise à jour instantanée des résultats, l&#39;utilisateur peut rapidement trouver et sélectionner les options pertinentes sans parcourir de longues listes. Cette fonctionnalité améliore considérablement l&#39;expérience utilisateur en rendant la recherche plus rapide, intuitive et efficace.</p>
+</li>
+</ul>
+<h3 id="b---critères-de-filtrage-avancés">B - Critères de filtrage avancés</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<ul>
+<li>Ajout de critères comme les musées protégés et ville pour une recherche plus précise dans la section droite.</li>
+</ul>
+<h3 id="c---triage-de-la-listes-musées">C - Triage de la listes musées</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<div align="center">
+    <img src="doc/gifs/Liste_musee.gif" alt="Liste des musées"/>
+</div>
+
+<p>La liste des musées peut être triée selon trois critères principaux :</p>
+<ol>
+<li><p><strong>Tri par le nom officiel du musée</strong> :<br>Les musées sont classés par ordre alphabétique en fonction de leur nom officiel.</p>
+</li>
+<li><p><strong>Tri par région</strong> :<br>Les musées sont regroupés et triés par région géographique, facilitant la recherche par zone.</p>
+</li>
+<li><p><strong>Tri par département</strong> :<br>Les musées sont organisés par département, permettant une exploration plus locale.</p>
+</li>
+</ol>
+<p>Ces options de tri offrent un éventail de choix pour naviguer dans la liste des musées et trouver rapidement les informations souhaitées.</p>
+<h3 id="d---gestion-des-erreurs">D - Gestion des erreurs</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<h4 id="1---journaux-et-fenêtres-dalerte">1 - Journaux et Fenêtres d&#39;Alerte</h4>
+<ul>
+<li><strong>Journaux détaillés</strong> : Toutes les erreurs sont enregistrées dans des fichiers journaux pour faciliter le débogage. Ces fichiers sont situés dans le dossier <code>data\erreur</code> et suivent une convention de nommage explicite : <code>log_erreur_&lt;Mois&gt;_&lt;Jour&gt;.log</code>. Par exemple, un fichier généré le 25 mars sera nommé <code>log_erreur_03_25.log</code>.</li>
+</ul>
+<p>Chaque fichier journal est structuré de la même manière pour une lecture et une analyse simplifiées :</p>
+<ol>
+<li><strong>Niveau de gravité</strong> : Indique la sévérité de l&#39;erreur (par exemple, <code>CRITIQUE</code> dans l&#39;exemple ci-dessous).</li>
+<li><strong>Message descriptif</strong> : Fournit des informations claires sur l&#39;erreur et des pistes pour la résoudre, incluant la classe et le fichier concernés.</li>
+<li><strong>Horodatage</strong> : Affiche la date et l&#39;heure précises de l&#39;erreur.</li>
+<li><strong>Exception levée</strong> : Contient le type d&#39;exception et son message associé.</li>
+<li><strong>Trace de la pile</strong> : Fournit un pavé détaillé des appels de méthode ayant conduit à l&#39;erreur pour faciliter l&#39;identification de la source du problème.</li>
+</ol>
+<br>
+<details>
+<summary>Exemple de message d'erreurs dans le fichier "log_erreur_04_29" :</summary>
+<pre>
 --------------------------------------------------
 CRITIQUE : Vérifiez votre connexion réseau ou l'accessibilité du site. dans class src.fr.univrennes.istic.l2gen.service.gestion.Traitements
 [2025-04-29 10:29:15] java.io.IOException: Erreur lors de l'envoi de la requête HTTP à l'URL
@@ -510,453 +411,367 @@ CRITIQUE : Vérifiez votre connexion réseau ou l'accessibilité du site. dans c
     at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
 --------------------------------------------------
 </pre>
-  </details>
-  <br>
-  <br>
+</details>
+<br>
+<br>
 
-  <div align="center">
-    <img src="doc/gifs/Message_Erreur.gif" alt="Message d'erreur" />
-  </div>
+<div align="center">
+  <img src="doc/gifs/Message_Erreur.gif" alt="Message d'erreur"/>
+</div>
 
-  <br>
+<br>
 
-  <ul>
-    <li><strong>Fenêtres graphiques</strong> : Les erreurs sont affichées dans des fenêtres <code>JOptionPane</code>
-      tous
-      en respectant le style graphique de l&#39;application.</li>
-  </ul>
-  <br>
+<ul>
+<li><strong>Fenêtres graphiques</strong> : Les erreurs sont affichées dans des fenêtres <code>JOptionPane</code> tous en respectant le style graphique de l&#39;application.</li>
+</ul>
+<br>
 
-  <h4 id="2---classification-des-erreurs-et-actions-associées">2 - Classification des Erreurs et Actions Associées</h4>
-  <p>Les erreurs sont classées en trois catégories principales, chacune avec des actions spécifiques en fonction de leur
-    gravité :</p>
-  <ol>
-    <li>
-      <p><strong><em>Erreur Fonctionnelle</em></strong> :</p>
-      <ul>
-        <li><strong>Description</strong> : Erreurs dues à une mauvaise saisie ou une action incorrecte de
-          l&#39;utilisateur.</li>
-        <li><strong>Exemple</strong> :<blockquote>
-            <p>Saisie d&#39;un critère de recherche invalide.</p>
-          </blockquote>
-        </li>
-        <li><strong>Action</strong> : Affichage d&#39;un message d&#39;erreur clair et informatif.</li>
-      </ul>
-    </li>
-  </ol>
-  <br>
-  <details>
-    <summary>Exemple de message d'erreur Fonctionnelle</summary>
-    <div>
-      <img src="doc/images/Erreur_Fonctionnelle.png" alt="Message d'erreur Fonctionnelle" />
-    </div>
-  </details>
-  <br>
+<h4 id="2---classification-des-erreurs-et-actions-associées">2 - Classification des Erreurs et Actions Associées</h4>
+<p>Les erreurs sont classées en trois catégories principales, chacune avec des actions spécifiques en fonction de leur gravité :</p>
+<ol>
+<li><p><strong><em>Erreur Fonctionnelle</em></strong> :</p>
+<ul>
+<li><strong>Description</strong> : Erreurs dues à une mauvaise saisie ou une action incorrecte de l&#39;utilisateur.</li>
+<li><strong>Exemple</strong> :<blockquote>
+<p>Saisie d&#39;un critère de recherche invalide.</p>
+</blockquote>
+</li>
+<li><strong>Action</strong> : Affichage d&#39;un message d&#39;erreur clair et informatif.</li>
+</ul>
+</li>
+</ol>
+<br>
+<details>
+<summary>Exemple de message d'erreur Fonctionnelle</summary>
+<div>
+  <img src="doc/images/Erreur_Fonctionnelle.png" alt="Message d'erreur Fonctionnelle"/>
+</div>
+</details>
+<br>
 
-  <ol start="2">
-    <li>
-      <p><strong><em>Erreur Critique</em></strong> :</p>
-      <ul>
-        <li><strong>Description</strong> : Erreurs liées au traitement des données, comme une incohérence dans les
-          fichiers ou une opération non valide.</li>
-        <li><strong>Exemple</strong> :<blockquote>
-            <p>Échec de la conversion d&#39;un fichier JSON en CSV.</p>
-          </blockquote>
-        </li>
-        <li><strong>Actions</strong> :<ul>
-            <li>Enregistrement de l&#39;erreur dans le journal.</li>
-            <li>Affichage d&#39;un message d&#39;erreur critique pour informer l&#39;utilisateur.</li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ol>
-  <br>
-  <details>
-    <summary>Exemple de message d'erreur Critique</summary>
-    <div>
-      <img src="doc/images/Erreur_Critique.png" alt="Message d'erreur Critique" />
-    </div>
-  </details>
-  <br>
+<ol start="2">
+<li><p><strong><em>Erreur Critique</em></strong> :</p>
+<ul>
+<li><strong>Description</strong> : Erreurs liées au traitement des données, comme une incohérence dans les fichiers ou une opération non valide.</li>
+<li><strong>Exemple</strong> :<blockquote>
+<p>Échec de la conversion d&#39;un fichier JSON en CSV.</p>
+</blockquote>
+</li>
+<li><strong>Actions</strong> :<ul>
+<li>Enregistrement de l&#39;erreur dans le journal.</li>
+<li>Affichage d&#39;un message d&#39;erreur critique pour informer l&#39;utilisateur.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<br>
+<details>
+<summary>Exemple de message d'erreur Critique</summary>
+<div>
+  <img src="doc/images/Erreur_Critique.png" alt="Message d'erreur Critique"/>
+</div>
+</details>
+<br>
 
-  <ol start="3">
-    <li><strong><em>Erreur Fatale</em></strong> :<ul>
-        <li><strong>Description</strong> : Erreurs graves empêchant l&#39;application de fonctionner correctement.</li>
-        <li><strong>Exemple</strong> :<blockquote>
-            <p>Fichier de configuration manquant ou corrompu.</p>
-          </blockquote>
-        </li>
-        <li><strong>Actions</strong> :<ul>
-            <li>Enregistrement de l&#39;erreur dans le journal.</li>
-            <li>Affichage d&#39;un message d&#39;erreur fatal pour l&#39;utilisateur.</li>
-            <li>Arrêt immédiat de l&#39;application pour éviter des comportements imprévisibles.</li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ol>
-  <br>
-  <details>
-    <summary>Exemple de message d'erreur Fatale</summary>
-    <div>
-      <img src="doc/images/Erreur_Fatale.png" alt="Message d'erreur Fatale" />
-    </div>
-  </details>
-  <br>
+<ol start="3">
+<li><strong><em>Erreur Fatale</em></strong> :<ul>
+<li><strong>Description</strong> : Erreurs graves empêchant l&#39;application de fonctionner correctement.</li>
+<li><strong>Exemple</strong> :<blockquote>
+<p>Fichier de configuration manquant ou corrompu.</p>
+</blockquote>
+</li>
+<li><strong>Actions</strong> :<ul>
+<li>Enregistrement de l&#39;erreur dans le journal.</li>
+<li>Affichage d&#39;un message d&#39;erreur fatal pour l&#39;utilisateur.</li>
+<li>Arrêt immédiat de l&#39;application pour éviter des comportements imprévisibles.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<br>
+<details>
+<summary>Exemple de message d'erreur Fatale</summary>
+<div>
+  <img src="doc/images/Erreur_Fatale.png" alt="Message d'erreur Fatale"/>
+</div>
+</details>
+<br>
 
-  <h3 id="e---carte-didentité-des-musées">E - Carte d&#39;identité des musées</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <div align="center">
-    <img src="doc/images/Carte_identite.png" alt="Carte Identité" />
-  </div>
+<h3 id="e---carte-didentité-des-musées">E - Carte d&#39;identité des musées</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<div align="center">
+  <img src="doc/images/Carte_identite.png" alt="Carte Identité"/>
+</div>
 
-  <p>Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :</p>
-  <ol>
-    <li><strong><em>Informations de base</em></strong> :<ul>
-        <li>Nom officiel du musée.</li>
-        <li>Région, département, ville, et adresse.</li>
-        <li>Domaine thématique.</li>
-      </ul>
-    </li>
-    <li><strong><em>Autres informations</em></strong> :<ul>
-        <li>Année de création.</li>
-        <li>Catégorie du musée.</li>
-      </ul>
-    </li>
-    <li><strong><em>À découvrir</em></strong> :<ul>
-        <li>Histoire autour du musée.</li>
-        <li>Thème principal du musée.</li>
-        <li>Statut de protection du bâtiment (pour les musées historiques).</li>
-        <li>Lien cliquable vers le site officiel du musée.</li>
-      </ul>
-    </li>
-    <li><strong><em>À visiter</em></strong> :<ul>
-        <li>Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur &quot;Voir sur la
-          carte&quot;.
-        </li>
-      </ul>
-    </li>
-  </ol>
-  <br>
-  <div>
-    <img src="doc/images/Site_web_indisponible.png" alt="Site web indisponible" />
-  </div>
+<p>Informations détaillées accessibles en cliquant sur un musée dans la liste, organisées en quatre rubriques :</p>
+<ol>
+<li><strong><em>Informations de base</em></strong> :<ul>
+<li>Nom officiel du musée.</li>
+<li>Région, département, ville, et adresse.</li>
+<li>Domaine thématique.</li>
+</ul>
+</li>
+<li><strong><em>Autres informations</em></strong> :<ul>
+<li>Année de création.</li>
+<li>Catégorie du musée.</li>
+</ul>
+</li>
+<li><strong><em>À découvrir</em></strong> :<ul>
+<li>Histoire autour du musée.</li>
+<li>Thème principal du musée.</li>
+<li>Statut de protection du bâtiment (pour les musées historiques).</li>
+<li>Lien cliquable vers le site officiel du musée.</li>
+</ul>
+</li>
+<li><strong><em>À visiter</em></strong> :<ul>
+<li>Coordonnées géographiques pour une redirection vers Google Maps en cliquant sur &quot;Voir sur la carte&quot;.</li>
+</ul>
+</li>
+</ol>
+<br>
+<div>
+  <img src="doc/images/Site_web_indisponible.png" alt="Site web indisponible"/>
+</div>
 
-  <ul>
-    <li>
-      <p><strong>Bouton &quot;Site Web&quot;</strong> :<br>Ce bouton permet d&#39;accéder directement au site officiel
-        du
-        musée. Lors du chargement de la carte d&#39;identité, le programme vérifie automatiquement la disponibilité du
-        site web. Si le site est inaccessible, le bouton changera son texte pour en informer l&#39;utilisateur. Notez
-        que
-        cette vérification peut entraîner un léger délai lors du chargement de la fenêtre.</p>
-    </li>
-    <li>
-      <p><strong>Bouton &quot;Voir sur la carte&quot;</strong> :<br>Ce bouton permet d&#39;ouvrir Google Maps
-        directement
-        à l&#39;emplacement du musée en utilisant les coordonnées GPS fournies. Cela facilite la planification de votre
-        visite.</p>
-    </li>
-    <li>
-      <p><strong>Bouton &quot;Quitter&quot;</strong> :<br>Ce bouton permet de fermer la fenêtre de la carte
-        d&#39;identité
-        du musée rapidement et simplement.</p>
-    </li>
-  </ul>
-  <blockquote>
-    <p>[!TIP]
-      La carte d&#39;identité peut également être fermée en cliquant une seconde fois sur le musée sélectionné.</p>
-  </blockquote>
-  <h3 id="f---compatibilité">F - Compatibilité</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
+<ul>
+<li><p><strong>Bouton &quot;Site Web&quot;</strong> :<br>Ce bouton permet d&#39;accéder directement au site officiel du musée. Lors du chargement de la carte d&#39;identité, le programme vérifie automatiquement la disponibilité du site web. Si le site est inaccessible, le bouton changera son texte pour en informer l&#39;utilisateur. Notez que cette vérification peut entraîner un léger délai lors du chargement de la fenêtre.</p>
+</li>
+<li><p><strong>Bouton &quot;Voir sur la carte&quot;</strong> :<br>Ce bouton permet d&#39;ouvrir Google Maps directement à l&#39;emplacement du musée en utilisant les coordonnées GPS fournies. Cela facilite la planification de votre visite.</p>
+</li>
+<li><p><strong>Bouton &quot;Quitter&quot;</strong> :<br>Ce bouton permet de fermer la fenêtre de la carte d&#39;identité du musée rapidement et simplement.</p>
+</li>
+</ul>
+<blockquote>
+<p>[!TIP]
+La carte d&#39;identité peut également être fermée en cliquant une seconde fois sur le musée sélectionné.</p>
+</blockquote>
+<h3 id="f---compatibilité">F - Compatibilité</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<table>
+<thead>
+<tr>
+<th><strong>Système d&#39;exploitation</strong></th>
+<th><strong>Très bonne</strong></th>
+<th><strong>Moyenne</strong></th>
+<th><strong>Faible</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Windows 11</strong></td>
+<td>✔️</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><strong>Arch Linux Plasma 11</strong></td>
+<td>☐</td>
+<td>☐</td>
+<td>✔️</td>
+</tr>
+<tr>
+<td><strong>Ubuntu</strong></td>
+<td>☐</td>
+<td>✔️</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><strong>Hyprland on Arch Linux</strong></td>
+<td>☐</td>
+<td>✔️</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><strong>MacOS</strong></td>
+<td>✔️</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td><strong>Fedora</strong></td>
+<td>✔️</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>[!WARNING]
+Actuellement, la meilleure version d&#39;OS pour une expérience sans bug est Windows 11. La compatibilité n&#39;est pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour garantir une expérience utilisateur optimale sur tous les systèmes d&#39;exploitation.</p>
+</blockquote>
+<h3 id="g---autres-fonctionnalités">G - Autres Fonctionnalités</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<ul>
+<li><p><strong>Ajout d&#39;une icône pour l&#39;application</strong> :<br>Une icône personnalisée a été ajoutée pour représenter l&#39;application.</p>
+</li>
+<li><p><strong>Centrage de l&#39;application</strong> :<br>L&#39;application s&#39;ouvre désormais automatiquement au centre de l&#39;écran.</p>
+</li>
+<li><p><strong>Régénération automatique de la base de données</strong> :<br>En cas de suppression du fichier <code>musees.csv</code>, celui-ci est automatiquement régénéré à partir <code>musee-de-france-base-musee.json</code>.</p>
+</li>
+<li><p><strong>Génération du rapport en PDF</strong> :<br>À la fin du rapport, une option &quot;Export to PDF&quot; est disponible. En cliquant sur ce bouton, vous pouvez générer une version PDF du rapport.</p>
+</li>
+<li><p><strong>Correction de la base de données</strong> :<br>Nous avons constaté des erreurs de saisie dans le fichier <code>musee-de-france-base-musee.json</code>. Ces erreurs sont automatiquement corrigées dans le fichier <code>musees.csv</code> grâce à des traitements effectués dans la classe <code>Traitement.java</code>. Les corrections incluent :</p>
+<ul>
+<li><strong>Harmonisation des mots</strong> : Mise en majuscule des mots pour uniformiser les données.</li>
+<li><strong>Suppression des doublons</strong> : Élimination des incohérences telles que &quot;Océanie/OCéanie&quot; ou &quot;Beaux-Arts/Beaux-arts&quot;.</li>
+</ul>
+</li>
+<li><p><strong>Amélioration de la présentation dans les JComboBox</strong> :</p>
+<ul>
+<li><strong>Ordre alphabétique</strong> : Les éléments affichés dans les <code>JComboBox</code> sont désormais triés par ordre alphabétique, facilitant la recherche et la sélection des options.</li>
+<li><strong>Découpage des domaines thématiques multiples</strong> : Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les <code>JComboBox</code>. Cela permet une meilleure lisibilité et une sélection plus précise des critères.</li>
+</ul>
+</li>
+<li><p><strong>Détection automatique du système d&#39;exploitation pour lancer Firefox</strong> :
+L&#39;application détecte automatiquement le système d&#39;exploitation utilisé (Windows, macOS ou Linux) afin de lancer Mozilla Firefox pour l&#39;affichage du rapport. Cette détection garantit une expérience utilisateur cohérente, quel que soit l&#39;environnement.</p>
+<ul>
+<li><strong>Windows</strong></li>
+<li><strong>macOS</strong></li>
+<li><strong>Linux</strong></li>
+</ul>
+<p>Si Firefox n&#39;est pas installé ou détecté, le navigateur web par défaut de l&#39;ordinateur est lancé.</p>
+<blockquote>
+<p>[!TIP]
+Cette détection automatique permet d&#39;assurer la compatibilité du rapport avec le navigateur recommandé, sans intervention manuelle de l&#39;utilisateur.</p>
+</blockquote>
+</li>
+</ul>
+<!-- BIBLIOTHEQUES UTILISEES -->
+
+<h2 id="iv---bibliothèques-utilisées">IV - Bibliothèques utilisées</h2>
+<h3 id="a---conversion-json-vers-csv">A - Conversion JSON vers CSV</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<ul>
+<li><a href="https://jar-download.com/artifacts/org.json/json/20210307/source-code">json-20210307.jar</a> : Utilisée pour créer un tableau JSON et le convertir en fichier CSV.</li>
+</ul>
+<h3 id="b---génération-de-diagrammes-au-format-svg">B - Génération de diagrammes au format SVG</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<ul>
+<li><a href="https://mvnrepository.com/artifact/com.formdev/flatlaf">flatlaf-3.5.4.jar</a> : Fournit un thème moderne, élégant et personnalisable pour l&#39;interface graphique Java Swing, assurant une expérience utilisateur cohérente sur tous les systèmes d&#39;exploitation.</li>
+<li><a href="https://github.com/JFormDesigner/FlatLaf">flatlaf-extras-3.5.4.jar</a> : Propose des extensions et utilitaires supplémentaires pour FlatLaf, facilitant la personnalisation avancée de l&#39;apparence de l&#39;application.</li>
+<li><a href="https://mvnrepository.com/artifact/org.apache.xmlgraphics/batik-all/1.19">batik-all-1.19.jar</a> : Bibliothèque complète pour la gestion, la génération et le rendu de graphiques vectoriels SVG, utilisée pour afficher dynamiquement les diagrammes dans l&#39;application.</li>
+<li><a href="https://xmlgraphics.apache.org/batik/">batik-svg-dom-1.19.jar</a> : Fournit un modèle objet de document (DOM) spécifique au SVG, permettant la manipulation et l&#39;intégration avancée de graphiques SVG dans l&#39;interface.</li>
+<li><a href="https://mvnrepository.com/artifact/xml-apis/xml-apis/1.4.01">xml-apis-1.4.01.jar</a> : Offre les interfaces standard pour le traitement des fichiers XML, nécessaires au bon fonctionnement des bibliothèques de gestion SVG.</li>
+<li><a href="https://mvnrepository.com/artifact/xml-apis/xml-apis-ext/1.3.04">xml-apis-ext-1.3.04.jar</a> : Extensions complémentaires pour la gestion avancée des API XML, améliorant la compatibilité et la robustesse du traitement SVG.</li>
+<li><a href="https://github.com/apache/xmlgraphics-commons">xmlgraphics-commons-2.11.jar</a> : Fournit des utilitaires partagés pour les bibliothèques de traitement graphique XML, assurant la cohérence et la performance lors de la génération des diagrammes SVG.</li>
+</ul>
+<h3 id="c---tests-unitaires">C - Tests unitaires</h3>
+<p><img src="ressources/image/rainbow.png" alt="---"></p>
+<ul>
+<li><a href="https://mvnrepository.com/artifact/junit/junit/4.13.2">junit-4.13.2.jar</a> : Utilisée pour les tests unitaires afin d&#39;assurer la fiabilité du code.</li>
+<li><a href="https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3">hamcrest-core-1.3.jar</a> : Permet de formuler des assertions de manière claire et expressive</li>
+</ul>
+<h3 id="d---génération-des-diagrammes">D - Génération des diagrammes</h3>
+<!-- l'image d'origine de l'arc-en-ciel vient de cette personne -->
+
+<p><img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" alt="-"></p>
+<ul>
+<li><a href="https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND">L2GEN.jar</a> : Bibliothèque dédiée à la création des trois types de diagrammes (camembert, barres horizontales, barres verticales).</li>
+</ul>
+<!-- CONTRIBUTION -->
+
+<h2 id="v---contribution">V - Contribution</h2>
+<!-- TABLEAU DES CONTRIBUTEURS-->
+<div align="center">
   <table>
-    <thead>
-      <tr>
-        <th><strong>Système d&#39;exploitation</strong></th>
-        <th><strong>Très bonne</strong></th>
-        <th><strong>Moyenne</strong></th>
-        <th><strong>Faible</strong></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Windows 11</strong></td>
-        <td>✔️</td>
-        <td>☐</td>
-        <td>☐</td>
-      </tr>
-      <tr>
-        <td><strong>Arch Linux Plasma 11</strong></td>
-        <td>☐</td>
-        <td>☐</td>
-        <td>✔️</td>
-      </tr>
-      <tr>
-        <td><strong>Ubuntu</strong></td>
-        <td>☐</td>
-        <td>✔️</td>
-        <td>☐</td>
-      </tr>
-      <tr>
-        <td><strong>Hyprland on Arch Linux</strong></td>
-        <td>☐</td>
-        <td>✔️</td>
-        <td>☐</td>
-      </tr>
-      <tr>
-        <td><strong>MacOS</strong></td>
-        <td>✔️</td>
-        <td>☐</td>
-        <td>☐</td>
-      </tr>
-      <tr>
-        <td><strong>Fedora</strong></td>
-        <td>✔️</td>
-        <td>☐</td>
-        <td>☐</td>
-      </tr>
-    </tbody>
+  <!-- Création d'un tableau avec 6 cases -->
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/equiniou">
+      <!-- Redirection vers le profil de la personne lors d'un clique sur les composant compris dans l'encapsulation -->
+        <img src="doc/images/profil/Ewen.jpg" width="100px;" alt="Ewen Quiniou"/><br/>
+        <sub><b>Ewen Quiniou</b></sub>
+        <br>
+        <sub><em>Product Owner</em></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/gabsalaun">
+        <!-- Image défini à 100 pixel sur 100 pixel -->
+        <img src="https://avatars.githubusercontent.com/u/00000002?v=4" width="100px;" alt="Gabriel Salaün"/><br/>
+        <sub><b>Gabriel Salaün</b></sub>
+        <br>
+        <sub><em>Scrum Master</em></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/jvautrain">
+        <img src="doc/images/profil/Jolan.png" width="100px;" alt="Jolan Vautrain"/><br/>
+        <sub><b>Jolan Vautrain</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/lalucas">
+        <img src="https://avatars.githubusercontent.com/u/00000006?v=4" width="100px;" alt="Lalo Lucas"/><br/>
+        <sub><b>Lalo Lucas</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/vmariette">
+        <img src="https://avatars.githubusercontent.com/u/00000007?v=4" width="100px;" alt="Valentin Mariette"/><br/>
+        <sub><b>Valentin Mariette</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://gitlab2.istic.univ-rennes1.fr/pielecoz">
+        <img src="https://avatars.githubusercontent.com/u/00000003?v=4" width="100px;" alt="Pierre Lecoz"/><br/>
+        <sub><b>Pierre Lecoz</b></sub>
+        <br>
+        <sub><em>Développeur</em></sub>
+      </a>
+    </td>
   </table>
-  <blockquote>
-    <p>[!WARNING]
-      Actuellement, la meilleure version d&#39;OS pour une expérience sans bug est Windows 11. La compatibilité
-      n&#39;est
-      pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour
-      garantir une expérience utilisateur optimale sur tous les systèmes d&#39;exploitation.</p>
-  </blockquote>
-  <h3 id="g---autres-fonctionnalités">G - Autres Fonctionnalités</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <ul>
-    <li>
-      <p><strong>Ajout d&#39;une icône pour l&#39;application</strong> :<br>Une icône personnalisée a été ajoutée pour
-        représenter l&#39;application.</p>
-    </li>
-    <li>
-      <p><strong>Centrage de l&#39;application</strong> :<br>L&#39;application s&#39;ouvre désormais automatiquement au
-        centre de l&#39;écran.</p>
-    </li>
-    <li>
-      <p><strong>Régénération automatique de la base de données</strong> :<br>En cas de suppression du fichier
-        <code>musees.csv</code>, celui-ci est automatiquement régénéré à partir
-        <code>musee-de-france-base-musee.json</code>.
-      </p>
-    </li>
-    <li>
-      <p><strong>Génération du rapport en PDF</strong> :<br>À la fin du rapport, une option &quot;Export to PDF&quot;
-        est
-        disponible. En cliquant sur ce bouton, vous pouvez générer une version PDF du rapport.</p>
-    </li>
-    <li>
-      <p><strong>Correction de la base de données</strong> :<br>Nous avons constaté des erreurs de saisie dans le
-        fichier
-        <code>musee-de-france-base-musee.json</code>. Ces erreurs sont automatiquement corrigées dans le fichier
-        <code>musees.csv</code> grâce à des traitements effectués dans la classe <code>Traitement.java</code>. Les
-        corrections incluent :
-      </p>
-      <ul>
-        <li><strong>Harmonisation des mots</strong> : Mise en majuscule des mots pour uniformiser les données.</li>
-        <li><strong>Suppression des doublons</strong> : Élimination des incohérences telles que
-          &quot;Océanie/OCéanie&quot; ou &quot;Beaux-Arts/Beaux-arts&quot;.</li>
-      </ul>
-    </li>
-    <li>
-      <p><strong>Amélioration de la présentation dans les JComboBox</strong> :</p>
-      <ul>
-        <li><strong>Ordre alphabétique</strong> : Les éléments affichés dans les <code>JComboBox</code> sont désormais
-          triés par ordre alphabétique, facilitant la recherche et la sélection des options.</li>
-        <li><strong>Découpage des domaines thématiques multiples</strong> : Les musées ayant plusieurs domaines
-          thématiques voient désormais ces derniers séparés et affichés individuellement dans les
-          <code>JComboBox</code>.
-          Cela permet une meilleure lisibilité et une sélection plus précise des critères.
-        </li>
-      </ul>
-    </li>
-    <li>
-      <p><strong>Détection automatique du système d&#39;exploitation pour lancer Firefox</strong> :
-        L&#39;application détecte automatiquement le système d&#39;exploitation utilisé (Windows, macOS ou Linux) afin
-        de
-        lancer Mozilla Firefox pour l&#39;affichage du rapport. Cette détection garantit une expérience utilisateur
-        cohérente, quel que soit l&#39;environnement.</p>
-      <ul>
-        <li><strong>Windows</strong></li>
-        <li><strong>macOS</strong></li>
-        <li><strong>Linux</strong></li>
-      </ul>
-      <p>Si Firefox n&#39;est pas installé ou détecté, le navigateur web par défaut de l&#39;ordinateur est lancé.</p>
-      <blockquote>
-        <p>[!TIP]
-          Cette détection automatique permet d&#39;assurer la compatibilité du rapport avec le navigateur recommandé,
-          sans
-          intervention manuelle de l&#39;utilisateur.</p>
-      </blockquote>
-    </li>
-  </ul>
-  <!-- BIBLIOTHEQUES UTILISEES -->
+</div>
 
-  <h2 id="iv---bibliothèques-utilisées">IV - Bibliothèques utilisées</h2>
-  <h3 id="a---conversion-json-vers-csv">A - Conversion JSON vers CSV</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <ul>
-    <li><a href="https://jar-download.com/artifacts/org.json/json/20210307/source-code">json-20210307.jar</a> : Utilisée
-      pour créer un tableau JSON et le convertir en fichier CSV.</li>
-  </ul>
-  <h3 id="b---génération-de-diagrammes-au-format-svg">B - Génération de diagrammes au format SVG</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <ul>
-    <li><a href="https://github.com/weisJ/jsvg">jsvg-1.7.0.jar</a> : Permet la création de diagrammes au format SVG.
-    </li>
-    <li><a href="https://mvnrepository.com/artifact/com.formdev/flatlaf">flatlaf-3.5.4.jar</a> : Fournit un thème
-      moderne
-      pour l&#39;interface graphique.</li>
-    <li><a href="https://github.com/JFormDesigner/FlatLaf">flatlaf-extras-3.5.4.jar</a> : Extensions supplémentaires
-      pour
-      FlatLaf.</li>
-  </ul>
-  <h3 id="c---tests-unitaires">C - Tests unitaires</h3>
-  <p><img src="ressources/image/rainbow.png" alt="---"></p>
-  <ul>
-    <li><a href="https://mvnrepository.com/artifact/junit/junit/4.13.2">junit-4.13.2.jar</a> : Utilisée pour les tests
-      unitaires afin d&#39;assurer la fiabilité du code.</li>
-    <li><a href="https://mvnrepository.com/artifact/org.hamcrest/hamcrest-core/1.3">hamcrest-core-1.3.jar</a> : Permet
-      de
-      formuler des assertions de manière claire et expressive</li>
-  </ul>
-  <h3 id="d---génération-des-diagrammes">D - Génération des diagrammes</h3>
-  <!-- l'image d'origine de l'arc-en-ciel vient de cette personne -->
+<br>
 
-  <p><img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" alt="-"></p>
-  <ul>
-    <li><a href="https://gitlab2.istic.univ-rennes1.fr/equiniou/L2GENND">L2GEN.jar</a> : Bibliothèque dédiée à la
-      création
-      des trois types de diagrammes (camembert, barres horizontales, barres verticales).</li>
-  </ul>
-  <!-- CONTRIBUTION -->
+<p>Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des membres de l&#39;équipe dans le fichier. <a href="CONTRIBUTING.md">CONTRIBUTING.md →</a></p>
+<p>Nous avons également bénéficié de l&#39;expertise d&#39;un conseiller en design graphique, Labello, qui nous a apporté des recommandations précieuses sur la conception visuelle de l&#39;interface utilisateur. Ses conseils ont porté sur des aspects tels que le choix des couleurs, l&#39;alignement des éléments graphiques, la taille des polices et les choix artistiques globaux. Il est important de noter que son rôle s&#39;est limité à des conseils artistiques et qu&#39;il n&#39;a en aucun cas contribué au développement ou à l&#39;écriture du code source du projet.</p>
+<br>
 
-  <h2 id="v---contribution">V - Contribution</h2>
-  <!-- TABLEAU DES CONTRIBUTEURS-->
-  <div align="center">
-    <table>
-      <!-- Création d'un tableau avec 6 cases -->
-      <td align="center">
-        <a href="https://gitlab2.istic.univ-rennes1.fr/equiniou">
-          <!-- Redirection vers le profil de la personne lors d'un clique sur les composant compris dans l'encapsulation -->
-          <img src="doc/images/profil/Ewen.jpg" width="100px;" alt="Ewen Quiniou" /><br />
-          <sub><b>Ewen Quiniou</b></sub>
-          <br>
-          <sub><em>Product Owner</em></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://gitlab2.istic.univ-rennes1.fr/gabsalaun">
-          <!-- Image défini à 100 pixel sur 100 pixel -->
-          <img src="https://avatars.githubusercontent.com/u/00000002?v=4" width="100px;" alt="Gabriel Salaün" /><br />
-          <sub><b>Gabriel Salaün</b></sub>
-          <br>
-          <sub><em>Scrum Master</em></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://gitlab2.istic.univ-rennes1.fr/jvautrain">
-          <img src="doc/images/profil/Jolan.png" width="100px;" alt="Jolan Vautrain" /><br />
-          <sub><b>Jolan Vautrain</b></sub>
-          <br>
-          <sub><em>Développeur</em></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://gitlab2.istic.univ-rennes1.fr/lalucas">
-          <img src="https://avatars.githubusercontent.com/u/00000006?v=4" width="100px;" alt="Lalo Lucas" /><br />
-          <sub><b>Lalo Lucas</b></sub>
-          <br>
-          <sub><em>Développeur</em></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://gitlab2.istic.univ-rennes1.fr/vmariette">
-          <img src="https://avatars.githubusercontent.com/u/00000007?v=4" width="100px;"
-            alt="Valentin Mariette" /><br />
-          <sub><b>Valentin Mariette</b></sub>
-          <br>
-          <sub><em>Développeur</em></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://gitlab2.istic.univ-rennes1.fr/pielecoz">
-          <img src="https://avatars.githubusercontent.com/u/00000003?v=4" width="100px;" alt="Pierre Lecoz" /><br />
-          <sub><b>Pierre Lecoz</b></sub>
-          <br>
-          <sub><em>Développeur</em></sub>
-        </a>
-      </td>
-    </table>
-  </div>
+<blockquote>
+<p>[!NOTE]
+Nous rappelons que les images proviennent d&#39;internet et ne correspondent pas à notre aspect.</p>
+</blockquote>
+<!-- A PROPOS -->
 
-  <br>
+<h2 id="vi---remarques">VI - Remarques</h2>
+<p>Si vous rencontrez des difficultés lors de l&#39;utilisation de l&#39;application, voici quelques étapes pour vous aider à résoudre les problèmes :</p>
+<br>
+<details>
+<summary> Les étapes à suivre </summary>
 
-  <p>Pour toute question ou suggestion, vous pouvez consulter les adresses e-mail des membres de l&#39;équipe dans le
-    fichier. <a href="CONTRIBUTING.md">CONTRIBUTING.md →</a></p>
-  <p>Nous avons également bénéficié de l&#39;expertise d&#39;un conseiller en design graphique, Labello, qui nous a
-    apporté des recommandations précieuses sur la conception visuelle de l&#39;interface utilisateur. Ses conseils ont
-    porté sur des aspects tels que le choix des couleurs, l&#39;alignement des éléments graphiques, la taille des
-    polices
-    et les choix artistiques globaux. Il est important de noter que son rôle s&#39;est limité à des conseils artistiques
-    et qu&#39;il n&#39;a en aucun cas contribué au développement ou à l&#39;écriture du code source du projet.</p>
-  <br>
+<ol>
+<li><p><strong>Consultez les journaux d&#39;erreurs</strong> :<br>Les journaux d&#39;erreurs sont disponibles dans le dossier <code>data/erreur</code>. Ils contiennent des informations détaillées sur les erreurs rencontrées, ce qui peut vous aider à identifier et résoudre les problèmes.</p>
+</li>
+<li><p><strong>Vérifiez la configuration de votre environnement</strong> :<br>Assurez-vous que votre environnement est correctement configuré, notamment :</p>
+</li>
+</ol>
+<ul>
+<li><strong>Version de Java</strong> : Utilisez une version compatible avec l&#39;application.</li>
+<li><strong>Encodage UTF-8</strong> : Vérifiez que l&#39;encodage des fichiers est bien en UTF-8.</li>
+<li><strong>Dépendances</strong> : Assurez-vous que toutes les bibliothèques nécessaires sont correctement installées.</li>
+</ul>
+<ol start="3">
+<li><strong>Référez-vous à la documentation</strong> :<br>Une documentation complète est incluse dans le projet. Vous pouvez la trouver dans le dossier <code>doc/javadoc</code>. Elle contient des explications détaillées sur les fonctionnalités et l&#39;utilisation de l&#39;application.</li>
+</ol>
+<p>Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet.</p>
+</details>
+<br>
 
-  <blockquote>
-    <p>[!NOTE]
-      Nous rappelons que les images proviennent d&#39;internet et ne correspondent pas à notre aspect.</p>
-  </blockquote>
-  <!-- A PROPOS -->
-
-  <h2 id="vi---remarques">VI - Remarques</h2>
-  <p>Si vous rencontrez des difficultés lors de l&#39;utilisation de l&#39;application, voici quelques étapes pour vous
-    aider à résoudre les problèmes :</p>
-  <br>
-  <details>
-    <summary> Les étapes à suivre </summary>
-
-    <ol>
-      <li>
-        <p><strong>Consultez les journaux d&#39;erreurs</strong> :<br>Les journaux d&#39;erreurs sont disponibles dans
-          le
-          dossier <code>data/erreur</code>. Ils contiennent des informations détaillées sur les erreurs rencontrées, ce
-          qui peut vous aider à identifier et résoudre les problèmes.</p>
-      </li>
-      <li>
-        <p><strong>Vérifiez la configuration de votre environnement</strong> :<br>Assurez-vous que votre environnement
-          est
-          correctement configuré, notamment :</p>
-      </li>
-    </ol>
-    <ul>
-      <li><strong>Version de Java</strong> : Utilisez une version compatible avec l&#39;application.</li>
-      <li><strong>Encodage UTF-8</strong> : Vérifiez que l&#39;encodage des fichiers est bien en UTF-8.</li>
-      <li><strong>Dépendances</strong> : Assurez-vous que toutes les bibliothèques nécessaires sont correctement
-        installées.</li>
-    </ul>
-    <ol start="3">
-      <li><strong>Référez-vous à la documentation</strong> :<br>Une documentation complète est incluse dans le projet.
-        Vous pouvez la trouver dans le dossier <code>doc/javadoc</code>. Elle contient des explications détaillées sur
-        les
-        fonctionnalités et l&#39;utilisation de l&#39;application.</li>
-    </ol>
-    <p>Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation
-      Javadoc incluse dans le projet.</p>
-  </details>
-  <br>
-
-  <blockquote>
-    <p>[!IMPORTANT]
-      N&#39;oubliez pas de consulter la documentation pour une meilleure compréhension des fonctionnalités et une
-      résolution efficace des problèmes, pensez et appliquez le RTFM (&quot;Read The Fine Manual&quot;).</p>
-  </blockquote>
-  <div align="center">
-    <a href="#sommaire">
-      <sub>↑ Retour en haut ↑</sub>
-    </a>
-  </div>
+<blockquote>
+<p>[!IMPORTANT]
+N&#39;oubliez pas de consulter la documentation pour une meilleure compréhension des fonctionnalités et une résolution efficace des problèmes, pensez et appliquez le RTFM (&quot;Read The Fine Manual&quot;). De plus un bouton d&#39;aide est également disponible sur l&#39;interface graphique.</p>
+</blockquote>
+<div align="center">
+  <a href="#sommaire">
+    <sub>↑ Retour en haut ↑</sub>
+  </a>
+</div>
 </body>
-
 </html>
