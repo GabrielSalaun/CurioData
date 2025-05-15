@@ -74,7 +74,7 @@ public class UIManagerConfigurateur {
      * Détermine la largeur par défaut de la fenêtre principale de l'application.
      * </p>
      */
-    private static final int APPLICATION_WIDTH = 1180;
+    private static final int APPLICATION_WIDTH = 1195;
 
     /**
      * Hauteur de l'application.
