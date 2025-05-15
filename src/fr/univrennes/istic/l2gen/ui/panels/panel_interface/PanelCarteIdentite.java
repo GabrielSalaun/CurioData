@@ -311,7 +311,7 @@ public class PanelCarteIdentite {
         // Création du JPanel elementsCI qui rassemble tous les éléments de la carte
         // d'identité
         elementCarteIdentite = new JPanel();
-        elementCarteIdentite.setBounds(1180, 0, 400, 720); // Position + dimensions du JPanel
+        elementCarteIdentite.setBounds(UIManagerConfigurateur.getApplicationWidth(), 0, 400, 720); // Position + dimensions du JPanel
         elementCarteIdentite.setLayout(new GridBagLayout()); // Création d'un GridBagLayout (Une grille personnalisable)
 
         layoutPresentation.fill = GridBagConstraints.HORIZONTAL; // Les éléments prennent le plus d'espace horizontal
