@@ -245,7 +245,7 @@ public class PanelResultat extends Scrollpane {
                     if (resolvedPath != null) {
                         image = new ImagePanel(resolvedPath, width, height); // Crée une nouvelle image SVG
                     }
-                } catch (Exception e) {
+                } catch (Exception _) {
                     throw new ErreurFatale(
                             "Veuillez vérifier que le fichier " + path + " existe bien dans le dossier data/diagramme",
                             PanelResultat.class,
@@ -264,17 +264,17 @@ public class PanelResultat extends Scrollpane {
         JButton sortButtonDepartement = new Boutons("Trier par Départements");
 
         // Ajout des écouteurs d'action pour les boutons de tri
-        sortButtonNom.addActionListener(e -> {
+        sortButtonNom.addActionListener(_ -> {
             methodeTri = "nom"; // Définit la méthode de tri par nom
             affichageResultats(); // Met à jour l'affichage des résultats
         });
 
-        sortButtonRegion.addActionListener(e -> {
+        sortButtonRegion.addActionListener(_ -> {
             methodeTri = "région"; // Définit la méthode de tri par région
             affichageResultats(); // Met à jour l'affichage des résultats
         });
 
-        sortButtonDepartement.addActionListener(e -> {
+        sortButtonDepartement.addActionListener(_ -> {
             methodeTri = "département"; // Définit la méthode de tri par département
             affichageResultats(); // Met à jour l'affichage des résultats
         });
@@ -364,7 +364,7 @@ public class PanelResultat extends Scrollpane {
                 BufferedImage img = convertFromSvg(filename, width, height);
                 ImageIcon icon = new ImageIcon(img);
                 setIcon(icon); // Définit l'icône du label
-            } catch (Exception e) {
+            } catch (Exception _) {
                 throw new ErreurFatale(
                         "Veuillez vérifier que le fichier " + filename + " existe bien dans le dossier data/diagramme",
                         PanelResultat.class,

@@ -285,7 +285,7 @@ public class InterfaceUtilisateur extends JPanel {
         helpButton.setBorder(BorderFactory.createEmptyBorder());
         helpButton.setBackground(UIManagerConfigurateur.getCouleurBackground2());
 
-        helpButton.addActionListener(e -> {
+        helpButton.addActionListener(_ -> {
             // Vérifie si le desktop est supporté et si l'action BROWSE est supportée
             // par le système d'exploitation
             Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;

@@ -311,7 +311,7 @@ La liste des musées regroupe les résultats correspondant aux critères de rech
     ![Barre de recherche](doc/gifs/BarreRecherche.gif)
 
 - **Utilisation d'une barre de recherche** :  
-    La barre de recherche intégrée permet de filtrer dynamiquement les critères disponibles (domaines thématiques, départements, régions, villes) dès la saisie de texte. Grâce à l'autocomplétion et à la mise à jour instantanée des résultats, l'utilisateur peut rapidement trouver et sélectionner les options pertinentes sans parcourir de longues listes. Cette fonctionnalité améliore considérablement l'expérience utilisateur en rendant la recherche plus rapide, intuitive et efficace.
+   La barre de recherche intégrée permet de filtrer dynamiquement les critères disponibles (domaines thématiques, départements, régions, villes) dès la saisie de texte. Grâce à l'autocomplétion et à la mise à jour instantanée des résultats, l'utilisateur peut rapidement trouver et sélectionner les options pertinentes sans parcourir de longues listes. Cette fonctionnalité améliore considérablement l'expérience utilisateur en rendant la recherche plus rapide, intuitive et efficace.
 
 ### B - Critères de filtrage avancés
 
@@ -525,6 +525,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 | **Hyprland on Arch Linux** | ☐              | ✔️          | ☐          |
 | **MacOS**                  | ✔️             | ☐           | ☐          |
 | **Fedora**                 | ✔️             | ☐           | ☐          |
+
 > [!NOTE]
 > Afin d'assurer une compatibilité optimale avec Windows et d'éviter les problèmes liés aux caractères spéciaux, tous les accents ont été supprimés dans les graphiques et les rapports générés à partir de la base de données. De plus, l'encodage UTF-8 est systématiquement appliqué lors de l'écriture des fichiers pour garantir une prise en charge correcte des caractères sur toutes les plateformes.
 
@@ -557,6 +558,7 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
   - **Suppression des doublons** : Élimination des incohérences telles que "Océanie/OCéanie" ou "Beaux-Arts/Beaux-arts".
 
 - **Amélioration de la présentation dans les JComboBox** :
+
   - **Ordre alphabétique** : Les éléments affichés dans les `JComboBox` sont désormais triés par ordre alphabétique, facilitant la recherche et la sélection des options.
   - **Découpage des domaines thématiques multiples** : Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
 
@@ -699,7 +701,7 @@ Si vous rencontrez des difficultés lors de l'utilisation de l'application, voic
 - **Dépendances** : Assurez-vous que toutes les bibliothèques nécessaires sont correctement installées.
 
 3. **Référez-vous à la documentation** :  
-   Une documentation complète est incluse dans le projet. Vous pouvez la trouver dans le dossier `doc/javadoc`. Elle contient des explications détaillées sur les fonctionnalités et l'utilisation de l'application.
+   Une documentation complète est incluse dans le projet. Vous pouvez la trouver dans le dossier `doc/javadoc` ou en cliquant [ici](doc/javadoc/index.html). Elle contient des explications détaillées sur les fonctionnalités et l'utilisation de l'application.
 
 Pour toute question ou assistance supplémentaire, nous vous invitons à consulter attentivement la documentation Javadoc incluse dans le projet.
 

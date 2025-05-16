@@ -124,7 +124,7 @@ public class PanelFinition extends JPanel {
      */
     public void actionListenerPanelFinition() {
         // Détection d'un clic sur le bouton "Visualiser les résultats"
-        visualiser.addActionListener(e -> {
+        visualiser.addActionListener(_ -> {
             // Lorsque le bouton est cliqué, on appelle l'affichage des résultats dans
             // PanelResultat
             donnees.museesCorrespondants();
@@ -132,7 +132,7 @@ public class PanelFinition extends JPanel {
         });
 
         // Détection d'un clic sur le bouton "Générer le rapport"
-        rapport.addActionListener(e -> {
+        rapport.addActionListener(_ -> {
             List<Musee> museesSelectionnees = donnees.getMuseesSelectionnes();
             if (museesSelectionnees.isEmpty()) {
                 // Si la liste est vide, on affiche un message d'erreur

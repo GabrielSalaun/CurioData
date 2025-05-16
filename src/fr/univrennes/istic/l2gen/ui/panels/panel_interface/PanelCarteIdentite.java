@@ -159,19 +159,9 @@ public class PanelCarteIdentite {
     private JPanel panelVisite;
 
     /**
-     * Conteneur des éléments du domaine thématique.
-     */
-    private Scrollpane scrollBarDomaineThem;
-
-    /**
      * Conteneur des éléments de l'histoire du musée.
      */
     private Scrollpane scrollBarHistoire;
-
-    /**
-     * Conteneur des thématiques du musée.
-     */
-    private Scrollpane scrollBarThem;
 
     /**
      * Bouton pour quitter la fenêtre.
@@ -187,11 +177,6 @@ public class PanelCarteIdentite {
      * Bouton d'accès à la localisation du musée.
      */
     private Boutons carteBouton;
-
-    /**
-     * Indique si le site web est accessible.
-     */
-    private boolean siteAccessible;
 
     /**
      * Règles de présentation du GridBagLayout.
@@ -484,7 +469,7 @@ public class PanelCarteIdentite {
             siteWeb = "https://" + siteWeb;
         }
 
-        siteAccessible = Traitements.checkWebSite(siteWeb); // Vérifier si le site web est accessible
+        boolean siteAccessible = Traitements.checkWebSite(siteWeb); // Vérifier si le site web est accessible
 
         // Si l'URL est accessible, alors créer son bouton d'accès, sinon créer un
         // bouton qui montre que le musée n'a pas de site
@@ -527,7 +512,7 @@ public class PanelCarteIdentite {
             panelinfosDeBase.setMaximumSize(new Dimension(400, 300)); // Taille maximale
 
             elementspanelInfosDeBase(); // Appeler méthode pour remplir le JPanel
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel d'informations de base.",
                     PanelCarteIdentite.class,
@@ -561,7 +546,7 @@ public class PanelCarteIdentite {
             panelAutreinfos = new JPanel(); // Création du JPanel
             panelAutreinfos.setLayout(new GridLayout(1, 2)); // Créer une grille de 1 ligne et 2 colonnes
             elementsPanelAutresInfos(); // Appeler la méthode pour remplir le JPanel
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel d'autres informations.",
                     PanelCarteIdentite.class,
@@ -594,7 +579,7 @@ public class PanelCarteIdentite {
             panelADecouvrir = new JPanel(); // Création du JPanel
             panelADecouvrir.setLayout(new GridLayout(1, 2)); // Créer une grille de 1 ligne et 2 colonnes
             elementsPanelADecouvrir(); // Appeler la méthode pour remplir le JPanel
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel à découvrir.",
                     PanelCarteIdentite.class,
@@ -627,7 +612,7 @@ public class PanelCarteIdentite {
             panelVisite = new JPanel(); // Créer le JPanel
             panelVisite.setLayout(new GridLayout(2, 1)); // Créer une grille de 2 lignes et 1 colonne
             elementsPanelVisiter(); // Lancer la méthode pour remplir le JPanel
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel à visiter.",
                     PanelCarteIdentite.class,
@@ -678,7 +663,7 @@ public class PanelCarteIdentite {
                         + "</div></html>");
 
         // Ajouter le JLabel avec les éléments du domaine thématique
-        scrollBarDomaineThem = new Scrollpane(domaineThematiqueJLabel,
+        Scrollpane scrollBarDomaineThem = new Scrollpane(domaineThematiqueJLabel,
                 ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, // Afficher la barre verticale seulement si nécessaire
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de barre horizontale
 
@@ -755,7 +740,7 @@ public class PanelCarteIdentite {
                 "<html><div style = 'width:150px'> &nbsp; <strong> Thème </strong>: " + theme + "</div></html>");
 
         // Ajout d'une scroll bar pour l'affichage des thèmes
-        scrollBarThem = new Scrollpane(themJLabel,
+        Scrollpane scrollBarThem = new Scrollpane(themJLabel,
                 ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, // Afficher la barre verticale seulement si nécessaire
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); // Ne pas afficher de barre horizontale
 
@@ -833,7 +818,7 @@ public class PanelCarteIdentite {
      * </p>
      */
     private void actionListenerButtonQuit() {
-        quit.addActionListener(e -> quitter());
+        quit.addActionListener(_ -> quitter());
     }
 
     /**
@@ -848,9 +833,8 @@ public class PanelCarteIdentite {
      */
     public void quitter() {
         mainFrame.remove(elementCarteIdentite); // Enlever la carte d'identité de l'affichage global
-        mainFrame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
-                                                                                                                        // la
-                                                                                                                        // fenêtre
+        // Redimensionner la fenêtre
+        mainFrame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight());
     }
 
     /**
@@ -873,7 +857,7 @@ public class PanelCarteIdentite {
      *                        l'URL dans le navigateur.
      */
     private void actionListenerButtonWeb() {
-        siteWebBoutons.addActionListener(e -> {
+        siteWebBoutons.addActionListener(_ -> {
             // Vérifier si le site web est accessible
             if (siteWeb == null || siteWeb.isEmpty()) {
                 throw new ErreurCritique(
@@ -889,13 +873,9 @@ public class PanelCarteIdentite {
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                 try { // Vérifier si l'URL est valide
                     desktop.browse(new URI(siteWeb));
-                } catch (Exception ex) {
-                    // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
-                    // pas supportée
-                    // throw new ErreurCritique(
-                    // "Veuillez vérifier l'URL fournie.",
-                    // PanelCarteIdentite.class,
-                    // new Exception("Erreur lors de l'ouverture du site web", ex));
+                } catch (Exception _) {
+                    // ne rien faire car il faut que le site web soit accessible meme si l'url est invalide
+                    // demande du client
                 }
             } else {
                 // L'exception est lancée si le site web n'est pas accessible ou si l'action
@@ -930,7 +910,7 @@ public class PanelCarteIdentite {
      *                        l'ouverture de l'URL de la carte dans le navigateur.
      */
     private void actionListenerButtonCarte() {
-        carteBouton.addActionListener(e -> {
+        carteBouton.addActionListener(_ -> {
             // Vérifier si les coordonnées sont valides
             if (coordonnees == null || coordonnees.isEmpty()) {
                 throw new ErreurCritique(
@@ -945,7 +925,7 @@ public class PanelCarteIdentite {
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                 try {
                     desktop.browse(new URI("https://www.google.com/maps/place/" + coordonnees));
-                } catch (Exception ex) {
+                } catch (Exception _) {
                     // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
                     // pas supportée
                     throw new ErreurCritique(
