@@ -30,6 +30,7 @@ import org.json.JSONException;
 import src.fr.univrennes.istic.l2gen.constants.Propriete;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurCritique;
 import src.fr.univrennes.istic.l2gen.exceptions.ErreurFatale;
+import src.fr.univrennes.istic.l2gen.service.importation.Importation;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelDescription;
 import src.fr.univrennes.istic.l2gen.ui.panels.panel_interface.PanelRecherche;
 
@@ -161,7 +162,7 @@ public class Traitements {
      */
     public void initialisation() {
         // Convertir le fichier JSON en fichier CSV
-        convertiseurJsonEnCSV(Propriete.getCheminFichierCsv()); // Convertir le fichier JSON en fichier CSV
+        convertiseurJsonEnCSV(); // Convertir le fichier JSON en fichier CSV
         recuperationDonnees(); // Récupérer les données du fichier CSV
 
         // Initialise la liste de tout les musées protégés.
@@ -194,9 +195,6 @@ public class Traitements {
      * d'interrompre le processus.
      * </p>
      *
-     * @param cheminFichier {@code String } le chemin absolu du fichier CSV à créer,
-     *                      si celui-ci n'existe pas encore.
-     *
      * @throws ErreurCritique si le contenu JSON source est nul ou invalide, ou si
      *                        une erreur de parsing survient.
      *
@@ -205,9 +203,15 @@ public class Traitements {
      * @see Propriete#getCheminFichierJson()
      * @see Propriete#getCheminFichierCsv()
      */
-    public void convertiseurJsonEnCSV(String cheminFichier) {
+    public void convertiseurJsonEnCSV() {
+
+        File fichierJSON = new File(Propriete.getCheminFichierJson());
+        if (!fichierJSON.exists()) { // Vérifie si le fichier JSON n'existe pas
+            Importation.telechargerJSON(Propriete.getCheminFichierJson()); // Télécharge le fichier JSON
+        }
+
         // Créer un objet File avec le chemin du fichier CSV
-        File fichierCSV = new File(cheminFichier);
+        File fichierCSV = new File(Propriete.getCheminFichierCsv());
         if (!fichierCSV.exists()) { // Vérifie si le fichier CSV n'existe pas
             String contenuJSON = lireFichier(Propriete.getCheminFichierJson()); // Lire le contenu du fichier JSON
             if (contenuJSON == null) { // Si le contenu du fichier JSON est null

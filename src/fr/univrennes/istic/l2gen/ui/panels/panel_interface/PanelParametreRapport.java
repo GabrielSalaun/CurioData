@@ -18,7 +18,7 @@ import src.fr.univrennes.istic.l2gen.ui.components.CheckBox;
 import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
 
 /**
- * La classe {@code PanelParametre} représente un panneau d'interface
+ * La classe {@code PanelParametreRapport} représente un panneau d'interface
  * utilisateur permettant de configurer les paramètres et générer un rapport
  * personnalisé.
  * <p>
@@ -48,7 +48,8 @@ import src.fr.univrennes.istic.l2gen.utilis.UIManagerConfigurateur;
  * @version 1.0
  * @see javax.swing.JPanel
  */
-public class PanelParametre extends JPanel {
+public class PanelParametreRapport extends JPanel {
+
     /**
      * Champ représentant la case à cocher pour afficher l'âge des musées.
      * <p>
@@ -173,7 +174,7 @@ public class PanelParametre extends JPanel {
      * @param panelDroit Le panneau de résultat où les résultats seront affichés.
      * @param frame      La fenêtre principale de l'application.
      */
-    public PanelParametre(Traitements donnees, PanelResultat panelDroit, JFrame frame) {
+    public PanelParametreRapport(Traitements donnees, PanelResultat panelDroit, JFrame frame) {
         this.donnees = donnees;
         this.panelDroit = panelDroit;
         this.frame = frame;
@@ -196,62 +197,99 @@ public class PanelParametre extends JPanel {
      * </p>
      */
     private void contenuConfigPanel() {
-        // Création d'un panneau avec une disposition en grille
-        // pour organiser les labels et les cases à cocher
-        JPanel panelInteraction = new JPanel(new GridLayout(0, 2, 0, 4));
-        // Configuration de la taille préférée du panneau
-        panelInteraction.setPreferredSize(new Dimension(340, 180));
+        JPanel panelInteraction = creerPanelInteraction(); // Création du panneau d'interaction
+        ajouterOptions(panelInteraction); // Ajout des options de statistiques
+        add(panelInteraction, BorderLayout.CENTER); // Ajout du panneau d'interaction au panneau principal
+    }
 
-        // Ajout des labels et des cases à cocher pour chaque option
+    /**
+     * Méthode permettant de créer un panneau d'interaction avec une grille.
+     * <p>
+     * Cette méthode crée un panneau avec une disposition en grille de 0 lignes et
+     * 2 colonnes, avec un espacement de 0 pixels entre les composants et 4 pixels
+     * entre les lignes.
+     * </p>
+     *
+     * @return Un panneau d'interaction configuré.
+     */
+    private JPanel creerPanelInteraction() {
+        // Création d'un panneau avec une grille de 0 lignes et 2 colonnes
+        // avec un espacement de 0 pixels entre les composants et 4 pixels entre
+        JPanel panelInteraction = new JPanel(new GridLayout(0, 2, 0, 4));
+        // Taille du panneau d'interaction
+        panelInteraction.setPreferredSize(new Dimension(340, 180));
+        return panelInteraction;
+    }
+
+    /**
+     * Méthode permettant d'ajouter les options de statistiques au panneau
+     * d'interaction.
+     * <p>
+     * Ajoute des labels et des cases à cocher pour chaque option de statistiques.
+     * </p>
+     *
+     * @param panelInteraction Le panneau d'interaction où les options seront ajoutées.
+     */
+    private void ajouterOptions(JPanel panelInteraction) {
+        // Création des labels et des cases à cocher pour chaque option
         JLabel ageMusee = new JLabel("  Âge des musées :");
-        ageMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(ageMusee); // Ajout du label
-        panelInteraction.add(ageMuseeCheckBox); // Ajout de la case à cocher
+        ageMuseeCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(ageMusee);
+        panelInteraction.add(ageMuseeCheckBox);
 
         JLabel nbMuseeDomaine = new JLabel("  Nombre de musées par domaine :");
-        nbMuseeDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(nbMuseeDomaine); // Ajout du label
-        panelInteraction.add(nbMuseeDomaineCheckBox); // Ajout de la case à cocher
+        nbMuseeDomaineCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(nbMuseeDomaine);
+        panelInteraction.add(nbMuseeDomaineCheckBox);
 
         JLabel nbMuseeRegion = new JLabel("  Nombre de musées par région :");
-        nbMuseeRegionCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(nbMuseeRegion); // Ajout du label
-        panelInteraction.add(nbMuseeRegionCheckBox); // Ajout de la case à cocher
+        nbMuseeRegionCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(nbMuseeRegion);
+        panelInteraction.add(nbMuseeRegionCheckBox);
 
         JLabel nbMuseeDepartement = new JLabel("  Nombre de musées par département :");
-        nbMuseeDepartementCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(nbMuseeDepartement); // Ajout du label
-        panelInteraction.add(nbMuseeDepartementCheckBox); // Ajout de la case à cocher
+        nbMuseeDepartementCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(nbMuseeDepartement);
+        panelInteraction.add(nbMuseeDepartementCheckBox);
 
         JLabel graphiqueDomaine = new JLabel("  Graphique Domaines:");
-        graphiqueDomaineCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(graphiqueDomaine); // Ajout du label
-        panelInteraction.add(graphiqueDomaineCheckBox); // Ajout de la case à cocher
+        graphiqueDomaineCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(graphiqueDomaine);
+        panelInteraction.add(graphiqueDomaineCheckBox);
 
         JLabel graphiqueCritere = new JLabel("  Graphique Critères:");
-        graphiqueCritereCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(graphiqueCritere); // Ajout du label
-        panelInteraction.add(graphiqueCritereCheckBox); // Ajout de la case à cocher
+        graphiqueCritereCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(graphiqueCritere);
+        panelInteraction.add(graphiqueCritereCheckBox);
 
         JLabel graphiqueAge = new JLabel("  Graphique Ages :");
-        graphiqueAgeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(graphiqueAge); // Ajout du label
-        panelInteraction.add(graphiqueAgeCheckBox); // Ajout de la case à cocher
+        graphiqueAgeCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(graphiqueAge);
+        panelInteraction.add(graphiqueAgeCheckBox);
 
         JLabel listeMusee = new JLabel("  Liste détaillées (Nom, URL) :");
-        listeMuseeCheckBox = new CheckBox(20, UIManagerConfigurateur.getCouleurElements(),
-                UIManagerConfigurateur.getCouleurBackground3(), UIManagerConfigurateur.getCouleurBackground1());
-        panelInteraction.add(listeMusee); // Ajout du label
-        panelInteraction.add(listeMuseeCheckBox); // Ajout de la case à cocher
+        listeMuseeCheckBox = creerCheckBox(); // Création de la case à cocher
+        panelInteraction.add(listeMusee);
+        panelInteraction.add(listeMuseeCheckBox);
+    }
 
-        add(panelInteraction, BorderLayout.CENTER); // Ajout du panneau de configuration au panneau principal
+    /**
+     * Méthode permettant de créer une case à cocher avec des couleurs
+     * personnalisées.
+     * <p>
+     * Cette méthode crée une instance de {@code CheckBox} avec des couleurs
+     * spécifiques pour le texte, le fond et la bordure.
+     * </p>
+     *
+     * @return Une instance de {@code CheckBox} configurée.
+     */
+    private CheckBox creerCheckBox() {
+        // Création d'une case à cocher avec des couleurs personnalisées
+        return new CheckBox(
+                20,
+                UIManagerConfigurateur.getCouleurElements(),
+                UIManagerConfigurateur.getCouleurBackground3(),
+                UIManagerConfigurateur.getCouleurBackground1());
     }
 
     /**
@@ -263,77 +301,119 @@ public class PanelParametre extends JPanel {
      * </p>
      */
     public void contenuPanel() {
+        // Création d'un label d'instructions
         JLabel statistiques = new JLabel("  Veuillez cocher les cases pour les faire apparaître dans le rapport :");
-        statistiques.setPreferredSize(new Dimension(300, 50));
+        statistiques.setPreferredSize(new Dimension(300, 50)); // Taille du label
         add(statistiques, BorderLayout.NORTH);
 
+        // Création d'un bouton pour générer le rapport
         Boutons rapport = new Boutons("  Générer le rapport");
-        rapport.setPreferredSize(new Dimension(300, 50));
+        rapport.setPreferredSize(new Dimension(300, 50)); // Taille du bouton
         add(rapport, BorderLayout.SOUTH);
 
-        // Ajout des listeners pour les cases à cocher
-        ageMuseeCheckBox.addActionListener(e -> generateur.setAfficherAgesMusees(ageMuseeCheckBox.isSelected()));
-        nbMuseeDomaineCheckBox
-                .addActionListener(e -> generateur.setAfficherNbMuseesDomaines(nbMuseeDomaineCheckBox.isSelected()));
-        nbMuseeRegionCheckBox
-                .addActionListener(e -> generateur.setAfficherNbMuseesRegions(nbMuseeRegionCheckBox.isSelected()));
-        nbMuseeDepartementCheckBox.addActionListener(
-                e -> generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected()));
-        graphiqueDomaineCheckBox
-                .addActionListener(e -> generateur.setAfficherGraphiqueDomaine(graphiqueDomaineCheckBox.isSelected()));
-        graphiqueCritereCheckBox
-                .addActionListener(e -> generateur.setAfficherGraphiqueCritere(graphiqueCritereCheckBox.isSelected()));
-        graphiqueAgeCheckBox.addActionListener(e -> generateur.setAfficherGraphiqueAge(graphiqueAgeCheckBox.isSelected()));
-        listeMuseeCheckBox.addActionListener(e -> generateur.setAfficherListeMusees(listeMuseeCheckBox.isSelected()));
+        ajouterListenersCheckBox(); // Ajout des écouteurs d'action aux cases à cocher
+        ajouterListenerBoutonRapport(rapport); // Ajout de l'écouteur d'action au bouton de génération de rapport
+    }
 
-        // Listener pour le bouton de génération de rapport
-        rapport.addActionListener(e -> {
+    /**
+     * Méthode permettant d'ajouter des écouteurs d'action aux cases à cocher.
+     * <p>
+     * Ces écouteurs mettent à jour les paramètres du générateur de rapport
+     * en fonction des cases à cocher sélectionnées par l'utilisateur.
+     * </p>
+     */
+    private void ajouterListenersCheckBox() {
+        // Ajout d'écouteurs d'action aux cases à cocher
+        ageMuseeCheckBox.addActionListener(_ -> generateur.setAfficherAgesMusees(ageMuseeCheckBox.isSelected()));
+        nbMuseeDomaineCheckBox
+                .addActionListener(_ -> generateur.setAfficherNbMuseesDomaines(nbMuseeDomaineCheckBox.isSelected()));
+        nbMuseeRegionCheckBox
+                .addActionListener(_ -> generateur.setAfficherNbMuseesRegions(nbMuseeRegionCheckBox.isSelected()));
+        nbMuseeDepartementCheckBox.addActionListener(
+                _ -> generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected()));
+        graphiqueDomaineCheckBox
+                .addActionListener(_ -> generateur.setAfficherGraphiqueDomaine(graphiqueDomaineCheckBox.isSelected()));
+        graphiqueCritereCheckBox
+                .addActionListener(_ -> generateur.setAfficherGraphiqueCritere(graphiqueCritereCheckBox.isSelected()));
+        graphiqueAgeCheckBox
+                .addActionListener(_ -> generateur.setAfficherGraphiqueAge(graphiqueAgeCheckBox.isSelected()));
+        listeMuseeCheckBox.addActionListener(_ -> generateur.setAfficherListeMusees(listeMuseeCheckBox.isSelected()));
+    }
+
+    /**
+     * Ajoute un écouteur d'action au bouton de génération de rapport.
+     * <p>
+     * Lorsque le bouton est cliqué, il génère un rapport HTML en fonction des
+     * critères sélectionnés par l'utilisateur et l'ouvre dans le navigateur par
+     * défaut.
+     * </p>
+     *
+     * @param rapport Le bouton de génération de rapport.
+     */
+    private void ajouterListenerBoutonRapport(Boutons rapport) {
+        // Ajout d'un écouteur d'action au bouton de génération de rapport
+        rapport.addActionListener(_ -> {
+            // génération du rapport HTML
             String rapportHTML = generateur.genererRapportHTML("Rapport",
                     "Rapport de l'application CurioData, d'après vos critères.");
-            donnees.museesCorrespondants(); // Appel de la méthode pour obtenir les musées correspondants
-            panelDroit.affichageResultats(); // Affichage des résultats dans le panneau de droite
+            donnees.museesCorrespondants(); // Récupération des musées correspondants
+            panelDroit.affichageResultats(); // Affichage des résultats
             generateur.enregistrerRapport(rapportHTML); // Enregistrement du rapport HTML
 
-            // Ouverture du fichier HTML généré dans le navigateur par défaut
             File htmlFile = new File(Propriete.getCheminFichierRapportHtml());
             try {
-
-                // Vérification du système d'exploitation
-                String os = System.getProperty("os.name").toLowerCase();
-                boolean firefoxLance = false; // Variable pour vérifier si Firefox a été lancé
-
-                // Lancement de Firefox si disponible, sinon ouvrir avec le navigateur par
-                // défaut
-                // Si windows et que le chemin de Firefox existe
-                if (os.contains("win") && new File(Propriete.getCheminFichierFirefoxWindows()).exists()) {
-                    Runtime.getRuntime().exec(new String[] { Propriete.getCheminFichierFirefoxWindows(), htmlFile.getAbsolutePath() });
-                    firefoxLance = true;
-
-                    // Si Linux et que le chemin de Firefox existe
-                } else if (os.contains("linux") && new File(Propriete.getCheminFichierFirefoxLinux()).exists()) { // Linux
-                    Runtime.getRuntime().exec(new String[] { Propriete.getCheminFichierFirefoxLinux(), htmlFile.getAbsolutePath() });
-                    firefoxLance = true;
-
-                    // Si Mac et que le chemin de Firefox existe
-                } else if (os.contains("mac") && new File(Propriete.getCheminFichierFirefoxMac()).exists()) { // Mac
-                    Runtime.getRuntime().exec(new String[] { Propriete.getCheminFichierFirefoxMac(), htmlFile.getAbsolutePath() });
-                    firefoxLance = true;
-                }
-
-                // Si Firefox n'est pas disponible, ouvrir avec le navigateur par défaut
-                if (!firefoxLance) {
-                    Desktop.getDesktop().browse(htmlFile.toURI());
-                }
-
+                // Ouverture du rapport HTML dans le navigateur par défaut
+                ouvrirRapportDansNavigateur(htmlFile);
             } catch (IOException ex) {
-                throw new ErreurCritique("Veuillez vérifier le code", PanelParametre.class,
+                throw new ErreurCritique("Veuillez vérifier le code", PanelParametreRapport.class,
                         new IOException("Erreur d'ouverture du fichier HTML"));
             } catch (Exception ex) {
-                throw new ErreurCritique("Veuillez vérifier le code", PanelParametre.class,
+                throw new ErreurCritique("Veuillez vérifier le code", PanelParametreRapport.class,
                         new IOException("Erreur inattendue lors de l'ouverture du fichier HTML"));
             } finally {
-                frame.dispose(); // Ferme la fenêtre après la génération du rapport
+                frame.dispose();
             }
         });
+    }
+
+    /**
+     * Ouvre le rapport HTML généré dans le navigateur par défaut de l'utilisateur.
+     * <p>
+     * Cette méthode vérifie le système d'exploitation de l'utilisateur et utilise
+     * la commande appropriée pour ouvrir le fichier HTML dans le navigateur.
+     * </p>
+     *
+     * @param htmlFile Le fichier HTML à ouvrir.
+     * @throws IOException Si une erreur se produit lors de l'ouverture du fichier.
+     */
+    private void ouvrirRapportDansNavigateur(File htmlFile) throws IOException {
+        // Vérification du système d'exploitation et ouverture du fichier HTML
+        String os = System.getProperty("os.name").toLowerCase();
+        boolean firefoxLance = false; // Indicateur pour savoir si Firefox a été lancé
+
+        // vérification de Windows, Linux ou MacOS
+        if (os.contains("win") && new File(Propriete.getCheminFichierFirefoxWindows()).exists()) {
+            // Lancement de Firefox sur Windows
+            Runtime.getRuntime()
+                    .exec(new String[] { Propriete.getCheminFichierFirefoxWindows(), htmlFile.getAbsolutePath() });
+            firefoxLance = true; // Indicateur mis à jour
+
+        } else if (os.contains("linux") && new File(Propriete.getCheminFichierFirefoxLinux()).exists()) {
+            // Lancement de Firefox sur Linux
+            Runtime.getRuntime()
+                    .exec(new String[] { Propriete.getCheminFichierFirefoxLinux(), htmlFile.getAbsolutePath() });
+            firefoxLance = true;
+
+        } else if (os.contains("mac") && new File(Propriete.getCheminFichierFirefoxMac()).exists()) {
+            // Lancement de Firefox sur MacOS
+            Runtime.getRuntime()
+                    .exec(new String[] { Propriete.getCheminFichierFirefoxMac(), htmlFile.getAbsolutePath() });
+            firefoxLance = true; // Indicateur mis à jour
+        }
+
+        if (!firefoxLance) {
+            // Si Firefox n'est pas lancé, ouvrir le fichier HTML dans le navigateur par défaut
+            Desktop.getDesktop().browse(htmlFile.toURI());
+        }
     }
 }

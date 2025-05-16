@@ -99,6 +99,7 @@ L'interface graphique est divisée en deux sections principales, nous allons com
 
   - Sélectionnez parmi une liste de domaines thématiques.
   - Filtrez par département, région ou ville.
+  - Le champ de sélection **Nom officiel** (JComboBox) permet de rechercher rapidement un musée précis par son nom. En sélectionnant un musée, vous accédez instantanément à des informations détaillées via la carte d'identité dédiée. Pour en savoir plus, consultez la section [Carte d'identité des musées](#e---carte-didentité-des-musées).
   - Activez le **bouton à bascule** pour inclure uniquement les musées historiques ou pour inclure tous les musées.
   - Deux boutons sont disponibles :
     - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.
@@ -524,6 +525,8 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 | **Hyprland on Arch Linux** | ☐              | ✔️          | ☐          |
 | **MacOS**                  | ✔️             | ☐           | ☐          |
 | **Fedora**                 | ✔️             | ☐           | ☐          |
+> [!NOTE]
+> Afin d'assurer une compatibilité optimale avec Windows et d'éviter les problèmes liés aux caractères spéciaux, tous les accents ont été supprimés dans les graphiques et les rapports générés à partir de la base de données. De plus, l'encodage UTF-8 est systématiquement appliqué lors de l'écriture des fichiers pour garantir une prise en charge correcte des caractères sur toutes les plateformes.
 
 > [!WARNING]
 > Actuellement, la meilleure version d'OS pour une expérience sans bug est Windows 11. La compatibilité n'est pas encore parfaite. Des tests approfondis, réalisés par des experts dans ce domaine, seraient nécessaires pour garantir une expérience utilisateur optimale sur tous les systèmes d'exploitation.
@@ -541,6 +544,9 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
 - **Régénération automatique de la base de données** :  
   En cas de suppression du fichier `musees.csv`, celui-ci est automatiquement régénéré à partir `musee-de-france-base-musee.json`.
 
+- **Importation automatique du fichier JSON** :  
+  Si le fichier `musee-de-france-base-musee.json` est manquant lors du lancement de l'application, celui-ci sera automatiquement importé et ajouté au projet. Cette fonctionnalité garantit que la base de données des musées reste toujours disponible, même en cas de suppression ou de déplacement accidentel du fichier source.
+
 - **Génération du rapport en PDF** :  
   À la fin du rapport, une option "Export to PDF" est disponible. En cliquant sur ce bouton, vous pouvez générer une version PDF du rapport.
 
@@ -555,19 +561,13 @@ Informations détaillées accessibles en cliquant sur un musée dans la liste, o
   - **Découpage des domaines thématiques multiples** : Les musées ayant plusieurs domaines thématiques voient désormais ces derniers séparés et affichés individuellement dans les `JComboBox`. Cela permet une meilleure lisibilité et une sélection plus précise des critères.
 
 - **Bouton Help** :
-    Un bouton dédié permet de générer et d’ouvrir automatiquement une version HTML du README, accessible sans connexion Internet.
+  Un bouton dédié dans l'application permet de générer et d’ouvrir automatiquement une version HTML du présent README. Ce fichier, nommé `readme.html`, est accessible hors connexion et offre une consultation facilitée de la documentation, même sans accès à Internet.
 
 - **Détection automatique du système d'exploitation pour lancer Firefox** :
-  L'application détecte automatiquement le système d'exploitation utilisé (Windows, macOS ou Linux) afin de lancer Mozilla Firefox pour l'affichage du rapport. Cette détection garantit une expérience utilisateur cohérente, quel que soit l'environnement.
-
-  - **Windows**
-  - **macOS**
-  - **Linux**
-
-  Si Firefox n'est pas installé ou détecté, le navigateur web par défaut de l'ordinateur est lancé.
+  L'application détecte automatiquement le système d'exploitation utilisé (Windows, macOS ou Linux) afin de lancer Mozilla Firefox pour l'affichage du rapport. Si Firefox n'est pas installé ou détecté, le navigateur web par défaut de l'ordinateur est lancé.
 
   > [!TIP]
-  > Cette détection automatique permet d'assurer la compatibilité du rapport avec le navigateur recommandé, sans intervention manuelle de l'utilisateur.
+  > Cette détection automatique permet d'assurer la compatibilité du rapport avec le navigateur recommandé, sans intervention manuelle de l'utilisateur. Cela permet d'éviter des bugs graphiques des diagrammes.
 
 <!-- BIBLIOTHEQUES UTILISEES -->
 

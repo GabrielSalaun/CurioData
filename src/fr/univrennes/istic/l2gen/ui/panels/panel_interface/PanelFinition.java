@@ -143,7 +143,7 @@ public class PanelFinition extends JPanel {
                 // Sinon, on ouvre une nouvelle fenêtre pour générer le rapport
                 JFrame frame = new JFrame(UIManagerConfigurateur.getApplicationNom());
                 // Création d'un nouveau panneau de paramètres
-                frame.add(new PanelParametre(donnees, panelDroit, frame));
+                frame.add(new PanelParametreRapport(donnees, panelDroit, frame));
 
                 frame.setLayout(new GridLayout()); // Mise en forme de la fenêtre
                 // Définition de la taille de la fenêtre
