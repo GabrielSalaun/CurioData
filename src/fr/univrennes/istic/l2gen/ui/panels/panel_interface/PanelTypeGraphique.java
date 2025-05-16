@@ -126,7 +126,7 @@ public class PanelTypeGraphique extends JPanel {
         faisceauVertical = new Boutons("<html><div style='text-align: center'>Faisceau<br>Vertical</div></html>");
 
         // Ajouter des actions listeners pour chaque bouton
-        camembert.addActionListener(_ -> {
+        camembert.addActionListener(a -> {
             // Mettre à jour le type de diagramme et le panneau de description
             typeDiagramme = DiagType.DIAGCAMEMBERTS;
             if (panelDescription != null) {
@@ -134,7 +134,7 @@ public class PanelTypeGraphique extends JPanel {
             }
         });
 
-        faisceauHorizontal.addActionListener(_ -> {
+        faisceauHorizontal.addActionListener(a -> {
             // Mettre à jour le type de diagramme et le panneau de description
             typeDiagramme = DiagType.DIAGBARRES;
             if (panelDescription != null) {
@@ -142,7 +142,7 @@ public class PanelTypeGraphique extends JPanel {
             }
         });
 
-        faisceauVertical.addActionListener(_ -> {
+        faisceauVertical.addActionListener(a -> {
             // Mettre à jour le type de diagramme et le panneau de description
             typeDiagramme = DiagType.DIAGCOLONNES;
             if (panelDescription != null) {

@@ -94,11 +94,11 @@ public class TraitementsExceptions {
         if ("ERREUR FONCTIONNELLE".equals(typeException)) {
             messageErreur = message;
         }
-        
+
         ImageIcon iconErreur = null; // Icône d'erreur par défaut
         try {
             iconErreur = new ImageIcon(Propriete.getCheminFichierCroix()); // Icône d'erreur
-        } catch (Exception _) {
+        } catch (Exception e) {
             iconErreur = new ImageIcon(); // Icône d'erreur par défaut
         }
 
@@ -115,7 +115,7 @@ public class TraitementsExceptions {
         panel.setBackground(UIManagerConfigurateur.getCouleurBackground2());
         // Création et affichage de la boîte de dialogue
         JDialog dialogue = panel.createDialog(null, typeException); // titre de la fenêtre
-        boutonOk.addActionListener(_ -> dialogue.dispose()); // Action du bouton OK pour fermer la boîte de dialogue
+        boutonOk.addActionListener(a -> dialogue.dispose()); // Action du bouton OK pour fermer la boîte de dialogue
         dialogue.setLocationRelativeTo(null); // Centrer la boîte de dialogue sur l'écran
         dialogue.setVisible(true); // Affichage de la boîte de dialogue
     }
@@ -260,9 +260,9 @@ public class TraitementsExceptions {
                 // Appel de la méthode de la classe parente pour traiter l'événement
                 // et gérer les exceptions
                 super.dispatchEvent(event);
-            } catch (ErreurFonctionnelle _) {
+            } catch (ErreurFonctionnelle e) {
                 // Rien à faire ici, l'erreur fonctionnelle est gérée dans la classe
-            } catch (Throwable _) {
+            } catch (Throwable e) {
                 // Rien à faire ici, l'erreur est gérée dans la classe
             }
         }

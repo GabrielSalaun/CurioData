@@ -228,7 +228,8 @@ public class PanelParametreRapport extends JPanel {
      * Ajoute des labels et des cases à cocher pour chaque option de statistiques.
      * </p>
      *
-     * @param panelInteraction Le panneau d'interaction où les options seront ajoutées.
+     * @param panelInteraction Le panneau d'interaction où les options seront
+     *                         ajoutées.
      */
     private void ajouterOptions(JPanel panelInteraction) {
         // Création des labels et des cases à cocher pour chaque option
@@ -324,20 +325,20 @@ public class PanelParametreRapport extends JPanel {
      */
     private void ajouterListenersCheckBox() {
         // Ajout d'écouteurs d'action aux cases à cocher
-        ageMuseeCheckBox.addActionListener(_ -> generateur.setAfficherAgesMusees(ageMuseeCheckBox.isSelected()));
+        ageMuseeCheckBox.addActionListener(a -> generateur.setAfficherAgesMusees(ageMuseeCheckBox.isSelected()));
         nbMuseeDomaineCheckBox
-                .addActionListener(_ -> generateur.setAfficherNbMuseesDomaines(nbMuseeDomaineCheckBox.isSelected()));
+                .addActionListener(a -> generateur.setAfficherNbMuseesDomaines(nbMuseeDomaineCheckBox.isSelected()));
         nbMuseeRegionCheckBox
-                .addActionListener(_ -> generateur.setAfficherNbMuseesRegions(nbMuseeRegionCheckBox.isSelected()));
+                .addActionListener(a -> generateur.setAfficherNbMuseesRegions(nbMuseeRegionCheckBox.isSelected()));
         nbMuseeDepartementCheckBox.addActionListener(
-                _ -> generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected()));
+                a -> generateur.setAfficherNbMuseesDepartements(nbMuseeDepartementCheckBox.isSelected()));
         graphiqueDomaineCheckBox
-                .addActionListener(_ -> generateur.setAfficherGraphiqueDomaine(graphiqueDomaineCheckBox.isSelected()));
+                .addActionListener(a -> generateur.setAfficherGraphiqueDomaine(graphiqueDomaineCheckBox.isSelected()));
         graphiqueCritereCheckBox
-                .addActionListener(_ -> generateur.setAfficherGraphiqueCritere(graphiqueCritereCheckBox.isSelected()));
+                .addActionListener(a -> generateur.setAfficherGraphiqueCritere(graphiqueCritereCheckBox.isSelected()));
         graphiqueAgeCheckBox
-                .addActionListener(_ -> generateur.setAfficherGraphiqueAge(graphiqueAgeCheckBox.isSelected()));
-        listeMuseeCheckBox.addActionListener(_ -> generateur.setAfficherListeMusees(listeMuseeCheckBox.isSelected()));
+                .addActionListener(a -> generateur.setAfficherGraphiqueAge(graphiqueAgeCheckBox.isSelected()));
+        listeMuseeCheckBox.addActionListener(a -> generateur.setAfficherListeMusees(listeMuseeCheckBox.isSelected()));
     }
 
     /**
@@ -352,7 +353,7 @@ public class PanelParametreRapport extends JPanel {
      */
     private void ajouterListenerBoutonRapport(Boutons rapport) {
         // Ajout d'un écouteur d'action au bouton de génération de rapport
-        rapport.addActionListener(_ -> {
+        rapport.addActionListener(a -> {
             // génération du rapport HTML
             String rapportHTML = generateur.genererRapportHTML("Rapport",
                     "Rapport de l'application CurioData, d'après vos critères.");
@@ -412,7 +413,8 @@ public class PanelParametreRapport extends JPanel {
         }
 
         if (!firefoxLance) {
-            // Si Firefox n'est pas lancé, ouvrir le fichier HTML dans le navigateur par défaut
+            // Si Firefox n'est pas lancé, ouvrir le fichier HTML dans le navigateur par
+            // défaut
             Desktop.getDesktop().browse(htmlFile.toURI());
         }
     }

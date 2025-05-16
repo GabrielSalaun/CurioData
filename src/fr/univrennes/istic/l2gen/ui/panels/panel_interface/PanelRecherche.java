@@ -396,7 +396,7 @@ public class PanelRecherche extends JPanel {
      */
     public void setActionListener() {
         // Ajout d'actions listeners pour le JComboBox de thématiques
-        comboDomaineThematique.addActionListener(_ -> {
+        comboDomaineThematique.addActionListener(a -> {
             String s = (String) comboDomaineThematique.getSelectedItem();
             if (!resetting) {
                 panelDescription.ajoutDomaineThematique(s);
@@ -404,7 +404,7 @@ public class PanelRecherche extends JPanel {
             }
         });
         // Ajout d'actions listeners pour le JComboBox de départements
-        comboDepartements.addActionListener(_ -> {
+        comboDepartements.addActionListener(a -> {
             String s = (String) comboDepartements.getSelectedItem();
             if (!resetting) {
                 panelDescription.ajoutDepartement(s);
@@ -412,7 +412,7 @@ public class PanelRecherche extends JPanel {
             }
         });
         // Ajout d'actions listeners pour le JComboBox de régions
-        comboRegions.addActionListener(_ -> {
+        comboRegions.addActionListener(a -> {
             String s = (String) comboRegions.getSelectedItem();
             if (!resetting) {
                 panelDescription.ajoutRegion(s);
@@ -420,7 +420,7 @@ public class PanelRecherche extends JPanel {
             }
         });
         // Ajout d'actions listeners pour le JCombobox de villes
-        comboVilles.addActionListener(_ -> {
+        comboVilles.addActionListener(a -> {
             String s = (String) comboVilles.getSelectedItem();
             if (!resetting) {
                 panelDescription.ajoutVille(s);
@@ -428,7 +428,7 @@ public class PanelRecherche extends JPanel {
             }
         });
         // Ajout d'actions listeners pour le JCombobox des Noms
-        comboNoms.addActionListener(_ -> {
+        comboNoms.addActionListener(a -> {
             String s = (String) comboNoms.getSelectedItem();
             if (!resetting) {
                 panelDescription.ajoutNom(s);
@@ -436,13 +436,13 @@ public class PanelRecherche extends JPanel {
             }
         });
         // Ajout d'actions listeners pour le boutons aléatoires
-        aleatoireButton.addActionListener(_ -> {
+        aleatoireButton.addActionListener(a -> {
             resetButton.doClick();
 
             Traitements tempDonnees = new Traitements(); // Récupération des données
             tempDonnees.recuperationDonnees(); // Récupération des données
             List<Musee> listeMusee = tempDonnees.getMusees(); // Récupération de la liste des musées
-            
+
             String theme;
             String departement;
             String region;
@@ -476,7 +476,7 @@ public class PanelRecherche extends JPanel {
             panelDescription.ajoutNom(nom);
             comboNoms.removeItem(nom);
         });
-        resetButton.addActionListener(_ -> {
+        resetButton.addActionListener(a -> {
             panelDescription.reset(); // reset de la description
 
             // Reactualise le panel recherche pour update les comboBox

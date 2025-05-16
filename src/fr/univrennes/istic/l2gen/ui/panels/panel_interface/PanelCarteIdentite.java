@@ -296,7 +296,9 @@ public class PanelCarteIdentite {
         // Création du JPanel elementsCI qui rassemble tous les éléments de la carte
         // d'identité
         elementCarteIdentite = new JPanel();
-        elementCarteIdentite.setBounds(UIManagerConfigurateur.getApplicationWidth(), 0, 400, 720); // Position + dimensions du JPanel
+        elementCarteIdentite.setBounds(UIManagerConfigurateur.getApplicationWidth(), 0, 400, 720); // Position +
+                                                                                                   // dimensions du
+                                                                                                   // JPanel
         elementCarteIdentite.setLayout(new GridBagLayout()); // Création d'un GridBagLayout (Une grille personnalisable)
 
         layoutPresentation.fill = GridBagConstraints.HORIZONTAL; // Les éléments prennent le plus d'espace horizontal
@@ -512,7 +514,7 @@ public class PanelCarteIdentite {
             panelinfosDeBase.setMaximumSize(new Dimension(400, 300)); // Taille maximale
 
             elementspanelInfosDeBase(); // Appeler méthode pour remplir le JPanel
-        } catch (Exception _) {
+        } catch (Exception e) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel d'informations de base.",
                     PanelCarteIdentite.class,
@@ -546,7 +548,7 @@ public class PanelCarteIdentite {
             panelAutreinfos = new JPanel(); // Création du JPanel
             panelAutreinfos.setLayout(new GridLayout(1, 2)); // Créer une grille de 1 ligne et 2 colonnes
             elementsPanelAutresInfos(); // Appeler la méthode pour remplir le JPanel
-        } catch (Exception _) {
+        } catch (Exception e) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel d'autres informations.",
                     PanelCarteIdentite.class,
@@ -579,7 +581,7 @@ public class PanelCarteIdentite {
             panelADecouvrir = new JPanel(); // Création du JPanel
             panelADecouvrir.setLayout(new GridLayout(1, 2)); // Créer une grille de 1 ligne et 2 colonnes
             elementsPanelADecouvrir(); // Appeler la méthode pour remplir le JPanel
-        } catch (Exception _) {
+        } catch (Exception e) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel à découvrir.",
                     PanelCarteIdentite.class,
@@ -612,7 +614,7 @@ public class PanelCarteIdentite {
             panelVisite = new JPanel(); // Créer le JPanel
             panelVisite.setLayout(new GridLayout(2, 1)); // Créer une grille de 2 lignes et 1 colonne
             elementsPanelVisiter(); // Lancer la méthode pour remplir le JPanel
-        } catch (Exception _) {
+        } catch (Exception e) {
             throw new ErreurFatale(
                     "Veuillez vérifier l'initialisation du panel à visiter.",
                     PanelCarteIdentite.class,
@@ -818,7 +820,7 @@ public class PanelCarteIdentite {
      * </p>
      */
     private void actionListenerButtonQuit() {
-        quit.addActionListener(_ -> quitter());
+        quit.addActionListener(a -> quitter());
     }
 
     /**
@@ -857,7 +859,7 @@ public class PanelCarteIdentite {
      *                        l'URL dans le navigateur.
      */
     private void actionListenerButtonWeb() {
-        siteWebBoutons.addActionListener(_ -> {
+        siteWebBoutons.addActionListener(a -> {
             // Vérifier si le site web est accessible
             if (siteWeb == null || siteWeb.isEmpty()) {
                 throw new ErreurCritique(
@@ -873,8 +875,9 @@ public class PanelCarteIdentite {
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                 try { // Vérifier si l'URL est valide
                     desktop.browse(new URI(siteWeb));
-                } catch (Exception _) {
-                    // ne rien faire car il faut que le site web soit accessible meme si l'url est invalide
+                } catch (Exception e) {
+                    // ne rien faire car il faut que le site web soit accessible meme si l'url est
+                    // invalide
                     // demande du client
                 }
             } else {
@@ -910,7 +913,7 @@ public class PanelCarteIdentite {
      *                        l'ouverture de l'URL de la carte dans le navigateur.
      */
     private void actionListenerButtonCarte() {
-        carteBouton.addActionListener(_ -> {
+        carteBouton.addActionListener(a -> {
             // Vérifier si les coordonnées sont valides
             if (coordonnees == null || coordonnees.isEmpty()) {
                 throw new ErreurCritique(
@@ -925,7 +928,7 @@ public class PanelCarteIdentite {
             if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
                 try {
                     desktop.browse(new URI("https://www.google.com/maps/place/" + coordonnees));
-                } catch (Exception _) {
+                } catch (Exception e) {
                     // L'exception est lancée si l'URI est mal formée ou si l'action BROWSE n'est
                     // pas supportée
                     throw new ErreurCritique(

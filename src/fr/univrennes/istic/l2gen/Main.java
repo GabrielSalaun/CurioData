@@ -67,7 +67,7 @@ public class Main {
             interfaceUtilisateur.setTraitement(donnees);
             interfaceUtilisateur.initialisation();
 
-        } catch (ErreurFatale | ErreurCritique | ErreurFonctionnelle _) {
+        } catch (ErreurFatale | ErreurCritique | ErreurFonctionnelle e) {
             // Gérer les exceptions critiques ou fatales sans les afficher dans la console.
             // Les erreurs sont gérées par les classes respectives pour offrir un retour
             // d'information plus précis dans l'interface utilisateur.
