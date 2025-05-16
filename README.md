@@ -102,8 +102,11 @@ L'interface graphique est divisée en deux sections principales, nous allons com
   - Le champ de sélection **Nom officiel** (JComboBox) permet de rechercher rapidement un musée précis par son nom. En sélectionnant un musée, vous accédez instantanément à des informations détaillées via la carte d'identité dédiée. Pour en savoir plus, consultez la section [Carte d'identité des musées](#e---carte-didentité-des-musées).
   - Activez le **bouton à bascule** pour inclure uniquement les musées historiques ou pour inclure tous les musées.
   - Deux boutons sont disponibles :
-    - **Réinitialiser** : Réinitialise tous les critères sélectionnés pour revenir à l'état par défaut.
-    - **Générer aléatoirement** : Propose des critères aléatoires garantissant au moins un musée correspondant.
+    - **Réinitialiser** : Permet de remettre à zéro tous les critères sélectionnés et de revenir à l’état initial de l’application, facilitant ainsi une nouvelle recherche sans avoir à décocher manuellement chaque filtre.
+    - **Générer aléatoirement** : Sélectionne automatiquement une combinaison de critères garantissant qu’au moins un musée correspondra à la recherche. Les critères générés respectent les règles suivantes :
+      - Le domaine thématique du musée inclut le thème choisi.
+      - Le musée est soit non protégé, soit protégé si le filtre "musées protégés" est activé.
+      - Le musée correspond à l’un des éléments sélectionnés parmi département, région, ville ou nom officiel.
 
 - **Type de graphique à afficher** : Ensuite, nous pouvons modifier le type de graphique qu'on va afficher dans la partie Résultat à droite et le rapport.
   - Diagramme en camembert.
@@ -132,7 +135,17 @@ L'interface graphique est divisée en deux sections principales, nous allons com
 
 #### 2 - Section droite : Résultats
 
-Cette section affiche les musées correspondant aux critères sélectionnés, offrant une vue détaillée et interactive. Vous pouvez explorer les résultats sous forme de liste ou de diagrammes. Tous ceci en cliquant sur le bouton `Visualiser les résultats`.
+Cette section présente les musées correspondant aux critères sélectionnés, avec une interface interactive et détaillée. Après avoir défini vos filtres, cliquez sur le bouton `Visualiser les résultats` pour afficher les musées sous forme de liste et de diagrammes.
+La recherche applique les règles suivantes :
+
+- **Filtrage géographique et nominatif** :  
+  Un musée est sélectionné s’il appartient à l’une des régions, départements, villes ou s’il porte un nom officiel figurant dans les listes de sélection.
+
+- **Filtrage par thèmes** :  
+  Si aucune sélection géographique ou nominative n’est faite, mais que des thèmes sont choisis, alors seuls les musées contenant tous les thèmes sélectionnés sont affichés.
+
+- **Filtrage par statut de protection** :  
+  Par défaut, les musées protégés sont exclus. Ils ne sont inclus dans les résultats que si l’option « musées protégés » est activée.
 
 - **Visualisation des données** :
 
