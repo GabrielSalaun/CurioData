@@ -714,7 +714,9 @@ public class PanelDescription extends JPanel {
     public void quitter() {
         if (descriptionPanelDroit != null) {
             frame.remove(descriptionPanelDroit);
-            frame.setSize(1180, UIManagerConfigurateur.getApplicationHeight()); // Redimensionner la fenêtre
+            frame.setSize(UIManagerConfigurateur.getApplicationWidth(), UIManagerConfigurateur.getApplicationHeight()); // Redimensionner
+                                                                                                                        // la
+                                                                                                                        // fenêtre
             descriptionPanelDroit = null;
         } else if (button == null) {
             InterfaceUtilisateur.quitterFenetreDroit();

@@ -1,54 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1049.5px" height="753.0px" xmlns="http://www.w3.org/2000/svg">
+<svg width="988.0px" height="753.0px" xmlns="http://www.w3.org/2000/svg">
 <g>
-  <text x=" 421.5 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musee de chaque granularites correspondants aux criteres de selection</text>
+  <text x=" 354.0 " y=" 36.0 " font-size="16" text-anchor="middle" fill="black" stroke="black">Nombres de musee de chaque granularites correspondants aux criteres de selection</text>
   <g>
   <g>
-  <rect x="43.0" y="336.0" width="200.0" height="250.0" fill="red" stroke="black" />
-  <rect x="43.0" y="312.19047619047615" width="200.0" height="23.80952380952381" fill="orange" stroke="black" />
-  <rect x="43.0" y="228.85714285714283" width="200.0" height="83.33333333333334" fill="yellow" stroke="black" />
-  <rect x="43.0" y="181.23809523809524" width="200.0" height="47.61904761904762" fill="lime" stroke="black" />
-  <rect x="43.0" y="85.99999999999997" width="200.0" height="95.23809523809524" fill="green" stroke="black" />
-  <text x=" 143.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black"></text>
+  <rect x="34.0" y="336.0" width="200.0" height="250.0" fill="red" stroke="black" />
+  <rect x="34.0" y="86.0" width="200.0" height="250.0" fill="orange" stroke="black" />
+  <text x=" 134.0 " y=" 611.0 " font-size="16" text-anchor="middle" fill="black" stroke="black"></text>
 </g>
 </g>
   <g>
   <g>
-  <rect x="43.0" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
-  <text x=" 107.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Bretagne</text>
+  <rect x="173.5" y="662.0" width="30.0" height="10.0" fill="red" stroke="black" />
+  <text x=" 291.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="red" stroke="black">Provence-Alpes-Cote d'Azur</text>
 </g>
   <g>
-  <rect x="175.0" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
-  <text x=" 254.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Cotes-d'Armor</text>
-</g>
-  <g>
-  <rect x="352.0" y="662.0" width="30.0" height="10.0" fill="yellow" stroke="black" />
-  <text x=" 419.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="yellow" stroke="black">Finistere</text>
-</g>
-  <g>
-  <rect x="493.0" y="662.0" width="30.0" height="10.0" fill="lime" stroke="black" />
-  <text x=" 578.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="lime" stroke="black">Ille-et-Vilaine</text>
-</g>
-  <g>
-  <rect x="688.0" y="662.0" width="30.0" height="10.0" fill="green" stroke="black" />
-  <text x=" 752.0 " y=" 673.0 " font-size="12" text-anchor="middle" fill="green" stroke="black">Morbihan</text>
+  <rect x="467.5" y="662.0" width="30.0" height="10.0" fill="orange" stroke="black" />
+  <text x=" 516.5 " y=" 673.0 " font-size="12" text-anchor="middle" fill="orange" stroke="black">Var</text>
 </g>
 </g>
   <g>
-  <polyline points ="43.0 286.0 23.0 286.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 386.0 23.0 386.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 186.0 23.0 186.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 486.0 23.0 486.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 86.0 23.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="43.0 586.0 23.0 586.0 " fill="white" stroke="black" />
-  <text x=" 15.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
-  <text x=" 15.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">8</text>
-  <text x=" 12.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">16</text>
-  <text x=" 12.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">25</text>
-  <text x=" 12.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">33</text>
-  <text x=" 12.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">42</text>
-  <polyline points ="43.0 586.0 43.0 86.0 " fill="white" stroke="black" />
-  <polyline points ="18.0 586.0 243.0 586.0 " fill="white" stroke="black" />
+  <polyline points ="34.0 286.0 14.0 286.0 " fill="white" stroke="black" />
+  <polyline points ="34.0 386.0 14.0 386.0 " fill="white" stroke="black" />
+  <polyline points ="34.0 186.0 14.0 186.0 " fill="white" stroke="black" />
+  <polyline points ="34.0 486.0 14.0 486.0 " fill="white" stroke="black" />
+  <polyline points ="34.0 86.0 14.0 86.0 " fill="white" stroke="black" />
+  <polyline points ="34.0 586.0 14.0 586.0 " fill="white" stroke="black" />
+  <text x=" 6.0 " y=" 586.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" 486.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" 386.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">0</text>
+  <text x=" 6.0 " y=" 286.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 186.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">1</text>
+  <text x=" 6.0 " y=" 86.0 " font-size="12" text-anchor="middle" fill="black" stroke="black">2</text>
+  <polyline points ="34.0 586.0 34.0 86.0 " fill="white" stroke="black" />
+  <polyline points ="9.0 586.0 234.0 586.0 " fill="white" stroke="black" />
 </g>
 </g>
 </svg>
